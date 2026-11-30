@@ -52,14 +52,14 @@ const CareerPage: React.FC = () => (
     {/* H1 und Beschreibung trugen seit 2026-09-06 den Seitentitel samt „| CarCare Center Karriere"
         (Meta-Umstellung hatte ihn mit ersetzt), die Beschreibung nannte dazu den Serviceberater,
         der nicht neu besetzt wird (FAQ „bereiche"). Die Seite siezt jetzt durchgehend wie der Rest. */}
-    <PageMeta canonical="/karriere" title="Jobs & Ausbildung in Leipzig | CarCare Center Karriere" description="Wir suchen in Leipzig Fahrzeuglackierer sowie Karosserie- und Fahrzeugbaumechaniker und bilden in drei Berufen aus. Jetzt bewerben, auch initiativ." />
+    <PageMeta canonical="/karriere" title="Jobs & Ausbildung in Leipzig | CarCare Center Karriere" description="Wir suchen in Leipzig Kfz-Aufbereiter, Fahrzeuglackierer sowie Karosserie- und Fahrzeugbaumechaniker und bilden aus. Jetzt bewerben, auch initiativ." />
     <PageHero
       eyebrow="Karriere"
       title="Jobs und Ausbildung in Leipzig."
       description="Ihr Job bei uns: Fahrzeuge, Qualität und ein starkes Team. Entdecken Sie unsere Jobbereiche in Aufbereitung, Lackierung, Karosserie und Service."
       primaryCta={{ label: 'Initiativ bewerben', href: BEWERBUNGS_ZIEL }}
       secondaryCta={{ label: 'Jobbereiche ansehen', href: '#jobbereiche' }}
-      keywords={['Fahrzeuglackierer Leipzig', 'Karosserie-Jobs Leipzig', 'Ausbildung Leipzig']}
+      keywords={['Kfz-Aufbereiter Leipzig', 'Fahrzeuglackierer Leipzig', 'Karosserie-Jobs Leipzig']}
     />
     <JobBanner href={BEWERBUNGS_ZIEL} />
     <JobCards />
