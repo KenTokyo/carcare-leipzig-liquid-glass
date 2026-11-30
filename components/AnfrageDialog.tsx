@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { AlertTriangle, ArrowLeft, Building2, CalendarClock, X } from 'lucide-react';
 import RequestForm, { formularTitel } from './RequestForm';
 import { getLenis } from '../hooks/useSmoothScroll';
+import { hintergrundVideosAnhalten, hintergrundVideosFreigeben } from '../lib/hintergrundVideos';
 import { TERMIN_UEBERSCHREIBUNG, leistungFuerRoute } from '../data/leistungsauswahl';
 import { SCHADENMELDUNG_EXTERN, SCHADENMELDUNG_PORTAL, SCHADENMELDUNG_URL } from '../data/schadenmeldung';
 import { RequestFormKind } from '../types';
@@ -186,6 +187,8 @@ export const AnfrageDialogProvider: React.FC<{ children: React.ReactNode }> = ({
     lenis?.stop();
     const vorherigerUeberlauf = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
+    // Videos hinter dem Weichzeichner anhalten, sonst rechnet er jedes Videobild neu (R35, lib/hintergrundVideos.ts).
+    hintergrundVideosAnhalten();
 
     const beiTaste = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
@@ -216,6 +219,7 @@ export const AnfrageDialogProvider: React.FC<{ children: React.ReactNode }> = ({
       window.clearTimeout(fokus);
       document.body.style.overflow = vorherigerUeberlauf;
       lenis?.start();
+      hintergrundVideosFreigeben();
       // Fokus zurueck an den Ausloeser. Ohne das landet er am Seitenanfang, und wer mit
       // der Tastatur arbeitet, muss sich seinen Platz neu suchen.
       ausloeserRef.current?.focus?.();

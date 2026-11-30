@@ -1,11 +1,28 @@
-import React, { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
+import React, { Suspense, createContext, lazy, useCallback, useContext, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowRight, Gift, Truck, X } from 'lucide-react';
 import { getLenis } from '../../hooks/useSmoothScroll';
 import { PRELOADER_HTML_CLASS } from '../../hooks/usePreloader';
-import GutscheinFormular, { GutscheinKopf } from './GutscheinFormular';
+import { hintergrundVideosAnhalten, hintergrundVideosFreigeben } from '../../lib/hintergrundVideos';
 import GutscheinSeitenleiste from './GutscheinSeitenleiste';
+
+// Formular erst bei Bedarf (R35): 26 KB min / 9,4 KB gzip lagen im Haupt-Bundle jeder Seite. Vorgeladen wird im Leerlauf,
+// sobald Pop-up oder Leiste erscheinen, damit „Gutschein anfragen“ ohne Wartezeit aufgeht.
+const formularLaden = () => import('./GutscheinFormular');
+const GutscheinFormular = lazy(formularLaden);
+/** Vorladen ohne Konsolenfehler: Scheitert es, laedt `lazy` beim Oeffnen erneut, und `FormularGrenze` faengt es ab. */
+const formularVorladen = () => { formularLaden().catch(() => { /* siehe FormularGrenze */ }); };
+/** Erst nach `load` und im Leerlauf: nicht mit Bildern und Schriften des Seitenaufbaus konkurrieren. */
+const imLeerlauf = (fn: () => void) => {
+  const spaeter = () => {
+    // Safari kennt `requestIdleCallback` erst spaet; dort nach kurzer Pause.
+    if (typeof window.requestIdleCallback === 'function') window.requestIdleCallback(fn, { timeout: 4000 });
+    else globalThis.setTimeout(fn, 1500);
+  };
+  if (document.readyState === 'complete') spaeter();
+  else window.addEventListener('load', spaeter, { once: true });
+};
 
 /**
  * Gutscheinaktion (OA-14): Begruessungs-Pop-up, Anfragefenster und Ausloeser `#gutschein`.
@@ -44,6 +61,9 @@ const useModal = (offen: boolean, panel: React.RefObject<HTMLElement | null>, sc
     lenis?.stop();
     const vorher = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
+    // Videos hinter dem Weichzeichner anhalten: Er rechnete sonst jedes Videobild neu (R35, gemessen: GPU-Compositor
+    // bei offenem Pop-up 188 statt 101 ms je 2 s, mit angehaltenen Videos 0 ms). Siehe lib/hintergrundVideos.ts.
+    hintergrundVideosAnhalten();
     const beiTaste = (e: KeyboardEvent) => {
       if (e.key === 'Escape') { schliessen(); return; }
       if (e.key !== 'Tab' || !panel.current) return;
@@ -61,6 +81,7 @@ const useModal = (offen: boolean, panel: React.RefObject<HTMLElement | null>, sc
       window.clearTimeout(fokus);
       document.body.style.overflow = vorher;
       lenis?.start();
+      hintergrundVideosFreigeben();
       ausloeser?.focus?.();
     };
   }, [offen, panel, schliessen]);
@@ -77,6 +98,44 @@ const Schliessen: React.FC<{ onClick: () => void; label: string; hell?: boolean 
   </button>
 );
 
+/**
+ * Faengt ein gescheitertes Nachladen des Formulars ab (R35). Klassischer Fall: Ein Tab ist seit dem letzten Deployment
+ * offen, der alte Chunk-Name liefert 404. Ohne Grenze wirft `lazy` beim Rendern, und React haengt die ganze Seite ab.
+ */
+class FormularGrenze extends React.Component<{ children: React.ReactNode }, { fehler: boolean }> {
+  constructor(props: { children: React.ReactNode }) {
+    super(props);
+    this.state = { fehler: false };
+  }
+
+  static getDerivedStateFromError() {
+    return { fehler: true };
+  }
+
+  render() {
+    if (!this.state.fehler) return this.props.children;
+    return (
+      <div className="flex flex-1 flex-col items-start justify-center gap-4">
+        <p className="text-base leading-relaxed text-gray-700">Das Formular lässt sich gerade nicht laden. Bitte laden Sie die Seite neu.</p>
+        <button type="button" onClick={() => window.location.reload()} className="cc-gradient-button inline-flex min-h-12 items-center justify-center rounded-full border px-7 text-sm font-bold text-white">
+          Seite neu laden
+        </button>
+      </div>
+    );
+  }
+}
+
+/** Kopf des Anfragefensters; steht hier und nicht im nachgeladenen Formular, damit er sofort da ist (R35). */
+const GutscheinKopf: React.FC = () => (
+  <div className="mb-6 shrink-0 pr-12">
+    <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-gray-200 bg-white px-3 py-1.5">
+      <Gift size={14} className="text-blue-600" />
+      <span className="text-[10px] font-bold uppercase tracking-[0.25em] text-gray-700">Gutschein</span>
+    </div>
+    <h2 className="text-2xl font-bold leading-tight tracking-tight text-gray-950 md:text-3xl">Gutschein anfragen</h2>
+  </div>
+);
+
 export const GutscheinProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [fenster, setFenster] = useState(false);
   const [hinweis, setHinweis] = useState(false);
@@ -85,12 +144,16 @@ export const GutscheinProvider: React.FC<{ children: React.ReactNode }> = ({ chi
   const fensterRef = useRef<HTMLDivElement>(null);
   const hinweisRef = useRef<HTMLDivElement>(null);
 
-  const oeffnen = useCallback(() => { setHinweis(false); setLeisteFrei(true); setFenster(true); }, []);
+  const oeffnen = useCallback(() => { formularVorladen(); setHinweis(false); setLeisteFrei(true); setFenster(true); }, []);
   const fensterZu = useCallback(() => setFenster(false), []);
   const hinweisZu = useCallback(() => { setHinweis(false); setLeisteFrei(true); }, []);
 
   useModal(fenster, fensterRef, fensterZu);
   useModal(hinweis, hinweisRef, hinweisZu);
+
+  // Formular vorladen, sobald ein Ausloeser sichtbar wird (Pop-up oder Leiste); nie im Prerender (dort bleibt beides aus).
+  const vorladen = hinweis || leisteFrei;
+  useEffect(() => { if (vorladen) imLeerlauf(formularVorladen); }, [vorladen]);
 
   // Links mit `#gutschein` abfangen. Ohne JavaScript bleibt es ein Sprung zum Gutschein-Bereich der Startseite.
   useEffect(() => {
@@ -113,11 +176,19 @@ export const GutscheinProvider: React.FC<{ children: React.ReactNode }> = ({ chi
     if (navigator.webdriver) return;
     let zeit = 0;
     let beobachter: MutationObserver | null = null;
+    const zeigen = () => {
+      if (!istStartseite()) { setLeisteFrei(true); return; }
+      // Nie mitten ins Gleiten (R35): Ein Navbar-Sprung auf einen Startseiten-Anker (/#faq) gleitet laenger als
+      // HINWEIS_NACH_WECHSEL_MS. `useModal` haelt Lenis an, die Seite blieb vor dem Ziel stehen (gemessen live:
+      // #faq 222 statt 88 px Oberkante, auch nach dem Schliessen). Solange Lenis gleitet oder gewischt wird, warten.
+      if (getLenis()?.isScrolling) { zeit = window.setTimeout(zeigen, 200); return; }
+      setHinweis(true);
+    };
     const planen = (ms: number) => {
       window.clearTimeout(zeit);
       if (!istStartseite()) { setLeisteFrei(true); return; }
       setLeisteFrei(false);
-      zeit = window.setTimeout(() => { if (istStartseite()) setHinweis(true); else setLeisteFrei(true); }, ms);
+      zeit = window.setTimeout(zeigen, ms);
     };
     const html = document.documentElement;
     if (html.classList.contains(PRELOADER_HTML_CLASS) && istStartseite()) {
@@ -223,7 +294,12 @@ export const GutscheinProvider: React.FC<{ children: React.ReactNode }> = ({ chi
             <div className="flex h-[88dvh] flex-col rounded-t-[2rem] border border-gray-100 bg-white p-6 shadow-xl sm:h-[min(50rem,calc(100dvh-3rem))] sm:rounded-[2rem] md:p-10">
               <Schliessen onClick={fensterZu} label="Gutscheinanfrage schließen" />
               <GutscheinKopf />
-              <GutscheinFormular />
+              {/* Feste Fensterhoehe: Der Platzhalter haelt sie, bis das Formular da ist (meist schon vorgeladen). */}
+              <FormularGrenze>
+                <Suspense fallback={<div className="flex-1" aria-busy="true" />}>
+                  <GutscheinFormular />
+                </Suspense>
+              </FormularGrenze>
             </div>
           ), 'max-w-2xl')}
           <GutscheinSeitenleiste sichtbar={leisteFrei && !hinweis && !fenster} oeffnen={oeffnen} />

@@ -6,7 +6,8 @@ import { ArrowLeft, Gift } from 'lucide-react';
  * Schwebende Gutschein-Leiste am rechten Rand (OA-14, Kundenwunsch r2), ab `lg` auf jeder Seite.
  *
  * - Erscheint, sobald das Begruessungs-Pop-up zu ist: Das Pop-up gleitet nach rechts, die Leiste faehrt ein.
- * - Pfeil stupst in Abstaenden nach links: Hinweis, dass hier etwas aufgeht.
+ * - Pfeil stupst in Abstaenden nach links: Hinweis, dass hier etwas aufgeht. Als CSS-Animation (`.cc-gutschein-pfeil`),
+ *   NIE als framer-motion mit `repeat: Infinity`: Das war eine Dauer-Bildschleife im Hauptthread auf jeder Seite (R35).
  * - Klick oeffnet das Anfragefenster (wie jeder `#gutschein`-Link, `GutscheinDialog.tsx`).
  * - Eigene Huelle fuer die Lage (`-translate-y-1/2`), Motion nur innen: framer-motion ueberschreibt sonst `transform`.
  * - Unter `lg` nicht: dort liegen Menue und Aktionsleiste unten (`MobileStickyCTA`).
@@ -27,14 +28,13 @@ const GutscheinSeitenleiste: React.FC<{ sichtbar: boolean; oeffnen: () => void }
           className="group pointer-events-auto block rounded-l-[1.35rem] outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
         >
           <span className="cc-gradient-button flex flex-col items-center gap-3 rounded-l-[1.35rem] border border-r-0 px-3 pb-5 pt-4 text-white">
-            <motion.span
+            {/* Stupsen per CSS (`styles/gutschein.css`), nicht per framer-motion: lief als Dauer-Bildschleife (R35). */}
+            <span
               aria-hidden="true"
-              animate={{ x: [0, -7, 0, -7, 0] }}
-              transition={{ duration: 1.1, ease: 'easeInOut', repeat: Infinity, repeatDelay: 2.6, delay: 1.2 }}
-              className="flex h-8 w-8 items-center justify-center rounded-full bg-white/15 ring-1 ring-white/30"
+              className="cc-gutschein-pfeil flex h-8 w-8 items-center justify-center rounded-full bg-white/15 ring-1 ring-white/30"
             >
               <ArrowLeft size={16} strokeWidth={2.4} />
-            </motion.span>
+            </span>
             <Gift size={18} aria-hidden="true" className="text-white/90" />
             <span className="rotate-180 text-sm font-bold tracking-wide [writing-mode:vertical-rl]">Hier Gutschein kaufen</span>
           </span>
