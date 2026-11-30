@@ -88,8 +88,8 @@ export const jobPositions: JobPosition[] = [
       'Erfahrung in der Fahrzeugaufbereitung von Vorteil, kein Muss',
       'Bereitschaft, sich in Verfahren und Mittel einzuarbeiten',
     ],
-    status: 'suchend',
-    ausgeschriebenSeit: '2026-09-03',
+    // Kunde, 2026-11-30 (OA-31): Stelle deaktiviert; Karte bleibt als Berufsbild mit Schleier, ohne `JobPosting`.
+    status: 'nicht-suchend',
     // B103, seit 2026-09-21: echtes Foto eines Kollegen bei der Arbeit (Einwilligung liegt vor).
     backgroundImage: kachel('karriere-aufbereiter-leipzig-carcare'),
   },
