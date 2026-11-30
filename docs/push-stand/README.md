@@ -1,24 +1,24 @@
 # Push-Stand
 
-> **Automatisch erzeugt** mit `npm run push-stand` am 30.11.2026, 09:05, vor dem Push — nicht von Hand bearbeiten.
+> **Automatisch erzeugt** mit `npm run push-stand` am 30.11.2026, 09:19, vor dem Push — nicht von Hand bearbeiten.
 > Wird bei jedem Push neu erzeugt und mitcommittet (Regel: `CLAUDE.md`, Abschnitt „Push-Stand").
 > Der oberste Commit eines Pushs ist diese Übersicht selbst („Docs: Push-Stand …"). Frühere Pushes: [verlauf.md](verlauf.md).
 
-Repository `KenTokyo/carcare-leipzig-liquid-glass` · Hauptbranch `main` · Remote-Stand: 30.11.2026, 09:05 (`git fetch`)
+Repository `KenTokyo/carcare-leipzig-liquid-glass` · Hauptbranch `main` · Remote-Stand: 30.11.2026, 09:19 (`git fetch`)
 
 ## 1. Branches: lokal und GitHub
 
 | Branch | Lokal | GitHub | Stand |
 |---|---|---|---|
 | `main` | `6d0d071` | `17d7d34` | 26 hinter GitHub (erst pullen) |
-| `test` | `84282bc` | `aed324f` | 1 vor GitHub (kommt mit dem Push) |
+| `test` | `bf30abc` | `c1c425a` | 1 vor GitHub (kommt mit dem Push) |
 | 17 weitere Branches nur auf GitHub | – | – | alle in `main` enthalten |
 
 ## 2. Commits in diesem Push
 
 | Commit | Datum | Autor | Inhalt | Dateien | Abhängigkeiten | Auf GitHub |
 |---|---|---|---|---|---|---|
-| `84282bc` | 30.11.2026, 09:05 | Kentokyo | OA-31: Stellenanzeige Kfz-Aufbereiter deaktiviert | 5 (1 neu) | — | **kommt mit diesem Push** |
+| `bf30abc` | 30.11.2026, 09:19 | Kentokyo | chore: Nachher-Bild OA-31 | 1 (1 neu) | — | **kommt mit diesem Push** |
 
 Dazu als oberster Commit: diese Übersicht.
 
@@ -28,7 +28,7 @@ Dazu als oberster Commit: diese Übersicht.
 |---|---|
 | `git fetch --prune`, `git checkout test` | holt den Branch; `main` ändert sich mit diesem Push nicht |
 | kein `npm install` nötig | Abhängigkeiten und Lockfile ändern sich mit diesem Push nicht |
-| Kontrolle | `git log --oneline -2 test`: oben „Docs: Push-Stand …", darunter `84282bc` |
+| Kontrolle | `git log --oneline -2 test`: oben „Docs: Push-Stand …", darunter `bf30abc` |
 
 ## 4. Nur auf dem Rechner, von dem gepusht wurde
 
