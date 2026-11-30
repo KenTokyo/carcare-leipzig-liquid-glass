@@ -1,24 +1,24 @@
 # Push-Stand
 
-> **Automatisch erzeugt** mit `npm run push-stand` am 30.11.2026, 10:49, vor dem Push — nicht von Hand bearbeiten.
+> **Automatisch erzeugt** mit `npm run push-stand` am 30.11.2026, 10:59, vor dem Push — nicht von Hand bearbeiten.
 > Wird bei jedem Push neu erzeugt und mitcommittet (Regel: `CLAUDE.md`, Abschnitt „Push-Stand").
 > Der oberste Commit eines Pushs ist diese Übersicht selbst („Docs: Push-Stand …"). Frühere Pushes: [verlauf.md](verlauf.md).
 
-Repository `KenTokyo/carcare-leipzig-liquid-glass` · Hauptbranch `main` · Remote-Stand: 30.11.2026, 10:48 (`git fetch`)
+Repository `KenTokyo/carcare-leipzig-liquid-glass` · Hauptbranch `main` · Remote-Stand: 30.11.2026, 10:59 (`git fetch`)
 
 ## 1. Branches: lokal und GitHub
 
 | Branch | Lokal | GitHub | Stand |
 |---|---|---|---|
 | `main` | `6d0d071` | `17d7d34` | 26 hinter GitHub (erst pullen) |
-| `test` | `f29e194` | `d355bff` | 1 vor GitHub (kommt mit dem Push) |
+| `test` | `60eb60a` | `dd59831` | 1 vor GitHub (kommt mit dem Push) |
 | 17 weitere Branches nur auf GitHub | – | – | alle in `main` enthalten |
 
 ## 2. Commits in diesem Push
 
 | Commit | Datum | Autor | Inhalt | Dateien | Abhängigkeiten | Auf GitHub |
 |---|---|---|---|---|---|---|
-| `f29e194` | 30.11.2026, 10:48 | Kentokyo | chore: Nachweisdatei OA-31 Schritt 4f49a695 | 1 | — | **kommt mit diesem Push** |
+| `60eb60a` | 30.11.2026, 10:59 | Kentokyo | OA-31: Stellenanzeige Kfz-Aufbereiter wieder deaktiviert | 4 | — | **kommt mit diesem Push** |
 
 Dazu als oberster Commit: diese Übersicht.
 
@@ -28,7 +28,7 @@ Dazu als oberster Commit: diese Übersicht.
 |---|---|
 | `git fetch --prune`, `git checkout test` | holt den Branch; `main` ändert sich mit diesem Push nicht |
 | kein `npm install` nötig | Abhängigkeiten und Lockfile ändern sich mit diesem Push nicht |
-| Kontrolle | `git log --oneline -2 test`: oben „Docs: Push-Stand …", darunter `f29e194` |
+| Kontrolle | `git log --oneline -2 test`: oben „Docs: Push-Stand …", darunter `60eb60a` |
 
 ## 4. Nur auf dem Rechner, von dem gepusht wurde
 
