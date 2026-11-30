@@ -5,6 +5,7 @@
 
 | Erzeugt | Branches | Neu auf GitHub | npm install | Hinweise |
 |---|---|---|---|---|
+| 30.11.2026, 22:02 | `main` | nur Übersicht  | nein | — |
 | 30.11.2026, 21:53 | `test` | `383c914` (1) | nein | — |
 | 30.11.2026, 17:07 | `test` | `c90105c` (1) | nein | — |
 | 30.11.2026, 10:59 | `test` | `60eb60a` (1) | nein | — |
