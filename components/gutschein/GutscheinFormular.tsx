@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowLeft, ArrowRight, CheckCircle2, Gift, Minus, Plus, Send, Truck } from 'lucide-react';
+import { ArrowLeft, ArrowRight, CheckCircle2, Minus, Plus, Send, Truck } from 'lucide-react';
 import {
   GUTSCHEIN_ART, GUTSCHEIN_BETRAG_MAX, GUTSCHEIN_BETRAG_MIN, GUTSCHEIN_HINWEIS_ABLAUF, GUTSCHEIN_MAX_ANZAHL,
   GUTSCHEIN_PAKETE, adresseZeilen, auswahlText, betragAlsZahl, euro, leereEingabe, schrittFehler,
@@ -354,14 +354,6 @@ const GutscheinFormular: React.FC = () => {
   );
 };
 
-export const GutscheinKopf: React.FC = () => (
-  <div className="mb-6 shrink-0 pr-12">
-    <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-gray-200 bg-white px-3 py-1.5">
-      <Gift size={14} className="text-blue-600" />
-      <span className="text-[10px] font-bold uppercase tracking-[0.25em] text-gray-700">Gutschein</span>
-    </div>
-    <h2 className="text-2xl font-bold leading-tight tracking-tight text-gray-950 md:text-3xl">Gutschein anfragen</h2>
-  </div>
-);
-
+// Kopf des Anfragefensters („Gutschein anfragen“) steht seit R35 in `GutscheinDialog.tsx`: Dieses Modul wird erst beim
+// Oeffnen nachgeladen (`React.lazy`), Kopf und Schliessen-Knopf sollen sofort stehen.
 export default GutscheinFormular;
