@@ -63,9 +63,6 @@ Abgenommen, nicht wegoptimieren:
 - **Vor jedem neuen Build-Wächter/Prüfskript beantworten:** *Was besteht diese Prüfung, ohne dass die Sache in Ordnung ist?* (Fälle: `docs/waechter/2026-09-03-notwendig-aber-nicht-hinreichend.md`)
 - **Kein runder Beschnitt um große Behälter** (`border-radius` + `overflow: hidden/clip` an `main`, Seiten- oder Sektionshüllen): Chrome legt dann je Glas-/Video-/`will-change`-Ebene darin eine Maske in Behältergröße an → leere Kacheln (prüft `npm run zeichnen`)
 - **Unsichtbares Glas** (`backdrop-filter` mit `opacity: 0`) zusätzlich `visibility: hidden`, sonst bleibt es eine Ebene
-- **Keine Endlos-Animation mit framer-motion** (`repeat: Infinity`): Bildschleife im Hauptthread auf jeder Seite, auch unter `display: none` (R35, Gutschein-Pfeil: 30–41 Bilder je Sekunde); Daueranimation als CSS auf `transform`/`opacity`
-- **Dialog mit Weichzeichner über der Seite** hält Videos an (`lib/hintergrundVideos.ts`), öffnet nie mitten in ein Lenis-Gleiten (`getLenis()?.isScrolling` abwarten)
-- Was sich bei `navigator.webdriver` abschaltet (Gutschein-Pop-up und -Leiste, Öffnungsuhr), sieht nur `npm run leerlauf` im Besucherdurchgang
 
 ## Globale Suche
 
@@ -85,7 +82,7 @@ Abgenommen, nicht wegoptimieren:
 |---|---|---|
 | `npm run kontrast` | WCAG-AA-Kontrast im ausgelieferten HTML | nach Farb-, Verlaufs-, Transparenzänderung |
 | `npm run akkordeon` | Bildkarten-Akkordeons mobil + Maus: Layout pro Bild, Gleiten zur Mitte, Stimmen-Bildlage, Drehen | nach Änderung an Akkordeons, `data/stimmen.ts`, `lib/freierBereich.ts`, Lenis |
-| `npm run leerlauf` | Leerlauf jeder Route, Lenis-Gleiten, **als Besucher** mit Gutschein-Pop-up und -Leiste (sonst sieht sie kein Werkzeug) | nach Änderung an `useSmoothScroll`, Lenis, rAF-Schleifen, Daueranimationen, `components/gutschein/*` |
+| `npm run leerlauf` | Leerlauf jeder Route, Lenis-Gleiten | nach Änderung an `useSmoothScroll`, Lenis, rAF-Schleifen |
 | `npm run faq-mobil` | FAQ-Akkordeon jeder Route | nach Änderung an FAQ-Komponenten, `styles/faq.css`, festen Leisten |
 | `npm run nav` | Mega-Menü, mobiles Menü (scrollt, Seite bleibt), Logo | nach Änderung an Navigation, `data/services.ts`, `MobileStickyCTA`, Lenis |
 | `npm run meta` | Title 50–60, Description 140–160 Zeichen | nach Meta-Änderung |

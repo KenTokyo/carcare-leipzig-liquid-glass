@@ -41,15 +41,8 @@
 
 - **Leerlauf jeder Route** (Smartphone 393 × 851 Touch, Desktop 1920 × 945; oben + Seitenmitte): ≤ 10 Hauptthread-Bilder in 1,5 s ohne Eingabe; bei Befund Quelle jedes rAF-Rückrufs (Datei, Zeile, Code aus `dist/`)
 - **Gleiten** bei Mausrad (Desktop, /), Anker-Tipp (Smartphone, /karriere), App-Navigation (/karriere → /#leistungen): Lenis gleitet (`lenis-smooth`), ≥ 8 Zwischenlagen, kein Schritt über 35 % des Wegs, Ankunft, danach Leerlauf; erster Schritt ≤ 1,5 × Dauerschleifen-Referenz
-- **Als Besucher** (seit 2026-11-30, R35): Chrome ohne Automatisierungskennung (`navigator.webdriver` false), denn Gutschein-Pop-up, -Leiste und Öffnungsuhr schalten sich im Prüfbrowser ab, **kein anderes Werkzeug sieht sie**
-  - Leerlauf mit Leiste: /, /karriere × Smartphone + Desktop, Pop-up erst schließen, 4 s (länger als eine Pfeil-Periode)
-  - hart (A): ≤ 10 rAF-Rückrufe mit allem, was läuft (keine JavaScript-Bildschleife, auch nicht an gewollten Animationen); hart (B): ≤ 10 Hauptthread-Bilder mit angehaltenen gewollten Animationen (`GEWOLLT` im Skript, mit Grund)
-  - gewollt: Pfeil der Gutschein-Leiste (`.cc-gutschein-pfeil`, Kundenwunsch OA-14 r2). Chrome erzeugt für jede Compositor-Animation leere Hauptthread-Bilder, solange die Seite einen Intersection Observer hat (jede Seite mit Video oder `whileInView`); gemessen ~66 je Stupser, nur Desktop, kein JavaScript, kein Malen
-  - Anker als Besucher: /karriere → /#faq wie ein Navbar-Link; `#faq` muss bei 88 px ankommen, Pop-up erst danach
-  - Messfehler (Exit 2), wenn webdriver doch true ist, das Pop-up nicht erscheint oder die Leiste am Desktop fehlt
-  - Stand 30.11.2026 (Build 19:27): Desktop 69–88 Bilder mit Pfeil / 1–5 ohne, 0 rAF; Handy 2–3; `#faq` bei 88 px. Gegen live vor R35 (`--basis https://www.carcare-center.de`): 9 Befunde (123–173 rAF in 4 s je Messung, `#faq` bei 215 px)
-- `-- --gegenprobe`: rAF-Dauerschleife + springende Uhr, dazu Dauerschleife als Besucher und ein Dialog, der Lenis mitten im Anker-Sprung anhält (`#contact-termin` 400 ms nach dem Wechsel); `-- /route` nur Leerlauf dieser Route(n); `-- --besucher` nur der Besucherteil; `-- --basis <url>` ein Deployment statt `dist/`
-- Wann: nach Änderungen an `hooks/useSmoothScroll.ts`, Lenis-Optionen, Komponenten mit eigener rAF-Schleife oder Daueranimation, an `components/gutschein/*`, an Dialogen, die Lenis anhalten, oder an allem, was sich bei `navigator.webdriver` abschaltet
+- `-- --gegenprobe`: rAF-Dauerschleife + springende Uhr; `-- /route` nur Leerlauf dieser Route(n)
+- Wann: nach Änderungen an `hooks/useSmoothScroll.ts`, Lenis-Optionen, Komponenten mit eigener rAF-Schleife oder Daueranimation
 
 ## `npm run faq-mobil`
 

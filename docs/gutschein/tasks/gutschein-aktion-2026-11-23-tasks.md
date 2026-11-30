@@ -145,9 +145,3 @@ Kundenanfrage OA-14 (BS CarCare GmbH, NoteTree Business, Projekt „Anpassung Gu
 1. 🟠 **Hoch:** Testseite kann nicht senden: SMTP-Variablen bei Vercel nur für Production → Schritt 4 zeigt dort „Online-Versand gerade nicht erreichbar“; live funktioniert der Versand. Nicht ergänzt, sonst landen Testanfragen im echten Postfach.
 2. 🟡 **Mittel:** `scripts/test-email.tsx` (Bestand auf `main`) prüft Preise mit normalem Leerzeichen, Daten nutzen geschütztes → `npm run test:email` scheitert schon vor OA-14; Gutschein-Fälle mit angepassten Mustern grün. Nicht Teil des Auftrags, nicht geändert.
 3. 🟢 **Gering:** „Große Aufbereitung“ ist kein Paketname der Preisliste (vermutlich Premiumpflege „exklusiv“) → beim Kunden bestätigen.
-
-### Nachtrag 2026-11-30 (R35, Performance)
-Pop-up und Leiste schalten sich bei `navigator.webdriver` ab; die grünen Läufe in Phase 4 und 8 (`zeichnen`, `mobil`) haben sie
-deshalb nie gesehen. Der Pfeil lief als framer-motion-Dauerschleife auf jeder Seite (30–41 Hauptthread-Bilder je Sekunde),
-das Pop-up hielt Anker-Sprünge an. Behoben und gemessen in `docs/gutschein/tasks/2026-11-30-gutschein-performance-tasks.md`;
-`npm run leerlauf` misst seitdem auch als Besucher.
