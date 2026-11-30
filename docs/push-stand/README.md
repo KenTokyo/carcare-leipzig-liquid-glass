@@ -1,24 +1,26 @@
 # Push-Stand
 
-> **Automatisch erzeugt** mit `npm run push-stand` am 30.11.2026, 17:07, vor dem Push — nicht von Hand bearbeiten.
+> **Automatisch erzeugt** mit `npm run push-stand` am 30.11.2026, 21:53, vor dem Push — nicht von Hand bearbeiten.
 > Wird bei jedem Push neu erzeugt und mitcommittet (Regel: `CLAUDE.md`, Abschnitt „Push-Stand").
 > Der oberste Commit eines Pushs ist diese Übersicht selbst („Docs: Push-Stand …"). Frühere Pushes: [verlauf.md](verlauf.md).
 
-Repository `KenTokyo/carcare-leipzig-liquid-glass` · Hauptbranch `main` · Remote-Stand: 30.11.2026, 17:07 (`git fetch`)
+Repository `KenTokyo/carcare-leipzig-liquid-glass` · Hauptbranch `main` · Remote-Stand: 30.11.2026, 21:53 (`git fetch`)
 
 ## 1. Branches: lokal und GitHub
 
 | Branch | Lokal | GitHub | Stand |
 |---|---|---|---|
-| `main` | `6d0d071` | `be9ee5f` | 44 hinter GitHub (erst pullen) |
-| `test` | `c90105c` | `be9ee5f` | 1 vor GitHub (kommt mit dem Push) |
-| 17 weitere Branches nur auf GitHub | – | – | alle in `main` enthalten |
+| `main` | `b422626` | `b422626` | gleich |
+| `2026-11-30-gutschein-performance` | `383c914` | — | neu, 1 Commit(s) noch nicht auf GitHub, Branch wird nicht gepusht |
+| `test` | `383c914` | `b422626` | 1 vor GitHub (kommt mit dem Push) |
+| 2 weitere lokale Branches | – | – | gleich mit GitHub |
+| 15 weitere Branches nur auf GitHub | – | – | alle in `main` enthalten |
 
 ## 2. Commits in diesem Push
 
 | Commit | Datum | Autor | Inhalt | Dateien | Abhängigkeiten | Auf GitHub |
 |---|---|---|---|---|---|---|
-| `c90105c` | 30.11.2026, 17:07 | Kentokyo | fix(gutschein): Änderungen OA-17 wieder auf der Testseite (Weihnachtsbild, Paket entfernt), Nachweis b170f148 | 14 (9 neu) | — | **kommt mit diesem Push** |
+| `383c914` | 30.11.2026, 21:53 | oalabhypercode | fix(gutschein): Seite durch Pop-up nicht mehr ausgebremst (R35) | 14 (4 neu) | — | **kommt mit diesem Push** |
 
 Dazu als oberster Commit: diese Übersicht.
 
@@ -28,15 +30,16 @@ Dazu als oberster Commit: diese Übersicht.
 |---|---|
 | `git fetch --prune`, `git checkout test` | holt den Branch; `main` ändert sich mit diesem Push nicht |
 | kein `npm install` nötig | Abhängigkeiten und Lockfile ändern sich mit diesem Push nicht |
-| Kontrolle | `git log --oneline -2 test`: oben „Docs: Push-Stand …", darunter `c90105c` |
+| Kontrolle | `git log --oneline -2 test`: oben „Docs: Push-Stand …", darunter `383c914` |
 
 ## 4. Nur auf dem Rechner, von dem gepusht wurde
 
 | Was | Stand |
 |---|---|
-| Unversioniert | nichts |
-| Uncommittete Änderungen | keine |
-| Weitere Worktrees | 0 |
+| Unversioniert | `docs/livegang-pruefung/` |
+| Uncommittete Änderungen | 1 Datei(en): `seo/structuredData.ts` |
+| Lokale Branches ohne GitHub-Gegenstück | 10, alle Commits schon auf GitHub: `2026-10-17-mobil-akkordeon-faq`, `2026-10-18-ablauf-schleier`, `2026-10-18-akkordeon-bewegung`, `2026-10-19-akkordeon-mittig-maus`, `2026-10-19-mac-zeichenluecken`, `2026-10-19-nav-mobil-menue`, `2026-10-19-vite-worktrees-ignorieren`, `claude/gifted-goldberg-939324`, `claude/quizzical-driscoll-12ff68`, `worktree-service-links-fix` |
+| Weitere Worktrees | 3 |
 | Stash-Einträge | 1 |
 
 ## 5. Inhaltlich offen
