@@ -1,5 +1,7 @@
 import React from 'react';
 import { ExternMarke, externAttribute } from './ExternerLink';
+import { offeneAngaben } from '../data/rechtstexteOffen';
+import type { OffeneAngabeId } from '../data/rechtstexteOffen';
 
 /**
  * Bausteine der Rechtsseiten (Impressum, Datenschutzerklärung).
@@ -77,3 +79,22 @@ export const ExternVerweis: React.FC<{ href: string; children: React.ReactNode }
     <ExternMarke href={href} groesse={14} />
   </a>
 );
+
+/**
+ * GELB MARKIERTE OFFENE ANGABE (seit 2026-12-17, Daten und Ablauf in `data/rechtstexteOffen.ts`). `children` ist der
+ * vorlaeufige Text, der noch bestaetigt werden muss; ohne `children` steht nur der Hinweis. NUR FUER DIE TESTSEITE.
+ * Der Hinweis ist von der Suche ausgenommen (`data-suche="aus"`), der vorlaeufige Text nicht. Ist der Eintrag geloescht,
+ * rendert der Baustein nur noch `children`; dann ihn selbst an der Stelle entfernen.
+ */
+export const Offen: React.FC<{ id: OffeneAngabeId; children?: React.ReactNode }> = ({ id, children }) => {
+  const angabe = offeneAngaben.find((a) => a.id === id);
+  if (!angabe) return <>{children}</>;
+  return (
+    <mark data-offen={id} className="box-decoration-clone rounded-sm bg-yellow-200 px-1 text-gray-950">
+      {children}
+      <span data-suche="aus" className="text-sm font-semibold">
+        {children ? ` (${angabe.text})` : angabe.text}
+      </span>
+    </mark>
+  );
+};

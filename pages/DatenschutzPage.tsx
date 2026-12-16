@@ -6,6 +6,7 @@ import {
   Anschrift,
   Aufzaehlung,
   ExternVerweis,
+  Offen,
   RechtstextRahmen,
   Unterabschnitt,
   Verweis,
@@ -30,17 +31,31 @@ import { KI_WERKZEUGE } from '../data/bildherkunft';
  * Speicherdauer und Widerruf, und „Auf einen Blick“ sowie der Footer-Satz „keine Analyse- oder Tracking-Dienste“ aendern
  * sich mit. Vorher nichts davon hierher schreiben: Eine Erklaerung beschreibt, was laeuft, nicht was geplant ist.
  *
- * HOSTER IST DIE KUPPER IT GMBH (Entscheidung des Users 2026-10-04: „weil das auch über Kupper IT gehostet wird“,
- * am 2026-10-23 bestaetigt: „Hosting läuft über KupperIT“), nicht Vercel. Auf Vercel laeuft die Vorschau (`carcare-center.vercel.app`; dort gemessen: Seiten aus Frankfurt,
- * Formularfunktion in `iad1`, USA). ⚠️ `/api/anfrage` ist eine Vercel-Funktion (Node.js, Versand ueber netcup-SMTP).
- * Liegt die Seite bei KUPPER IT, muss der Versand dort laufen. Bleibt er bei Vercel, gehoert Vercel Inc. (USA, EU-US
- * Data Privacy Framework) als Empfaenger zurueck in „Hosting und E-Mail“ und „Anfrageformulare“.
- * Laut User am 2026-10-23 geregelt („1 und 5 sind geregelt“); wie, steht nicht im Repo. Nach dem Umzug live testen (R10).
+ * HOSTER IST VERCEL (gemessen 2026-12-17, Plan `docs/rechtsseiten/tasks/2026-12-16-impressum-abgleich-igelbrink-tasks.md`):
+ * www.carcare-center.de zeigt per CNAME auf Vercel (`…vercel-dns-017.com`, `Server: Vercel`, `fra1`), die Formularfunktion
+ * `/api/anfrage` laeuft in `iad1` (USA; `X-Vercel-Id: fra1::iad1::…`, keine `regions` in `vercel.json`). Vom 04.10. bis
+ * dahin nannte diese Erklaerung die KUPPER IT GmbH als Hoster (Angabe des Users; gemessen war damals der Plesk-Server der
+ * Altseite). Mit dem Livegang auf Vercel stimmte das nicht mehr. KUPPER IT verwaltet weiter die Domain (Nameserver
+ * `schlundtech.de`), die Post liegt bei Microsoft 365, der Versand laeuft ueber netcup-SMTP (`api/anfrage.ts`).
+ * ⚠️ Zieht die Seite um oder bekommt die Funktion eine Region (`regions` in `vercel.json`): Hoster, Formularweg und
+ * Speicherdauer der Logdateien hier neu messen und anpassen.
+ *
+ * UMZUG ZU NETCUP GEPLANT (User 2026-12-17: „Die Seite wird aber auf Netcup bald liegen, vercel ist nur gerade ein
+ * Test“). Die Erklaerung beschreibt trotzdem, was GERADE laeuft: Solange die Domain auf Vercel zeigt, verarbeitet Vercel
+ * die Daten echter Besucher und Anfragen. Deshalb der Schalter `HOSTER` unten; beide Fassungen stehen bereit.
  *
  * STAND-DATUM bei jeder inhaltlichen Aenderung mitziehen.
  */
 
-const STAND = '23.10.2026';
+const STAND = '17.12.2026';
+
+/**
+ * WER DIE SEITE GERADE AUSLIEFERT. Erst auf 'netcup' stellen, wenn GEMESSEN ist, dass www.carcare-center.de bei netcup
+ * liegt (DNS, Antwort-Header) und die Formularfunktion dort laeuft. Dann auch `STAND` mitziehen und die Speicherdauer der
+ * Logdateien bei netcup erfragen (Plan 2026-12-16, Phase „Umzug zu netcup“). `as`, damit TypeScript den zweiten Fall
+ * nicht als unmoeglich wegnarrowt.
+ */
+const HOSTER = 'vercel' as 'vercel' | 'netcup';
 
 const AUFSICHT_URL = 'https://www.datenschutz.sachsen.de';
 
@@ -101,21 +116,38 @@ const DatenschutzPage: React.FC = () => (
             „Datenschutzbeauftragter“ oder per E-Mail an{' '}
             <Verweis href="mailto:datenschutzbeauftragter@carcare-center.de">datenschutzbeauftragter@carcare-center.de</Verweis>.
           </Absatz>
+          <Absatz>
+            <Offen id="datenschutzbeauftragter" />
+          </Absatz>
         </Abschnitt>
 
         {/*
-          GEMESSEN 2026-10-23 (Rechtspruefung): Der Webserver der Domain (185.141.122.210, `web01.trusted-datacenter.cloud`,
-          Plesk) liegt im Netz der KUPPER IT GmbH (RIPE: Prager Strasse 15, Leipzig). Die Post fuer carcare-center.de nimmt
-          aber Microsoft an (MX `carcarecenter-de01i.mail.protection.outlook.com`, Microsoft 365, so auch im Netcup-Plan
-          vom 22.10.). Bis dahin stand hier, KUPPER IT hoste auch die Postfaecher. Betreut KUPPER IT den Microsoft-Mandanten,
-          aendert das nichts am Empfaenger Microsoft; offen ist nur der AV-Vertrag (Plan 2026-10-23, Phase 6).
+          GEMESSEN 2026-12-17 (Kopfkommentar): Website und Formularfunktion bei Vercel, Post bei Microsoft 365 (MX
+          `carcarecenter-de01i.mail.protection.outlook.com`), Domain ueber KUPPER IT. Die Messung vom 23.10. (Plesk-Server
+          bei KUPPER IT, 185.141.122.210) betraf die Altseite vor der Umstellung. Anschrift von Vercel aus der Privacy Notice
+          (gueltig ab 01.06.2026), DPF-Zertifizierung laut Vercel-Dokumentation.
         */}
         <Abschnitt id="hosting" title="Hosting und E-Mail">
+          {HOSTER === 'vercel' ? (
+            <Absatz>
+              Diese Website hostet die Vercel Inc., 440 N Barranca Avenue #4133, Covina, CA 91723, USA. Vercel verarbeitet
+              in unserem Auftrag (Art. 28 DSGVO) die Daten, die beim Aufruf der Website anfallen, und die Inhalte
+              abgesendeter Formulare. Aufrufe aus Deutschland beantwortet Vercel in der Regel aus einem Rechenzentrum in
+              Frankfurt am Main; die Formulare verarbeitet eine Serverfunktion in den USA. Vercel ist nach dem EU-US Data
+              Privacy Framework zertifiziert, für das ein Angemessenheitsbeschluss der EU-Kommission besteht
+              (Art. 45 DSGVO).
+            </Absatz>
+          ) : (
+            // Fassung fuer netcup: ohne Standortangabe, bis das Produkt (Webhosting, VPS) und sein Rechenzentrum feststehen.
+            <Absatz>
+              Diese Website hostet die netcup GmbH, Daimlerstraße 25, 76185 Karlsruhe. Sie verarbeitet in unserem Auftrag
+              (Art. 28 DSGVO) die Daten, die beim Aufruf der Website anfallen, und die Inhalte abgesendeter Formulare.
+            </Absatz>
+          )}
           <Absatz>
-            Diese Website und unsere Domain carcare-center.de hostet die KUPPER IT GmbH, Prager Straße 15, 04103 Leipzig.
-            Sie verarbeitet in unserem Auftrag (Art. 28 DSGVO) die Daten, die beim Aufruf der Website anfallen, und die
-            Inhalte abgesendeter Formulare.
+            <Offen id="vercelVertrag" />
           </Absatz>
+          <Absatz>Unsere Domain carcare-center.de verwaltet die KUPPER IT GmbH, Prager Straße 15, 04103 Leipzig.</Absatz>
           <Absatz>
             Unsere E-Mail-Postfächer liegen bei Microsoft 365 (Exchange Online) der Microsoft Ireland Operations Limited,
             One Microsoft Place, South County Business Park, Leopardstown, Dublin 18, Irland. Microsoft verarbeitet in
@@ -140,7 +172,7 @@ const DatenschutzPage: React.FC = () => (
             <Absatz>
               Wir brauchen diese Daten, um die Website auszuliefern, ihre Sicherheit zu gewährleisten und Fehler zu
               beheben. Wir führen sie nicht mit anderen Datenquellen zusammen. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f
-              DSGVO. Die Protokolle werden gelöscht, sobald sie für diese Zwecke nicht mehr erforderlich sind.
+              DSGVO. Die Protokolle werden gelöscht, sobald sie für diese Zwecke nicht mehr erforderlich sind. <Offen id="logdauer" />
             </Absatz>
           </Unterabschnitt>
           {/* Gemessen: `Set-Cookie` auf keiner Seite; einziger Speicherzugriff ist `cc-preloader-v1` (hooks/usePreloader.ts,
@@ -184,17 +216,28 @@ const DatenschutzPage: React.FC = () => (
 
         <Abschnitt id="formulare" title="Anfrageformulare">
           <Absatz>
-            Über unsere Formulare können Sie eine Fahrzeugaufbereitung anfragen oder als Geschäftskunde Kontakt aufnehmen.
-            Wir verarbeiten dabei die Angaben, die Sie eintragen: bei der Terminanfrage Ihren Namen, Ihre Telefonnummer
-            oder E-Mail-Adresse, Marke und Modell Ihres Fahrzeugs, die gewünschte Leistung und Zusatzleistungen, einen
-            Wunschtermin und Ihre Nachricht; bei Geschäftskunden Firma, Ansprechpartner, Telefonnummer, E-Mail-Adresse,
-            Art der Zusammenarbeit und Ihre Nachricht. Pflichtfelder sind gekennzeichnet.
+            Über unsere Formulare können Sie eine Fahrzeugaufbereitung anfragen, als Geschäftskunde Kontakt aufnehmen oder
+            einen Gutschein anfragen. Wir verarbeiten dabei die Angaben, die Sie eintragen: bei der Terminanfrage Ihren
+            Namen, Ihre Telefonnummer oder E-Mail-Adresse, Marke und Modell Ihres Fahrzeugs, die gewünschte Leistung und
+            Zusatzleistungen, einen Wunschtermin und Ihre Nachricht; bei Geschäftskunden Firma, Ansprechpartner,
+            Telefonnummer, E-Mail-Adresse, Art der Zusammenarbeit und Ihre Nachricht. Bei der Gutscheinanfrage sind es die
+            gewählten Pakete oder der Betrag, Ihr Name, gegebenenfalls Ihre Firma, Ihre Anschrift, E-Mail-Adresse und
+            Telefonnummer sowie eine abweichende Versandanschrift. Pflichtfelder sind gekennzeichnet.
           </Absatz>
           <Absatz>
-            Ihr Browser überträgt die Angaben verschlüsselt an unseren Webserver. Von dort geht die Anfrage als E-Mail über
-            den Mailserver der netcup GmbH, Daimlerstraße 25, 76185 Karlsruhe, an unser Postfach. Auf der Website selbst
-            wird nichts gespeichert, es gibt keine Datenbank. Beim Versand protokollieren wir nur technische Angaben, keine
-            Inhalte Ihrer Anfrage.
+            {HOSTER === 'vercel'
+              ? 'Ihr Browser überträgt die Angaben verschlüsselt an eine Serverfunktion unseres Hosters Vercel in den USA (siehe „Hosting und E-Mail“).'
+              : 'Ihr Browser überträgt die Angaben verschlüsselt an unseren Webserver bei der netcup GmbH.'}{' '}
+            Von dort geht die Anfrage als E-Mail über den Mailserver der netcup GmbH, Daimlerstraße 25,
+            76185 Karlsruhe, an unser Postfach. Auf der Website selbst wird nichts gespeichert, es gibt keine Datenbank. Beim
+            Versand protokollieren wir nur technische Angaben, keine Inhalte Ihrer Anfrage.
+          </Absatz>
+          {/* Gutscheinanfrage (OA-14, live seit 11/2026), ergaenzt am 2026-12-17: `data/gutschein.ts`, `gutscheinAnfrage` in
+              `api/anfrage.ts` (Eingang an den Betrieb, danach Bestaetigung an die anfragende Person; kein Shop, keine Zahlung). */}
+          <Absatz>
+            Auf eine Gutscheinanfrage senden wir Ihnen eine Bestätigung an die angegebene E-Mail-Adresse. Rechnung, Zahlung
+            und Versand des Gutscheins erledigen wir außerhalb der Website; über die Website wird nichts bezahlt. Kommt der
+            Kauf zustande, bewahren wir die Rechnungsangaben nach den gesetzlichen Fristen des Handels- und Steuerrechts auf.
           </Absatz>
           <Absatz>
             Wir verwenden Ihre Angaben ausschließlich, um Ihre Anfrage zu bearbeiten und Rückfragen mit Ihnen zu klären.
@@ -220,6 +263,9 @@ const DatenschutzPage: React.FC = () => (
             Schadenaufnahme, den Kostenvoranschlag und die Abwicklung der Reparatur (Art. 6 Abs. 1 lit. b DSGVO). Bitte
             beachten Sie, dass Fotos von Unfallschäden oft das Kennzeichen und manchmal auch Personen zeigen.
           </Absatz>
+          <Absatz>
+            <Offen id="pdrVertrag" />
+          </Absatz>
         </Abschnitt>
 
         <Abschnitt id="bewerbungen" title="Bewerbungen">
@@ -232,7 +278,7 @@ const DatenschutzPage: React.FC = () => (
           <Absatz>
             Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO (Anbahnung eines Beschäftigungsverhältnisses), ergänzend
             § 26 Abs. 1 BDSG. Kommt es zu einer Einstellung, nehmen wir Ihre Unterlagen in die Personalakte
-            auf. Andernfalls löschen wir sie spätestens sechs Monate nach Abschluss des Bewerbungsverfahrens.
+            auf. Andernfalls löschen wir sie spätestens <Offen id="loeschfrist">sechs Monate</Offen> nach Abschluss des Bewerbungsverfahrens.
           </Absatz>
         </Abschnitt>
 
