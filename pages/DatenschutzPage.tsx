@@ -39,10 +39,22 @@ import { KI_WERKZEUGE } from '../data/bildherkunft';
  * ⚠️ Zieht die Seite um oder bekommt die Funktion eine Region (`regions` in `vercel.json`): Hoster, Formularweg und
  * Speicherdauer der Logdateien hier neu messen und anpassen.
  *
+ * UMZUG ZU NETCUP GEPLANT (User 2026-12-17: „Die Seite wird aber auf Netcup bald liegen, vercel ist nur gerade ein
+ * Test“). Die Erklaerung beschreibt trotzdem, was GERADE laeuft: Solange die Domain auf Vercel zeigt, verarbeitet Vercel
+ * die Daten echter Besucher und Anfragen. Deshalb der Schalter `HOSTER` unten; beide Fassungen stehen bereit.
+ *
  * STAND-DATUM bei jeder inhaltlichen Aenderung mitziehen.
  */
 
 const STAND = '17.12.2026';
+
+/**
+ * WER DIE SEITE GERADE AUSLIEFERT. Erst auf 'netcup' stellen, wenn GEMESSEN ist, dass www.carcare-center.de bei netcup
+ * liegt (DNS, Antwort-Header) und die Formularfunktion dort laeuft. Dann auch `STAND` mitziehen und die Speicherdauer der
+ * Logdateien bei netcup erfragen (Plan 2026-12-16, Phase „Umzug zu netcup“). `as`, damit TypeScript den zweiten Fall
+ * nicht als unmoeglich wegnarrowt.
+ */
+const HOSTER = 'vercel' as 'vercel' | 'netcup';
 
 const AUFSICHT_URL = 'https://www.datenschutz.sachsen.de';
 
@@ -112,13 +124,22 @@ const DatenschutzPage: React.FC = () => (
           (gueltig ab 01.06.2026), DPF-Zertifizierung laut Vercel-Dokumentation.
         */}
         <Abschnitt id="hosting" title="Hosting und E-Mail">
-          <Absatz>
-            Diese Website hostet die Vercel Inc., 440 N Barranca Avenue #4133, Covina, CA 91723, USA. Vercel verarbeitet in
-            unserem Auftrag (Art. 28 DSGVO) die Daten, die beim Aufruf der Website anfallen, und die Inhalte abgesendeter
-            Formulare. Aufrufe aus Deutschland beantwortet Vercel in der Regel aus einem Rechenzentrum in Frankfurt am Main;
-            die Formulare verarbeitet eine Serverfunktion in den USA. Vercel ist nach dem EU-US Data Privacy Framework
-            zertifiziert, für das ein Angemessenheitsbeschluss der EU-Kommission besteht (Art. 45 DSGVO).
-          </Absatz>
+          {HOSTER === 'vercel' ? (
+            <Absatz>
+              Diese Website hostet die Vercel Inc., 440 N Barranca Avenue #4133, Covina, CA 91723, USA. Vercel verarbeitet
+              in unserem Auftrag (Art. 28 DSGVO) die Daten, die beim Aufruf der Website anfallen, und die Inhalte
+              abgesendeter Formulare. Aufrufe aus Deutschland beantwortet Vercel in der Regel aus einem Rechenzentrum in
+              Frankfurt am Main; die Formulare verarbeitet eine Serverfunktion in den USA. Vercel ist nach dem EU-US Data
+              Privacy Framework zertifiziert, für das ein Angemessenheitsbeschluss der EU-Kommission besteht
+              (Art. 45 DSGVO).
+            </Absatz>
+          ) : (
+            // Fassung fuer netcup: ohne Standortangabe, bis das Produkt (Webhosting, VPS) und sein Rechenzentrum feststehen.
+            <Absatz>
+              Diese Website hostet die netcup GmbH, Daimlerstraße 25, 76185 Karlsruhe. Sie verarbeitet in unserem Auftrag
+              (Art. 28 DSGVO) die Daten, die beim Aufruf der Website anfallen, und die Inhalte abgesendeter Formulare.
+            </Absatz>
+          )}
           <Absatz>Unsere Domain carcare-center.de verwaltet die KUPPER IT GmbH, Prager Straße 15, 04103 Leipzig.</Absatz>
           <Absatz>
             Unsere E-Mail-Postfächer liegen bei Microsoft 365 (Exchange Online) der Microsoft Ireland Operations Limited,
@@ -197,8 +218,10 @@ const DatenschutzPage: React.FC = () => (
             Telefonnummer sowie eine abweichende Versandanschrift. Pflichtfelder sind gekennzeichnet.
           </Absatz>
           <Absatz>
-            Ihr Browser überträgt die Angaben verschlüsselt an eine Serverfunktion unseres Hosters Vercel in den USA (siehe
-            „Hosting und E-Mail“). Von dort geht die Anfrage als E-Mail über den Mailserver der netcup GmbH, Daimlerstraße 25,
+            {HOSTER === 'vercel'
+              ? 'Ihr Browser überträgt die Angaben verschlüsselt an eine Serverfunktion unseres Hosters Vercel in den USA (siehe „Hosting und E-Mail“).'
+              : 'Ihr Browser überträgt die Angaben verschlüsselt an unseren Webserver bei der netcup GmbH.'}{' '}
+            Von dort geht die Anfrage als E-Mail über den Mailserver der netcup GmbH, Daimlerstraße 25,
             76185 Karlsruhe, an unser Postfach. Auf der Website selbst wird nichts gespeichert, es gibt keine Datenbank. Beim
             Versand protokollieren wir nur technische Angaben, keine Inhalte Ihrer Anfrage.
           </Absatz>
