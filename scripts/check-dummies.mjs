@@ -88,15 +88,6 @@ const QUELLEN = [
     was: 'Mitarbeiterstimme auf /karriere',
     backlog: '5.28',
   },
-  {
-    // Seit 2026-12-17: gelb markierte offene Angaben der Rechtsseiten (nur Testseite), Ablauf im Kopf der Datei.
-    datei: 'data/rechtstexteOffen.ts',
-    ausfuhr: 'offeneAngaben',
-    flagge: 'istPlatzhalter',
-    bezeichner: 'text',
-    was: 'Gelb markierte offene Angabe in Impressum oder Datenschutzerklärung',
-    backlog: 'R5/R6',
-  },
 ];
 
 /** Wendungen, die im ausgelieferten HTML nichts verloren haben. */
@@ -115,9 +106,6 @@ const VERDAECHTIGE_TEXTE = [
   'Videoplatz',
   'Das Material wird nachgeliefert',
   'Mitarbeiterstimme',
-  // Seit 2026-12-17: Anfang jedes gelben Hinweises auf den Rechtsseiten (`components/Rechtstext.tsx`, Baustein `Offen`).
-  // Faengt den Hinweis auch, wenn jemand `istPlatzhalter` entfernt oder den Text ohne den Datenbaustein einsetzt.
-  'Angabe offen:',
 ];
 
 /**
@@ -171,36 +159,6 @@ const ANERKANNT = [
   // „Videoplatz …" und „Das Material wird nachgeliefert" wird nicht mehr gerendert. Damit
   // steht im Projekt KEIN anerkannter Videoplatzhalter mehr — haetten die Zeilen hier
   // ueberlebt, haette Eigenschaft 3 den Build gebrochen.
-
-  // Rechtsseiten, gelb markierte offene Angaben (Auftrag des Users 2026-12-16, Abgleich mit lackiertechnik-igelbrink.de;
-  // Plan docs/rechtsseiten/tasks/2026-12-16-impressum-abgleich-igelbrink-tasks.md). NUR FUER DIE TESTSEITE: Auf main
-  // (www.carcare-center.de) gehoeren diese Zeilen erst, wenn jemand die gelben Hinweise bewusst live zeigen will.
-  // Je geklaerter Angabe: Eintrag in data/rechtstexteOffen.ts UND Zeile hier loeschen; mit dem letzten auch 'Angabe offen:'.
-  { text: 'Angabe offen:', backlog: 'R5/R6', seit: '2026-12-17' },
-  { text: 'Angabe offen: Eintrag in der Handwerksrolle bestätigen (Handwerkskarte)', backlog: 'R5', seit: '2026-12-17' },
-  {
-    text: 'Angabe offen: Herkunft bestätigen und Urheber nennen, falls Aufnahmen von einem Fotografen oder einer Videoproduktion stammen',
-    backlog: 'R5',
-    seit: '2026-12-17',
-  },
-  {
-    text: 'Angabe offen: Herkunft des Gutscheinbilds klären (mit KI erzeugt: Plakette KI-generiert; Stockfoto: Quelle nennen)',
-    backlog: 'R5',
-    seit: '2026-12-17',
-  },
-  { text: 'Angabe offen: Benennung und Erreichbarkeit bestätigen, sonst entfällt dieser Abschnitt', backlog: 'R6', seit: '2026-12-17' },
-  {
-    text: 'Angabe offen: Bis zum geplanten Umzug zu netcup Vercel-Tarif und Vertragspartner bestätigen (gewerbliche Nutzung erst ab Pro), danach Vertrag mit netcup',
-    backlog: 'R6',
-    seit: '2026-12-17',
-  },
-  { text: 'Angabe offen: Vertrag zur Auftragsverarbeitung mit der PDR.cloud GmbH bestätigen', backlog: 'R6', seit: '2026-12-17' },
-  {
-    text: 'Angabe offen: Speicherdauer eintragen (Vercel: Hobby 1 Stunde, Pro 1 Tag; nach dem Umzug bei netcup erfragen)',
-    backlog: 'R6',
-    seit: '2026-12-17',
-  },
-  { text: 'Angabe offen: Löschfrist bestätigen', backlog: 'R6', seit: '2026-12-17' },
 ];
 
 const anerkanntFuer = (text) => ANERKANNT.find((a) => a.text === text);

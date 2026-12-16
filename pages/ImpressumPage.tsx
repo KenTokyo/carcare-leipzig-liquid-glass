@@ -1,6 +1,6 @@
 import React from 'react';
 import { PageHero, PageMeta } from '../components/PageBlocks';
-import { Abschnitt, Absatz, Anschrift, Angabe, ExternVerweis, Offen, RechtstextRahmen, Verweis } from '../components/Rechtstext';
+import { Abschnitt, Absatz, Anschrift, Angabe, ExternVerweis, RechtstextRahmen, Verweis } from '../components/Rechtstext';
 import { HERKUNFT_ERKLAERUNG, HERKUNFT_TEXT, KI_WERKZEUGE } from '../data/bildherkunft';
 import type { Bildherkunft } from '../data/bildherkunft';
 import { bvat } from '../data/mitgliedschaften';
@@ -169,10 +169,7 @@ const ImpressumPage: React.FC = () => (
             <ExternVerweis href={HWK_URL}>www.hwk-leipzig.de</ExternVerweis>
             <span className="mt-1 block text-sm text-gray-600">Eintragung in die Handwerksrolle</span>
           </Angabe>
-          {/* Gelb seit 2026-12-17: „Fahrzeuglackierer“ hat der User am 23.10. bestaetigt, der Rest ist abgeleitet. */}
-          <Angabe label="Berufsbezeichnung">
-            <Offen id="handwerksrolle">Karosserie- und Fahrzeugbauer</Offen>, Fahrzeuglackierer
-          </Angabe>
+          <Angabe label="Berufsbezeichnung">Karosserie- und Fahrzeugbauer, Fahrzeuglackierer</Angabe>
           <Angabe label="Verliehen in">Bundesrepublik Deutschland</Angabe>
           <Angabe label="Berufsrechtliche Regelung">
             Gesetz zur Ordnung des Handwerks (Handwerksordnung, HwO), abrufbar unter{' '}
@@ -267,10 +264,6 @@ const ImpressumPage: React.FC = () => (
       */}
       <Abschnitt id="bildnachweise" title="Bildnachweise">
         <dl>
-          {/* Gelb (2026-12-17): Vorschlag, bis André Herkunft und Urheber der Aufnahmen bestaetigt. */}
-          <Angabe label="Fotos und Videos">
-            <Offen id="bildurheber">Aufnahmen aus unserem Betrieb</Offen>
-          </Angabe>
           <Angabe label="KI-bearbeitete Bilder">
             Am Bild gekennzeichnet. Was die Kennzeichnung bedeutet, steht im{' '}
             <Verweis href="#ki-verzeichnis">KI-Verzeichnis</Verweis>.
@@ -278,9 +271,6 @@ const ImpressumPage: React.FC = () => (
           <Angabe label="Logos und Siegel">
             {LOGO_PARTNER} (Logo mit Freigabe), {bvat.name} (Mitgliedssiegel). Die Marken gehören den jeweiligen
             Inhabern.
-          </Angabe>
-          <Angabe label="Gutscheinbild">
-            <Offen id="gutscheinbild" />
           </Angabe>
         </dl>
       </Abschnitt>

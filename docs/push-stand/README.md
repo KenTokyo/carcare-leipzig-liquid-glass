@@ -10,20 +10,22 @@ Repository `KenTokyo/carcare-leipzig-liquid-glass` · Hauptbranch `main` · Remo
 
 | Branch | Lokal | GitHub | Stand |
 |---|---|---|---|
-| `main` | `a42a907` | `a42a907` | gleich |
-| `2026-12-16-impressum-abgleich` | `5e54a6f` | — | neu, 1 Commit(s) noch nicht auf GitHub, Branch wird nicht gepusht |
+| `main` | `96f7d9c` | `31842bd` | 4 vor GitHub (kommt mit dem Push) |
+| `2026-12-16-impressum-abgleich` | `5e54a6f` | — | neu, 5 Commit(s) noch nicht auf GitHub, Branch wird nicht gepusht |
 | `claude/frosty-chaum-e06c4d` | `318aaee` | — | neu, 1 Commit(s) noch nicht auf GitHub, Branch wird nicht gepusht |
 | `claude/gracious-nightingale-5061fb` | `a04f938` | — | neu, 1 Commit(s) noch nicht auf GitHub, Branch wird nicht gepusht |
-| `test` | `06960be` | `8f339b5` | 6 vor GitHub (kommt mit dem Push) |
 | 16 weitere lokale Branches | – | – | gleich mit GitHub |
 | 1 weitere Branches nur auf GitHub | – | – | alle in `main` enthalten |
+| `test` (nur auf GitHub) | – | `8f339b5` | **nicht in `main`** |
 
 ## 2. Commits in diesem Push
 
 | Commit | Datum | Autor | Inhalt | Dateien | Abhängigkeiten | Auf GitHub |
 |---|---|---|---|---|---|---|
-| `5e54a6f` | 17.12.2026, 00:45 | oalabhypercode | Rechtsseiten: offene Angaben gelb markiert (nur Testseite), Wächter angeschlossen | 8 (1 neu) | — | **kommt mit diesem Push** |
-| `06960be` | 17.12.2026, 00:47 | oalabhypercode | Merge: Rechtsseiten-Abgleich mit gelben Markierungen auf die Testseite | 8 (2 neu) | — | **kommt mit diesem Push** |
+| `c036b17` | 17.12.2026, 00:06 | oalabhypercode | Datenschutz: Hosting bei Vercel (live gemessen), Formulare über Serverfunktion in den USA, Gutscheinanfrage | 2 (1 neu) | — | **kommt mit diesem Push** |
+| `9408d2d` | 17.12.2026, 00:08 | oalabhypercode | Impressum: Haftung für Inhalte, Urheberrecht, Bildnachweise (Abgleich mit lackiertechnik-igelbrink.de) | 2 | — | **kommt mit diesem Push** |
+| `a433165` | 17.12.2026, 00:14 | oalabhypercode | Datenschutz: Satz zu den Formularangaben geteilt (Lektorat, 67 statt 44 Wörter nach Gutscheinanfrage) | 1 | — | **kommt mit diesem Push** |
+| `96f7d9c` | 17.12.2026, 00:41 | oalabhypercode | Datenschutz: Hoster-Schalter Vercel/netcup, beide Fassungen bereit | 1 | — | **kommt mit diesem Push** |
 
 Dazu als oberster Commit: diese Übersicht.
 
@@ -31,9 +33,9 @@ Dazu als oberster Commit: diese Übersicht.
 
 | Schritt | Warum |
 |---|---|
-| `git fetch --prune`, `git checkout test` | holt den Branch; `main` ändert sich mit diesem Push nicht |
+| `git fetch --prune`, `git checkout main`, `git pull` | holt den Stand; ohne eigene lokale Änderungen reines Vorspulen |
 | kein `npm install` nötig | Abhängigkeiten und Lockfile ändern sich mit diesem Push nicht |
-| Kontrolle | `git log --oneline -3 test`: oben „Docs: Push-Stand …", darunter `06960be`, `5e54a6f` |
+| Kontrolle | `git log --oneline -5 main`: oben „Docs: Push-Stand …", darunter `96f7d9c`, `a433165`, `9408d2d`, `c036b17` |
 
 ## 4. Nur auf dem Rechner, von dem gepusht wurde
 
@@ -51,9 +53,9 @@ Dazu als oberster Commit: diese Übersicht.
 
 | Punkt | Planung |
 |---|---|
-| Phase 6 — Offene Punkte für André, KUPPER IT und die anwaltliche Prüfung (gebündelt) | `docs/rechtsseiten/tasks/2026-10-23-impressum-rechtspruefung-tasks.md` |
-| Phase 7 — Gelbe Angaben klären (André, OALAB) | `docs/rechtsseiten/tasks/2026-12-16-impressum-abgleich-igelbrink-tasks.md` |
-| Phase 8 — Umzug zu netcup (vorbereitet) | `docs/rechtsseiten/tasks/2026-12-16-impressum-abgleich-igelbrink-tasks.md` |
+| Phase 4 — Offene Angaben gelb (nur Testseite, eigener Commit) | `docs/rechtsseiten/tasks/2026-12-16-impressum-abgleich-igelbrink-tasks.md` |
+| Phase 5 — Build, Prüfer, Aufnahmen | `docs/rechtsseiten/tasks/2026-12-16-impressum-abgleich-igelbrink-tasks.md` |
+| Phase 6 — Doku, Backlog, Memory | `docs/rechtsseiten/tasks/2026-12-16-impressum-abgleich-igelbrink-tasks.md` |
 
 ### Backlog gesamt: 18 offene Punkte
 

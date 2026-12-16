@@ -6,7 +6,6 @@ import {
   Anschrift,
   Aufzaehlung,
   ExternVerweis,
-  Offen,
   RechtstextRahmen,
   Unterabschnitt,
   Verweis,
@@ -116,9 +115,6 @@ const DatenschutzPage: React.FC = () => (
             „Datenschutzbeauftragter“ oder per E-Mail an{' '}
             <Verweis href="mailto:datenschutzbeauftragter@carcare-center.de">datenschutzbeauftragter@carcare-center.de</Verweis>.
           </Absatz>
-          <Absatz>
-            <Offen id="datenschutzbeauftragter" />
-          </Absatz>
         </Abschnitt>
 
         {/*
@@ -144,9 +140,6 @@ const DatenschutzPage: React.FC = () => (
               (Art. 28 DSGVO) die Daten, die beim Aufruf der Website anfallen, und die Inhalte abgesendeter Formulare.
             </Absatz>
           )}
-          <Absatz>
-            <Offen id="vercelVertrag" />
-          </Absatz>
           <Absatz>Unsere Domain carcare-center.de verwaltet die KUPPER IT GmbH, Prager Straße 15, 04103 Leipzig.</Absatz>
           <Absatz>
             Unsere E-Mail-Postfächer liegen bei Microsoft 365 (Exchange Online) der Microsoft Ireland Operations Limited,
@@ -172,7 +165,7 @@ const DatenschutzPage: React.FC = () => (
             <Absatz>
               Wir brauchen diese Daten, um die Website auszuliefern, ihre Sicherheit zu gewährleisten und Fehler zu
               beheben. Wir führen sie nicht mit anderen Datenquellen zusammen. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f
-              DSGVO. Die Protokolle werden gelöscht, sobald sie für diese Zwecke nicht mehr erforderlich sind. <Offen id="logdauer" />
+              DSGVO. Die Protokolle werden gelöscht, sobald sie für diese Zwecke nicht mehr erforderlich sind.
             </Absatz>
           </Unterabschnitt>
           {/* Gemessen: `Set-Cookie` auf keiner Seite; einziger Speicherzugriff ist `cc-preloader-v1` (hooks/usePreloader.ts,
@@ -263,9 +256,6 @@ const DatenschutzPage: React.FC = () => (
             Schadenaufnahme, den Kostenvoranschlag und die Abwicklung der Reparatur (Art. 6 Abs. 1 lit. b DSGVO). Bitte
             beachten Sie, dass Fotos von Unfallschäden oft das Kennzeichen und manchmal auch Personen zeigen.
           </Absatz>
-          <Absatz>
-            <Offen id="pdrVertrag" />
-          </Absatz>
         </Abschnitt>
 
         <Abschnitt id="bewerbungen" title="Bewerbungen">
@@ -278,7 +268,7 @@ const DatenschutzPage: React.FC = () => (
           <Absatz>
             Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO (Anbahnung eines Beschäftigungsverhältnisses), ergänzend
             § 26 Abs. 1 BDSG. Kommt es zu einer Einstellung, nehmen wir Ihre Unterlagen in die Personalakte
-            auf. Andernfalls löschen wir sie spätestens <Offen id="loeschfrist">sechs Monate</Offen> nach Abschluss des Bewerbungsverfahrens.
+            auf. Andernfalls löschen wir sie spätestens sechs Monate nach Abschluss des Bewerbungsverfahrens.
           </Absatz>
         </Abschnitt>
 

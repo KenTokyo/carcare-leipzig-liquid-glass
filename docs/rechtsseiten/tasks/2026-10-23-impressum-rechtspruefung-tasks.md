@@ -121,7 +121,6 @@ Prüfung vor dem Livegang bleibt (Phase 6).
 ### ⬜ Phase 6 — Offene Punkte für André, KUPPER IT und die anwaltliche Prüfung (gebündelt)
 **Ziel:** Eine Liste statt verstreuter Rückfragen. Übernimmt Phase 5 des Vorgängerplans (dort Punkte 1 bis 8), berichtigt
 den Punkt zur Verbraucherschlichtung und ergänzt die Funde vom 23.10. Reihenfolge nach Gewicht.
-**2026-12-17:** Abgeglichen mit dem Impressum von lackiertechnik-igelbrink.de, offene Angaben auf der Testseite gelb; dabei gemessen: Die Seite ist live bei Vercel, nicht bei KUPPER IT. Fortsetzung: `docs/rechtsseiten/tasks/2026-12-16-impressum-abgleich-igelbrink-tasks.md`.
 **2026-10-23, Antwort des User:** „1 und 5 sind geregelt“ (Formularversand; Betriebshaftpflicht und redaktionell
 Verantwortlicher), unten abgehakt. Für den Rest liegt die Mail an André bereit, mit einem Abschnitt für KUPPER IT:
 `docs/rechtsseiten/2026-10-23-mail-andre-offene-punkte.md`.
