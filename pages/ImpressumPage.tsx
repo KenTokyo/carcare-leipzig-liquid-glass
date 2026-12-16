@@ -3,6 +3,8 @@ import { PageHero, PageMeta } from '../components/PageBlocks';
 import { Abschnitt, Absatz, Anschrift, Angabe, ExternVerweis, RechtstextRahmen, Verweis } from '../components/Rechtstext';
 import { HERKUNFT_ERKLAERUNG, HERKUNFT_TEXT, KI_WERKZEUGE } from '../data/bildherkunft';
 import type { Bildherkunft } from '../data/bildherkunft';
+import { bvat } from '../data/mitgliedschaften';
+import { claimsPartners, dealerPartners, insurancePartners } from '../data/partners';
 
 /**
  * Impressum nach § 5 DDG.
@@ -32,11 +34,27 @@ import type { Bildherkunft } from '../data/bildherkunft';
  * jede Angabe gegen § 5 DDG, § 36 VSBG, § 18 Abs. 2 MStV, DL-InfoV und Art. 50 KI-VO geprueft, das Protokoll Angabe
  * fuer Angabe steht dort. USt-IdNr. am 23.10. in VIES gueltig. Seitdem neu: Link zur Kammer, „Redaktionell
  * verantwortlich“. Offene Kundenfragen (Handwerksrolle, Innung, Haftpflichtversicherung) stehen dort in Phase 6.
+ *
+ * ABGLEICH MIT EINEM ANDEREN IMPRESSUM 2026-12-17 (Auftrag des Users, Vorlage `lackiertechnik-igelbrink.de/impressum/`,
+ * Plan `docs/rechtsseiten/tasks/2026-12-16-impressum-abgleich-igelbrink-tasks.md`): Von dort stammen die Bausteine
+ * „Haftung für Inhalte“, „Urheberrecht“ und „Bildnachweise“ sowie die Entfernungszusage bei „Haftung für Links“, jeweils
+ * in eigener Fassung. Die Normzitate der Vorlage („§ 7 Abs. 1 DDG“, „§§ 8 bis 10 DDG“) sind falsch und NICHT uebernommen:
+ * Im DDG regelt § 7 die beschraenkte Verantwortlichkeit von Zugangsanbietern, § 8 die Sperrung, §§ 9 und 10 Mediendienste;
+ * die alte Haftungsregel der §§ 8 bis 10 TMG steht heute in Art. 4 bis 6 DSA.
  */
 
 const HWO_URL = 'https://www.gesetze-im-internet.de/hwo/';
 /** Website der Kammer, am 2026-10-23 am Impressum der Kammer bestaetigt (Name, Anschrift, Domain). */
 const HWK_URL = 'https://www.hwk-leipzig.de/';
+
+/**
+ * Partner, deren Logo auf der Seite steht (jedes mit Freigabe, Protokoll in `docs/partnerlogos/README.md`). Aus den
+ * Partnerlisten abgeleitet, damit der Bildnachweis mit jeder neuen Freigabe von selbst mitwaechst.
+ */
+const LOGO_PARTNER = [...dealerPartners, ...claimsPartners, ...insurancePartners]
+  .filter((p) => p.logo)
+  .map((p) => p.name)
+  .join(', ');
 
 /** Reihenfolge im KI-Verzeichnis: von der staerksten Veraenderung zur echten Aufnahme. */
 const KENNZEICHNUNGEN: Bildherkunft[] = ['generiert', 'aufgewertet', 'echt'];
@@ -201,12 +219,60 @@ const ImpressumPage: React.FC = () => (
         </Absatz>
       </Abschnitt>
 
+      {/*
+        HAFTUNG FÜR INHALTE seit 2026-12-17 (Abgleich, Kopfkommentar). Bewusst ohne Normzitat: Die Vorlage nennt § 7 Abs. 1
+        und §§ 8 bis 10 DDG, die heute anderes regeln. Fuer eigene Inhalte haftet ein Anbieter ohnehin nach den allgemeinen
+        Gesetzen, und fremde Inhalte (Kommentare, Foren) speichert diese Seite nicht. Kein „keine Gewaehr“: Er wuerde neben
+        Preisen und Leistungsangaben Zweifel saeen, ohne rechtlich etwas zu bewirken.
+      */}
+      <Abschnitt title="Haftung für Inhalte">
+        <Absatz>
+          Die Inhalte dieser Website erstellen wir mit großer Sorgfalt. Für eigene Inhalte sind wir nach den allgemeinen
+          Gesetzen verantwortlich. Erfahren wir von einem Fehler oder einer Rechtsverletzung, berichtigen oder entfernen wir
+          den betreffenden Inhalt umgehend.
+        </Absatz>
+      </Abschnitt>
+
       <Abschnitt title="Haftung für Links">
-        {/* Woertlich von der Altseite uebernommen — eigene Aussage des Kunden. */}
+        {/* Die ersten zwei Saetze woertlich von der Altseite (eigene Aussage des Kunden). Der dritte seit 2026-12-17 (Abgleich):
+            Fuer verlinkte Inhalte haftet man erst ab Kenntnis einer Rechtsverletzung, deshalb gehoert die Zusage dazu. */}
         <Absatz>
           Trotz sorgfältiger inhaltlicher Kontrolle übernehmen wir keine Haftung für die Inhalte externer Links. Für den
-          Inhalt der verlinkten Seiten sind ausschließlich deren Betreiber verantwortlich.
+          Inhalt der verlinkten Seiten sind ausschließlich deren Betreiber verantwortlich. Erfahren wir von einer
+          Rechtsverletzung auf einer verlinkten Seite, entfernen wir den Link umgehend.
         </Absatz>
+      </Abschnitt>
+
+      {/* URHEBERRECHT seit 2026-12-17 (Abgleich): eigene Fassung, nicht der Mustertext der Vorlage. */}
+      <Abschnitt title="Urheberrecht">
+        <Absatz>
+          Die von uns erstellten Texte, Fotos, Videos und Grafiken auf dieser Website unterliegen dem deutschen
+          Urheberrecht. Vervielfältigung, Bearbeitung, Verbreitung und jede Verwertung außerhalb der Grenzen des
+          Urheberrechts bedürfen unserer schriftlichen Zustimmung.
+        </Absatz>
+        <Absatz>
+          Inhalte Dritter, etwa Logos von Partnern, kennzeichnen wir als solche. Bemerken Sie trotzdem eine
+          Urheberrechtsverletzung, bitten wir um einen Hinweis. Wir entfernen den betreffenden Inhalt dann umgehend.
+        </Absatz>
+      </Abschnitt>
+
+      {/*
+        BILDNACHWEISE seit 2026-12-17 (Abgleich; die Vorlage nennt dort ihre Stockportale). Die Herkunft jeder Datei steht
+        in `data/bildherkunft.ts`; das Unsplash-Foto ist nur Teilen-Vorschau (R7) und steht auf keiner Seite. ⚠️ Das
+        Gutscheinbild (`GUTSCHEIN_BILD`, seit 30.11. live) steht dort NICHT, Herkunft ungeklaert (offen, Plan 2026-12-16).
+        Logos nur mit Freigabe (`docs/partnerlogos/README.md`), BVAT als Mitgliedssiegel (`data/mitgliedschaften.ts`).
+      */}
+      <Abschnitt id="bildnachweise" title="Bildnachweise">
+        <dl>
+          <Angabe label="KI-bearbeitete Bilder">
+            Am Bild gekennzeichnet. Was die Kennzeichnung bedeutet, steht im{' '}
+            <Verweis href="#ki-verzeichnis">KI-Verzeichnis</Verweis>.
+          </Angabe>
+          <Angabe label="Logos und Siegel">
+            {LOGO_PARTNER} (Logo mit Freigabe), {bvat.name} (Mitgliedssiegel). Die Marken gehören den jeweiligen
+            Inhabern.
+          </Angabe>
+        </dl>
       </Abschnitt>
 
       <Abschnitt id="ki-verzeichnis" title="KI-Verzeichnis">

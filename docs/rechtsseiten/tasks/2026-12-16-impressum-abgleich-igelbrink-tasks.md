@@ -95,12 +95,18 @@ deshalb ohne sie aus. Den Mustertext haben wir auch aus urheberrechtlichen Grün
 `data/gutschein.ts`
 `api/anfrage.ts`
 
-### ⬜ Phase 3 — Impressum: Bausteine aus der Vorlage (live-tauglich, eigener Commit)
+### ✅ Phase 3 — Impressum: Bausteine aus der Vorlage (live-tauglich, eigener Commit)
 **Ziel:** Was die Vorlage hat und wir nicht, steht sachlich richtig in unserer Form da.
-* [ ] „Haftung für Inhalte“ ohne Normzitate.
-* [ ] „Haftung für Links“ um die Entfernungszusage ergänzt.
-* [ ] „Urheberrecht“.
-* [ ] „Bildnachweise“: KI-Verzeichnis, Logos (riparo mit Freigabe, BVAT-Mitgliedssiegel), Namen aus den Datenquellen.
+* [x] „Haftung für Inhalte“ ohne Normzitate und ohne „keine Gewähr“ (neben Preisen und Leistungsangaben).
+* [x] „Haftung für Links“: Kundentext bleibt, dazu die Zusage, rechtswidrige Links umgehend zu entfernen.
+* [x] „Urheberrecht“ in eigener Fassung.
+* [x] „Bildnachweise“ (`#bildnachweise`): KI-bearbeitete Bilder mit Verweis aufs KI-Verzeichnis; Logos aus den Partnerlisten abgeleitet (nur Einträge mit `logo`, heute riparo) und das BVAT-Siegel aus `data/mitgliedschaften.ts`.
+* [x] **Zusätzlich gefunden:** Das Gutscheinbild (`/assets/gutschein/gutschein-weihnachtsgeschenk-fahrzeugpflege-leipzig.webp`, live seit 30.11.) steht nicht in `data/bildherkunft.ts`, hat keine Plakette und keine Herkunftsmetadaten. Nach Augenschein nicht eingetragen (Regel dort); offen in Phase 4.
+* [x] `tsc` grün, Impressum 309 Zeilen.
+**Referenzen:**
+`pages/ImpressumPage.tsx`
+`data/partners.ts`
+`data/mitgliedschaften.ts`
 
 ### ⬜ Phase 4 — Offene Angaben gelb (nur Testseite, eigener Commit)
 **Ziel:** Alles, was die Vorlage nicht klärt, steht sichtbar gelb an seiner Stelle und geht nicht unbemerkt live.
