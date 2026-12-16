@@ -1,25 +1,31 @@
 # Push-Stand
 
-> **Automatisch erzeugt** mit `npm run push-stand` am 30.11.2026, 22:02, vor dem Push — nicht von Hand bearbeiten.
+> **Automatisch erzeugt** mit `npm run push-stand` am 17.12.2026, 00:47, vor dem Push — nicht von Hand bearbeiten.
 > Wird bei jedem Push neu erzeugt und mitcommittet (Regel: `CLAUDE.md`, Abschnitt „Push-Stand").
 > Der oberste Commit eines Pushs ist diese Übersicht selbst („Docs: Push-Stand …"). Frühere Pushes: [verlauf.md](verlauf.md).
 
-Repository `KenTokyo/carcare-leipzig-liquid-glass` · Hauptbranch `main` · Remote-Stand: 30.11.2026, 22:02 (`git fetch`)
+Repository `KenTokyo/carcare-leipzig-liquid-glass` · Hauptbranch `main` · Remote-Stand: 17.12.2026, 00:47 (`git fetch`)
 
 ## 1. Branches: lokal und GitHub
 
 | Branch | Lokal | GitHub | Stand |
 |---|---|---|---|
-| `main` | `22f5be4` | `b422626` | 2 vor GitHub (kommt mit dem Push) |
-| `test` | `22f5be4` | `dbf29a5` | 1 hinter GitHub (erst pullen) |
-| 2 weitere lokale Branches | – | – | gleich mit GitHub |
-| 15 weitere Branches nur auf GitHub | – | – | alle in `main` enthalten |
+| `main` | `96f7d9c` | `31842bd` | 4 vor GitHub (kommt mit dem Push) |
+| `2026-12-16-impressum-abgleich` | `5e54a6f` | — | neu, 5 Commit(s) noch nicht auf GitHub, Branch wird nicht gepusht |
+| `claude/frosty-chaum-e06c4d` | `318aaee` | — | neu, 1 Commit(s) noch nicht auf GitHub, Branch wird nicht gepusht |
+| `claude/gracious-nightingale-5061fb` | `a04f938` | — | neu, 1 Commit(s) noch nicht auf GitHub, Branch wird nicht gepusht |
+| 16 weitere lokale Branches | – | – | gleich mit GitHub |
+| 1 weitere Branches nur auf GitHub | – | – | alle in `main` enthalten |
+| `test` (nur auf GitHub) | – | `8f339b5` | **nicht in `main`** |
 
 ## 2. Commits in diesem Push
 
 | Commit | Datum | Autor | Inhalt | Dateien | Abhängigkeiten | Auf GitHub |
 |---|---|---|---|---|---|---|
-| `383c914` | 30.11.2026, 21:53 | oalabhypercode | fix(gutschein): Seite durch Pop-up nicht mehr ausgebremst (R35) | 14 (4 neu) | — | war schon oben |
+| `c036b17` | 17.12.2026, 00:06 | oalabhypercode | Datenschutz: Hosting bei Vercel (live gemessen), Formulare über Serverfunktion in den USA, Gutscheinanfrage | 2 (1 neu) | — | **kommt mit diesem Push** |
+| `9408d2d` | 17.12.2026, 00:08 | oalabhypercode | Impressum: Haftung für Inhalte, Urheberrecht, Bildnachweise (Abgleich mit lackiertechnik-igelbrink.de) | 2 | — | **kommt mit diesem Push** |
+| `a433165` | 17.12.2026, 00:14 | oalabhypercode | Datenschutz: Satz zu den Formularangaben geteilt (Lektorat, 67 statt 44 Wörter nach Gutscheinanfrage) | 1 | — | **kommt mit diesem Push** |
+| `96f7d9c` | 17.12.2026, 00:41 | oalabhypercode | Datenschutz: Hoster-Schalter Vercel/netcup, beide Fassungen bereit | 1 | — | **kommt mit diesem Push** |
 
 Dazu als oberster Commit: diese Übersicht.
 
@@ -29,23 +35,27 @@ Dazu als oberster Commit: diese Übersicht.
 |---|---|
 | `git fetch --prune`, `git checkout main`, `git pull` | holt den Stand; ohne eigene lokale Änderungen reines Vorspulen |
 | kein `npm install` nötig | Abhängigkeiten und Lockfile ändern sich mit diesem Push nicht |
-| Kontrolle | `git log --oneline -2 main`: oben „Docs: Push-Stand …", darunter `383c914` |
+| Kontrolle | `git log --oneline -5 main`: oben „Docs: Push-Stand …", darunter `96f7d9c`, `a433165`, `9408d2d`, `c036b17` |
 
 ## 4. Nur auf dem Rechner, von dem gepusht wurde
 
 | Was | Stand |
 |---|---|
-| Unversioniert | `docs/livegang-pruefung/` |
-| Uncommittete Änderungen | 1 Datei(en): `seo/structuredData.ts` |
-| Lokale Branches ohne GitHub-Gegenstück | 12, alle Commits schon auf GitHub: `2026-10-17-mobil-akkordeon-faq`, `2026-10-18-ablauf-schleier`, `2026-10-18-akkordeon-bewegung`, `2026-10-19-akkordeon-mittig-maus`, `2026-10-19-mac-zeichenluecken`, `2026-10-19-nav-mobil-menue`, `2026-10-19-vite-worktrees-ignorieren`, `2026-11-30-gutschein-performance`, `2026-11-30-seiten-code-aufteilen`, `claude/gifted-goldberg-939324`, `claude/quizzical-driscoll-12ff68`, `worktree-service-links-fix` |
-| Weitere Worktrees | 3 |
-| Stash-Einträge | 1 |
+| Unversioniert | nichts |
+| Uncommittete Änderungen | keine |
+| Lokale Branches ohne GitHub-Gegenstück | 28, alle Commits schon auf GitHub: `2026-09-25-schleife-5-import`, `2026-09-27-schleife-5-paket-1`, `2026-09-28-schleife-6-import`, `2026-09-28-schleife-6-umsetzung`, `2026-10-02-stimmen-zusatzregeln`, `2026-10-04-rechtsseiten-und-texte`, `2026-10-05-karriere-fotos`, `2026-10-05-performance-glas`, `2026-10-06-lektorat`, `2026-10-16-r23-fusszeile-cls`, `2026-10-17-r24-404-seite`, `2026-11-19-design-schrift`, `aussparung-beschriftete-aktionen`, `claude/affectionate-shirley-ebfce4`, `claude/hopeful-colden-aa3a3f`, `claude/mystifying-heisenberg-57ec44`, `fix/dummy-waechter-anerkennung`, `fix/matomo-aussage`, `fix/prerender-vercel`, `nachtraege/versand-und-waechterdoku`, `optimierung/react-typen`, `paket-d/karriere-navigation`, `paket-e/formularversand`, `paket-e/vorauswahl-und-alle-anfragearten`, `paket-e/zusatzleistungen-zeitstrahl-dialog`, `paket-f/schadenformular`, `rechtsseiten/impressum-datenschutz`, `schleife-1/paket-b` |
+| Weitere Worktrees | 9 |
+| Stash-Einträge | 0 |
 
 ## 5. Inhaltlich offen
 
 ### Folgepunkte aus den Planungen dieses Pushs
 
-Keine offenen Folgepunkte in den berührten Planungsdateien.
+| Punkt | Planung |
+|---|---|
+| Phase 4 — Offene Angaben gelb (nur Testseite, eigener Commit) | `docs/rechtsseiten/tasks/2026-12-16-impressum-abgleich-igelbrink-tasks.md` |
+| Phase 5 — Build, Prüfer, Aufnahmen | `docs/rechtsseiten/tasks/2026-12-16-impressum-abgleich-igelbrink-tasks.md` |
+| Phase 6 — Doku, Backlog, Memory | `docs/rechtsseiten/tasks/2026-12-16-impressum-abgleich-igelbrink-tasks.md` |
 
 ### Backlog gesamt: 18 offene Punkte
 
