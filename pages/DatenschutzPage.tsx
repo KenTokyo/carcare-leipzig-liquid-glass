@@ -192,8 +192,8 @@ const DatenschutzPage: React.FC = () => (
             einen Gutschein anfragen. Wir verarbeiten dabei die Angaben, die Sie eintragen: bei der Terminanfrage Ihren
             Namen, Ihre Telefonnummer oder E-Mail-Adresse, Marke und Modell Ihres Fahrzeugs, die gewünschte Leistung und
             Zusatzleistungen, einen Wunschtermin und Ihre Nachricht; bei Geschäftskunden Firma, Ansprechpartner,
-            Telefonnummer, E-Mail-Adresse, Art der Zusammenarbeit und Ihre Nachricht; bei der Gutscheinanfrage die gewählten
-            Pakete oder den Betrag, Ihren Namen, gegebenenfalls Ihre Firma, Ihre Anschrift, E-Mail-Adresse und
+            Telefonnummer, E-Mail-Adresse, Art der Zusammenarbeit und Ihre Nachricht. Bei der Gutscheinanfrage sind es die
+            gewählten Pakete oder der Betrag, Ihr Name, gegebenenfalls Ihre Firma, Ihre Anschrift, E-Mail-Adresse und
             Telefonnummer sowie eine abweichende Versandanschrift. Pflichtfelder sind gekennzeichnet.
           </Absatz>
           <Absatz>
