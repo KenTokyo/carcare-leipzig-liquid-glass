@@ -1,31 +1,26 @@
 # Push-Stand
 
-> **Automatisch erzeugt** mit `npm run push-stand` am 17.12.2026, 00:47, vor dem Push — nicht von Hand bearbeiten.
+> **Automatisch erzeugt** mit `npm run push-stand` am 17.12.2026, 02:57, vor dem Push — nicht von Hand bearbeiten.
 > Wird bei jedem Push neu erzeugt und mitcommittet (Regel: `CLAUDE.md`, Abschnitt „Push-Stand").
 > Der oberste Commit eines Pushs ist diese Übersicht selbst („Docs: Push-Stand …"). Frühere Pushes: [verlauf.md](verlauf.md).
 
-Repository `KenTokyo/carcare-leipzig-liquid-glass` · Hauptbranch `main` · Remote-Stand: 17.12.2026, 00:47 (`git fetch`)
+Repository `KenTokyo/carcare-leipzig-liquid-glass` · Hauptbranch `main` · Remote-Stand: 17.12.2026, 02:57 (`git fetch`)
 
 ## 1. Branches: lokal und GitHub
 
 | Branch | Lokal | GitHub | Stand |
 |---|---|---|---|
-| `main` | `96f7d9c` | `31842bd` | 4 vor GitHub (kommt mit dem Push) |
-| `2026-12-16-impressum-abgleich` | `5e54a6f` | — | neu, 5 Commit(s) noch nicht auf GitHub, Branch wird nicht gepusht |
+| `main` | `66f2a84` | `a42a907` | 1 vor GitHub (kommt mit dem Push) |
 | `claude/frosty-chaum-e06c4d` | `318aaee` | — | neu, 1 Commit(s) noch nicht auf GitHub, Branch wird nicht gepusht |
 | `claude/gracious-nightingale-5061fb` | `a04f938` | — | neu, 1 Commit(s) noch nicht auf GitHub, Branch wird nicht gepusht |
-| 16 weitere lokale Branches | – | – | gleich mit GitHub |
+| 17 weitere lokale Branches | – | – | gleich mit GitHub |
 | 1 weitere Branches nur auf GitHub | – | – | alle in `main` enthalten |
-| `test` (nur auf GitHub) | – | `8f339b5` | **nicht in `main`** |
 
 ## 2. Commits in diesem Push
 
 | Commit | Datum | Autor | Inhalt | Dateien | Abhängigkeiten | Auf GitHub |
 |---|---|---|---|---|---|---|
-| `c036b17` | 17.12.2026, 00:06 | oalabhypercode | Datenschutz: Hosting bei Vercel (live gemessen), Formulare über Serverfunktion in den USA, Gutscheinanfrage | 2 (1 neu) | — | **kommt mit diesem Push** |
-| `9408d2d` | 17.12.2026, 00:08 | oalabhypercode | Impressum: Haftung für Inhalte, Urheberrecht, Bildnachweise (Abgleich mit lackiertechnik-igelbrink.de) | 2 | — | **kommt mit diesem Push** |
-| `a433165` | 17.12.2026, 00:14 | oalabhypercode | Datenschutz: Satz zu den Formularangaben geteilt (Lektorat, 67 statt 44 Wörter nach Gutscheinanfrage) | 1 | — | **kommt mit diesem Push** |
-| `96f7d9c` | 17.12.2026, 00:41 | oalabhypercode | Datenschutz: Hoster-Schalter Vercel/netcup, beide Fassungen bereit | 1 | — | **kommt mit diesem Push** |
+| `66f2a84` | 17.12.2026, 02:57 | oalabhypercode | Impressum: Abgleich vom 17.12. zurückgenommen (Haftung für Inhalte, Urheberrecht, Bildnachweise) | 2 | — | **kommt mit diesem Push** |
 
 Dazu als oberster Commit: diese Übersicht.
 
@@ -35,7 +30,7 @@ Dazu als oberster Commit: diese Übersicht.
 |---|---|
 | `git fetch --prune`, `git checkout main`, `git pull` | holt den Stand; ohne eigene lokale Änderungen reines Vorspulen |
 | kein `npm install` nötig | Abhängigkeiten und Lockfile ändern sich mit diesem Push nicht |
-| Kontrolle | `git log --oneline -5 main`: oben „Docs: Push-Stand …", darunter `96f7d9c`, `a433165`, `9408d2d`, `c036b17` |
+| Kontrolle | `git log --oneline -2 main`: oben „Docs: Push-Stand …", darunter `66f2a84` |
 
 ## 4. Nur auf dem Rechner, von dem gepusht wurde
 
@@ -51,11 +46,7 @@ Dazu als oberster Commit: diese Übersicht.
 
 ### Folgepunkte aus den Planungen dieses Pushs
 
-| Punkt | Planung |
-|---|---|
-| Phase 4 — Offene Angaben gelb (nur Testseite, eigener Commit) | `docs/rechtsseiten/tasks/2026-12-16-impressum-abgleich-igelbrink-tasks.md` |
-| Phase 5 — Build, Prüfer, Aufnahmen | `docs/rechtsseiten/tasks/2026-12-16-impressum-abgleich-igelbrink-tasks.md` |
-| Phase 6 — Doku, Backlog, Memory | `docs/rechtsseiten/tasks/2026-12-16-impressum-abgleich-igelbrink-tasks.md` |
+Keine offenen Folgepunkte in den berührten Planungsdateien.
 
 ### Backlog gesamt: 18 offene Punkte
 
