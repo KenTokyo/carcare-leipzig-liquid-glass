@@ -1,16 +1,16 @@
 # Push-Stand
 
-> **Automatisch erzeugt** mit `npm run push-stand` am 17.12.2026, 03:12, vor dem Push — nicht von Hand bearbeiten.
+> **Automatisch erzeugt** mit `npm run push-stand` am 17.12.2026, 03:18, vor dem Push — nicht von Hand bearbeiten.
 > Wird bei jedem Push neu erzeugt und mitcommittet (Regel: `CLAUDE.md`, Abschnitt „Push-Stand").
 > Der oberste Commit eines Pushs ist diese Übersicht selbst („Docs: Push-Stand …"). Frühere Pushes: [verlauf.md](verlauf.md).
 
-Repository `KenTokyo/carcare-leipzig-liquid-glass` · Hauptbranch `main` · Remote-Stand: 17.12.2026, 03:11 (`git fetch`)
+Repository `KenTokyo/carcare-leipzig-liquid-glass` · Hauptbranch `main` · Remote-Stand: 17.12.2026, 03:18 (`git fetch`)
 
 ## 1. Branches: lokal und GitHub
 
 | Branch | Lokal | GitHub | Stand |
 |---|---|---|---|
-| `main` | `cd56aeb` | `f03b15d` | 1 vor GitHub (kommt mit dem Push) |
+| `main` | `a28b191` | `7fc88fd` | 1 vor GitHub (kommt mit dem Push) |
 | `claude/frosty-chaum-e06c4d` | `318aaee` | — | neu, 1 Commit(s) noch nicht auf GitHub, Branch wird nicht gepusht |
 | `claude/gracious-nightingale-5061fb` | `a04f938` | — | neu, 1 Commit(s) noch nicht auf GitHub, Branch wird nicht gepusht |
 | 17 weitere lokale Branches | – | – | gleich mit GitHub |
@@ -20,7 +20,7 @@ Repository `KenTokyo/carcare-leipzig-liquid-glass` · Hauptbranch `main` · Remo
 
 | Commit | Datum | Autor | Inhalt | Dateien | Abhängigkeiten | Auf GitHub |
 |---|---|---|---|---|---|---|
-| `cd56aeb` | 17.12.2026, 03:11 | oalabhypercode | Datenschutz: wieder KUPPER IT als Hoster (Abgleich vom 17.12. zurückgenommen) | 2 | — | **kommt mit diesem Push** |
+| `a28b191` | 17.12.2026, 03:17 | oalabhypercode | Datenschutz: Gutscheinanfrage wieder drin, ohne Vercel | 2 | — | **kommt mit diesem Push** |
 
 Dazu als oberster Commit: diese Übersicht.
 
@@ -30,7 +30,7 @@ Dazu als oberster Commit: diese Übersicht.
 |---|---|
 | `git fetch --prune`, `git checkout main`, `git pull` | holt den Stand; ohne eigene lokale Änderungen reines Vorspulen |
 | kein `npm install` nötig | Abhängigkeiten und Lockfile ändern sich mit diesem Push nicht |
-| Kontrolle | `git log --oneline -2 main`: oben „Docs: Push-Stand …", darunter `cd56aeb` |
+| Kontrolle | `git log --oneline -2 main`: oben „Docs: Push-Stand …", darunter `a28b191` |
 
 ## 4. Nur auf dem Rechner, von dem gepusht wurde
 
