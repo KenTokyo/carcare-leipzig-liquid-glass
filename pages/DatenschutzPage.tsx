@@ -40,7 +40,7 @@ import { KI_WERKZEUGE } from '../data/bildherkunft';
  * STAND-DATUM bei jeder inhaltlichen Aenderung mitziehen.
  */
 
-const STAND = '23.10.2026';
+const STAND = '17.12.2026';
 
 const AUFSICHT_URL = 'https://www.datenschutz.sachsen.de';
 
@@ -184,17 +184,27 @@ const DatenschutzPage: React.FC = () => (
 
         <Abschnitt id="formulare" title="Anfrageformulare">
           <Absatz>
-            Über unsere Formulare können Sie eine Fahrzeugaufbereitung anfragen oder als Geschäftskunde Kontakt aufnehmen.
-            Wir verarbeiten dabei die Angaben, die Sie eintragen: bei der Terminanfrage Ihren Namen, Ihre Telefonnummer
-            oder E-Mail-Adresse, Marke und Modell Ihres Fahrzeugs, die gewünschte Leistung und Zusatzleistungen, einen
-            Wunschtermin und Ihre Nachricht; bei Geschäftskunden Firma, Ansprechpartner, Telefonnummer, E-Mail-Adresse,
-            Art der Zusammenarbeit und Ihre Nachricht. Pflichtfelder sind gekennzeichnet.
+            Über unsere Formulare können Sie eine Fahrzeugaufbereitung anfragen, als Geschäftskunde Kontakt aufnehmen oder
+            einen Gutschein anfragen. Wir verarbeiten dabei die Angaben, die Sie eintragen: bei der Terminanfrage Ihren
+            Namen, Ihre Telefonnummer oder E-Mail-Adresse, Marke und Modell Ihres Fahrzeugs, die gewünschte Leistung und
+            Zusatzleistungen, einen Wunschtermin und Ihre Nachricht; bei Geschäftskunden Firma, Ansprechpartner,
+            Telefonnummer, E-Mail-Adresse, Art der Zusammenarbeit und Ihre Nachricht. Bei der Gutscheinanfrage sind es die
+            gewählten Pakete oder der Betrag, Ihr Name, gegebenenfalls Ihre Firma, Ihre Anschrift, E-Mail-Adresse und
+            Telefonnummer sowie eine abweichende Versandanschrift. Pflichtfelder sind gekennzeichnet.
           </Absatz>
           <Absatz>
             Ihr Browser überträgt die Angaben verschlüsselt an unseren Webserver. Von dort geht die Anfrage als E-Mail über
             den Mailserver der netcup GmbH, Daimlerstraße 25, 76185 Karlsruhe, an unser Postfach. Auf der Website selbst
             wird nichts gespeichert, es gibt keine Datenbank. Beim Versand protokollieren wir nur technische Angaben, keine
             Inhalte Ihrer Anfrage.
+          </Absatz>
+          {/* Gutscheinanfrage (OA-14, live seit 11/2026), ergaenzt am 2026-12-17, nach der Ruecknahme am selben Tag auf Wunsch
+              des Users wieder eingesetzt, ohne Vercel-Angaben: `data/gutschein.ts`, `gutscheinAnfrage` in `api/anfrage.ts`
+              (Eingang an den Betrieb, danach Bestaetigung an die anfragende Person; kein Shop, keine Zahlung). */}
+          <Absatz>
+            Auf eine Gutscheinanfrage senden wir Ihnen eine Bestätigung an die angegebene E-Mail-Adresse. Rechnung, Zahlung
+            und Versand des Gutscheins erledigen wir außerhalb der Website; über die Website wird nichts bezahlt. Kommt der
+            Kauf zustande, bewahren wir die Rechnungsangaben nach den gesetzlichen Fristen des Handels- und Steuerrechts auf.
           </Absatz>
           <Absatz>
             Wir verwenden Ihre Angaben ausschließlich, um Ihre Anfrage zu bearbeiten und Rückfragen mit Ihnen zu klären.

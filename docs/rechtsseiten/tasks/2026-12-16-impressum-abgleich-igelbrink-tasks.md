@@ -11,15 +11,19 @@ Mail an André `docs/rechtsseiten/2026-10-23-mail-andre-offene-punkte.md`
 Der Projektordner blieb unberührt: Dort liegen seit dem 22./23.10. fremde, nicht committete Änderungen, die sich mit
 `origin/main` überschneiden (`api/anfrage.ts`, `scripts/test-email.tsx`, zwei Backlog-Dateien).
 
-**↩️ Am 17.12.2026 vollständig zurückgenommen (Wunsch des Users), in zwei Schritten:**
+**↩️ Am 17.12.2026 zurückgenommen (Wunsch des Users), in zwei Schritten, danach die Gutscheinanfrage wieder eingesetzt:**
 1. Impressum („also nur was wir bezüglich des Impressums gemacht haben“): Phase 3 (`9408d2d`) per Revert (Phase 7), also
    ohne „Haftung für Inhalte“, ohne den dritten Satz bei „Haftung für Links“, ohne „Urheberrecht“ und „Bildnachweise“.
    Keine dieser Angaben verlangt § 5 DDG.
 2. Datenschutzerklärung („Nee Vercel ist doch nicht richtig, da war doch mal ein Stand wo Kupper IT als Hoster genannt
    wurde“): Phase 2 (`c036b17`, `a433165`, `96f7d9c`) per Revert (Phase 8). Wieder die KUPPER IT GmbH als Hoster,
    Stand 23.10.2026, ohne Gutscheinanfrage und ohne Hoster-Schalter.
+3. Gutscheinanfrage („Gutscheinanfrage wieder rein, aber ohne Vercel“): Phase 9. Felder und Absatz zur Bestätigung,
+   Zahlung und Aufbewahrung wieder im Abschnitt „Anfrageformulare“, Stand 17.12.2026. Hoster bleibt KUPPER IT,
+   Formularweg „an unseren Webserver“, kein Wort zu Vercel.
 
-Beide Seiten stehen byte-gleich wie vor dem Abgleich (31842bd). **Nicht ungefragt wieder einbauen.** Die Messung
+Das Impressum steht byte-gleich wie vor dem Abgleich (31842bd), die Datenschutzerklärung ebenso bis auf die
+Gutscheinanfrage. **Das Übrige nicht ungefragt wieder einbauen.** Die Messung
 (Auslieferung durch Vercel) bleibt unten dokumentiert; welcher Hoster genannt wird, entscheidet der User. Die gelben
 Markierungen (Phase 4) hatte Kentokyo schon am 17.12. um 00:48 mit `5b2ffc0` von der Testseite genommen; sie stehen nur
 noch in der Historie (`5e54a6f`).
@@ -149,6 +153,17 @@ deshalb ohne sie aus. Den Mustertext haben wir auch aus urheberrechtlichen Grün
 **Referenzen:**
 `pages/DatenschutzPage.tsx`
 
+### ✅ Phase 9 — Gutscheinanfrage wieder in die Erklärung, ohne Vercel (17.12., Wunsch des Users)
+**Ziel:** Die live laufende Gutscheinanfrage (OA-14) ist in der Erklärung beschrieben; Hoster und Formularweg bleiben wie gewählt (KUPPER IT, „unser Webserver“).
+* [x] Aus `c036b17` und `a433165` nur die Gutschein-Teile übernommen: „oder einen Gutschein anfragen“, die Felder als eigener Satz (Pakete oder Betrag, Name, gegebenenfalls Firma, Anschrift, E-Mail, Telefon, abweichende Versandanschrift) und der Absatz zu Bestätigungsmail, Zahlung außerhalb der Website und Aufbewahrung nach Handels- und Steuerrecht. Nicht übernommen: Kopfkommentar, Hosting-Absatz und Formularweg mit Vercel.
+* [x] Gegen den Code geprüft: Felder in `data/gutschein.ts`, Bestätigung an die anfragende Person in `api/anfrage.ts` (Zeile 243), kein Shop, keine Zahlung über die Website.
+* [x] `STAND` auf 17.12.2026 (inhaltliche Änderung).
+* [x] `npm run build` am 17.12. um 03:16 grün (Prerender 30/30, FAQ 29/29, Platzhalter-Wächter ohne unbekannte, Gedankenstriche 0). `npm run lektorat -- datenschutz`: 0 K, 4 H (dieselben langen Sätze wie vor dem Abgleich; der Formularsatz hat 44 Wörter, die Gutschein-Felder stehen in eigenem Satz). Ausgeliefert: „Stand: 17.12.2026“, „hostet die KUPPER IT“, „an unseren Webserver“, Gutscheinanfrage samt Bestätigungsabsatz, kein Vercel.
+**Referenzen:**
+`pages/DatenschutzPage.tsx`
+`data/gutschein.ts`
+`api/anfrage.ts`
+
 ---
 
 ## Kommentare
@@ -170,4 +185,4 @@ deshalb ohne sie aus. Den Mustertext haben wir auch aus urheberrechtlichen Grün
 **Eingehalten:** Revert statt Umschreiben der Historie ✅, Stand byte-gleich mit 31842bd ✅, Plan nicht gelöscht, sondern gekennzeichnet ✅, fremde Änderungen im Projektordner unberührt ✅.
 **Auffälligkeiten (nach Schwere):**
 1. 🟠 **Hoch (Entscheidung des Users, nur festgehalten):** Gemessen liefert Vercel die Seite aus (Tabelle oben), die Erklärung nennt die KUPPER IT GmbH; auch der Formularweg („an unseren Webserver“) beschreibt nicht die Serverfunktion in den USA. Bleibt so, bis der User es anders entscheidet oder der Umzug zu netcup die Lage ändert.
-2. 🟡 **Mittel:** Die Gutscheinanfrage (live seit November) steht wieder nicht in der Erklärung.
+2. 🟡 **Mittel:** Die Gutscheinanfrage (live seit November) steht wieder nicht in der Erklärung. ✅ **Behoben in Phase 9** (auf Wunsch des Users, ohne Vercel).
