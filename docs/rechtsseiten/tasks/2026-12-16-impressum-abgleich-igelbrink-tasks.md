@@ -11,6 +11,14 @@ Mail an André `docs/rechtsseiten/2026-10-23-mail-andre-offene-punkte.md`
 Der Projektordner blieb unberührt: Dort liegen seit dem 22./23.10. fremde, nicht committete Änderungen, die sich mit
 `origin/main` überschneiden (`api/anfrage.ts`, `scripts/test-email.tsx`, zwei Backlog-Dateien).
 
+**↩️ Impressum-Teil am 17.12.2026 zurückgenommen (Wunsch des Users:** „also nur was wir bezüglich des Impressums gemacht
+haben“**):** Phase 3 (`9408d2d`) ist per Revert zurückgenommen (Phase 7). `pages/ImpressumPage.tsx` steht wieder
+byte-gleich wie vor dem Abgleich (31842bd): ohne „Haftung für Inhalte“, ohne den dritten Satz bei „Haftung für Links“,
+ohne „Urheberrecht“ und „Bildnachweise“. Keine dieser Angaben verlangt § 5 DDG. **Nicht ungefragt wieder einbauen.**
+Phase 2 (Datenschutzerklärung: Hosting bei Vercel, Gutscheinanfrage, Hoster-Schalter) bleibt live. Die gelben
+Markierungen (Phase 4) hatte Kentokyo schon am 17.12. um 00:48 mit `5b2ffc0` von der Testseite genommen (Testseite =
+Live-Stand); sie stehen nur noch in der Historie (`5e54a6f`).
+
 ---
 
 ## Gemessen am 17.12.2026 (vor dem Schreiben)
@@ -39,10 +47,10 @@ Betrieb (Einzelunternehmen in Dülmen); übernommen werden nur **Bausteine**, ke
 | Kammer, Berufsbezeichnung, HwO | **fehlt** | vorhanden | ✅; „Karosserie- und Fahrzeugbauer“ weiter unbestätigt → 🟨 |
 | Verbraucherstreitbeilegung (§ 36 VSBG) | **fehlt** | vorhanden | ✅ |
 | Redaktionell verantwortlich (§ 18 Abs. 2 MStV) | **fehlt** | vorhanden | ✅ |
-| Haftung für Inhalte | ja, **mit falschen Normen**: „§ 7 Abs. 1 DDG“ und „§§ 8 bis 10 DDG“ | fehlte | ➕ ergänzt, ohne Normzitate (siehe unten) |
-| Haftung für Links | ausführlich | zwei Sätze (Kundentext) | ➕ um die Zusage ergänzt, rechtswidrige Links umgehend zu entfernen |
-| Urheberrecht | ja | fehlte | ➕ ergänzt, eigene Fassung |
-| Bildquellen | Stockportale | nur KI-Verzeichnis | ➕ „Bildnachweise“ ergänzt; Urheber der Fotos und Videos → 🟨 |
+| Haftung für Inhalte | ja, **mit falschen Normen**: „§ 7 Abs. 1 DDG“ und „§§ 8 bis 10 DDG“ | fehlte | ➕ ergänzt, ohne Normzitate (siehe unten); ↩️ 17.12. zurückgenommen |
+| Haftung für Links | ausführlich | zwei Sätze (Kundentext) | ➕ um die Zusage ergänzt, rechtswidrige Links umgehend zu entfernen; ↩️ 17.12. zurückgenommen |
+| Urheberrecht | ja | fehlte | ➕ ergänzt, eigene Fassung; ↩️ 17.12. zurückgenommen |
+| Bildquellen | Stockportale | nur KI-Verzeichnis | ➕ „Bildnachweise“ ergänzt; Urheber der Fotos und Videos → 🟨; ↩️ 17.12. zurückgenommen |
 | KI-Verzeichnis | fehlt | vorhanden | ✅ |
 
 **Warum nicht wörtlich übernommen:** Die Vorlage ist ein verbreitetes Muster, in dem nach der Umbenennung des TMG nur
@@ -54,12 +62,13 @@ deshalb ohne sie aus. Den Mustertext haben wir auch aus urheberrechtlichen Grün
 
 ## Offene Punkte vom 23.10. gegen die Vorlage
 
-🟨 = auf der Testseite gelb markiert · 📄 = nur in der Doku (kein Seitentext)
+🟨 = auf der Testseite gelb markiert · 📄 = nur in der Doku (kein Seitentext). Seit dem Reset der Testseite (`5b2ffc0`,
+17.12.) ist keine Markierung mehr zu sehen; die Punkte selbst bleiben offen.
 
 | Offener Punkt | In der Vorlage? | Ergebnis |
 |---|---|---|
 | Handwerksrolle (Berufsbezeichnung) | nein | 🟨 „Karosserie- und Fahrzeugbauer“ im Impressum |
-| Urheber der Fotos und Videos (neu durch die Vorlage) | nein (dort Stockportale) | 🟨 Bildnachweise im Impressum |
+| Urheber der Fotos und Videos (neu durch die Vorlage) | nein (dort Stockportale) | 🟨 Bildnachweise im Impressum; ↩️ ohne Stelle, seit die Bildnachweise zurückgenommen sind |
 | Datenschutzbeauftragter | nein | 🟨 Abschnitt in der Datenschutzerklärung |
 | Vertrag zur Auftragsverarbeitung Hosting | nein | 🟨 jetzt **Vercel** (Tarif, Vertragspartner), nicht mehr KUPPER IT |
 | Vertrag zur Auftragsverarbeitung PDR.cloud | nein | 🟨 Abschnitt Schadenmeldung |
@@ -95,7 +104,7 @@ deshalb ohne sie aus. Den Mustertext haben wir auch aus urheberrechtlichen Grün
 `data/gutschein.ts`
 `api/anfrage.ts`
 
-### ✅ Phase 3 — Impressum: Bausteine aus der Vorlage (live-tauglich, eigener Commit)
+### ↩️ Phase 3 — Impressum: Bausteine aus der Vorlage (umgesetzt, am 17.12. zurückgenommen, Phase 7)
 **Ziel:** Was die Vorlage hat und wir nicht, steht sachlich richtig in unserer Form da.
 * [x] „Haftung für Inhalte“ ohne Normzitate und ohne „keine Gewähr“ (neben Preisen und Leistungsangaben).
 * [x] „Haftung für Links“: Kundentext bleibt, dazu die Zusage, rechtswidrige Links umgehend zu entfernen.
@@ -108,19 +117,24 @@ deshalb ohne sie aus. Den Mustertext haben wir auch aus urheberrechtlichen Grün
 `data/partners.ts`
 `data/mitgliedschaften.ts`
 
-### ⬜ Phase 4 — Offene Angaben gelb (nur Testseite, eigener Commit)
+### ↩️ Phase 4 — Offene Angaben gelb (nur Testseite, eigener Commit; mit dem Reset der Testseite entfernt)
 **Ziel:** Alles, was die Vorlage nicht klärt, steht sichtbar gelb an seiner Stelle und geht nicht unbemerkt live.
-* [ ] `data/rechtstexteOffen.ts` (reine Daten, `istPlatzhalter: true`) und Baustein `Offen` in `components/Rechtstext.tsx`.
-* [ ] Markierungen im Impressum (2) und in der Datenschutzerklärung (5).
-* [ ] Wächter `scripts/check-dummies.mjs`: Quelle angeschlossen, Wendung „Angabe offen:“ im Textnetz, alle Einträge in `ANERKANNT` (laut gemeldet, nicht fatal; ein ungemeldeter neuer bricht den Vercel-Build).
+* [x] `data/rechtstexteOffen.ts`, Baustein `Offen` in `components/Rechtstext.tsx`, Markierungen im Impressum (3) und in der Datenschutzerklärung (5), Wächter `scripts/check-dummies.mjs` angeschlossen (`5e54a6f`, per Merge `06960be` auf `test`).
+* [x] **Entfernt am 17.12. um 00:48:** Kentokyo hat die Testseite auf den Live-Stand zurückgesetzt (`5b2ffc0`, Baum gleich `main` a42a907). Auf `main` lag nie etwas davon.
 
-### ⬜ Phase 5 — Build, Prüfer, Aufnahmen
-* [ ] `npm run build`, Ausgabe des Wächters, ausgeliefertes HTML.
-* [ ] `npm run lektorat -- impressum datenschutz`, `npm run mobil -- /impressum /datenschutz`, `npm run kontrast` je Route (Gelb!), `npm run meta`.
-* [ ] Aufnahmen der markierten Stellen.
+### ↩️ Phase 5 — Build, Prüfer, Aufnahmen
+* [x] Auf dem Stand von Phase 4 grün (Belege in der Fassung dieses Plans in `5e54a6f`); mit dem Reset gegenstandslos.
 
-### ⬜ Phase 6 — Doku, Backlog, Memory
-* [ ] Vorgängerplan Phase 6 und Backlog R5/R6 verweisen hierher; Memory nachziehen.
+### ✅ Phase 6 — Doku, Backlog, Memory
+* [x] Memory nachgezogen. Die Verweise in Vorgängerplan und Backlog (R5/R6) standen nur auf `test` und sind mit dem Reset entfallen.
+
+### ✅ Phase 7 — Rücknahme des Impressum-Teils (17.12., Wunsch des Users)
+**Ziel:** Das Impressum steht wieder wie vor dem Abgleich; die Datenschutzerklärung (Phase 2) bleibt.
+* [x] Revert von `9408d2d` auf Branch `2026-12-17-impressum-zurueck` (von `origin/main` a42a907). `pages/ImpressumPage.tsx` byte-gleich mit 31842bd; keine andere Seite verweist auf `#bildnachweise` oder die übrigen Abschnitte.
+* [x] Dieser Plan nicht mechanisch zurückgedreht, sondern als zurückgenommen gekennzeichnet: Abgleich und DDG-Befund bleiben als Wissen, falls das Thema wiederkommt.
+* [x] `npm run build` am 17.12. um 02:55 grün: `tsc`, Nummernräume, Weiterleitungen, Prerender 30/30, FAQ 29/29, Platzhalter-Wächter ohne unbekannte, Gedankenstriche 0. Ausgeliefertes Impressum ohne „Haftung für Inhalte“, „Urheberrecht“, „Bildnachweise“ und den Zusatzsatz; „Haftung für Links“ (Kundentext) und KI-Verzeichnis bleiben. Datenschutzerklärung unverändert (Stand 17.12.2026, Vercel, Gutscheinanfrage).
+**Referenzen:**
+`pages/ImpressumPage.tsx`
 
 ---
 
@@ -132,3 +146,9 @@ deshalb ohne sie aus. Den Mustertext haben wir auch aus urheberrechtlichen Grün
 1. 🔴 **Kritisch (live):** Die Datenschutzerklärung auf www.carcare-center.de nennt die KUPPER IT GmbH als Hoster, ausgeliefert wird aber von Vercel, und die Formulare samt Bewerbungen laufen über eine Serverfunktion in den USA. Empfänger und Drittlandübermittlung fehlen (Art. 13 Abs. 1 lit. e und f DSGVO). Phase 2 behebt das in einem eigenen Commit, der allein auf `main` kann.
 2. 🟠 **Hoch:** Der Vercel-Tarif ist unbekannt. Hobby ist nur für nicht kommerzielle Nutzung erlaubt und der Vercel-DPA gilt für Pro und Enterprise. Läuft die Firmenwebsite im Hobby-Tarif, fehlen Nutzungsrecht und Auftragsverarbeitung.
 3. 🟡 **Mittel:** Die Vorlage zitiert §§ 7 bis 10 DDG falsch (siehe oben); nicht übernommen.
+
+### Phase 7
+**Eingehalten:** Revert statt Umschreiben der Historie ✅, nur der Impressum-Teil (Datenschutz bleibt) ✅, Impressum byte-gleich mit dem Stand vor dem Abgleich ✅, Build mit allen Wächtern grün ✅, fremde Änderungen im Projektordner unberührt ✅.
+**Auffälligkeiten (nach Schwere):**
+1. 🟡 **Mittel:** Die Testseite hatte Kentokyo um 00:48 schon auf den Live-Stand gesetzt (`5b2ffc0`), rund sechs Minuten bevor der Vercel-Build mit den gelben Markierungen (`eae1877`) im Dashboard abgebrochen wurde. Vor jedem Push auf `test` erst `origin/test` holen.
+2. 🟢 **Niedrig:** Keine Pflichtangabe betroffen: § 5 DDG verlangt weder Haftungs- noch Urheberrechtshinweise noch Bildnachweise.
