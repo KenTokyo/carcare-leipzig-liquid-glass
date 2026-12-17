@@ -11,13 +11,18 @@ Mail an André `docs/rechtsseiten/2026-10-23-mail-andre-offene-punkte.md`
 Der Projektordner blieb unberührt: Dort liegen seit dem 22./23.10. fremde, nicht committete Änderungen, die sich mit
 `origin/main` überschneiden (`api/anfrage.ts`, `scripts/test-email.tsx`, zwei Backlog-Dateien).
 
-**↩️ Impressum-Teil am 17.12.2026 zurückgenommen (Wunsch des Users:** „also nur was wir bezüglich des Impressums gemacht
-haben“**):** Phase 3 (`9408d2d`) ist per Revert zurückgenommen (Phase 7). `pages/ImpressumPage.tsx` steht wieder
-byte-gleich wie vor dem Abgleich (31842bd): ohne „Haftung für Inhalte“, ohne den dritten Satz bei „Haftung für Links“,
-ohne „Urheberrecht“ und „Bildnachweise“. Keine dieser Angaben verlangt § 5 DDG. **Nicht ungefragt wieder einbauen.**
-Phase 2 (Datenschutzerklärung: Hosting bei Vercel, Gutscheinanfrage, Hoster-Schalter) bleibt live. Die gelben
-Markierungen (Phase 4) hatte Kentokyo schon am 17.12. um 00:48 mit `5b2ffc0` von der Testseite genommen (Testseite =
-Live-Stand); sie stehen nur noch in der Historie (`5e54a6f`).
+**↩️ Am 17.12.2026 vollständig zurückgenommen (Wunsch des Users), in zwei Schritten:**
+1. Impressum („also nur was wir bezüglich des Impressums gemacht haben“): Phase 3 (`9408d2d`) per Revert (Phase 7), also
+   ohne „Haftung für Inhalte“, ohne den dritten Satz bei „Haftung für Links“, ohne „Urheberrecht“ und „Bildnachweise“.
+   Keine dieser Angaben verlangt § 5 DDG.
+2. Datenschutzerklärung („Nee Vercel ist doch nicht richtig, da war doch mal ein Stand wo Kupper IT als Hoster genannt
+   wurde“): Phase 2 (`c036b17`, `a433165`, `96f7d9c`) per Revert (Phase 8). Wieder die KUPPER IT GmbH als Hoster,
+   Stand 23.10.2026, ohne Gutscheinanfrage und ohne Hoster-Schalter.
+
+Beide Seiten stehen byte-gleich wie vor dem Abgleich (31842bd). **Nicht ungefragt wieder einbauen.** Die Messung
+(Auslieferung durch Vercel) bleibt unten dokumentiert; welcher Hoster genannt wird, entscheidet der User. Die gelben
+Markierungen (Phase 4) hatte Kentokyo schon am 17.12. um 00:48 mit `5b2ffc0` von der Testseite genommen; sie stehen nur
+noch in der Historie (`5e54a6f`).
 
 ---
 
@@ -93,7 +98,7 @@ deshalb ohne sie aus. Den Mustertext haben wir auch aus urheberrechtlichen Grün
 `pages/ImpressumPage.tsx`
 `pages/DatenschutzPage.tsx`
 
-### ✅ Phase 2 — Datenschutzerklärung: Hosting bei Vercel (live-tauglich, eigener Commit)
+### ↩️ Phase 2 — Datenschutzerklärung: Hosting bei Vercel (umgesetzt, am 17.12. zurückgenommen, Phase 8)
 **Ziel:** Die Erklärung beschreibt den Live-Betrieb, ohne gelbe Markierung, damit der Commit allein auf `main` kann.
 * [x] „Hosting und E-Mail“: Vercel Inc. mit Anschrift, Aufrufe aus Deutschland in der Regel aus Frankfurt, Formulare über eine Serverfunktion in den USA, DPF und Art. 45 DSGVO; Domain bei KUPPER IT; Microsoft 365 unverändert.
 * [x] „Anfrageformulare“: Serverfunktion bei Vercel statt „unser Webserver“.
@@ -129,12 +134,20 @@ deshalb ohne sie aus. Den Mustertext haben wir auch aus urheberrechtlichen Grün
 * [x] Memory nachgezogen. Die Verweise in Vorgängerplan und Backlog (R5/R6) standen nur auf `test` und sind mit dem Reset entfallen.
 
 ### ✅ Phase 7 — Rücknahme des Impressum-Teils (17.12., Wunsch des Users)
-**Ziel:** Das Impressum steht wieder wie vor dem Abgleich; die Datenschutzerklärung (Phase 2) bleibt.
+**Ziel:** Das Impressum steht wieder wie vor dem Abgleich; die Datenschutzerklärung (Phase 2) bleibt zunächst (bis Phase 8).
 * [x] Revert von `9408d2d` auf Branch `2026-12-17-impressum-zurueck` (von `origin/main` a42a907). `pages/ImpressumPage.tsx` byte-gleich mit 31842bd; keine andere Seite verweist auf `#bildnachweise` oder die übrigen Abschnitte.
 * [x] Dieser Plan nicht mechanisch zurückgedreht, sondern als zurückgenommen gekennzeichnet: Abgleich und DDG-Befund bleiben als Wissen, falls das Thema wiederkommt.
 * [x] `npm run build` am 17.12. um 02:55 grün: `tsc`, Nummernräume, Weiterleitungen, Prerender 30/30, FAQ 29/29, Platzhalter-Wächter ohne unbekannte, Gedankenstriche 0. Ausgeliefertes Impressum ohne „Haftung für Inhalte“, „Urheberrecht“, „Bildnachweise“ und den Zusatzsatz; „Haftung für Links“ (Kundentext) und KI-Verzeichnis bleiben. Datenschutzerklärung unverändert (Stand 17.12.2026, Vercel, Gutscheinanfrage).
 **Referenzen:**
 `pages/ImpressumPage.tsx`
+
+### ✅ Phase 8 — Rücknahme der Datenschutzerklärung (17.12., Wunsch des Users)
+**Ziel:** Die Erklärung nennt wieder die KUPPER IT GmbH als Hoster, wie vor dem Abgleich.
+* [x] Revert von `96f7d9c`, `a433165` und `c036b17` auf Branch `2026-12-17-datenschutz-zurueck` (von `origin/main` f03b15d). `pages/DatenschutzPage.tsx` byte-gleich mit 31842bd (Stand 23.10.2026); der Code ist damit insgesamt wieder gleich 31842bd, nur die Doku weicht ab.
+* [x] Mit zurück: Gutscheinanfrage (OA-14), geteilter Formularsatz, Hoster-Schalter. Die Gutscheinanfrage fehlt damit wieder in der Erklärung, wie vor dem Abgleich.
+* [x] `npm run build` am 17.12. um 03:10 grün: Nummernräume, Weiterleitungen, Prerender 30/30, FAQ 29/29, Platzhalter-Wächter ohne unbekannte, Gedankenstriche 0. Ausgelieferte Erklärung: „Stand: 23.10.2026“, „hostet die KUPPER IT“, Formularweg „an unseren Webserver“, kein Vercel, keine Gutscheinanfrage. Impressum unverändert zurückgenommen.
+**Referenzen:**
+`pages/DatenschutzPage.tsx`
 
 ---
 
@@ -152,3 +165,9 @@ deshalb ohne sie aus. Den Mustertext haben wir auch aus urheberrechtlichen Grün
 **Auffälligkeiten (nach Schwere):**
 1. 🟡 **Mittel:** Die Testseite hatte Kentokyo um 00:48 schon auf den Live-Stand gesetzt (`5b2ffc0`), rund sechs Minuten bevor der Vercel-Build mit den gelben Markierungen (`eae1877`) im Dashboard abgebrochen wurde. Vor jedem Push auf `test` erst `origin/test` holen.
 2. 🟢 **Niedrig:** Keine Pflichtangabe betroffen: § 5 DDG verlangt weder Haftungs- noch Urheberrechtshinweise noch Bildnachweise.
+
+### Phase 8
+**Eingehalten:** Revert statt Umschreiben der Historie ✅, Stand byte-gleich mit 31842bd ✅, Plan nicht gelöscht, sondern gekennzeichnet ✅, fremde Änderungen im Projektordner unberührt ✅.
+**Auffälligkeiten (nach Schwere):**
+1. 🟠 **Hoch (Entscheidung des Users, nur festgehalten):** Gemessen liefert Vercel die Seite aus (Tabelle oben), die Erklärung nennt die KUPPER IT GmbH; auch der Formularweg („an unseren Webserver“) beschreibt nicht die Serverfunktion in den USA. Bleibt so, bis der User es anders entscheidet oder der Umzug zu netcup die Lage ändert.
+2. 🟡 **Mittel:** Die Gutscheinanfrage (live seit November) steht wieder nicht in der Erklärung.
