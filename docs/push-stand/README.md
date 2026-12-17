@@ -1,27 +1,26 @@
 # Push-Stand
 
-> **Automatisch erzeugt** mit `npm run push-stand` am 17.12.2026, 02:58, vor dem Push — nicht von Hand bearbeiten.
+> **Automatisch erzeugt** mit `npm run push-stand` am 17.12.2026, 02:57, vor dem Push — nicht von Hand bearbeiten.
 > Wird bei jedem Push neu erzeugt und mitcommittet (Regel: `CLAUDE.md`, Abschnitt „Push-Stand").
 > Der oberste Commit eines Pushs ist diese Übersicht selbst („Docs: Push-Stand …"). Frühere Pushes: [verlauf.md](verlauf.md).
 
-Repository `KenTokyo/carcare-leipzig-liquid-glass` · Hauptbranch `main` · Remote-Stand: 17.12.2026, 02:58 (`git fetch`)
+Repository `KenTokyo/carcare-leipzig-liquid-glass` · Hauptbranch `main` · Remote-Stand: 17.12.2026, 02:57 (`git fetch`)
 
 ## 1. Branches: lokal und GitHub
 
 | Branch | Lokal | GitHub | Stand |
 |---|---|---|---|
-| `main` | `f03b15d` | `f03b15d` | gleich |
+| `main` | `66f2a84` | `a42a907` | 1 vor GitHub (kommt mit dem Push) |
 | `claude/frosty-chaum-e06c4d` | `318aaee` | — | neu, 1 Commit(s) noch nicht auf GitHub, Branch wird nicht gepusht |
 | `claude/gracious-nightingale-5061fb` | `a04f938` | — | neu, 1 Commit(s) noch nicht auf GitHub, Branch wird nicht gepusht |
-| `test` | `4e40384` | `5b2ffc0` | 3 vor GitHub (kommt mit dem Push) |
-| 16 weitere lokale Branches | – | – | gleich mit GitHub |
+| 17 weitere lokale Branches | – | – | gleich mit GitHub |
 | 1 weitere Branches nur auf GitHub | – | – | alle in `main` enthalten |
 
 ## 2. Commits in diesem Push
 
 | Commit | Datum | Autor | Inhalt | Dateien | Abhängigkeiten | Auf GitHub |
 |---|---|---|---|---|---|---|
-| `4e40384` | 17.12.2026, 02:58 | oalabhypercode | Merge: Live-Stand (main) mit zurückgenommenem Impressum-Abgleich auf die Testseite | 4 | — | **kommt mit diesem Push** |
+| `66f2a84` | 17.12.2026, 02:57 | oalabhypercode | Impressum: Abgleich vom 17.12. zurückgenommen (Haftung für Inhalte, Urheberrecht, Bildnachweise) | 2 | — | **kommt mit diesem Push** |
 
 Dazu als oberster Commit: diese Übersicht.
 
@@ -29,9 +28,9 @@ Dazu als oberster Commit: diese Übersicht.
 
 | Schritt | Warum |
 |---|---|
-| `git fetch --prune`, `git checkout test` | holt den Branch; `main` ändert sich mit diesem Push nicht |
+| `git fetch --prune`, `git checkout main`, `git pull` | holt den Stand; ohne eigene lokale Änderungen reines Vorspulen |
 | kein `npm install` nötig | Abhängigkeiten und Lockfile ändern sich mit diesem Push nicht |
-| Kontrolle | `git log --oneline -2 test`: oben „Docs: Push-Stand …", darunter `4e40384` |
+| Kontrolle | `git log --oneline -2 main`: oben „Docs: Push-Stand …", darunter `66f2a84` |
 
 ## 4. Nur auf dem Rechner, von dem gepusht wurde
 

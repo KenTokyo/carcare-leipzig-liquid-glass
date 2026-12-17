@@ -5,7 +5,6 @@
 
 | Erzeugt | Branches | Neu auf GitHub | npm install | Hinweise |
 |---|---|---|---|---|
-| 17.12.2026, 02:58 | `test` | `4e40384` (1) | nein | — |
 | 17.12.2026, 02:57 | `main` | `66f2a84` (1) | nein | — |
 | 17.12.2026, 00:47 | `main` | `c036b17` `9408d2d` `a433165` `96f7d9c` (4) | nein | — |
 | 30.11.2026, 22:02 | `main` | nur Übersicht  | nein | — |
