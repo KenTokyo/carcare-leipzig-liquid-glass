@@ -53,25 +53,25 @@ try {
   // schickt, und die Mail sagt, dass das Paket offen ist (Andre: nur zu Brillant oder Lackaufbereitung).
   assert.equal((await send({ art: 'termin', daten: { ...base, service: 'keramik' } })).status, 200);
   assert.match(String(mail.text), /Keramikversiegelung \(Paket offen: Brillant Außenpflege oder Lackaufbereitung\)/);
-  assert.match(String(mail.text), /Keramikversiegelung \(ab 849,00 €\)/);
+  assert.match(String(mail.text), /Keramikversiegelung \(ab 849,00\s€\)/);
   // Nano als Leistung: Keramik faellt heraus (nur eine Versiegelung), die Motorreinigung passt zu beiden Paketen.
   assert.equal((await send({ art: 'termin', daten: { ...base, service: 'nano', zusatzleistungen: ['keramik', 'motor'] } })).status, 200);
   assert.ok(!String(mail.text).includes('Keramikversiegelung'), 'Keramik neben Nano');
-  assert.match(String(mail.text), /Nanoversiegelung \(ab 299,00 €\)/);
-  assert.match(String(mail.text), /Motorreinigung \(49,00 €\)/);
+  assert.match(String(mail.text), /Nanoversiegelung \(ab 299,00\s€\)/);
+  assert.match(String(mail.text), /Motorreinigung \(49,00\s€\)/);
   // 6.7 serverseitig, dieselbe Regel wie im Formular. Keramik zur Brillant Außenpflege bleibt, mit Preis:
   assert.equal((await send({ art: 'termin', daten: { ...datenFuer('termin'), zusatzleistungen: ['keramik', 'felgen'] } })).status, 200);
-  assert.match(String(mail.text), /Keramikversiegelung \(ab 849,00 €\)/);
-  assert.match(String(mail.text), /Felgenintensivreinigung \(95,20 €\)/);
+  assert.match(String(mail.text), /Keramikversiegelung \(ab 849,00\s€\)/);
+  assert.match(String(mail.text), /Felgenintensivreinigung \(95,20\s€\)/);
   // … zur Intensiv Innenraumreinigung faellt sie heraus, Ozon (zu allen Programmen) bleibt:
   assert.equal((await send({ art: 'termin', daten: { ...base, service: 'innen', zusatzleistungen: ['keramik', 'ozon'] } })).status, 200);
   assert.ok(!String(mail.text).includes('Keramikversiegelung'), 'Keramik ist zur Innenraumreinigung nicht buchbar');
-  assert.match(String(mail.text), /Ozonbehandlung \(45,00 €\)/);
+  assert.match(String(mail.text), /Ozonbehandlung \(45,00\s€\)/);
   // Motorreinigung: zur Premiumpflege „exklusiv“ nicht buchbar (nicht in Andres Liste), zur Lackaufbereitung schon.
   await send({ art: 'termin', daten: { ...base, service: 'exklusiv', zusatzleistungen: ['motor', 'cabrio'] } });
   assert.ok(!String(mail.text).includes('Motorreinigung') && String(mail.text).includes('Cabrio-Verdeckimprägnierung'));
   await send({ art: 'termin', daten: { ...base, service: 'lack', zusatzleistungen: ['motor'] } });
-  assert.match(String(mail.text), /Motorreinigung \(49,00 €\)/);
+  assert.match(String(mail.text), /Motorreinigung \(49,00\s€\)/);
   // „Nur Zusatzleistungen“: mindestens eine, die allein buchbar ist; Keramik allein zaehlt nicht.
   const nurZusatz = { ...base, service: 'nur-zusatz' };
   assert.equal((await send({ art: 'termin', daten: nurZusatz })).status, 400);
@@ -80,10 +80,13 @@ try {
   assert.match((await ohneEinzelne.json()).fehler, /mindestens eine Zusatzleistung/);
   assert.equal((await send({ art: 'termin', daten: { ...nurZusatz, zusatzleistungen: ['ozon', 'heissvernebelung'] } })).status, 200);
   assert.match(String(mail.text), /Nur Zusatzleistungen/);
-  assert.match(String(mail.text), /Heißvernebelung \(KC-Refresher\) \(59,00 €\)/);
+  assert.match(String(mail.text), /Heißvernebelung \(KC-Refresher\) \(59,00\s€\)/);
   assert.equal((await send({ art: 'termin', daten: { ...datenFuer('termin'), zusatzleistungen: ['politur'] } })).status, 400);
   // 6.13: ohne eigenes Postfach gehen Bewerbungen an den allgemeinen Empfaenger, ein ungueltiges schaltet ab.
+  // Der GET meldet seit 2026-10-22, ob das eigene Postfach wirkt (live war es nicht gesetzt, `bereit` trotzdem true).
+  assert.deepEqual(await (await handler(new Request('https://example.com/api/anfrage'))).json(), { bereit: true, bewerbungspostfach: true });
   delete process.env.ANFRAGE_EMPFAENGER_BEWERBUNG;
+  assert.deepEqual(await (await handler(new Request('https://example.com/api/anfrage'))).json(), { bereit: true, bewerbungspostfach: false });
   assert.equal((await send({ art: 'bewerbung', daten: base })).status, 200);
   assert.equal(mail.to, 'info@example.com');
   process.env.ANFRAGE_EMPFAENGER_BEWERBUNG = 'keine-adresse';

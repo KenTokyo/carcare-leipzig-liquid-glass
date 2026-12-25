@@ -1,20 +1,20 @@
 # Push-Stand
 
-> **Automatisch erzeugt** mit `npm run push-stand` am 25.12.2026, 09:56, vor dem Push — nicht von Hand bearbeiten.
+> **Automatisch erzeugt** mit `npm run push-stand` am 25.12.2026, 18:20, vor dem Push — nicht von Hand bearbeiten.
 > Wird bei jedem Push neu erzeugt und mitcommittet (Regel: `CLAUDE.md`, Abschnitt „Push-Stand").
 > Der oberste Commit eines Pushs ist diese Übersicht selbst („Docs: Push-Stand …"). Frühere Pushes: [verlauf.md](verlauf.md).
 
-Repository `KenTokyo/carcare-leipzig-liquid-glass` · Hauptbranch `main` · Remote-Stand: 25.12.2026, 09:56 (`git fetch`)
+Repository `KenTokyo/carcare-leipzig-liquid-glass` · Hauptbranch `main` · Remote-Stand: 25.12.2026, 18:20 (`git fetch`)
 
 ## 1. Branches: lokal und GitHub
 
 | Branch | Lokal | GitHub | Stand |
 |---|---|---|---|
-| `main` | `0819d8c` | `75b1c92` | 2 vor GitHub (kommt mit dem Push) |
-| `2026-12-25-gutschein-knopf` | `0819d8c` | — | neu, 2 Commit(s) noch nicht auf GitHub, Branch wird nicht gepusht |
+| `main` | `7f2405f` | `23024f7` | 4 vor GitHub (kommt mit dem Push) |
+| `2026-12-25-bewerbungsformular` | `7f2405f` | — | neu, 4 Commit(s) noch nicht auf GitHub, Branch wird nicht gepusht |
 | `claude/frosty-chaum-e06c4d` | `318aaee` | — | neu, 1 Commit(s) noch nicht auf GitHub, Branch wird nicht gepusht |
 | `claude/gracious-nightingale-5061fb` | `a04f938` | — | neu, 1 Commit(s) noch nicht auf GitHub, Branch wird nicht gepusht |
-| `test` | `443fb7c` | `0984502` | 3 hinter GitHub (erst pullen) |
+| `test` | `443fb7c` | `3624713` | 7 hinter GitHub (erst pullen) |
 | 16 weitere lokale Branches | – | – | gleich mit GitHub |
 | 1 weitere Branches nur auf GitHub | – | – | alle in `main` enthalten |
 
@@ -22,8 +22,10 @@ Repository `KenTokyo/carcare-leipzig-liquid-glass` · Hauptbranch `main` · Remo
 
 | Commit | Datum | Autor | Inhalt | Dateien | Abhängigkeiten | Auf GitHub |
 |---|---|---|---|---|---|---|
-| `a0e14a7` | 25.12.2026, 09:40 | oalabhypercode | Gutschein: eigener Knopf oben rechts statt Pop-up | 17 (1 neu) | — | **kommt mit diesem Push** |
-| `0819d8c` | 25.12.2026, 09:56 | oalabhypercode | Docs: Gutschein-Knopf am reinen Commit gegengeprüft | 1 | — | **kommt mit diesem Push** |
+| `a0cd4aa` | 25.12.2026, 18:13 | oalabhypercode | Karriere: Stellen-Fenster nimmt beim Tippen nicht mehr den Fokus | 1 | — | **kommt mit diesem Push** |
+| `8e6df32` | 25.12.2026, 18:13 | oalabhypercode | Anfrage-API: Statusabfrage nennt Bewerbungspostfach, Mailtest wieder grün | 2 | — | **kommt mit diesem Push** |
+| `eb9f9a2` | 25.12.2026, 18:13 | oalabhypercode | Docs: Live-Test der Formulare vom 22./23.10. nachgetragen (R10, 6.13) | 4 | — | **kommt mit diesem Push** |
+| `7f2405f` | 25.12.2026, 18:20 | oalabhypercode | Docs: Oktober-Änderungen am sauberen Stand gegengeprüft | 1 | — | **kommt mit diesem Push** |
 
 Dazu als oberster Commit: diese Übersicht.
 
@@ -33,15 +35,15 @@ Dazu als oberster Commit: diese Übersicht.
 |---|---|
 | `git fetch --prune`, `git checkout main`, `git pull` | holt den Stand; ohne eigene lokale Änderungen reines Vorspulen |
 | kein `npm install` nötig | Abhängigkeiten und Lockfile ändern sich mit diesem Push nicht |
-| Kontrolle | `git log --oneline -3 main`: oben „Docs: Push-Stand …", darunter `0819d8c`, `a0e14a7` |
+| Kontrolle | `git log --oneline -5 main`: oben „Docs: Push-Stand …", darunter `7f2405f`, `eb9f9a2`, `8e6df32`, `a0cd4aa` |
 
 ## 4. Nur auf dem Rechner, von dem gepusht wurde
 
 | Was | Stand |
 |---|---|
 | Unversioniert | `parallax-scroll-kit/` |
-| Uncommittete Änderungen | 8 Datei(en): `.claude/launch.json`, `api/anfrage.ts`, `components/JobPopup.tsx`, `docs/backlog/README.md`, `docs/backlog/offene-punkte-konsolidiert.md`, `docs/backlog/schleife-6.md`, `docs/netcup-email/tasks/2026-09-08-netcup-email-tasks.md`, `scripts/test-email.tsx` |
-| Lokale Branches ohne GitHub-Gegenstück | 28, alle Commits schon auf GitHub: `2026-09-25-schleife-5-import`, `2026-09-27-schleife-5-paket-1`, `2026-09-28-schleife-6-import`, `2026-09-28-schleife-6-umsetzung`, `2026-10-02-stimmen-zusatzregeln`, `2026-10-04-rechtsseiten-und-texte`, `2026-10-05-karriere-fotos`, `2026-10-05-performance-glas`, `2026-10-06-lektorat`, `2026-10-16-r23-fusszeile-cls`, `2026-10-17-r24-404-seite`, `2026-11-19-design-schrift`, `aussparung-beschriftete-aktionen`, `claude/affectionate-shirley-ebfce4`, `claude/hopeful-colden-aa3a3f`, `claude/mystifying-heisenberg-57ec44`, `fix/dummy-waechter-anerkennung`, `fix/matomo-aussage`, `fix/prerender-vercel`, `nachtraege/versand-und-waechterdoku`, `optimierung/react-typen`, `paket-d/karriere-navigation`, `paket-e/formularversand`, `paket-e/vorauswahl-und-alle-anfragearten`, `paket-e/zusatzleistungen-zeitstrahl-dialog`, `paket-f/schadenformular`, `rechtsseiten/impressum-datenschutz`, `schleife-1/paket-b` |
+| Uncommittete Änderungen | 1 Datei(en): `.claude/launch.json` |
+| Lokale Branches ohne GitHub-Gegenstück | 29, alle Commits schon auf GitHub: `2026-09-25-schleife-5-import`, `2026-09-27-schleife-5-paket-1`, `2026-09-28-schleife-6-import`, `2026-09-28-schleife-6-umsetzung`, `2026-10-02-stimmen-zusatzregeln`, `2026-10-04-rechtsseiten-und-texte`, `2026-10-05-karriere-fotos`, `2026-10-05-performance-glas`, `2026-10-06-lektorat`, `2026-10-16-r23-fusszeile-cls`, `2026-10-17-r24-404-seite`, `2026-11-19-design-schrift`, `2026-12-25-gutschein-knopf`, `aussparung-beschriftete-aktionen`, `claude/affectionate-shirley-ebfce4`, `claude/hopeful-colden-aa3a3f`, `claude/mystifying-heisenberg-57ec44`, `fix/dummy-waechter-anerkennung`, `fix/matomo-aussage`, `fix/prerender-vercel`, `nachtraege/versand-und-waechterdoku`, `optimierung/react-typen`, `paket-d/karriere-navigation`, `paket-e/formularversand`, `paket-e/vorauswahl-und-alle-anfragearten`, `paket-e/zusatzleistungen-zeitstrahl-dialog`, `paket-f/schadenformular`, `rechtsseiten/impressum-datenschutz`, `schleife-1/paket-b` |
 | Weitere Worktrees | 10 |
 | Stash-Einträge | 1 |
 

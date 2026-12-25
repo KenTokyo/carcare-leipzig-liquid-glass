@@ -113,6 +113,10 @@ Zwei Punkte bei André, beide rechtlich — dazu ein technischer Nachweis bei un
    die Vorschau Formulare tatsächlich.
 3. ~~**Zugangsdaten für den Formularversand**~~ — **am 2026-09-08 hinterlegt** (Netcup-SMTP
    statt Resend). Offen ist nur noch der Live-Test der **drei** Formulare mit eigenem Versand
-   (Schaden läuft seit 2026-09-16 über reparatur.info) mit Empfangsnachweis *(repo-lokal „R10")*
+   (Schaden läuft seit 2026-09-16 über reparatur.info) mit Empfangsnachweis *(repo-lokal „R10")*.
+   **2026-10-22:** alle drei live gesendet und vom SMTP angenommen (`CC-1022-6QR23`, `CC-1022-2YPTT`,
+   `CC-1022-2EAPV`). **2026-10-23:** Empfang bei info@ und abosse@ bestätigt; die Bewerbung kam bei
+   info@ statt bewerbung@ an, weil die Vercel-Variable fehlte. Noch am selben Tag gesetzt und mit
+   `CC-1023-A9EMM` nachgetestet; offen ist nur Andrés Blick ins Postfach bewerbung@ (6.13)
 
 Details und Wortlaut in [`offene-punkte-konsolidiert.md`](offene-punkte-konsolidiert.md).
