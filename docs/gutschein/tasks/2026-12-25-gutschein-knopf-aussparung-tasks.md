@@ -81,6 +81,18 @@ Alles am Build vom 25.12.2026, 04:03:46 (`npm run build` ohne Fehler). In diesem
 * [x] Sichtprüfung: Ecke an acht Breiten, Startseite 1920 × 945, mobiles Menü, Anfragefenster am Handy, bei 1024 und 1920
 * [ ] Nicht geprüft: echte Gutscheinanfrage bis ins Postfach, echtes Gerät, Safari, Deployment
 
+### ✅ Phase 6: Bereich der Gutscheinaktion entfernt
+**Auftrag (User, 2026-12-25):** keine Informationen zur Aktion mehr, nur die Möglichkeit, einen Gutschein zu bestellen; ganze Seite nach Resten absuchen.
+* [x] Bereich „Gutscheinaktion“ der Startseite entfernt (Kicker, „Fahrzeugpflege als Geschenk.“, Ablauf, Weihnachtsbild mit „Schon ein Geschenk?“); letzter Stand: Commit `f0c0ebd`
+* [x] Weihnachtsbild aus `public/assets/gutschein/` entfernt; es stand nur dort
+* [x] Suche über alle 30 Seiten im Browser (Text, Alternativtexte, Meta, JSON-LD, Suchindex): vorher Reste nur auf der Startseite, danach keine. Übrig sind der Knopf oben rechts, der Eintrag im mobilen Menü und die Sätze zur Gutscheinanfrage in der Datenschutzerklärung
+* [x] Formular und Mails waren schon ohne Bezug zur Aktion oder zu Weihnachten, unverändert
+* [x] Build 25.12.2026, 19:08:18: `nav` 91 von 91, `leerlauf --besucher` in Ordnung, `/` in `mobil`, `cls` und `kontrast` ohne harte Befunde, `tote-dateien` in Ordnung
+* [ ] Folge: Die Seitensuche findet zu „Gutschein“ nichts mehr. Löst sich mit einer eigenen Gutscheinseite (Vorschlag liegt beim User)
+**Referenzen:**
+`pages/HomePage.tsx`
+`components/gutschein/GutscheinDialog.tsx`
+
 ## Kommentare
 **Eingehalten:** unter 700 Zeilen je Datei ✅, Mobile-First (Eintrag im Menü) ✅, keine Gedankenstriche im sichtbaren Text ✅, Knopf beschriftet statt nur Symbol ✅, gemessen statt geschätzt ✅, keine neuen Backlog-Nummern ✅, Prüfwerkzeuge mit Gegenprobe ✅
 **Auffälligkeiten (nach Schwere):**

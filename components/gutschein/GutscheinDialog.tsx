@@ -15,7 +15,8 @@ export const gutscheinVorladen = () => { formularLaden().catch(() => { /* siehe 
 /**
  * Gutscheinanfrage (OA-14): Anfragefenster und Ausloeser `#gutschein`, einmal in `Layout`.
  *
- * - Knoepfe: `AktionsAussparung` (ab `lg` oben rechts), mobiles Menue (`Navbar`), Gutschein-Bereich der Startseite.
+ * - Knoepfe: `AktionsAussparung` (ab `lg` oben rechts), mobiles Menue (`Navbar`). Der Bereich der Gutscheinaktion auf der
+ *   Startseite ist seit 2026-12-25 entfernt (User: keine Informationen zur Aktion mehr, nur die Bestellmoeglichkeit).
  *   Jeder Link mit `#gutschein` oeffnet das Fenster (wie `ANFRAGE_ZIELE` im Anfrage-Dialog).
  * - KEIN POP-UP MEHR (User, 2026-12-25): Bis dahin ging auf der Startseite bei jedem Aufruf ein Hinweisfenster auf, das
  *   beim Schliessen zur Leiste am rechten Rand wurde. Beides ist durch den Knopf oben rechts ersetzt. Der letzte Stand
@@ -129,7 +130,7 @@ export const GutscheinProvider: React.FC<{ children: React.ReactNode }> = ({ chi
 
   useModal(fenster, fensterRef, schliessen);
 
-  // Links mit `#gutschein` abfangen. Ohne JavaScript bleibt es ein Sprung zum Gutschein-Bereich der Startseite.
+  // Links mit `#gutschein` abfangen.
   useEffect(() => {
     const beiKlick = (e: MouseEvent) => {
       if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
