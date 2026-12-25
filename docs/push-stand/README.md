@@ -1,28 +1,28 @@
 # Push-Stand
 
-> **Automatisch erzeugt** mit `npm run push-stand` am 25.12.2026, 21:14, vor dem Push — nicht von Hand bearbeiten.
+> **Automatisch erzeugt** mit `npm run push-stand` am 25.12.2026, 21:57, vor dem Push — nicht von Hand bearbeiten.
 > Wird bei jedem Push neu erzeugt und mitcommittet (Regel: `CLAUDE.md`, Abschnitt „Push-Stand").
 > Der oberste Commit eines Pushs ist diese Übersicht selbst („Docs: Push-Stand …"). Frühere Pushes: [verlauf.md](verlauf.md).
 
-Repository `KenTokyo/carcare-leipzig-liquid-glass` · Hauptbranch `main` · Remote-Stand: 25.12.2026, 21:14 (`git fetch`)
+Repository `KenTokyo/carcare-leipzig-liquid-glass` · Hauptbranch `main` · Remote-Stand: 25.12.2026, 21:57 (`git fetch`)
 
 ## 1. Branches: lokal und GitHub
 
 | Branch | Lokal | GitHub | Stand |
 |---|---|---|---|
-| `main` | `a21efe4` | `a8e6338` | 1 vor GitHub (kommt mit dem Push) |
-| `2026-12-25-gutscheinseite` | `a21efe4` | — | neu, 1 Commit(s) noch nicht auf GitHub, Branch wird nicht gepusht |
-| `claude/frosty-chaum-e06c4d` | `318aaee` | — | neu, 1 Commit(s) noch nicht auf GitHub, Branch wird nicht gepusht |
-| `claude/gracious-nightingale-5061fb` | `a04f938` | — | neu, 1 Commit(s) noch nicht auf GitHub, Branch wird nicht gepusht |
-| `test` | `443fb7c` | `cbd1c1c` | 16 hinter GitHub (erst pullen) |
-| 16 weitere lokale Branches | – | – | gleich mit GitHub |
-| 1 weitere Branches nur auf GitHub | – | – | alle in `main` enthalten |
+| `main` | `31842bd` | `64936c1` | 23 hinter GitHub (erst pullen) |
+| `2026-11-30-seiten-code-aufteilen` | `c816a86` | — | neu, 1 Commit(s) noch nicht auf GitHub, Branch wird nicht gepusht |
+| `2026-12-25-blog-redesign` | `c158225` | — | neu, 1 Commit(s) noch nicht auf GitHub |
+| `claude/sharp-lumiere-dbe748` | `4dbab5a` | — | neu, 2 Commit(s) noch nicht auf GitHub, Branch wird nicht gepusht |
+| `test` | `8f339b5` | `92096cb` | 36 hinter GitHub (erst pullen) |
+| 2 weitere lokale Branches | – | – | gleich mit GitHub |
+| 15 weitere Branches nur auf GitHub | – | – | alle in `main` enthalten |
 
 ## 2. Commits in diesem Push
 
 | Commit | Datum | Autor | Inhalt | Dateien | Abhängigkeiten | Auf GitHub |
 |---|---|---|---|---|---|---|
-| `a21efe4` | 25.12.2026, 21:14 | oalabhypercode | Gutschein dauerhaft: eigene Seite, Wege dorthin, Fahrzeuggröße im Formular | 36 (6 neu) | — | **kommt mit diesem Push** |
+| `c158225` | 25.12.2026, 21:57 | oalabhypercode | Docs: Blog-Konzept mit Planung, klickbarer Vorschau und Themenplan (nicht umgesetzt) | 43 (43 neu) | — | **kommt mit diesem Push** |
 
 Dazu als oberster Commit: diese Übersicht.
 
@@ -30,26 +30,29 @@ Dazu als oberster Commit: diese Übersicht.
 
 | Schritt | Warum |
 |---|---|
-| `git fetch --prune`, `git checkout main`, `git pull` | holt den Stand; ohne eigene lokale Änderungen reines Vorspulen |
+| `git fetch --prune`, `git checkout 2026-12-25-blog-redesign` | holt den Branch; `main` ändert sich mit diesem Push nicht |
 | kein `npm install` nötig | Abhängigkeiten und Lockfile ändern sich mit diesem Push nicht |
-| Konfiguration geändert | `.gitignore`, `vercel.json` |
-| Kontrolle | `git log --oneline -2 main`: oben „Docs: Push-Stand …", darunter `a21efe4` |
+| Kontrolle | `git log --oneline -2 2026-12-25-blog-redesign`: oben „Docs: Push-Stand …", darunter `c158225` |
 
 ## 4. Nur auf dem Rechner, von dem gepusht wurde
 
 | Was | Stand |
 |---|---|
-| Unversioniert | `parallax-scroll-kit/` |
-| Uncommittete Änderungen | 1 Datei(en): `.claude/launch.json` |
-| Lokale Branches ohne GitHub-Gegenstück | 31, alle Commits schon auf GitHub: `2026-09-25-schleife-5-import`, `2026-09-27-schleife-5-paket-1`, `2026-09-28-schleife-6-import`, `2026-09-28-schleife-6-umsetzung`, `2026-10-02-stimmen-zusatzregeln`, `2026-10-04-rechtsseiten-und-texte`, `2026-10-05-karriere-fotos`, `2026-10-05-performance-glas`, `2026-10-06-lektorat`, `2026-10-16-r23-fusszeile-cls`, `2026-10-17-r24-404-seite`, `2026-11-19-design-schrift`, `2026-12-25-bewerbungsformular`, `2026-12-25-gutschein-knopf`, `2026-12-25-gutscheinaktion-entfernen`, `aussparung-beschriftete-aktionen`, `claude/affectionate-shirley-ebfce4`, `claude/hopeful-colden-aa3a3f`, `claude/mystifying-heisenberg-57ec44`, `fix/dummy-waechter-anerkennung`, `fix/matomo-aussage`, `fix/prerender-vercel`, `nachtraege/versand-und-waechterdoku`, `optimierung/react-typen`, `paket-d/karriere-navigation`, `paket-e/formularversand`, `paket-e/vorauswahl-und-alle-anfragearten`, `paket-e/zusatzleistungen-zeitstrahl-dialog`, `paket-f/schadenformular`, `rechtsseiten/impressum-datenschutz`, `schleife-1/paket-b` |
-| Weitere Worktrees | 9 |
+| Unversioniert | nichts |
+| Uncommittete Änderungen | keine |
+| Lokale Branches ohne GitHub-Gegenstück | 11, alle Commits schon auf GitHub: `2026-10-17-mobil-akkordeon-faq`, `2026-10-18-ablauf-schleier`, `2026-10-18-akkordeon-bewegung`, `2026-10-19-akkordeon-mittig-maus`, `2026-10-19-mac-zeichenluecken`, `2026-10-19-nav-mobil-menue`, `2026-10-19-vite-worktrees-ignorieren`, `2026-11-30-gutschein-performance`, `claude/gifted-goldberg-939324`, `claude/quizzical-driscoll-12ff68`, `worktree-service-links-fix` |
+| Weitere Worktrees | 5 |
 | Stash-Einträge | 1 |
 
 ## 5. Inhaltlich offen
 
 ### Folgepunkte aus den Planungen dieses Pushs
 
-Keine offenen Folgepunkte in den berührten Planungsdateien.
+| Punkt | Planung |
+|---|---|
+| ⏸️ Phase 7: Abnahme (Stopp-Punkt, der User nimmt sich Zeit für die Entscheidung) | `docs/blog-redesign/tasks/2026-12-25-blog-redesign-tasks.md` |
+| Phase 8: Umsetzung in der Website (nach Freigabe) | `docs/blog-redesign/tasks/2026-12-25-blog-redesign-tasks.md` |
+| Phase 9: Inhalte | `docs/blog-redesign/tasks/2026-12-25-blog-redesign-tasks.md` |
 
 ### Backlog gesamt: 18 offene Punkte
 
