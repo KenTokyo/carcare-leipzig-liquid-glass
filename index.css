@@ -19,8 +19,6 @@
 @import './styles/hero.css';
 /* FAQ als Akkordeon auf allen Seiten (2026-10-17, `FaqListe`). */
 @import './styles/faq.css';
-/* Pfeil der Gutschein-Leiste als Compositor-Animation (2026-11-30, R35). */
-@import './styles/gutschein.css';
 
 @tailwind base;
 @tailwind components;

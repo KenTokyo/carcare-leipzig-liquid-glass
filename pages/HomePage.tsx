@@ -37,7 +37,7 @@ const HomePage: React.FC = () => (
     <TargetGroupCards />
     <AutoDetailingExpertiseSection />
     <DetailingProcessSection />
-    {/* OA-14: Gutscheinaktion, derselbe Knopf wie im Begruessungs-Pop-up. */}
+    {/* OA-14: Gutscheinaktion, derselbe Weg wie der Knopf oben rechts. */}
     <GutscheinBereich />
     {/* Wunsch des Users (2026-09-28): „nach dem Bereich Autoaufbereitung Leipzig und vor dem Bereich FAQ". */}
     <GoogleBewertungen />

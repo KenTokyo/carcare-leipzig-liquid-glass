@@ -1,12 +1,18 @@
 import React from 'react';
-import { AlertTriangle, ArrowUpRight, CalendarClock } from 'lucide-react';
+import { AlertTriangle, ArrowUpRight, CalendarClock, Gift } from 'lucide-react';
 import { useAnfrageDialog } from './AnfrageDialog';
+import { gutscheinVorladen, useGutschein } from './gutschein/GutscheinDialog';
 import { SCHADENMELDUNG_EXTERN, SCHADENMELDUNG_PORTAL, SCHADENMELDUNG_URL } from '../data/schadenmeldung';
 import { externAttribute } from './ExternerLink';
 
 /**
- * „Aufbereitung anfragen“ und „Schaden melden“ in der weissen Aussparung oben rechts — ab `lg`
- * (1024 px), sofort und dauerhaft sichtbar. Form, Rundungen und Anordnung: `styles/aussparung.css`.
+ * „Aufbereitung anfragen“, „Schaden melden“ und „Gutschein anfragen“ in der weissen Aussparung oben rechts — ab
+ * `lg` (1024 px), sofort und dauerhaft sichtbar. Form, Rundungen und Anordnung: `styles/aussparung.css`.
+ *
+ * FUENFTE RUNDE (User, 2026-12-25): „Gutschein anfragen“ steht als dritter Knopf hier und ersetzt das Pop-up der
+ * Startseite samt der Leiste am rechten Rand. Ab 1715 px als Kachel links neben den beiden Pillen, darunter als dritte
+ * Pille im Stapel, denn dort reicht der Platz neben dem Navbar-Reiter nicht. Unter `lg` steht er im mobilen Menue
+ * (`Navbar`). Planung und Messungen: `docs/gutschein/tasks/2026-12-25-gutschein-knopf-aussparung-tasks.md`.
  *
  * VIERTE RUNDE (User, 2026-09-28): Die Telefon-Pille ist durch „Aufbereitung anfragen“ ersetzt —
  * „fuer Andre ist es wichtiger, nicht direkt anzurufen, sondern einen Termin immer auf jeder Seite
@@ -21,14 +27,15 @@ import { externAttribute } from './ExternerLink';
  * liest sich als „Warnung", nicht als „Schaden melden". Planung und Messungen:
  * `docs/startseite-karten-aktionen/tasks/2026-09-24-aussparung-beschriftete-aktionen-tasks.md`.
  *
- * JETZT: zwei beschriftete Pillen im selben hellen Design (`cc-aktion--hell`, Eisblau). Bis
+ * STAND SEITDEM: beschriftete Pillen im selben hellen Design (`cc-aktion--hell`, Eisblau). Bis
  * 2026-09-25 war „Schaden melden" als Hauptaktion dunkel mit Lichtstreif; der User wollte es „im
  * aehnlichen Design wie der Anruf-CTA" — NUR hier oben rechts, alle anderen „Schaden melden" bleiben.
  *  - „Aufbereitung anfragen“ mit Kalender-Plakette (wie „Termin“ in der mobilen Leiste), oeffnet den
  *    Anfrage-Dialog. Bis 2026-09-28 stand hier die Telefonnummer mit Live-Punkt geoeffnet/geschlossen;
  *    der Punkt lebt am „Anrufen“ der Leiste unten weiter (`MobileStickyCTA`).
  *  - „Schaden melden" mit Warn-Plakette und Pfeil ↗ (externes Ziel).
- *  - Unter beiden ein Hinweis beim Ueberfahren/Fokussieren mit dem, was nicht auf die Pille passt:
+ *  - „Gutschein anfragen“ mit Geschenk-Plakette, oeffnet das Anfragefenster (`GutscheinDialog`).
+ *  - Unter allen ein Hinweis beim Ueberfahren/Fokussieren mit dem, was nicht auf die Pille passt:
  *    was sich oeffnet bzw. das Ziel (reparatur.info, neuer Tab).
  * Die Symbolkreise von frueher leben als Plaketten links in den Pillen weiter.
  *
@@ -60,6 +67,7 @@ const Rolle: React.FC<{ text: string }> = ({ text }) => (
 
 const AktionsAussparung: React.FC = () => {
   const { oeffnen } = useAnfrageDialog();
+  const { oeffnen: gutscheinOeffnen } = useGutschein();
 
   const schadenInhalt = (
     <>
@@ -81,8 +89,7 @@ const AktionsAussparung: React.FC = () => {
       data-aktions-aussparung=""
       className="cc-aussparung hidden lg:flex print:hidden"
     >
-      {/* Reihenfolge = Lesereihenfolge: Nebenaktion zuerst, die Hauptaktion schliesst ab (unten im
-          Stapel, rechts in der Reihe) — wie der Haupt-CTA am Ende einer Kopfzeile. */}
+      {/* Reihenfolge = Rangfolge: Aufbereitung (Andre: „einen Termin immer auf jeder Seite“), Schaden, Gutschein. */}
       {/* KEIN LIQUID GLASS HIER (Entscheidung des Users 2026-09-25): Das Glas (`cc-liquid`,
           styles/glas.css) war hier zwei Tage Pilot und gilt jetzt NUR fuer die Sticky-Buttons der
           mobilen Leiste. Auf der weissen Aussparung gibt es hinter der Pille nichts zu verwischen —
@@ -126,6 +133,23 @@ const AktionsAussparung: React.FC = () => {
         </button>
       )}
 
+      {/* Dritter Platz im DOM = dritte in der Rangfolge und in der Tab-Folge, auch wenn die Kachel ab 1715 px links
+          steht. Das Formular laedt erst, wenn jemand auf den Knopf zeigt oder ihn fokussiert (R35: nicht im
+          Haupt-Bundle, und seit dem Wegfall des Pop-ups auch nicht mehr auf Verdacht auf jeder Seite). */}
+      <button
+        type="button"
+        onClick={gutscheinOeffnen}
+        onPointerEnter={gutscheinVorladen}
+        onFocus={gutscheinVorladen}
+        className="cc-aktion cc-aktion--gutschein cc-aktion--hell"
+        aria-label="Gutschein anfragen: Formular für Paket oder Wunschbetrag öffnen"
+      >
+        <span className="cc-aktion__symbol" aria-hidden="true">
+          <Gift className="cc-aktion__geschenk" size={14} strokeWidth={2.4} />
+        </span>
+        <Rolle text="Gutschein anfragen" />
+      </button>
+
       {/* Hinweise als GESCHWISTER der Pillen, nicht darin: Sie haengen an der Aussparung (unter
           ihr, rechtsbuendig) — im Stapel laege ein Hinweis unter der oberen Pille sonst ueber der
           unteren. Eingeblendet per `~`-Selektor beim Ueberfahren oder Fokussieren. Nur Anzeige:
@@ -142,6 +166,9 @@ const AktionsAussparung: React.FC = () => {
         ) : (
           'Formular öffnen'
         )}
+      </span>
+      <span className="cc-aktion-hinweis cc-aktion-hinweis--gutschein" aria-hidden="true">
+        Paket oder Wunschbetrag per Post
       </span>
     </div>
   );

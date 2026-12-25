@@ -2,12 +2,18 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { ArrowRight, Gift, ReceiptText, Truck } from 'lucide-react';
 import { GUTSCHEIN_PAKETE } from '../../data/gutschein';
-import { GUTSCHEIN_BILD, GUTSCHEIN_BILD_ALT, GUTSCHEIN_BILD_TEXT, GUTSCHEIN_ZIEL } from './GutscheinDialog';
+import { GUTSCHEIN_ZIEL, gutscheinVorladen } from './GutscheinDialog';
 
 /**
- * Gutschein-Bereich der Startseite (OA-14): derselbe Knopf wie im Begruessungs-Pop-up, fuer alle, die es
- * weggeklickt haben. Der Link `#gutschein` oeffnet das Fenster (`GutscheinDialog.tsx`).
+ * Gutschein-Bereich der Startseite (OA-14): erklaert die Gutscheine und den Ablauf. Der Link `#gutschein` oeffnet
+ * dasselbe Fenster wie der Knopf oben rechts (`GutscheinDialog.tsx`).
  */
+/** Weihnachtsbild der Gutscheinaktion (OA-17): Hinweis auf den Gutschein als Weihnachtsgeschenk. */
+const GUTSCHEIN_BILD = '/assets/gutschein/gutschein-weihnachtsgeschenk-fahrzeugpflege-leipzig.webp';
+const GUTSCHEIN_BILD_ALT = 'Geschenk mit roter Schleife auf der glänzenden Motorhaube eines Autos, dazu Lichterkette und Tannenzweige, Gutschein zu Weihnachten';
+/** Text auf dem Bild (Kundenwortlaut OA-17). */
+const GUTSCHEIN_BILD_TEXT = 'Schon ein Geschenk?';
+
 const ABLAUF = [
   { icon: <Gift size={18} />, titel: 'Gutschein wählen', text: 'Ein Paket oder einen Wunschbetrag.' },
   { icon: <ReceiptText size={18} />, titel: 'Rechnung erhalten', text: 'Wir schicken sie an Ihre Adresse.' },
@@ -52,7 +58,7 @@ const GutscheinBereich: React.FC = () => (
             ))}
           </ol>
           <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center">
-            <a href={GUTSCHEIN_ZIEL} className="cc-gradient-button group inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full border px-7 text-sm font-bold text-white sm:w-auto">
+            <a href={GUTSCHEIN_ZIEL} onPointerEnter={gutscheinVorladen} onFocus={gutscheinVorladen} className="cc-gradient-button group inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full border px-7 text-sm font-bold text-white sm:w-auto">
               <Gift size={16} /> Gutschein anfragen
               <ArrowRight size={15} className="transition-transform group-hover:translate-x-0.5" />
             </a>

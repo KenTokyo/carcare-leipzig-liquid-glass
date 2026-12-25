@@ -1,11 +1,12 @@
 ﻿import React, { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ChevronRight, Menu, Search, X } from 'lucide-react';
+import { ChevronRight, Gift, Menu, Search, X } from 'lucide-react';
 import NavMegaMenu, { NAV_MEGA_PANEL_ID } from './NavMegaMenu';
 import { navSections } from '../data/navigation';
 import { ExternMarke, externAttribute, istExtern } from './ExternerLink';
 import { SUCHE_EREIGNIS, oeffneSuche } from '../lib/suche';
 import { getLenis } from '../hooks/useSmoothScroll';
+import { gutscheinVorladen, useGutschein } from './gutschein/GutscheinDialog';
 
 /**
  * Animiertes Markenzeichen, auch in Footer und Zielgruppenkarten. Seit 2026-10-05 160 × 160 px, 30 fps, ohne Tonspur, 33 KB.
@@ -75,6 +76,7 @@ const Navbar: React.FC = () => {
   const [isMobileOpen, setIsMobileOpen] = useState(false);
   const navbarRef = useRef<HTMLDivElement>(null);
   const closeTimer = useRef<number | null>(null);
+  const { oeffnen: gutscheinOeffnen } = useGutschein();
 
   // Click outside and escape key handling
   useEffect(() => {
@@ -239,8 +241,6 @@ const Navbar: React.FC = () => {
       return;
     }
     if (window.location.hash || window.location.search) window.history.pushState(null, '', '/');
-    // Gutschein-Pop-up erscheint bei jedem Klick auf die Startseite, auch hier (`GutscheinDialog.tsx`).
-    window.dispatchEvent(new Event('carcare:startseite'));
     window.setTimeout(() => {
       const lenis = getLenis();
       if (!lenis) {
@@ -430,6 +430,25 @@ const Navbar: React.FC = () => {
                 {/* Scrollbehaelter (R34): Hoehe siehe `menueHoehe`, Sperre der Seite im Effekt oben. Die Huelle drumherum
                     behaelt Auf- und Zuklappen, Rundung und Schatten. */}
                 <div data-lenis-prevent className={`${menueHoehe} overflow-y-auto overscroll-contain p-5`}>
+                  {/* GUTSCHEIN (2026-12-25): Unter `lg` gibt es die Aussparung oben rechts nicht, hier ist der Zugang auf
+                      jeder Seite. Oben im Menue, weil es bei 393 × 659 scrollt und ein Knopf am Ende unsichtbar waere.
+                      Ein KNOPF, kein Link `#gutschein`: `handleLinkClick` spraenge auf der Startseite zum Bereich.
+                      Menue und Fenster wechseln im selben Render: React loest erst die Sperre des Menues (Effekt oben),
+                      dann setzt das Fenster seine eigene, die Seite ist nach dem Schliessen wieder frei. */}
+                  <button
+                    type="button"
+                    onPointerEnter={gutscheinVorladen}
+                    onClick={() => {
+                      setIsMobileOpen(false);
+                      gutscheinOeffnen();
+                    }}
+                    className="mb-5 flex min-h-12 w-full items-center gap-3 rounded-2xl border border-blue-100 bg-blue-50 px-3 text-left text-sm font-bold text-[var(--cc-carbon)] transition-colors hover:border-blue-200 lg:hidden"
+                  >
+                    <span aria-hidden="true" className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white text-blue-600 shadow-sm">
+                      <Gift size={16} strokeWidth={2.2} />
+                    </span>
+                    Gutschein anfragen
+                  </button>
                   <nav className="flex flex-col gap-4">
                     {navLinks.map((link) => (
                       <div key={link.href} className="flex flex-col border-b border-gray-100/50 pb-3 last:border-0 last:pb-0">

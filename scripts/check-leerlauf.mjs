@@ -8,27 +8,27 @@
 //   npm run leerlauf -- --basis <url>  ein Deployment messen statt dist/ (z. B. Gegenprobe gegen einen alten Stand)
 //   npm run leerlauf -- --gegenprobe   PRUEFT DEN PRUEFER: spielt (A) eine rAF-Dauerschleife ein, so lief Lenis bis
 //                                      2026-10-17, und (B) eine springende Uhr, so saehe ein Wiederanlauf ohne
-//                                      Nachfuehren von `lenis.time` aus; (C) die Dauerschleife im Besucherdurchgang und
+//                                      Nachfuehren von `lenis.time` aus; (C) die Dauerschleife im Besucherdurchgang,
 //                                      (D) einen Dialog, der Lenis mitten im Anker-Sprung anhaelt, so tat es das
-//                                      Gutschein-Pop-up bis R35. Verlangt jede Meldung (Exit 1 sonst).
+//                                      Gutschein-Pop-up bis R35, und (E) ein Fenster, das auf der Startseite von selbst
+//                                      aufgeht, so tat es das Pop-up bis 2026-12-25. Verlangt jede Meldung (Exit 1 sonst).
 //
 // BRAUCHT ein aktuelles `dist/` (`npm run build`), startet `vite preview` selbst (ausser mit `--basis`).
 //
-// BESUCHER (R35, 2026-11-30): Gutschein-Pop-up und -Leiste schalten sich bei `navigator.webdriver` ab (Prerender,
-// Suchindex), ebenso die Oeffnungsuhr. Alle anderen Durchgaenge hier und jedes andere Werkzeug sehen sie deshalb nie: Der
-// Pfeil der Leiste lief als framer-motion-Dauerschleife (live gemessen 30–41 Hauptthread-Bilder je Sekunde, jede Seite,
-// auch am Handy), und alles war gruen. Der Besucherdurchgang startet Chrome ohne Automatisierungskennung (webdriver false):
-//  - LEERLAUF ALS BESUCHER: /, /karriere × Smartphone und Desktop; Pop-up abwarten und schliessen wie ein Mensch, dann
-//    BESUCHER_DAUER ms ohne Eingabe, laenger als eine Pfeil-Periode (3,7 s). HART: (A) hoechstens GRENZE_LEERLAUF
-//    rAF-Rueckrufe mit allem, was laeuft (keine JavaScript-Bildschleife, auch nicht an gewollten Animationen);
-//    (B) hoechstens GRENZE_LEERLAUF Hauptthread-Bilder, nachdem die GEWOLLT-Animationen angehalten sind. In 4 s statt
-//    1,5 s also strenger (gemessen ohne Pop-up-Code: 3–5 Bilder in 7,4 s). Warum der Pfeil ausgenommen ist: Chrome
-//    erzeugt fuer JEDE Compositor-Animation leere Hauptthread-Bilder, solange die Seite einen Intersection Observer hat
-//    (isoliert gemessen 2026-11-30: Pfeil allein 0, mit einem Observer 65 in 3,7 s; Videos bringen einen mit).
+// BESUCHER (R35, 2026-11-30): Was sich bei `navigator.webdriver` abschaltet, sieht kein anderer Durchgang und kein anderes
+// Werkzeug: heute die Oeffnungsuhr, bis 2026-12-25 auch Gutschein-Pop-up und -Leiste. Deren Pfeil lief als framer-motion-
+// Dauerschleife (live gemessen 30–41 Hauptthread-Bilder je Sekunde, jede Seite, auch am Handy), und alles war gruen.
+// Der Besucherdurchgang startet Chrome ohne Automatisierungskennung (webdriver false):
+//  - LEERLAUF ALS BESUCHER: /, /karriere × Smartphone und Desktop, Einblendungen geschlossen wie ein Mensch, dann
+//    BESUCHER_DAUER ms ohne Eingabe. HART: hoechstens GRENZE_LEERLAUF Hauptthread-Bilder und rAF-Rueckrufe. In 4 s statt
+//    1,5 s also strenger (gemessen ohne Pop-up-Code: 3–5 Bilder in 7,4 s).
+//  - KEIN FENSTER VON SELBST (User, 2026-12-25: Gutschein als Knopf oben rechts, Pop-up aus): Auf der Startseite darf
+//    in den ersten RUHE_NACH_LADEN ms kein modales Fenster aufgehen, auch nicht nach einem Klick aufs Logo. Das alte
+//    Pop-up kam nach 1,8 bzw. 0,9 s. Das Stellen-Fenster auf /karriere ist gewollt und nicht modal.
 //  - ANKER ALS BESUCHER: Desktop, /karriere → /#faq (weitester Weg) wie ein Navbar-Link; #faq muss bei 88 px ankommen.
 //    Vor R35 hielt das Pop-up Lenis nach ~910 ms an, #faq blieb bei 222 px stehen, auch nach dem Schliessen.
-//  - MESSFEHLER (Exit 2) statt Urteil, wenn webdriver doch true ist, das Pop-up nicht erscheint oder die Leiste am Desktop
-//    fehlt: Dann waere der Durchgang so blind wie alle anderen.
+//  - MESSFEHLER (Exit 2) statt Urteil, wenn webdriver doch true ist oder die Oeffnungsuhr fehlt (`data-offen` an
+//    „Anrufen“ der mobilen Leiste, steht in jedem Fenster im DOM): Dann waere der Durchgang so blind wie alle anderen.
 //
 // ANLASS (R26, 2026-10-17): `hooks/useSmoothScroll.ts` rief Lenis in JEDEM Bild auf, auch ohne Bewegung. Gemessen
 // (393 × 851, CPU 4×): rund 110 rAF-Rueckrufe je Sekunde, alle von dieser Schleife, der Hauptthread 21–40 % der Zeit
@@ -70,8 +70,9 @@
 //     `TracingStartedInBrowser`, Thread und Fensteranfang aus einer eigenen Marke (`console.timeStamp`), je Messung ein
 //     eigener Browser. Fehlt die Marke: Messfehler (Exit 2), kein Urteil.
 //  7. BESUCHERMODUS HAENGT AN EINEM CHROME-SCHALTER (`--disable-blink-features=AutomationControlled`). Faellt er weg,
-//     waere der Durchgang blind; deshalb Messfehler bei webdriver true oder fehlendem Pop-up. NICHT gesehen: die GPU-Last
-//     bei offenem Pop-up (Weichzeichner ueber Video, rechnerabhaengig, kein Urteil; R35 haelt die Videos an), andere
+//     waere der Durchgang blind; deshalb Messfehler bei webdriver true oder fehlender Oeffnungsuhr. NICHT gesehen: ein
+//     Fenster, das spaeter als RUHE_NACH_LADEN ms, erst beim Scrollen oder auf einer anderen Seite aufgeht, die GPU-Last
+//     bei offenem Fenster (Weichzeichner ueber Video, rechnerabhaengig, kein Urteil; R35 haelt die Videos an), andere
 //     Unterseiten als /karriere als Besucher, und Schleifen, die erst nach mehr als BESUCHER_DAUER ms einsetzen.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -86,21 +87,11 @@ const NUR_ROUTEN = process.argv.slice(2).filter((a) => a.startsWith('/'));
 const NUR_GLEITEN = process.argv.includes('--gleiten');
 const NUR_BESUCHER = process.argv.includes('--besucher');
 const BASIS_URL = (() => { const i = process.argv.indexOf('--basis'); return i > -1 ? process.argv[i + 1]?.replace(/\/$/, '') : null; })();
-/** Besucherdurchgang: laenger als eine Pfeil-Periode der Gutschein-Leiste (3,7 s). */
+/** Besucherdurchgang: Messfenster ohne Eingabe. */
 const BESUCHER_DAUER = 4000;
 const BESUCHER_ARGS = ['--force-prefers-no-reduced-motion', '--disable-blink-features=AutomationControlled'];
-const POPUP = '[role="dialog"][aria-label="Gutscheinaktion"]';
-const LEISTE = 'button[aria-label="Hier Gutschein kaufen"]';
-/**
- * GEWOLLTE DAUERANIMATIONEN (siehe Pflichtfrage 5): mit Grund ausgenommen, nicht die Grenze hochgesetzt. Im
- * Besucherdurchgang einmal laufend gemessen (Zahl in der Tabelle, rAF hart begrenzt), dann angehalten gemessen.
- */
-const GEWOLLT = [{
-  selektor: '.cc-gutschein-pfeil',
-  grund: 'Pfeil der Gutschein-Leiste stupst alle 3,7 s (Kundenwunsch OA-14 r2). CSS im Compositor, ohne JavaScript; Chrome '
-    + 'rechnet waehrend jeder Bewegung die Intersection Observer der Seite nach (leere Hauptthread-Bilder, gemessen R35: '
-    + 'rund 66 je Stupser, nur Desktop)',
-}];
+/** So lange darf auf der Startseite kein Fenster von selbst aufgehen (altes Pop-up: 1,8 s nach dem Laden). */
+const RUHE_NACH_LADEN = 4500;
 const FENSTER = {
   mobil: { width: 393, height: 851, deviceScaleFactor: 2.75, isMobile: true, hasTouch: true },
   desktop: { width: 1920, height: 945, deviceScaleFactor: 1, isMobile: false, hasTouch: false },
@@ -140,6 +131,16 @@ const FEHLER = {
       a.click();
       a.remove();
     }, 400));
+  },
+  // (E) Die Gutschein-Anfrage geht 1,8 s nach dem Laden von selbst auf, wie das Pop-up bis 2026-12-25.
+  fensterVonSelbst: () => {
+    window.addEventListener('load', () => setTimeout(() => {
+      const a = document.createElement('a');
+      a.href = '#gutschein';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    }, 1800));
   },
 };
 
@@ -384,7 +385,7 @@ async function gleiten(basis, fehler) {
 // ------------------------------------------------------------------ Besucherdurchgang (R35) ----
 const besucherZeilen = [];
 
-/** Seite wie ein Mensch sie bekommt: Chrome ohne Automatisierungskennung, also mit Gutschein-Pop-up und -Leiste. */
+/** Seite wie ein Mensch sie bekommt: Chrome ohne Automatisierungskennung, also mit allem, was sich sonst abschaltet. */
 async function besucherSeite(basis, route, fenster, fehler) {
   const browser = await puppeteer.launch({ headless: 'new', args: BESUCHER_ARGS, ignoreDefaultArgs: ['--enable-automation'] });
   const seite = await browser.newPage();
@@ -396,31 +397,49 @@ async function besucherSeite(basis, route, fenster, fehler) {
   return { browser, seite };
 }
 
-/** Pop-up abwarten und schliessen (Startseite), sonst Einblendungen schliessen; Leiste am Desktop verlangen. */
-async function besucherBereit(seite, route, fenster, name) {
+/** Offenes modales Fenster (Beschriftung) oder `null`. */
+const offenesFenster = (seite) => seite.evaluate(() => {
+  const f = document.querySelector('[role="dialog"][aria-modal="true"]');
+  return f && f.getBoundingClientRect().width > 0 ? f.getAttribute('aria-label') ?? '(ohne Namen)' : null;
+});
+
+/** Besuchermodus belegen und Einblendungen schliessen (Stellen-Fenster auf /karriere). */
+async function besucherBereit(seite, name) {
   if (await seite.evaluate(() => navigator.webdriver)) {
     messfehler.push(`${name}: navigator.webdriver ist true, der Besucherdurchgang waere blind`);
     return false;
   }
-  if (route === '/') {
-    const da = await seite.waitForSelector(POPUP, { visible: true, timeout: 8000 }).then(() => true, () => false);
-    if (!da) {
-      messfehler.push(`${name}: Gutschein-Pop-up erscheint als Besucher nicht, der Durchgang waere blind`);
-      return false;
-    }
-    await warte(1800); // Einblendung und Bildzoom (1,6 s) durch, wie bei jemandem, der liest
-    await seite.click(`${POPUP} button[aria-label="Hinweis schließen"]`);
-  } else {
-    await warte(2200);
-    await seite.evaluate(() => document.querySelector('[role="dialog"] button[aria-label*="schließen"]')?.click());
-  }
-  await warte(2500); // Ausblendung (0,42 s), Leiste federt ein
-  const leiste = await seite.$eval(LEISTE, (b) => b.getBoundingClientRect().width > 0).catch(() => false);
-  if (fenster === 'desktop' && !leiste) {
-    messfehler.push(`${name}: Gutschein-Leiste am Desktop nicht sichtbar, der Durchgang waere blind`);
+  if (!(await seite.waitForSelector('[data-offen]', { timeout: 8000 }).then(() => true, () => false))) {
+    messfehler.push(`${name}: Oeffnungsuhr (\`data-offen\`) fehlt, der Durchgang waere blind`);
     return false;
   }
+  await warte(2200);
+  await seite.evaluate(() => document.querySelector('[role="dialog"]:not([aria-modal="true"]) button[aria-label*="schließen"]')?.click());
+  await warte(1200);
   return true;
+}
+
+/** Startseite laden und nach einem Klick aufs Logo: Geht ein Fenster von selbst auf? Liefert 1 bei Befund. */
+async function besucherFenster(basis, fenster, fehler) {
+  const name = `Fenster von selbst (/, ${fenster})`;
+  const { browser, seite } = await besucherSeite(basis, '/', fenster, fehler);
+  try {
+    let wann = 'nach dem Laden';
+    await warte(RUHE_NACH_LADEN);
+    let offen = await offenesFenster(seite);
+    if (!offen) {
+      wann = 'nach dem Klick aufs Logo';
+      await seite.evaluate(() => document.querySelector('a[aria-label="CarCare Center Startseite"]')?.click());
+      await warte(2500);
+      offen = await offenesFenster(seite);
+    }
+    besucherZeilen.push(`| ${name} | ${offen ? `„${offen}“ ${wann}` : 'keins'} | ${offen ? 'NEIN' : 'ja'} |`);
+    if (!offen) return 0;
+    befunde.push(`${name}: „${offen}“ geht ${wann} ohne Zutun auf`);
+    return 1;
+  } finally {
+    await browser.close();
+  }
 }
 
 const quellenText = (r) => {
@@ -428,78 +447,71 @@ const quellenText = (r) => {
   return q.length ? `:\n      ${q.slice(0, 4).join('\n      ')}` : '';
 };
 
-/**
- * Zwei harte Kriterien (R35): (A) mit allem, was laeuft, hoechstens GRENZE_LEERLAUF rAF-Rueckrufe, also keine
- * Bildschleife in JavaScript, auch nicht an einer gewollten Animation (so lief der Pfeil bis R35); (B) mit angehaltenen
- * GEWOLLT-Animationen hoechstens GRENZE_LEERLAUF Hauptthread-Bilder. Die Bilder mit allem stehen als Zahl in der Tabelle.
- */
+/** Hart: hoechstens GRENZE_LEERLAUF Hauptthread-Bilder und rAF-Rueckrufe. Liefert 1 bei Befund. */
 async function besucherLeerlauf(basis, route, fenster, fehler) {
-  const name = `Besucher ${route} ${fenster} (Leiste ${fenster === 'desktop' ? 'sichtbar' : 'ausgeblendet'})`;
+  const name = `Besucher ${route} ${fenster}`;
   const { browser, seite } = await besucherSeite(basis, route, fenster, fehler);
   try {
-    if (!(await besucherBereit(seite, route, fenster, name))) return 0;
-    const alles = await leerlauf(seite, BESUCHER_DAUER);
-    const angehalten = await seite.evaluate((sel) => {
-      let n = 0;
-      for (const el of document.querySelectorAll(sel)) for (const a of el.getAnimations()) { a.pause(); n += 1; }
-      return n;
-    }, GEWOLLT.map((g) => g.selektor).join(','));
-    const ohne = angehalten ? (await warte(300), await leerlauf(seite, BESUCHER_DAUER)) : alles;
-    if (!alles || !ohne) {
+    if (!(await besucherBereit(seite, name))) return 0;
+    const r = await leerlauf(seite, BESUCHER_DAUER);
+    if (!r) {
       messfehler.push(`${name}: Marke nicht in der Spur, nicht ausgewertet`);
       return 0;
     }
-    besucherZeilen.push(`| ${name} | ${alles.bilder} | ${alles.raf} | ${alles.belegt.toFixed(0)} ms | ${angehalten ? `${ohne.bilder} (${angehalten} angehalten)` : `${ohne.bilder} (keine laufend)`} |`);
-    let befund = 0;
-    if (alles.raf > GRENZE_LEERLAUF) {
-      befunde.push(`${name}: ${alles.raf} rAF-Rueckrufe in ${BESUCHER_DAUER} ms ohne Eingabe (Grenze ${GRENZE_LEERLAUF}), Bildschleife in JavaScript${quellenText(alles)}`);
-      befund = 1;
-    }
-    if (ohne.bilder > GRENZE_LEERLAUF) {
-      befunde.push(`${name}: ${ohne.bilder} Hauptthread-Bilder in ${BESUCHER_DAUER} ms ohne Eingabe und ohne gewollte Animationen (Grenze ${GRENZE_LEERLAUF})${quellenText(ohne)}`);
-      befund = 1;
-    }
-    return befund;
+    besucherZeilen.push(`| ${name} | ${r.bilder} | ${r.raf} | ${r.belegt.toFixed(0)} ms |`);
+    if (r.bilder <= GRENZE_LEERLAUF && r.raf <= GRENZE_LEERLAUF) return 0;
+    befunde.push(`${name}: ${r.bilder} Hauptthread-Bilder und ${r.raf} rAF-Rueckrufe in ${BESUCHER_DAUER} ms ohne Eingabe (Grenze je ${GRENZE_LEERLAUF})${quellenText(r)}`);
+    return 1;
   } finally {
     await browser.close();
   }
 }
 
-/** Navbar-Sprung auf den weitesten Startseiten-Anker; das Pop-up darf erst danach kommen. Liefert 1 bei Befund. */
+/** Navbar-Sprung auf den weitesten Startseiten-Anker, muss ankommen. Liefert 1 bei Befund. */
 async function besucherAnker(basis, fehler) {
   const name = 'Anker als Besucher (Desktop, /karriere → /#faq)';
   const { browser, seite } = await besucherSeite(basis, '/karriere', 'desktop', fehler);
   try {
-    if (!(await besucherBereit(seite, '/karriere', 'desktop', name))) return 0;
+    if (!(await besucherBereit(seite, name))) return 0;
     await seite.evaluate(() => window.scrollTo(0, 0));
     await warte(800);
     await seite.evaluate(() => {
       window.history.pushState(null, '', '/#faq');
       window.dispatchEvent(new Event('carcare:navigate'));
     });
-    const popup = await seite.waitForSelector(POPUP, { visible: true, timeout: 8000 }).then(() => true, () => false);
-    await warte(600);
+    // Ankunft: zwei gleiche Lagen im Abstand von 300 ms, hoechstens 8 s (der Weg dauert rund 2 s).
+    await warte(1000);
+    for (let i = 0, vorher = null; i < 24; i++) {
+      const y = await seite.evaluate(() => Math.round(window.scrollY));
+      if (y === vorher && y > 0) break;
+      vorher = y;
+      await warte(300);
+    }
     const oben = await seite.evaluate(() => document.getElementById('faq')?.getBoundingClientRect().top ?? null);
     const fehlt = oben === null ? '#faq fehlt'
       : Math.abs(oben - 88) > 4 ? `kommt nicht an: #faq bei ${Math.round(oben)} px statt 88 (haelt ein Dialog Lenis mitten im Gleiten an?)` : null;
-    besucherZeilen.push(`| ${name} | #faq bei ${oben === null ? '–' : Math.round(oben)} px (Soll 88) | Pop-up ${popup ? 'danach erschienen' : 'nicht erschienen'} | ${fehlt ? 'NEIN' : 'ja'} |`);
+    besucherZeilen.push(`| ${name} | #faq bei ${oben === null ? '–' : Math.round(oben)} px (Soll 88) | ${fehlt ? 'NEIN' : 'ja'} |`);
     if (fehlt) {
       befunde.push(`${name}: ${fehlt}`);
       return 1;
     }
-    if (!popup && !fehler) messfehler.push(`${name}: Gutschein-Pop-up nach dem Sprung nicht erschienen`);
     return 0;
   } finally {
     await browser.close();
   }
 }
 
-/** Besucherdurchgang: Leerlauf mit Leiste (2 Routen × 2 Fenster) und Anker-Sprung. */
-async function besucher(basis, fehlerLeerlauf, fehlerAnker) {
-  const auftraege = ['/', '/karriere'].flatMap((r) => Object.keys(FENSTER).map((f) => () => besucherLeerlauf(basis, r, f, fehlerLeerlauf)));
-  const leer = (await gebuendelt(auftraege, PARALLEL)).reduce((a, b) => a + b, 0);
-  const anker = await besucherAnker(basis, fehlerAnker);
-  return { leer, leerVon: auftraege.length, anker };
+/** Besucherdurchgang: Leerlauf (2 Routen × 2 Fenster), Anker-Sprung und Fenster, die von selbst aufgehen. */
+async function besucher(basis, fehlerLeerlauf, fehlerAnker, fehlerFenster) {
+  const arten = Object.keys(FENSTER);
+  const leer = ['/', '/karriere'].flatMap((r) => arten.map((f) => () => besucherLeerlauf(basis, r, f, fehlerLeerlauf)));
+  const ergebnis = await gebuendelt([
+    ...leer,
+    () => besucherAnker(basis, fehlerAnker),
+    ...arten.map((f) => () => besucherFenster(basis, f, fehlerFenster)),
+  ], PARALLEL);
+  const summe = (a) => a.reduce((x, y) => x + y, 0);
+  return { leer: summe(ergebnis.slice(0, leer.length)), leerVon: leer.length, anker: ergebnis[leer.length], fenster: summe(ergebnis.slice(leer.length + 1)), fensterVon: arten.length };
 }
 
 /** Fuehrt Auftraege mit hoechstens `n` gleichzeitig aus. */
@@ -531,12 +543,12 @@ try {
       console.log(`\n\n[leerlauf] Gegenprobe: ${schleife} von ${erwartet} Leerlauf-Messungen mit Dauerschleife gemeldet, ${sprung} von 3 Gleitfaellen mit springender Uhr gemeldet.`);
       ok = schleife === erwartet && sprung === 3;
     }
-    const b = await besucher(basis, 'dauerschleife', 'dialogImGleiten');
-    console.log(`\n[leerlauf] Gegenprobe Besucher: ${b.leer} von ${b.leerVon} Leerlauf-Messungen mit Dauerschleife gemeldet, Anker mit Dialog im Gleiten ${b.anker ? 'gemeldet' : 'NICHT gemeldet'}.`);
+    const b = await besucher(basis, 'dauerschleife', 'dialogImGleiten', 'fensterVonSelbst');
+    console.log(`\n[leerlauf] Gegenprobe Besucher: ${b.leer} von ${b.leerVon} Leerlauf-Messungen mit Dauerschleife gemeldet, Anker mit Dialog im Gleiten ${b.anker ? 'gemeldet' : 'NICHT gemeldet'}, Fenster von selbst ${b.fenster} von ${b.fensterVon} gemeldet.`);
     for (const z of besucherZeilen.filter((x) => x.startsWith('| Anker'))) console.log(`  ${z}`);
     for (const x of befunde) console.log(`  - ${x.split('\n')[0]}`);
     if (messfehler.length) for (const m of messfehler) console.log(`  ! Messfehler: ${m}`);
-    ausgang = ok && b.leer === b.leerVon && b.anker === 1 && !messfehler.length ? 0 : 1;
+    ausgang = ok && b.leer === b.leerVon && b.anker === 1 && b.fenster === b.fensterVon && !messfehler.length ? 0 : 1;
   } else {
     const routen = NUR_GLEITEN || NUR_BESUCHER ? [] : NUR_ROUTEN.length ? NUR_ROUTEN : getRoutes().map((r) => r.path);
     const auftraege = routen.flatMap((r) => Object.keys(FENSTER).map((f) => () => leerlaufRoute(basis, r, f)));
@@ -550,11 +562,12 @@ try {
     }
     const besLeer = besucherZeilen.filter((z) => z.startsWith('| Besucher'));
     if (besLeer.length) {
-      console.log(`\n| Besucher, Gutschein-Pop-up geschlossen (${BESUCHER_DAUER} ms ohne Eingabe) | Hauptthread-Bilder | rAF-Rueckrufe | Hauptthread belegt | Bilder ohne gewollte Animationen |\n|---|---|---|---|---|`);
+      console.log(`\n| Besucher (${BESUCHER_DAUER} ms ohne Eingabe) | Hauptthread-Bilder | rAF-Rueckrufe | Hauptthread belegt |\n|---|---|---|---|`);
       console.log(besLeer.sort().join('\n'));
-      for (const g of GEWOLLT) console.log(`  gewollt, ausgenommen: ${g.selektor}: ${g.grund}`);
-      console.log(`\n| Anker als Besucher | Lage | Pop-up | in Ordnung |\n|---|---|---|---|`);
+      console.log(`\n| Anker als Besucher | Lage | in Ordnung |\n|---|---|---|`);
       console.log(besucherZeilen.filter((z) => z.startsWith('| Anker')).join('\n'));
+      console.log(`\n| Fenster ohne Zutun | gefunden | in Ordnung |\n|---|---|---|`);
+      console.log(besucherZeilen.filter((z) => z.startsWith('| Fenster')).join('\n'));
     }
     const gleit = zeilen.filter((z) => z.split('|').length === 8);
     if (gleit.length) {
@@ -576,7 +589,7 @@ try {
       const teile = [];
       if (routen.length) teile.push(`${routen.length} Route(n) × ${Object.keys(FENSTER).length} Fenster ohne Bilder im Leerlauf`);
       if (!NUR_ROUTEN.length && !NUR_BESUCHER) teile.push('Lenis gleitet bei Rad, Anker und Navigation und steht danach wieder');
-      if (!NUR_ROUTEN.length && !NUR_GLEITEN) teile.push('als Besucher (Gutschein-Pop-up und -Leiste) ohne Bilder im Leerlauf, Anker-Sprung kommt an');
+      if (!NUR_ROUTEN.length && !NUR_GLEITEN) teile.push('als Besucher ohne Bilder im Leerlauf, Anker-Sprung kommt an, kein Fenster geht von selbst auf');
       console.log(`\n[leerlauf] ok: ${teile.join(', ')}.`);
     }
   }

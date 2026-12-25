@@ -11,7 +11,11 @@
    VIERTE RUNDE (2026-09-28): „Aufbereitung anfragen“ statt der Telefonnummer — Andre will Termin-
    anfragen auf jeder Seite, der Anruf steht weiter in den Seiten und mobil in der Leiste. Die
    Beschriftung ist 40 px laenger als die Nummer; Pillen, Reiter und Linkabstaende sind dafuer neu
-   vermessen (unten, und docs/aussparung-aufbereitung/tasks/2026-09-28-aussparung-aufbereitung-tasks.md). */
+   vermessen (unten, und docs/aussparung-aufbereitung/tasks/2026-09-28-aussparung-aufbereitung-tasks.md).
+   FUENFTE RUNDE (2026-12-25): dritter Knopf „Gutschein anfragen“ statt des Pop-ups. Zwei Anordnungen:
+   bis 1714 px drei Pillen im Stapel (32 statt 36 px hoch, Aussparung 120 statt 100 px), ab 1715 px eine
+   Kachel links neben den beiden Pillen, die ihre Lage behalten (Abschnitt GUTSCHEIN unten). Varianten und
+   Messwerte: docs/gutschein/tasks/2026-12-25-gutschein-knopf-aussparung-tasks.md. */
 
 /* REITERBREITE DER NAVBAR. Grundwert UND Abweichungen stehen hier zusammen: Diese Datei wird
    vor den Regeln von index.css eingelesen; stuende der Grundwert dort im `:root`, ueberschriebe
@@ -34,6 +38,9 @@
                 Pixel Luecke — dort reichte schmaler allein nicht.
      ab 1536:   928–1000 px (`100vw − 608px`; bis 2026-09-28 `− 596px` ab 940) — Links in voller
                 Weite, rechts das Suchfeld. Ab 1608 wieder die vollen 1000.
+     ab 1715:   928–1000 px (`100vw − 787px`; seit 2026-12-25) — die Gutschein-Kachel macht die Aussparung
+                rund 92 px breiter. 928 ist die schmalste Weite, in der Links und Suchfeld voll stehen; darunter
+                passt die Kachel nicht. Ab 1787 wieder die vollen 1000.
    Kleinste gemessene Luecke nach der vierten Runde: 22,1 px (1380) — 2 px Reserve gegen andere
    Schriftwiedergabe, bewusst.
    Unter 1024 bleibt es beim Grundwert (mobil schmaler per Regel in index.css). Dort gibt es
@@ -67,8 +74,14 @@
   }
 }
 
-/* DIE AUSSPARUNG. Weisse Flaeche buendig in der Ecke oben rechts, so hoch wie der Navbar-Reiter
-   (6,25 rem ab `md`; sichtbar erst ab `lg`). Rechts und oben geht sie nahtlos in den weissen
+@media (min-width: 1715px) {
+  :root {
+    --cc-nav-width: clamp(928px, calc(100vw - 787px), 1000px);
+  }
+}
+
+/* DIE AUSSPARUNG. Weisse Flaeche buendig in der Ecke oben rechts, mit der Kachel (ab 1715 px) so hoch wie der
+   Navbar-Reiter (6,25 rem), im Stapel zu dritt 20 px hoeher; sichtbar erst ab `lg`. Rechts und oben geht sie nahtlos in den weissen
    Seitenrahmen ueber, deshalb nur EINE konvexe Ecke (links unten) und zwei konkave Uebergaenge:
      ::before — links oben in den oberen Rahmen, Kopie von `.solidroad-cutout-left`
      ::after  — rechts unten in den rechten Rahmen, derselbe Kniff um 90° versetzt
@@ -81,10 +94,11 @@
    die Pillen `z-index: 1`, die Hinweise `z-index: 2`.
    Schatten wie `.solidroad-nav-frame`, damit beide Reiter gleich tief liegen. */
 .cc-aussparung {
-  /* Masse der Pillen — im STAPEL (Standard): zwei Zeilen uebereinander, 36 px hoch. Seit 2026-09-28
+  /* Masse der Pillen — im STAPEL (Standard): seit 2026-12-25 drei Zeilen uebereinander, 32 px hoch
+     (zu zweit waren es 36, so stehen sie ab 1715 px neben der Kachel weiter). Seit 2026-09-28
      etwas schlanker (Plakette 24 statt 26 px, Schrift 12,5 statt 13 px, Innenrand 12 statt 14 px):
      „Aufbereitung anfragen“ braucht sonst 198 px, und die Luecke zum Reiter fiel an 14 von 23 Breiten. */
-  --aktion-h: 2.25rem;
+  --aktion-h: 2rem;
   --aktion-symbol: 1.5rem;
   --aktion-schrift: 0.78125rem;
   --aktion-innen: 0.75rem;
@@ -95,8 +109,8 @@
     0 12px 20px rgb(var(--cc-carbon-rgb) / 0.18),
     0 4px 8px rgb(var(--cc-carbon-rgb) / 0.12);
   flex-direction: column;
-  gap: 0.375rem;
-  height: 6.25rem;
+  gap: 0.3125rem;
+  height: 7.5rem;
   justify-content: center;
   padding-left: 0.625rem;
   /* Rechts steht die Flaeche ueber dem Seitenrahmen (`--cc-shell-gap`) — der Innenabstand
@@ -129,8 +143,8 @@
   top: 100%;
 }
 
-/* DIE AKTIONEN. Zwei Pillen mit Symbol-Plakette links und Beschriftung — die Beschriftung steht
-   IMMER (NN/g: nie erst beim Ueberfahren). Beide hell in Eisblau (`cc-aktion--hell`, unten) — bis
+/* DIE AKTIONEN. Pillen mit Symbol-Plakette links und Beschriftung — die Beschriftung steht
+   IMMER (NN/g: nie erst beim Ueberfahren). Alle hell in Eisblau (`cc-aktion--hell`, unten) — bis
    2026-09-25 war „Schaden melden" als Hauptaktion dunkel mit Lichtstreif; der User wollte es „im
    aehnlichen Design wie der Anruf-CTA". Bewegung ruhig und EINMALIG, wo sie von selbst laeuft
    (Eintritt, Status-Puls < 5 s — WCAG 2.2.2); alles Weitere nur auf Zeigen.
@@ -180,10 +194,11 @@
   width: var(--aktion-symbol);
 }
 
-/* Rollender Text: Fenster eine Zeile hoch, darin zwei gleiche Zeilen. */
+/* Rollender Text: Fenster so hoch wie die Beschriftung (eine Zeile, in der Gutschein-Kachel zwei), darin
+   zweimal derselbe Text. */
 .cc-aktion__rolle {
   display: block;
-  height: 1.25em;
+  height: calc(1.25em * var(--aktion-zeilen, 1));
   line-height: 1.25em;
   overflow: hidden;
 }
@@ -204,7 +219,7 @@
   visibility: hidden;
 }
 
-/* HELLE PILLE — beide Aktionen: Eisblau getoent, dunkle Schrift, Symbol in einer weissen Plakette.
+/* HELLE PILLE — alle Aktionen hier: Eisblau getoent, dunkle Schrift, Symbol in einer weissen Plakette.
    Gilt NUR hier oben rechts; „Schaden melden" an allen anderen Stellen (Hero, Seiten, mobile Leiste)
    behaelt sein Design. */
 .cc-aktion--hell {
@@ -251,6 +266,52 @@
 
   .cc-aktion {
     gap: 0.3125rem;
+  }
+}
+
+/* GUTSCHEIN (seit 2026-12-25). Bis 1714 px die dritte Pille im Stapel, dafuer ist nichts weiter noetig. Ab 1715 px
+   Kachel LINKS neben den beiden anderen: Die behalten Lage und Groesse, die Aussparung wieder die Hoehe des Reiters.
+   Im DOM steht der Knopf an dritter Stelle, das Raster setzt ihn in die erste Spalte ueber beide Zeilen. */
+@media screen and (min-width: 1715px) {
+  /* Doppelt, um `lg:flex` (Tailwind) zu ueberstimmen; nur `screen`, damit `print:hidden` weiter gilt. */
+  .cc-aussparung.cc-aussparung {
+    --aktion-h: 2.25rem;
+    align-content: center;
+    column-gap: 0.375rem;
+    display: grid;
+    grid-template-columns: auto auto;
+    height: 6.25rem;
+    row-gap: 0.375rem;
+  }
+
+  .cc-aktion--aufbereitung,
+  .cc-aktion--schaden {
+    grid-column: 2;
+  }
+
+  .cc-aktion--gutschein {
+    --aktion-symbol: 1.75rem;
+    --aktion-zeilen: 2;
+    border-radius: 1.125rem;
+    flex-direction: column;
+    gap: 0.3125rem;
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    height: auto;
+    justify-content: center;
+    padding: 0 0.625rem;
+    text-align: center;
+  }
+
+  /* Zwei Zeilen: „Gutschein“ und „anfragen“ stehen untereinander, weil `min-content` am Leerzeichen umbricht. */
+  .cc-aktion--gutschein .cc-aktion__rolle {
+    white-space: normal;
+    width: min-content;
+  }
+
+  .cc-aktion__geschenk {
+    height: 1rem;
+    width: 1rem;
   }
 }
 
@@ -338,7 +399,7 @@
    Maus nur, wo es echtes Zeigen gibt (`hover: hover`). Auf Touch-Geraeten ab 1024 px (iPad quer)
    bliebe `:hover` nach einem Tipp haengen: Der Hinweis stuende dann dauerhaft ueber dem Hero. */
 .cc-aktion:focus-visible .cc-aktion__spur {
-  transform: translateY(-1.25em);
+  transform: translateY(calc(-1.25em * var(--aktion-zeilen, 1)));
 }
 
 .cc-aktion:focus-visible .cc-aktion__kopie {
@@ -351,12 +412,14 @@
   transform: translate(2px, -2px);
 }
 
-.cc-aktion--aufbereitung:focus-visible .cc-aktion__kalender {
+.cc-aktion--aufbereitung:focus-visible .cc-aktion__kalender,
+.cc-aktion--gutschein:focus-visible .cc-aktion__geschenk {
   animation: cc-aktion-hopsen 600ms ease-in-out;
 }
 
 .cc-aktion--aufbereitung:focus-visible ~ .cc-aktion-hinweis--aufbereitung,
-.cc-aktion--schaden:focus-visible ~ .cc-aktion-hinweis--schaden {
+.cc-aktion--schaden:focus-visible ~ .cc-aktion-hinweis--schaden,
+.cc-aktion--gutschein:focus-visible ~ .cc-aktion-hinweis--gutschein {
   opacity: 1;
   transform: none;
 }
@@ -373,7 +436,7 @@
   }
 
   .cc-aktion:hover .cc-aktion__spur {
-    transform: translateY(-1.25em);
+    transform: translateY(calc(-1.25em * var(--aktion-zeilen, 1)));
   }
 
   .cc-aktion:hover .cc-aktion__kopie {
@@ -386,12 +449,14 @@
     transform: translate(2px, -2px);
   }
 
-  .cc-aktion--aufbereitung:hover .cc-aktion__kalender {
+  .cc-aktion--aufbereitung:hover .cc-aktion__kalender,
+  .cc-aktion--gutschein:hover .cc-aktion__geschenk {
     animation: cc-aktion-hopsen 600ms ease-in-out;
   }
 
   .cc-aktion--aufbereitung:hover ~ .cc-aktion-hinweis--aufbereitung,
-  .cc-aktion--schaden:hover ~ .cc-aktion-hinweis--schaden {
+  .cc-aktion--schaden:hover ~ .cc-aktion-hinweis--schaden,
+  .cc-aktion--gutschein:hover ~ .cc-aktion-hinweis--gutschein {
     opacity: 1;
     transform: none;
   }
@@ -414,6 +479,10 @@ html:not(.cc-preloading) .cc-aktion--schaden {
   animation-delay: 90ms;
 }
 
+html:not(.cc-preloading) .cc-aktion--gutschein {
+  animation-delay: 180ms;
+}
+
 @keyframes cc-aktion-rein {
   from {
     opacity: 0;
@@ -429,7 +498,7 @@ html:not(.cc-preloading) .cc-aktion--schaden {
   }
 }
 
-/* Kurzer Hopser des Kalenders beim Zeigen — Nachfolger des Klingelns am frueheren Hoerer. */
+/* Kurzer Hopser von Kalender und Geschenk beim Zeigen — Nachfolger des Klingelns am frueheren Hoerer. */
 @keyframes cc-aktion-hopsen {
   0%,
   100% {
