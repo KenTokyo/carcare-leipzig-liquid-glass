@@ -30,7 +30,9 @@ import { useNaheSeitenende } from '../hooks/useNaheSeitenende';
  *     (Mobile-Check, Bildschirmfotos aus `npm run shots`).
  *  3. NICHT WEGGEHEN. Schliessen per Knopf UND per Escape. Der Schliessknopf bekommt
  *     beim Erscheinen den Fokus, damit Tastaturnutzer nicht erst durch die Seite
- *     wandern muessen.
+ *     wandern muessen. ABER NUR, WENN NOCH NICHTS ANDERES IHN HAT (seit 2026-10-22): Wer in
+ *     den ersten 1,2 s schon im Bewerbungsformular tippt, verlor sonst Zeichen an den Knopf.
+ *     Gefunden beim Live-Test der Formulare (R10): Aus „OALAB Funktionstest“ wurde „OALAB Funktion“.
  *
  * WARUM PORTAL UND NICHT EINFACH `position: fixed`: `.site-main-shell` traegt
  * `transform: translateZ(0)` (index.css). Ein Transform macht das Element zum
@@ -93,7 +95,9 @@ const JobPopup: React.FC<JobPopupProps> = ({ href }) => {
 
   useEffect(() => {
     if (!sichtbar) return;
-    schliessenRef.current?.focus();
+    // Fokus nicht wegnehmen: nur greifen, solange er noch auf der Seite selbst liegt (Punkt 3 oben).
+    const frei = !document.activeElement || document.activeElement === document.body;
+    if (frei) schliessenRef.current?.focus();
     const beiTaste = (e: KeyboardEvent) => {
       if (e.key === 'Escape') schliessen();
     };
