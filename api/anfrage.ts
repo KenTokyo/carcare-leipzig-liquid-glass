@@ -108,7 +108,9 @@ export const pruefeAnhaenge = (roh: unknown): { anhaenge: Anhang[] } | { fehler:
 
 export async function handler(request: Request): Promise<Response> {
   const stand = einrichtung();
-  if (request.method === 'GET') return antwort({ bereit: stand.bereit }, stand.bereit ? 200 : 503);
+  // `bewerbungspostfach` seit 2026-10-22: `bereit: true` galt auch, als Bewerbungen mangels Variable an info@ gingen
+  // (Live-Test R10). So zeigt ein Aufruf nach dem Deploy, ob 6.13 wirkt, ohne eine Testmail. Keine Adressen.
+  if (request.method === 'GET') return antwort({ bereit: stand.bereit, bewerbungspostfach: Boolean(stand.bewerbung) }, stand.bereit ? 200 : 503);
   if (request.method !== 'POST') return antwort({ fehler: 'Nur GET und POST.' }, 405);
   if (!stand.bereit) return antwort({ bereit: false, fehler: 'Der Online-Versand ist derzeit nicht eingerichtet. Bitte kontaktieren Sie uns per E-Mail oder Telefon.' }, 503);
   // Bound the actual stream, not only Content-Length (which clients can omit).
