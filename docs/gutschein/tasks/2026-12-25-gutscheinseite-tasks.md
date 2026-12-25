@@ -56,10 +56,11 @@
 `data/navigation.ts`
 `scripts/check-navigation.mjs`
 
-### 🔄 Phase 4: Messen, Bilder ansehen, live stellen
+### ✅ Phase 4: Messen, Bilder ansehen, live stellen
 * [x] Bilder angesehen (1440 × 900, 393 × 852, 360 × 640)
 * [x] Messwerkzeuge gegen den letzten Build (20:49): `nav` 110/110, `kontrast`, `meta`, `faq-mobil`, `mobil`, `aussparung`, `cls`, `leerlauf`, `lektorat` (0 K), `bilder`, `gedankenstriche`, `test:email`, `tote-dateien` ohne Befund; `zeichnen` nicht aussagekräftig auf dem Windows-Rechner
-* [ ] Auf `main`, live nachgesehen
+* [x] Auf `main` (`64936c1`), live nachgesehen: Smoke-Test 30 Routen, `npm run nav -- --basis` 110/110, keine Aktions- oder Weihnachtstexte
+* [ ] Echte Gutscheinanfrage bis ins Postfach (nicht ausgelöst, sie ginge an den Betrieb)
 
 ## Kommentare
 
