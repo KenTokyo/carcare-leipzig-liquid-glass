@@ -106,6 +106,8 @@ const AUSNAHMEN: Record<string, Bildherkunft> = {
   '/assets/kacheln/lackaufbereitung-leipzig-carcare.webp': 'echt',
   '/assets/kacheln/leasingrueckgabe-aufbereitung-leipzig-carcare.webp': 'echt',
   '/assets/kacheln/aufbereitung-aktiv-leipzig-carcare.webp': 'echt',
+  // Dasselbe Foto, nur zugeschnitten (Seitenhintergrund der Gutscheinseite, 2026-12-25).
+  '/assets/kacheln/aufbereitung-aktiv-hintergrund-leipzig-carcare.webp': 'echt',
   '/assets/kacheln/karriere-aufbereiter-leipzig-carcare.webp': 'echt',
   '/assets/kacheln/karriere-fahrzeugbau-leipzig-carcare.webp': 'echt',
   '/assets/carcare-autolackierung.mp4': 'echt',

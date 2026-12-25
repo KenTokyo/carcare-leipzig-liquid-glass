@@ -492,13 +492,13 @@ const Navbar: React.FC = () => {
                                   )}
                                 </div>
                               ))}
-                              {navSections[link.dropdownKey!].footerLinks?.length ? (
-                                <div className="flex flex-col gap-2 border-t border-gray-100 pt-3">
+                              {navSections[link.dropdownKey!].footerGruppen?.map((gruppe) => (
+                                <div key={gruppe.label} className="flex flex-col gap-2 border-t border-gray-100 pt-3">
                                   <span className="text-[10px] font-bold uppercase tracking-[0.15em] text-[rgb(var(--cc-graphite-rgb)/0.5)]">
-                                    {navSections[link.dropdownKey!].footerLabel}
+                                    {gruppe.label}
                                   </span>
                                   <div className="flex flex-wrap gap-2">
-                                    {navSections[link.dropdownKey!].footerLinks!.map((child) => (
+                                    {gruppe.links.map((child) => (
                                       <a
                                         key={child.href}
                                         href={child.href}
@@ -510,7 +510,7 @@ const Navbar: React.FC = () => {
                                     ))}
                                   </div>
                                 </div>
-                              ) : null}
+                              ))}
                             </div>
                           </div>
                         ) : (

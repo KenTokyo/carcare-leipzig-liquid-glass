@@ -78,6 +78,7 @@ const PANEL = 'div[class*="top-[calc(100%+14px)]"]';
 const KARTE = `${PANEL} a[aria-haspopup="true"]`;
 const MOBILMENUE = 'div[class*="top-[calc(100%+12px)]"]';
 const LOGO = 'a[aria-label="CarCare Center Startseite"]';
+const GUTSCHEIN_SEITE = '/gutschein-fahrzeugaufbereitung-leipzig';
 
 /**
  * Erwartete dritte Ebene je Karte. Bewusst getippt und nicht aus dem Katalog abgeleitet:
@@ -390,6 +391,84 @@ async function pruefeGutschein(browser, basis, fall) {
   }
 }
 
+/**
+ * Gutscheinseite und „Auch als Gutschein“ (2026-12-25), mit echten Klicks:
+ *   - Preiskarte auf der Aufbereitungsseite oeffnet das Fenster mit GENAU diesem Paket (Anzahl 1, die anderen 0).
+ *   - Auf der Gutscheinseite geht kein Fenster auf: Karte und Knopf fuehren zum Formular im Seitenfluss.
+ *   - Dort alle vier Schritte bis zur Uebersicht, ohne abzuschicken; ohne Fahrzeuggroesse geht es nicht weiter.
+ * BESTEHT TROTZDEM: Der Versand selbst (dafuer `npm run test:email`) und ob die Mail ankommt.
+ */
+async function pruefeGutscheinseite(browser, basis, f) {
+  const name = `Gutscheinseite ${f.width} × ${f.height}`;
+  const s = await neueSeite(browser, f);
+  const DIALOG = '[role="dialog"][aria-label="Gutschein anfragen"]';
+  const FORMULAR = '[role="group"][aria-label="Gutschein anfragen"]';
+  const klick = async (sel) => {
+    // Lenis gleitet beim Scrollen per Skript nicht mit; die Mitte des Ziels ins Bild holen, dann echt klicken.
+    // Erst klicken, wenn das Ziel steht: Nach einem Schrittwechsel gleitet die Seite noch gut eine Sekunde zum Formular.
+    // Dreimal dieselbe Lage, denn Karten bewegen sich beim Einblenden noch einige Pixel.
+    for (let i = 0, vorher = NaN, ruhig = 0; i < 30 && ruhig < 3; i++) {
+      await s.$eval(sel, (el) => el.scrollIntoView({ block: 'center' }));
+      await warte(150);
+      const y = await s.$eval(sel, (el) => Math.round(el.getBoundingClientRect().top));
+      ruhig = y === vorher ? ruhig + 1 : 0;
+      vorher = y;
+    }
+    const p = await s.$eval(sel, (el) => { const r = el.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; });
+    if (f.touch) await s.touchscreen.tap(p.x, p.y); else await s.mouse.click(p.x, p.y);
+  };
+  const anzahlen = (sel) => s.$$eval(`${sel} [aria-live="polite"]`, (els) => els.map((e) => Number(e.textContent)));
+  try {
+    await s.goto(`${basis}/fahrzeugaufbereitung-leipzig`, { waitUntil: 'networkidle2' });
+    await warte(400);
+    await klick('#preise a[data-gutschein="innen"]');
+    const offen = await s.waitForSelector(`${DIALOG} [aria-live="polite"]`, { timeout: 5000 }).then(() => true, () => false);
+    pruefe(`${name}: „Auch als Gutschein“ öffnet das Fenster mit dem Paket`, offen && (await anzahlen(DIALOG)).join() === '0,1,0', offen ? (await anzahlen(DIALOG)).join() : 'kein Fenster');
+
+    await s.goto(`${basis}${GUTSCHEIN_SEITE}`, { waitUntil: 'networkidle2' });
+    await s.waitForSelector(`${FORMULAR} [aria-live="polite"]`, { timeout: 5000 });
+    await klick('#pakete a[data-gutschein="premium"]');
+    await warte(1900);
+    const nachKarte = await s.evaluate((d, g) => ({ dialog: !!document.querySelector(d), oben: Math.round(document.querySelector(g).getBoundingClientRect().top) }), DIALOG, FORMULAR);
+    pruefe(`${name}: Karte führt zum Formular, kein Fenster`, !nachKarte.dialog && nachKarte.oben > 60 && nachKarte.oben < 200 && (await anzahlen(FORMULAR)).join() === '0,0,1', JSON.stringify(nachKarte));
+    await s.screenshot({ path: path.join(AUS, `gutscheinseite-${f.width}-formular.png`) });
+
+    // Nichts darf aus der Karte ragen (2026-12-25: `fieldset` war auf dem Handy breiter als sie, 31 px).
+    const ragt = await s.$eval(FORMULAR, (el) => {
+      const r = el.getBoundingClientRect();
+      return [...el.querySelectorAll('*')].filter((x) => { const b = x.getBoundingClientRect(); return b.width > 1 && (b.right > r.right - 8 || b.left < r.left + 8); }).length;
+    });
+    pruefe(`${name}: Formular bleibt in seiner Karte`, ragt === 0, `${ragt} Elemente ragen hinaus`);
+
+    const weiter = `${FORMULAR} button[type="submit"]`;
+    const legende = () => s.$eval(FORMULAR, (el) => el.querySelector('legend.text-lg, h3')?.textContent ?? '');
+    await klick(weiter);
+    await warte(500);
+    const gesperrt = await s.$eval(FORMULAR, (el) => el.querySelector('[role="alert"]')?.textContent ?? '');
+    pruefe(`${name}: ohne Fahrzeuggröße kein nächster Schritt`, gesperrt.includes('Fahrzeuggröße') && (await legende()).startsWith('Welchen'), gesperrt);
+    await klick(`${FORMULAR} input[value="transporter"]`);
+    await klick(weiter);
+    await warte(900);
+    const werte = { name: 'Test Person', strasse: 'Teststraße 1', plz: '04103', ort: 'Leipzig' };
+    for (const [feld, wert] of Object.entries(werte)) await s.type(`#gutschein-rechnung-${feld}`, wert);
+    await s.type('#gutschein-email', 'test@example.com');
+    await s.type('#gutschein-telefon', '0341 000000');
+    await klick(weiter);
+    await warte(900);
+    const versand = await legende();
+    await klick(weiter);
+    await warte(1200);
+    const ende = await s.$eval(FORMULAR, (el) => el.textContent.replace(/\s+/g, ' '));
+    pruefe(`${name}: vier Schritte bis zur Übersicht`, versand.startsWith('Wohin') && ende.includes('1 × Premiumpflege') && ende.includes('Transporter (Aufpreis 50'), versand);
+    await warte(900);
+    const lage = await s.$eval(FORMULAR, (el) => Math.round(el.getBoundingClientRect().top));
+    pruefe(`${name}: Übersicht beginnt im Bild, nicht unter der Navbar`, lage > 60 && lage < f.height * 0.8, `${lage} px`);
+    await s.screenshot({ path: path.join(AUS, `gutscheinseite-${f.width}-uebersicht.png`) });
+  } finally {
+    await s.close();
+  }
+}
+
 let stopp = () => {};
 let basis = basisArg;
 if (!basis) {
@@ -489,6 +568,14 @@ try {
     els.map((a) => a.textContent.trim()).filter((t) => t === 'Privatkunden' || t === 'Geschäftskunden')
   );
   pruefe('Zielgruppen-Zeile vorhanden', fuerWen.includes('Privatkunden'), fuerWen.join(', '));
+  // Gutscheinseite (User, 2026-12-25): ohne Ueberfahren einer Karte sichtbar und treffbar, in einer Zeile mit „Für wen?“.
+  const gutscheinImMenue = await page.$$eval(`${PANEL} a[href="${GUTSCHEIN_SEITE}"]`, (els) => els.map((a) => {
+    const r = a.getBoundingClientRect();
+    const hit = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+    const nachbar = [...a.closest('div[id]').querySelectorAll('a')].find((x) => x.textContent.trim() === 'Privatkunden');
+    return { treffbar: hit === a || a.contains(hit), zeile: Math.abs(nachbar.getBoundingClientRect().top - r.top) < 4 };
+  }));
+  pruefe('Gutscheinseite im Menue „Leistungen“, treffbar', gutscheinImMenue.length === 1 && gutscheinImMenue[0].treffbar && gutscheinImMenue[0].zeile, JSON.stringify(gutscheinImMenue));
 
   // --- Tastatur ----------------------------------------------------------------
   await page.mouse.move(0, 700);
@@ -561,6 +648,7 @@ try {
 
   // --- Gutschein-Knopf statt Pop-up (2026-12-25) --------------------------------
   for (const fall of GUTSCHEIN_FAELLE) await pruefeGutschein(browser, basis, fall);
+  for (const f of [FENSTER_MENUE[0], { width: 360, height: 640, touch: true }, { width: 1440, height: 900, touch: false }]) await pruefeGutscheinseite(browser, basis, f);
 } finally {
   await browser.close();
   stopp();

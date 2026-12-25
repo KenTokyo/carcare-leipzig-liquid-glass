@@ -74,6 +74,7 @@ const SEITENNAMEN = {
   '/leasingrueckgabe-leipzig': 'Leasingrückgabe',
   '/aussenaufbereitung-leipzig': 'Außenaufbereitung',
   '/innenaufbereitung-leipzig': 'Innenaufbereitung',
+  '/gutschein-fahrzeugaufbereitung-leipzig': 'Gutschein',
   '/smart-repair-leipzig': 'Smart Repair',
   '/autolackierung-leipzig': 'Neu- und Reparaturlackierung',
   '/dellenentfernung-leipzig': 'Dellenentfernung',

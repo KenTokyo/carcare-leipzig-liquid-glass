@@ -4,11 +4,12 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { Gift, X } from 'lucide-react';
 import { getLenis } from '../../hooks/useSmoothScroll';
 import { hintergrundVideosAnhalten, hintergrundVideosFreigeben } from '../../lib/hintergrundVideos';
+import { GUTSCHEIN_ZIEL, alsVorauswahl, type GutscheinVorauswahl } from '../../data/gutscheinAngebot';
 
 // Formular erst bei Bedarf (R35): 26 KB min / 9,4 KB gzip lagen im Haupt-Bundle jeder Seite. Vorgeladen wird, sobald
 // jemand auf einen Gutschein-Knopf zeigt, ihn beruehrt oder fokussiert, damit das Fenster ohne Wartezeit aufgeht.
 const formularLaden = () => import('./GutscheinFormular');
-const GutscheinFormular = lazy(formularLaden);
+export const GutscheinFormular = lazy(formularLaden);
 /** Vorladen ohne Konsolenfehler: Scheitert es, laedt `lazy` beim Oeffnen erneut, und `FormularGrenze` faengt es ab. */
 export const gutscheinVorladen = () => { formularLaden().catch(() => { /* siehe FormularGrenze */ }); };
 
@@ -17,7 +18,11 @@ export const gutscheinVorladen = () => { formularLaden().catch(() => { /* siehe 
  *
  * - Knoepfe: `AktionsAussparung` (ab `lg` oben rechts), mobiles Menue (`Navbar`). Der Bereich der Gutscheinaktion auf der
  *   Startseite ist seit 2026-12-25 entfernt (User: keine Informationen zur Aktion mehr, nur die Bestellmoeglichkeit).
- *   Jeder Link mit `#gutschein` oeffnet das Fenster (wie `ANFRAGE_ZIELE` im Anfrage-Dialog).
+ *   Jeder Link mit `#gutschein` oeffnet das Fenster (wie `ANFRAGE_ZIELE` im Anfrage-Dialog); `data-gutschein` am Link
+ *   waehlt das Paket oder den Betrag vor („Auch als Gutschein“ an den Preiskarten, `PricingGrid`).
+ * - AUF DER GUTSCHEINSEITE KEIN FENSTER (2026-12-25): Dort steht das Formular im Seitenfluss
+ *   (`GutscheinSeitenformular.tsx`) und meldet sich hier an. Jeder Gutschein-Knopf fuehrt dann dorthin; so gibt es nie
+ *   zwei Formulare mit doppelten Feld-IDs und getrennten Eingaben.
  * - KEIN POP-UP MEHR (User, 2026-12-25): Bis dahin ging auf der Startseite bei jedem Aufruf ein Hinweisfenster auf, das
  *   beim Schliessen zur Leiste am rechten Rand wurde. Beides ist durch den Knopf oben rechts ersetzt. Der letzte Stand
  *   mit Pop-up und Leiste liegt in Commit 75b1c92 (`GutscheinDialog.tsx`, `GutscheinSeitenleiste.tsx`).
@@ -25,12 +30,15 @@ export const gutscheinVorladen = () => { formularLaden().catch(() => { /* siehe 
  * - Portal an `body`: `.site-main-shell` traegt einen Transform (siehe `AnfrageDialog.tsx`).
  */
 
-export const GUTSCHEIN_ZIEL = '#gutschein';
-
 const FOKUSSIERBAR = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled])';
 const KURVE = [0.22, 1, 0.36, 1] as const;
 
-interface GutscheinWerte { oeffnen: () => void }
+type Oeffnen = (vorauswahl?: GutscheinVorauswahl) => void;
+interface GutscheinWerte {
+  oeffnen: Oeffnen;
+  /** Formular im Seitenfluss anmelden; Rueckgabe meldet es wieder ab. */
+  seitenformularAnmelden: (ziel: Oeffnen) => () => void;
+}
 const GutscheinContext = createContext<GutscheinWerte | null>(null);
 export const useGutschein = () => {
   const werte = useContext(GutscheinContext);
@@ -86,7 +94,7 @@ const Schliessen: React.FC<{ onClick: () => void }> = ({ onClick }) => (
  * Faengt ein gescheitertes Nachladen des Formulars ab (R35). Klassischer Fall: Ein Tab ist seit dem letzten Deployment
  * offen, der alte Chunk-Name liefert 404. Ohne Grenze wirft `lazy` beim Rendern, und React haengt die ganze Seite ab.
  */
-class FormularGrenze extends React.Component<{ children: React.ReactNode }, { fehler: boolean }> {
+export class FormularGrenze extends React.Component<{ children: React.ReactNode }, { fehler: boolean }> {
   constructor(props: { children: React.ReactNode }) {
     super(props);
     this.state = { fehler: false };
@@ -122,11 +130,22 @@ const GutscheinKopf: React.FC = () => (
 
 export const GutscheinProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [fenster, setFenster] = useState(false);
+  const [vorauswahl, setVorauswahl] = useState<GutscheinVorauswahl | undefined>(undefined);
   const fensterRef = useRef<HTMLDivElement>(null);
+  const seitenformular = useRef<Oeffnen | null>(null);
 
-  const oeffnen = useCallback(() => { gutscheinVorladen(); setFenster(true); }, []);
+  const oeffnen = useCallback<Oeffnen>((gewuenscht) => {
+    gutscheinVorladen();
+    if (seitenformular.current) { seitenformular.current(gewuenscht); return; }
+    setVorauswahl(gewuenscht);
+    setFenster(true);
+  }, []);
+  const seitenformularAnmelden = useCallback((ziel: Oeffnen) => {
+    seitenformular.current = ziel;
+    return () => { if (seitenformular.current === ziel) seitenformular.current = null; };
+  }, []);
   const schliessen = useCallback(() => setFenster(false), []);
-  const werte = useMemo(() => ({ oeffnen }), [oeffnen]);
+  const werte = useMemo(() => ({ oeffnen, seitenformularAnmelden }), [oeffnen, seitenformularAnmelden]);
 
   useModal(fenster, fensterRef, schliessen);
 
@@ -137,7 +156,7 @@ export const GutscheinProvider: React.FC<{ children: React.ReactNode }> = ({ chi
       const link = (e.target as HTMLElement | null)?.closest?.('a[href]') as HTMLAnchorElement | null;
       if (!link || link.hash !== GUTSCHEIN_ZIEL || link.target === '_blank') return;
       e.preventDefault();
-      oeffnen();
+      oeffnen(alsVorauswahl(link.dataset.gutschein));
     };
     document.addEventListener('click', beiKlick);
     return () => document.removeEventListener('click', beiKlick);
@@ -172,7 +191,7 @@ export const GutscheinProvider: React.FC<{ children: React.ReactNode }> = ({ chi
                     {/* Feste Fensterhoehe: Der Platzhalter haelt sie, bis das Formular da ist (meist schon vorgeladen). */}
                     <FormularGrenze>
                       <Suspense fallback={<div className="flex-1" aria-busy="true" />}>
-                        <GutscheinFormular />
+                        <GutscheinFormular vorauswahl={vorauswahl} />
                       </Suspense>
                     </FormularGrenze>
                   </div>

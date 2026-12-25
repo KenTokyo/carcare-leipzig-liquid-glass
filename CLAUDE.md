@@ -67,6 +67,8 @@ Abgenommen, nicht wegoptimieren:
 - **Dialog mit Weichzeichner über der Seite** hält Videos an (`lib/hintergrundVideos.ts`), öffnet nie mitten in ein Lenis-Gleiten (`getLenis()?.isScrolling` abwarten)
 - Was sich bei `navigator.webdriver` abschaltet (Öffnungsuhr), sieht nur `npm run leerlauf` im Besucherdurchgang
 - **Gutschein:** Knopf statt Pop-up (User, 2026-12-25): ab 1024 px in der Aussparung oben rechts, darunter im mobilen Menü; kein Fenster geht auf der Startseite von selbst auf (`npm run leerlauf` meldet es)
+  - ganzjährig, ohne Aktion und Saison: eigene Seite `/gutschein-fahrzeugaufbereitung-leipzig` (dort Formular im Seitenfluss), Wege über Menü „Verschenken“, Fußzeile, „Auch als Gutschein“ an den Paketpreisen; **keine** Zeile auf der Startseite (User)
+  - Gültigkeit und Widerrufsrecht: nichts behaupten, solange André nichts festgelegt hat
 
 ## Globale Suche
 

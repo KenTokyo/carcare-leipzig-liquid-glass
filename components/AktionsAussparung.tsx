@@ -138,7 +138,7 @@ const AktionsAussparung: React.FC = () => {
           Haupt-Bundle, und seit dem Wegfall des Pop-ups auch nicht mehr auf Verdacht auf jeder Seite). */}
       <button
         type="button"
-        onClick={gutscheinOeffnen}
+        onClick={() => gutscheinOeffnen()}
         onPointerEnter={gutscheinVorladen}
         onFocus={gutscheinVorladen}
         className="cc-aktion cc-aktion--gutschein cc-aktion--hell"

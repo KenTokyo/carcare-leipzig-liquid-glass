@@ -1,6 +1,6 @@
 {
   "_hinweis": "Von `npm run bilder` gepflegt. NICHT von Hand umnummerieren: Die Nummern sind Absprachen mit dem Kunden. Eine Nummer wird nie neu vergeben.",
-  "naechste": 154,
+  "naechste": 155,
   "stellen": {
     "alle|ladebildschirm|||bild|desktop|": {
       "nr": 1,
@@ -146,21 +146,21 @@
       "datei": "kacheln/ersatzwagen-leipzig-carcare.webp",
       "rahmen": "/|unfall-schaden|bild|"
     },
-    "/|zielgruppen||Privatkunden|bild||": {
+    "/|zielgruppen||Privatkunden•|bild||": {
       "nr": 24,
-      "ort": "„Der richtige Ansprechpartner für Ihr Fahrzeug“ › Karte „Privatkunden“",
+      "ort": "„Der richtige Ansprechpartner für Ihr Fahrzeug“ › Karte „Privatkunden•“",
       "datei": "kacheln/kundenempfang-schluesseluebergabe-leipzig-carcare.webp",
       "rahmen": "/|zielgruppen|bild|"
     },
-    "/|zielgruppen||Versicherungen & Agenturen|bild||": {
+    "/|zielgruppen||Versicherungen & Agenturen•|bild||": {
       "nr": 25,
-      "ort": "„Der richtige Ansprechpartner für Ihr Fahrzeug“ › Karte „Versicherungen & Agenturen“",
+      "ort": "„Der richtige Ansprechpartner für Ihr Fahrzeug“ › Karte „Versicherungen & Agenturen•“",
       "datei": "kacheln/versicherungen-und-agenturen-leipzig-carcare.webp",
       "rahmen": "/|zielgruppen|bild|"
     },
-    "/|zielgruppen||Autohäuser & Fuhrparks|bild||": {
+    "/|zielgruppen||Autohäuser & Fuhrparks•|bild||": {
       "nr": 26,
-      "ort": "„Der richtige Ansprechpartner für Ihr Fahrzeug“ › Karte „Autohäuser & Fuhrparks“",
+      "ort": "„Der richtige Ansprechpartner für Ihr Fahrzeug“ › Karte „Autohäuser & Fuhrparks•“",
       "datei": "kacheln/autohaus-partner-fahrzeugtransport-leipzig-carcare.webp",
       "rahmen": "/|zielgruppen|bild|"
     },
@@ -517,6 +517,12 @@
       "ort": "„Alcantara-Lenkrad und Schaum-/Tornador-Verfahren“ › Karte „Schaum-/Tornador-Verfahren“",
       "datei": "kacheln/alcantara-schaumreinigung-leipzig-carcare.webp",
       "rahmen": "/innenaufbereitung-leipzig|exklusivleistungen|bild|"
+    },
+    "/gutschein-fahrzeugaufbereitung-leipzig|seite|||bild||": {
+      "nr": 154,
+      "ort": "Titelbild und Seitenhintergrund (bleibt beim Scrollen stehen)",
+      "datei": "kacheln/aufbereitung-aktiv-hintergrund-leipzig-carcare.webp",
+      "rahmen": "/gutschein-fahrzeugaufbereitung-leipzig|seite|bild|"
     },
     "/smart-repair-leipzig|seite|||bild||": {
       "nr": 68,

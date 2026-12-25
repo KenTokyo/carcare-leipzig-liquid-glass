@@ -1,6 +1,7 @@
 import { FAQItem } from '../types';
 // Backlog 4.7: Aufpreissatz aus EINER Quelle — Fussnote, FAQ und Schema lesen denselben Text.
-import { AUFPREIS_SATZ, zusatzPreis } from './detailing';
+import { AUFPREIS_SATZ, paketPreis, zusatzPreis } from './detailing';
+import { GUTSCHEIN_BETRAG_MAX, GUTSCHEIN_BETRAG_MIN, euro } from './gutscheinAngebot';
 // Backlog 6.7: Buchungsregeln der Zusatzleistungen im FAQ-Text, abgeleitet statt abgeschrieben.
 import { regelSaetze, zusatzFaqAntwort } from './zusatzregeln';
 
@@ -201,6 +202,16 @@ export const faqsByRoute: Record<string, FAQItem[]> = {
     // Neu 2026-09-28: Preise aus Andres Mail, Kacheln auf dieser Seite (Exklusiv- und Zusatzleistungen).
     { id: 'keramik', question: 'Was kosten Keramik- und Nanoversiegelung?', answer: `Die Keramikversiegelung kostet ${zusatzPreis('keramik')}, die Nanoversiegelung ${zusatzPreis('nano')}, jeweils inklusive gesetzlicher Mehrwertsteuer. ${regelSaetze(['keramik', 'nano'], 'Beide')} Voraussetzung für die Keramikversiegelung ist ein gereinigter und polierter Lack. Wir empfehlen, die Keramikversiegelung jährlich auffrischen zu lassen.` },
     { id: 'wachs', question: 'Was hat es mit den Swissvax-Wachsen auf sich?', answer: 'Auf Wunsch arbeiten wir mit Wachsen von Swissvax (im deutschsprachigen Raum früher unter dem Namen Swizöl bekannt) mit einem Carnaubaanteil von 30 bis 60 %. Je höher der Anteil, desto höher der Glanzgrad. Diese Handarbeit gehört zur Premiumpflege „exklusiv“, deren Preis wir persönlich mit Ihnen abstimmen.' },
+  ],
+
+  // Gutschein (User, 2026-12-25). Gueltigkeit und Widerruf fehlen hier mit Absicht: Dazu gibt es noch keine Angabe des Kunden.
+  '/gutschein-fahrzeugaufbereitung-leipzig': [
+    { id: 'kosten', question: 'Was kostet ein Gutschein für die Fahrzeugaufbereitung?', answer: `Die Brillant Außenpflege kostet ${paketPreis('p1')}, die Intensiv Innenraumreinigung ${paketPreis('p2')} und die Premiumpflege ${paketPreis('p3')}, jeweils inklusive gesetzlicher Mehrwertsteuer. ${AUFPREIS_SATZ} Beim Wertgutschein bestimmen Sie den Betrag selbst, von ${euro(GUTSCHEIN_BETRAG_MIN)} bis ${euro(GUTSCHEIN_BETRAG_MAX)}.` },
+    { id: 'bezahlen', question: 'Kann ich den Gutschein online bezahlen?', answer: 'Nein. Sie fragen den Gutschein online an und erhalten von uns eine Rechnung. Nach Zahlungseingang senden wir Ihnen den Gutschein per Post, der Versand ist kostenfrei.' },
+    { id: 'versand', question: 'Kann der Gutschein direkt an die beschenkte Person gehen?', answer: 'Ja. Im Formular geben Sie dafür eine eigene Versandadresse an. Die Rechnung geht getrennt davon an Ihre Rechnungsadresse.' },
+    { id: 'fahrzeug', question: 'Was wähle ich, wenn ich die Fahrzeuggröße nicht kenne?', answer: 'Wählen Sie im Formular „Noch offen“, dann klären wir die Größe vor der Rechnung mit Ihnen. Oder Sie nehmen einen Wertgutschein, der unabhängig vom Fahrzeug gilt.' },
+    { id: 'menge', question: 'Kann ich mehrere Gutscheine auf einmal bestellen?', answer: 'Ja. Sie können Pakete mischen und je Paket bis zu zehn Gutscheine anfragen, zum Beispiel für Mitarbeiter oder Geschäftspartner. Für größere Mengen erreichen Sie uns unter 0341 - 261 77 90.' },
+    { id: 'einloesen', question: 'Wie wird der Gutschein eingelöst?', answer: 'Die beschenkte Person vereinbart mit uns einen Termin, telefonisch unter 0341 - 261 77 90 oder über unser Terminformular, und löst den Gutschein bei uns in Leipzig ein.' },
   ],
 
   // Innenaufbereitung (Backlog 1.9)

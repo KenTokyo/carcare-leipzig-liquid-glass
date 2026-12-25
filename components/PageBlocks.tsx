@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowRight, CheckCircle2, Phone } from 'lucide-react';
+import { ArrowRight, CheckCircle2, Gift, Phone } from 'lucide-react';
 import { faqsByRoute } from '../data/faqs';
 import SEOHead, { OpenGraphMeta } from './SEOHead';
 import PhotoBackdrop from './PhotoBackdrop';
@@ -9,6 +9,7 @@ import BereichsPlakette from './BereichsPlakette';
 import GanzwortTitel from './GanzwortTitel';
 import FaqListe from './FaqListe';
 import type { BereichsAngabe } from '../data/services';
+import { GUTSCHEIN_ZIEL, type GutscheinVorauswahl } from '../data/gutscheinAngebot';
 import { ExternMarke, externAttribute, istExtern } from './ExternerLink';
 import { ACHSE, ACHSE_DAUER, ACHSE_KURVE, KARTE, PUNKT, SICHTFELD, SPALTEN, punktVerzoegerung } from './ablaufAnimation';
 
@@ -367,6 +368,11 @@ export interface PriceItem {
    * Regel, nach der das Formular sperrt. Der Kunde sieht die Bedingung, bevor er anfragt.
    */
   buchbar?: string;
+  /**
+   * Gibt es auch als Gutschein (User, 2026-12-25): zweiter Link „Auch als Gutschein“, oeffnet das Gutscheinformular mit
+   * diesem Paket. Auf der Gutscheinseite (`ctaHref` = `#gutschein`) uebernimmt der Hauptlink die Vorauswahl.
+   */
+  gutschein?: GutscheinVorauswahl;
 }
 
 /**
@@ -418,13 +424,27 @@ export const PricingGrid: React.FC<{
           </div>
           <p className="mt-3 flex-grow text-sm leading-relaxed text-gray-600">{item.description}</p>
           {item.buchbar && <p className="mt-4 text-xs font-semibold leading-relaxed text-gray-700">{item.buchbar}</p>}
-          <a
-            href={ctaHref}
-            data-leistung={item.leistung}
-            className="mt-5 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-blue-600"
-          >
-            {item.anfrageLabel ?? ctaLabel} <ArrowRight size={14} />
-          </a>
+          {/* `-my`/`py`: 36 px Trefferflaeche je Link statt 16 px Zeilenhoehe, ohne die Karte hoeher zu machen. */}
+          <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-5">
+            <a
+              href={ctaHref}
+              data-leistung={item.leistung}
+              data-gutschein={ctaHref === GUTSCHEIN_ZIEL ? item.gutschein : undefined}
+              className="-my-2.5 inline-flex items-center gap-2 py-2.5 text-xs font-bold uppercase tracking-[0.16em] text-blue-600"
+            >
+              {item.anfrageLabel ?? ctaLabel} <ArrowRight size={14} />
+            </a>
+            {item.gutschein && ctaHref !== GUTSCHEIN_ZIEL && (
+              <a
+                href={GUTSCHEIN_ZIEL}
+                data-gutschein={item.gutschein}
+                aria-label={`Auch als Gutschein: ${item.title}`}
+                className="-my-2.5 inline-flex items-center gap-2 py-2.5 text-xs font-bold text-gray-700 underline-offset-4 transition-colors hover:text-blue-600 hover:underline"
+              >
+                <Gift size={14} aria-hidden="true" /> Auch als Gutschein
+              </a>
+            )}
+          </div>
         </motion.article>
       ))}
     </div>

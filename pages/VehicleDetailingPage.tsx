@@ -6,6 +6,7 @@ import DetailingGallery from '../components/DetailingGallery';
 import GanzwortTitel from '../components/GanzwortTitel';
 import { AUFPREIS_SATZ, carePackages, detailingScopes, detailingSteps, disinfectionServices, zusatzAngebote, zusatzPreis } from '../data/detailing';
 import { regelSaetze } from '../data/zusatzregeln';
+import { GUTSCHEIN_SEITE } from '../data/gutscheinAngebot';
 
 /**
  * Hub-Seite des Aufbereitungs-Strangs.
@@ -70,6 +71,12 @@ const VehicleDetailingPage: React.FC = () => (
           fussnote={AUFPREIS_SATZ}
           note="Alle Preise inkl. gesetzlicher Mehrwertsteuer. Der genaue Umfang wird nach Fahrzeugzustand und Wunsch persönlich abgestimmt."
         />
+        <p className="mt-6 text-sm leading-relaxed text-gray-700">
+          Zum Verschenken:{' '}
+          <a href={GUTSCHEIN_SEITE} className="font-bold text-blue-600 underline-offset-4 hover:underline">
+            Gutschein für die Fahrzeugaufbereitung ansehen
+          </a>
+        </p>
       </div>
     </section>
 

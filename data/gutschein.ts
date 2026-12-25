@@ -5,21 +5,24 @@
  *   prueft den Zahlungseingang und schickt den Gutschein per Post (versandkostenfrei).
  * - Formular `components/gutschein/GutscheinFormular.tsx` prueft zur Bequemlichkeit; verbindlich ist
  *   `pruefeGutschein` in `api/anfrage.ts` (Anfrageart `gutschein`).
- * - Paketnamen im Wortlaut des Kunden; keine Preise (Paketpreise haengen von der Fahrzeugklasse ab).
+ * - Pakete, Grenzen und Vorauswahl stehen in `data/gutscheinAngebot.ts`. Keine Preise im Formular: Der Paketpreis haengt
+ *   von der Fahrzeuggroesse ab, deshalb die Frage danach (`GUTSCHEIN_FAHRZEUGE`).
  */
+
+import { FAHRZEUGKLASSEN } from './fahrzeugklassen.js';
+import {
+  GUTSCHEIN_BETRAG_MAX, GUTSCHEIN_BETRAG_MIN, GUTSCHEIN_MAX_ANZAHL, GUTSCHEIN_PAKETE, euro,
+  type GutscheinPaketId, type GutscheinVorauswahl,
+} from './gutscheinAngebot.js';
 
 export const GUTSCHEIN_ART = 'gutschein';
 
-export const GUTSCHEIN_PAKETE = [
-  { id: 'brillant', label: 'Brillant Außenpflege' },
-  { id: 'innen', label: 'Intensiv Innenraumreinigung' },
-  { id: 'premium', label: 'Premiumpflege' },
-] as const;
-
-export type GutscheinPaketId = (typeof GUTSCHEIN_PAKETE)[number]['id'];
-export const GUTSCHEIN_MAX_ANZAHL = 10;
-export const GUTSCHEIN_BETRAG_MIN = 10;
-export const GUTSCHEIN_BETRAG_MAX = 5000;
+/**
+ * Fahrzeuggroesse fuer Paketgutscheine (2026-12-25): Der Paketpreis haengt daran, und der Betrieb schreibt danach die
+ * Rechnung. `offen` = wer schenkt, weiss es nicht oder die Gutscheine gelten verschiedenen Fahrzeugen.
+ */
+export const GUTSCHEIN_FAHRZEUGE = [...FAHRZEUGKLASSEN, { id: 'offen', label: 'Noch offen', aufpreis: 0 }] as const;
+export type GutscheinFahrzeugId = (typeof GUTSCHEIN_FAHRZEUGE)[number]['id'];
 
 export interface GutscheinAdresse {
   name: string;
@@ -37,6 +40,8 @@ export interface GutscheinRechnung extends GutscheinAdresse {
 export interface GutscheinEingabe {
   auswahl: 'paket' | 'betrag';
   pakete: Partial<Record<GutscheinPaketId, number>>;
+  /** Nur bei Paketen gefragt; leer = noch nicht beantwortet. */
+  fahrzeug: GutscheinFahrzeugId | '';
   betrag: string;
   rechnung: GutscheinRechnung;
   versandGleich: boolean;
@@ -48,6 +53,7 @@ export interface GutscheinEingabe {
 export interface GutscheinDaten {
   auswahl: 'paket' | 'betrag';
   pakete: Array<{ id: GutscheinPaketId; label: string; anzahl: number }>;
+  fahrzeug: GutscheinFahrzeugId | null;
   betrag: number | null;
   rechnung: GutscheinRechnung;
   versandGleich: boolean;
@@ -55,9 +61,10 @@ export interface GutscheinDaten {
 }
 
 export const leereAdresse = (): GutscheinAdresse => ({ name: '', firma: '', strasse: '', plz: '', ort: '' });
-export const leereEingabe = (): GutscheinEingabe => ({
-  auswahl: 'paket',
-  pakete: {},
+export const leereEingabe = (vorauswahl?: GutscheinVorauswahl): GutscheinEingabe => ({
+  auswahl: vorauswahl === 'betrag' ? 'betrag' : 'paket',
+  pakete: vorauswahl && vorauswahl !== 'betrag' ? { [vorauswahl]: 1 } : {},
+  fahrzeug: '',
   betrag: '',
   rechnung: { ...leereAdresse(), email: '', telefon: '' },
   versandGleich: true,
@@ -82,9 +89,6 @@ export const betragAlsZahl = (roh: string): number => {
   return /^\d+(\.\d{1,2})?$/.test(sauber) ? Number(sauber) : Number.NaN;
 };
 
-export const euro = (wert: number) =>
-  `${wert.toLocaleString('de-DE', { minimumFractionDigits: wert % 1 ? 2 : 0, maximumFractionDigits: 2 })} €`;
-
 /** Fehler je Schritt (1 Auswahl, 2 Rechnung, 3 Versand, 4 Einwilligung) — leer = Schritt in Ordnung. */
 export const schrittFehler = (eingabe: GutscheinEingabe, schritt: 1 | 2 | 3 | 4): string[] => {
   const fehler: string[] = [];
@@ -92,6 +96,7 @@ export const schrittFehler = (eingabe: GutscheinEingabe, schritt: 1 | 2 | 3 | 4)
     if (eingabe.auswahl === 'paket') {
       const summe = Object.values(eingabe.pakete).reduce((a, b) => a + (b ?? 0), 0);
       if (!summe) fehler.push('Bitte wählen Sie mindestens ein Paket.');
+      if (!eingabe.fahrzeug) fehler.push('Bitte wählen Sie die Fahrzeuggröße oder „Noch offen“.');
     } else {
       const zahl = betragAlsZahl(eingabe.betrag);
       if (!Number.isFinite(zahl) || zahl < GUTSCHEIN_BETRAG_MIN || zahl > GUTSCHEIN_BETRAG_MAX) {
@@ -136,9 +141,14 @@ export const pruefeGutschein = (roh: unknown): { daten: GutscheinDaten } | { feh
     }
     pakete[id as GutscheinPaketId] = anzahl as number;
   }
+  // Fehlt das Feld ganz, kommt die Anfrage aus einem Tab von vor der Frage (2026-12-25): nicht abweisen, sondern offen.
+  const fahrzeug = roh.fahrzeug === undefined ? 'offen' : text(roh.fahrzeug);
+  const klasse = GUTSCHEIN_FAHRZEUGE.find((k) => k.id === fahrzeug)?.id;
+  if (auswahl === 'paket' && fahrzeug && !klasse) return { fehler: 'Unbekannte Fahrzeuggröße.' };
   const eingabe: GutscheinEingabe = {
     auswahl,
     pakete: auswahl === 'paket' ? pakete : {},
+    fahrzeug: auswahl === 'paket' ? klasse ?? '' : '',
     betrag: auswahl === 'betrag' ? text(roh.betrag) : '',
     rechnung: { ...adresse(roh.rechnung), email: text(roh.rechnung.email), telefon: text(roh.rechnung.telefon) },
     versandGleich: roh.versandGleich !== false,
@@ -152,6 +162,7 @@ export const pruefeGutschein = (roh: unknown): { daten: GutscheinDaten } | { feh
       auswahl,
       pakete: GUTSCHEIN_PAKETE.filter((p) => (eingabe.pakete[p.id] ?? 0) > 0)
         .map((p) => ({ id: p.id, label: p.label, anzahl: eingabe.pakete[p.id]! })),
+      fahrzeug: eingabe.fahrzeug || null,
       betrag: auswahl === 'betrag' ? betragAlsZahl(eingabe.betrag) : null,
       rechnung: eingabe.rechnung,
       versandGleich: eingabe.versandGleich,
@@ -165,6 +176,16 @@ export const auswahlText = (d: Pick<GutscheinDaten, 'auswahl' | 'pakete' | 'betr
   d.auswahl === 'betrag' && d.betrag !== null
     ? `Wertgutschein über ${euro(d.betrag)}`
     : d.pakete.map((p) => `${p.anzahl} × ${p.label}`).join(', ');
+
+/** „Transporter (Aufpreis 50 %)“; `offen` je nach Leser. Nur bei Paketen, sonst leer. */
+export const fahrzeugText = (id: GutscheinFahrzeugId | '' | null, fuer: 'betrieb' | 'kunde'): string => {
+  const klasse = GUTSCHEIN_FAHRZEUGE.find((k) => k.id === id);
+  if (!klasse) return '';
+  if (klasse.id === 'offen') {
+    return fuer === 'betrieb' ? 'Noch offen, bitte vor der Rechnung klären' : 'Noch offen, wir klären das vor der Rechnung mit Ihnen';
+  }
+  return klasse.aufpreis ? `${klasse.label} (Aufpreis ${klasse.aufpreis} %)` : klasse.label;
+};
 
 export const adresseZeilen = (a: GutscheinAdresse) =>
   [a.name, a.firma, a.strasse, `${a.plz} ${a.ort}`].filter((z) => z.trim());

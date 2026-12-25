@@ -1,6 +1,6 @@
 import { Body, Container, Head, Heading, Hr, Html, Preview, Section, Text } from 'react-email';
 import {
-  GUTSCHEIN_BETREFF, GUTSCHEIN_HINWEIS_ABLAUF, GUTSCHEIN_HINWEIS_VERSAND, adresseZeilen, auswahlText,
+  GUTSCHEIN_BETREFF, GUTSCHEIN_HINWEIS_ABLAUF, GUTSCHEIN_HINWEIS_VERSAND, adresseZeilen, auswahlText, fahrzeugText,
   type GutscheinDaten,
 } from '../data/gutschein.js';
 
@@ -19,6 +19,8 @@ export default function GutscheinEmail({ daten, vorgang, fuer }: GutscheinEmailP
   const r = daten.rechnung;
   const zeilen: Array<[string, string]> = [
     ['Gutschein', auswahlText(daten)],
+    // Nur bei Paketen: Der Paketpreis auf der Rechnung haengt an der Fahrzeuggroesse.
+    ...(daten.fahrzeug ? [['Fahrzeug', fahrzeugText(daten.fahrzeug, fuer)] as [string, string]] : []),
     ['Rechnungsadresse', adresseZeilen(r).join('\n')],
     ['E-Mail', r.email],
     ['Telefon', r.telefon],

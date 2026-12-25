@@ -259,23 +259,27 @@ const NavMegaMenu: React.FC<NavMegaMenuProps> = ({
             })}
           </div>
 
-          {section.footerLinks && section.footerLinks.length > 0 && (
-            <div className="mt-4 flex items-center gap-4 border-t border-gray-100 px-1 pt-3.5">
-              <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-[rgb(var(--cc-graphite-rgb)/0.5)]">
-                {section.footerLabel}
-              </span>
-              <span className="flex items-center gap-2">
-                {section.footerLinks.map((link) => (
-                  <a
-                    key={link.href}
-                    href={link.href}
-                    onClick={(e) => onNavigate(e, link.href, true)}
-                    className="rounded-full border border-black/[0.06] bg-gray-50/70 px-3.5 py-1.5 text-[12.5px] font-bold leading-none text-[var(--cc-carbon)] transition-colors duration-150 hover:border-blue-100 hover:bg-gray-100/70 focus-visible:border-blue-100 focus-visible:outline-none"
-                  >
-                    {link.label}
-                  </a>
-                ))}
-              </span>
+          {section.footerGruppen && (
+            <div className="mt-4 flex items-center justify-between gap-4 border-t border-gray-100 px-1 pt-3.5">
+              {section.footerGruppen.map((gruppe) => (
+                <div key={gruppe.label} className="flex items-center gap-4">
+                  <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-[rgb(var(--cc-graphite-rgb)/0.5)]">
+                    {gruppe.label}
+                  </span>
+                  <span className="flex items-center gap-2">
+                    {gruppe.links.map((link) => (
+                      <a
+                        key={link.href}
+                        href={link.href}
+                        onClick={(e) => onNavigate(e, link.href, true)}
+                        className="rounded-full border border-black/[0.06] bg-gray-50/70 px-3.5 py-1.5 text-[12.5px] font-bold leading-none text-[var(--cc-carbon)] transition-colors duration-150 hover:border-blue-100 hover:bg-gray-100/70 focus-visible:border-blue-100 focus-visible:outline-none"
+                      >
+                        {link.label}
+                      </a>
+                    ))}
+                  </span>
+                </div>
+              ))}
             </div>
           )}
         </motion.div>

@@ -65,6 +65,7 @@
 - **Mobiles Menü scrollt** je Fenster (393 × 659, auch mit 20 px Grundschrift, 360 × 560, 390 × 844 Touch; 393 × 659 und 1024 × 700 Maus): Hauptpunkte in Desktop-Reihenfolge samt „Karriere“; Menü endet über der Knopfleiste (`data-feste-leiste="unten"`); Finger, Mausrad, Trackpad scrollen bis zum letzten Link (sichtbar, treffbar); **Seite dahinter bleibt**, auch bei Rad/Wischen neben dem Menü; nach dem Schließen frei
 - **Logo** in sieben Lagen (Startseite unten, mit Anker, mit offenem Menü, Unterseiten, Desktop): `/`, Seite oben, Menü zu, Seite frei
 - **Gutschein-Knopf** in fünf Fällen (Aussparung am Desktop, Eintrag im mobilen Menü): sichtbar und treffbar, Fenster mit Formular geht auf, Escape schließt, Seite danach frei
+- **Gutscheinseite** in drei Fenstern (393 × 659 und 360 × 640 mit Touch, 1440 × 900): „Auch als Gutschein“ öffnet das Fenster mit genau diesem Paket; auf der Gutscheinseite führt die Karte zum Formular im Seitenfluss, ohne Fenster; nichts ragt aus der Formularkarte; ohne Fahrzeuggröße kein nächster Schritt; vier Schritte bis zur Übersicht, ohne abzuschicken. Den Versand prüft `npm run test:email`
 - `-- --basis <url>` misst einen anderen Stand (Bilder `output/nav-shots-basis/`, sonst `output/nav-shots/`)
 - Wann: nach Änderungen an `Navbar`, `NavMegaMenu`, `data/navigation.ts`, `data/services.ts`, Höhe der Knopfleiste (`MobileStickyCTA`), Lenis
 
