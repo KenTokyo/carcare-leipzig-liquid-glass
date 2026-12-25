@@ -1,6 +1,8 @@
 import type { PriceItem } from '../components/PageBlocks';
 import { zusatzleistungen } from './zusatzleistungen';
 import { buchbarText } from './zusatzregeln';
+import { AUFPREIS_SATZ } from './fahrzeugklassen';
+import { GUTSCHEIN_BETRAG_MAX, GUTSCHEIN_BETRAG_MIN, euro } from './gutscheinAngebot';
 
 /**
  * Inhalte des Aufbereitungs-Strangs (`/fahrzeugaufbereitung-leipzig`).
@@ -15,11 +17,10 @@ import { buchbarText } from './zusatzregeln';
  *
  * EINE QUELLE fuer alle Stellen, die einen Paketpreis nennen: Fussnote unter den Paketen,
  * Preis-FAQ, Schema-Beschreibung und die Preisangaben auf Innen- und Aussenseite. Wer die
- * Prozentsaetze aendert, aendert sie hier. Die Stellen, die den Satz als Fliesstext
+ * Prozentsaetze aendert, aendert sie in `data/fahrzeugklassen.ts`. Die Stellen, die den Satz als Fliesstext
  * einbauen, lesen ihn von hier — keine zweite Schreibweise.
  */
-export const AUFPREIS_SATZ =
-  'Für Geländewagen und Großraumlimousinen kommt ein Aufpreis von 20 % hinzu, für Transporter von 50 %.';
+export { AUFPREIS_SATZ };
 
 /**
  * Pflegepakete inkl. Preis. Reihenfolge = aufsteigender Leistungsumfang.
@@ -35,6 +36,7 @@ export const carePackages: PriceItem[] = [
     price: 'ab 169,00 €',
     fussnote: true,
     leistung: 'aussen',
+    gutschein: 'brillant',
     // Backlog 2.10: Der zweite Satz trennt zwei Dinge, die sonst verwechselt werden —
     // die im Paket enthaltene Lackversiegelung und die separat buchbare
     // Keramikversiegelung. Das Paket ist deren Voraussetzung, nicht deren Ersatz.
@@ -58,6 +60,7 @@ export const carePackages: PriceItem[] = [
     price: 'ab 199,00 €',
     fussnote: true,
     leistung: 'innen',
+    gutschein: 'innen',
     // Backlog 4.6: Teppichreinigung ergaenzt, „Schonende Oberwaesche" statt „inkl. Abledern".
     // Die Polstershampoonierung stand schon drin — als Alternative zur Lederpflege, und
     // so bleibt sie: Stoff wird shampooniert, Leder gepflegt. Die Teppiche gelten fuer beide.
@@ -71,6 +74,7 @@ export const carePackages: PriceItem[] = [
     price: 'ab 299,00 €',
     fussnote: true,
     leistung: 'komplett',
+    gutschein: 'premium',
     description:
       'Brillant Außenpflege und Intensiv Innenraumreinigung kombiniert, inklusive Motorreinigung und Versiegelung. Fahrzeuge mit extremen Verschmutzungen (z. B. Tierhaare) bedürfen einer gesonderten Absprache.',
   },
@@ -136,6 +140,23 @@ export const disinfectionServices: PriceItem[] = ['ozon', 'heissvernebelung'].ma
  * Keramik und Nano als eigene Kacheln „zur besseren Vermarktung“ (Andre), seit 6.17 mit „ab“-Preis.
  */
 export const zusatzAngebote: PriceItem[] = ['keramik', 'nano', 'frontscheibe', 'felgen', 'cabrio', 'motor'].map(zusatzKachel);
+
+/**
+ * Karten der Gutscheinseite (User, 2026-12-25): die Pakete, die es als Gutschein gibt, und der Wunschbetrag. Preise und
+ * Texte der Pakete kommen aus `carePackages`, damit der Gutschein nie anders beschrieben ist als die Leistung selbst.
+ */
+export const gutscheinKarten: PriceItem[] = [
+  ...carePackages.filter((p) => p.gutschein),
+  {
+    id: 'wertgutschein',
+    title: 'Wertgutschein',
+    price: 'Betrag nach Wunsch',
+    description:
+      `Sie bestimmen den Betrag von ${euro(GUTSCHEIN_BETRAG_MIN)} bis ${euro(GUTSCHEIN_BETRAG_MAX)}, die beschenkte Person sucht sich die Leistung selbst aus. Frei einlösbar für unsere Leistungen, zum Beispiel für Aufbereitung, Smart Repair oder Felgenreparatur.`,
+    gutschein: 'betrag',
+    anfrageLabel: 'Wertgutschein anfragen',
+  },
+];
 
 const paket = (id: string): PriceItem => {
   const gefunden = carePackages.find((p) => p.id === id);

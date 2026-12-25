@@ -308,6 +308,10 @@
       "destination": "/index.html"
     },
     {
+      "source": "/gutschein-fahrzeugaufbereitung-leipzig",
+      "destination": "/index.html"
+    },
+    {
       "source": "/smart-repair-leipzig",
       "destination": "/index.html"
     },

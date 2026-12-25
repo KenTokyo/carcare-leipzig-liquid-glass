@@ -231,6 +231,17 @@ export const FOTOS = [
     stichwoerter: ['Fahrzeugaufbereitung', 'Autoaufbereitung', 'Scheibenreinigung', 'Innenaufbereitung', 'Detailing'],
   },
   {
+    // Seitenhintergrund der Gutscheinseite, wie die HINTERGRUND-AUSSCHNITTE oben: Im ganzen Bild steht der Mitarbeiter in
+    // der Mitte; auf dem Handy (rechter Bildrand im Fenster) blieben nur Tuerkante und Eimer uebrig (Aufnahme 393 × 852).
+    ziel: 'kacheln/aufbereitung-aktiv-hintergrund-leipzig-carcare.webp',
+    quelle: 'Aufbereitung-aktiv-leipzig-carcare.webp.jpeg',
+    stellen: 'Seitenhintergrund /gutschein-fahrzeugaufbereitung-leipzig',
+    ausschnitt: { x0: 0, y0: 0.335, x1: 0.86 },
+    titel: 'Fahrzeugaufbereitung im CarCare Center Leipzig',
+    beschreibung: 'Mitarbeiter reinigt kniend die Scheibe der geöffneten Fahrertür eines kupferfarbenen SUV in unserer Aufbereitungshalle.',
+    stichwoerter: ['Fahrzeugaufbereitung', 'Autoaufbereitung', 'Scheibenreinigung', 'Innenaufbereitung', 'Detailing'],
+  },
+  {
     ziel: 'kacheln/karriere-aufbereiter-leipzig-carcare.webp',
     quelle: 'karriere-aufbereiter-leipzig-carcare.webp.jpeg',
     stellen: 'B103, B108',

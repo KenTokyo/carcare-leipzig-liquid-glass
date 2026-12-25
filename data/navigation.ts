@@ -10,6 +10,7 @@ import {
   Wrench,
   type LucideIcon,
 } from 'lucide-react';
+import { GUTSCHEIN_SEITE } from './gutscheinAngebot';
 import { SCHADEN_ZIEL } from './schadenmeldung';
 import { serviceGroups, servicesByGroup } from './services';
 
@@ -52,9 +53,8 @@ export interface NavCard {
 export interface NavSection {
   label: string;
   cards: NavCard[];
-  /** Schmale Zusatzzeile unter den Karten; ohne Eintraege wird sie nicht gerendert. */
-  footerLabel?: string;
-  footerLinks?: NavChild[];
+  /** Schmale Zusatzzeile unter den Karten, je Gruppe eine Beschriftung mit ihren Links. */
+  footerGruppen?: { label: string; links: NavChild[] }[];
 }
 
 /**
@@ -103,6 +103,12 @@ const zielgruppenLinks: NavChild[] = [
   { label: 'Geschäftskunden', href: '/geschaeftskunden' },
 ];
 
+/**
+ * Der Gutschein (User, 2026-12-25: „nur einen Button oben rechts zu haben, reicht nicht aus“) steht in derselben Zeile
+ * und nicht im Leistungskatalog: Er ist keine Leistung und bekaeme dort Kachel, Plakette und einen Platz im Terminformular.
+ */
+const gutscheinLinks: NavChild[] = [{ label: 'Gutschein', href: GUTSCHEIN_SEITE }];
+
 const kontaktKarten: NavCard[] = [
   {
     id: 'kontakt-anfahrt',
@@ -143,8 +149,10 @@ export const navSections: Record<string, NavSection> = {
   leistungen: {
     label: 'Leistungen',
     cards: leistungsKarten,
-    footerLabel: 'Für wen?',
-    footerLinks: zielgruppenLinks,
+    footerGruppen: [
+      { label: 'Für wen?', links: zielgruppenLinks },
+      { label: 'Verschenken', links: gutscheinLinks },
+    ],
   },
   kontakt: {
     label: 'Kontakt',

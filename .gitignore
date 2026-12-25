@@ -60,5 +60,7 @@ data/zusatzleistungen.js
 data/zusatzregeln.js
 emails/AnfrageEmail.js
 data/gutschein.js
+data/gutscheinAngebot.js
+data/fahrzeugklassen.js
 emails/GutscheinEmail.js
 /.notedrill/chat-bilder/

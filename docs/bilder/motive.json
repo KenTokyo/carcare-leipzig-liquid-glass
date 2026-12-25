@@ -151,6 +151,11 @@
       "herkunft": "Foto aus der Lieferung „Neue Fotos Schleife September“ (Original „Alcantara Aufbereitung Waschen.jpeg“, iPhone 16, 20.08.2026 16:46), vom User am 28.09.2026 als Anhang für 6.2 ausgewählt; npm run fotos, nur zugeschnitten",
       "offen": "6.2: Herkunft „echt“ vom User bestätigen lassen"
     },
+    "kacheln/aufbereitung-aktiv-hintergrund-leipzig-carcare.webp": {
+      "motiv": "Ausschnitt desselben Fotos für den Seitenhintergrund der Gutscheinseite: Mitarbeiter reinigt kniend die Scheibe der geöffneten Fahrertür (16:10)",
+      "herkunft": "echtes Foto aus dem Betrieb, nur zugeschnitten (Original „Aufbereitung-aktiv-leipzig-carcare.webp.jpeg“, aufgenommen 25.07.2026, eingebaut 25.12.2026); laut User weder KI-generiert noch -bearbeitet",
+      "offen": ""
+    },
     "kacheln/aufbereitung-aktiv-leipzig-carcare.webp": {
       "motiv": "Mitarbeiter reinigt kniend die Scheibe der geöffneten Fahrertür eines kupferfarbenen Porsche Macan (4:3 aus Hochformat)",
       "herkunft": "echtes Foto aus dem Betrieb (Lieferung „Neue Fotos Schleife September“, eingebaut 21.09.2026; Original „Aufbereitung-aktiv-leipzig-carcare.webp.jpeg“, aufgenommen 25.07.2026); laut User weder KI-generiert noch -bearbeitet",

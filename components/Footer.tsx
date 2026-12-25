@@ -3,6 +3,7 @@ import { motion, useScroll, useTransform, useSpring, useReducedMotion, MotionVal
 import { MapPin, Phone, Mail, Clock } from 'lucide-react';
 import { OEFFNUNG_ANZEIGE } from '../data/oeffnungszeiten';
 import { GOOGLE_MAPS_ROUTE } from '../data/anfahrt';
+import { GUTSCHEIN_SEITE } from '../data/gutscheinAngebot';
 import { ExternMarke, externAttribute } from './ExternerLink';
 import KiMarke from './KiMarke';
 
@@ -49,6 +50,8 @@ const BEREICHE = [
   { href: '/leasingrueckgabe-leipzig', label: 'Leasingrückgabe' },
   { href: '/privatkunden', label: 'Privatkunden' },
   { href: '/geschaeftskunden', label: 'Geschäftskunden' },
+  // Seit 2026-12-25 (User): fester Weg zur Gutscheinseite von jeder Seite, aus demselben Grund wie oben.
+  { href: GUTSCHEIN_SEITE, label: 'Gutschein' },
 ];
 
 /**
@@ -287,7 +290,7 @@ const Footer: React.FC = () => {
               </div>
             </motion.div>
 
-            {/* Bereiche: die fuenf Saeulenseiten (Begruendung bei `BEREICHE`). Bis 5.21 hiess die Liste am Desktop
+            {/* Bereiche: die fuenf Saeulenseiten und der Gutschein (Begruendung bei `BEREICHE`). Bis 5.21 hiess die Liste am Desktop
                 „Sitemap“ und fehlte mobil ganz (`hidden lg:block`); jetzt steht sie ueberall. */}
             <motion.div style={reveal(areas)} className="space-y-4 lg:col-span-3">
               <h4 className="font-bold text-white text-sm uppercase tracking-[0.15em]">Bereiche</h4>

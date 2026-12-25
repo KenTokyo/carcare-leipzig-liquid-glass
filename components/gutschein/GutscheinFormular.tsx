@@ -2,10 +2,13 @@ import React, { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowLeft, ArrowRight, CheckCircle2, Minus, Plus, Send, Truck } from 'lucide-react';
 import {
-  GUTSCHEIN_ART, GUTSCHEIN_BETRAG_MAX, GUTSCHEIN_BETRAG_MIN, GUTSCHEIN_HINWEIS_ABLAUF, GUTSCHEIN_MAX_ANZAHL,
-  GUTSCHEIN_PAKETE, adresseZeilen, auswahlText, betragAlsZahl, euro, leereEingabe, schrittFehler,
-  type GutscheinAdresse, type GutscheinEingabe, type GutscheinPaketId,
+  GUTSCHEIN_ART, GUTSCHEIN_FAHRZEUGE, GUTSCHEIN_HINWEIS_ABLAUF, adresseZeilen, auswahlText, betragAlsZahl, fahrzeugText,
+  leereEingabe, schrittFehler, type GutscheinAdresse, type GutscheinEingabe, type GutscheinFahrzeugId,
 } from '../../data/gutschein';
+import {
+  GUTSCHEIN_BETRAG_MAX, GUTSCHEIN_BETRAG_MIN, GUTSCHEIN_MAX_ANZAHL, GUTSCHEIN_PAKETE, euro,
+  type GutscheinPaketId, type GutscheinVorauswahl,
+} from '../../data/gutscheinAngebot';
 import { HONIGTOPF } from '../../data/anfrageSchema';
 import { useVersandBereitschaft } from '../../hooks/useVersandBereitschaft';
 import { inputClass, labelClass } from '../formulare/felder';
@@ -13,6 +16,10 @@ import { inputClass, labelClass } from '../formulare/felder';
 /**
  * Gutscheinanfrage in vier Schritten (OA-14): Auswahl → Rechnung → Versand → Uebersicht & Absenden.
  * Pruefregeln aus `data/gutschein.ts` (dieselben wie auf dem Server). Rechnung und Zahlung laufen nicht ueber die Website.
+ *
+ * ZWEI ORTE, EIN FORMULAR: im Fenster (`GutscheinDialog`, feste Hoehe, Schritte scrollen innen) und auf der Gutscheinseite
+ * (`imSeitenfluss`, waechst mit dem Inhalt, die Seite scrollt). Nie beide zugleich, deshalb duerfen die IDs fest sein.
+ * `min-w-0` an jedem `fieldset`: Browser geben ihm `min-width: min-content`, auf dem Handy ragte Schritt 1 aus der Karte.
  */
 
 const SCHRITTE = ['Gutschein', 'Rechnung', 'Versand', 'Übersicht'] as const;
@@ -49,19 +56,22 @@ const AdressFelder: React.FC<{ praefix: string; adresse: GutscheinAdresse; onFel
   );
 };
 
+/** Weiches Trennzeichen fuer Handys unter 390 px. Die automatische Trennung setzte „Innenraumrei-nigung“, „Premi-umpflege“. */
+const TRENNSTELLE = 'raum\u00ADreinigung';
+
 const Zaehler: React.FC<{ label: string; anzahl: number; onAnzahl: (n: number) => void }> = ({ label, anzahl, onAnzahl }) => {
   const aktiv = anzahl > 0;
   return (
-    <div className={`flex items-center gap-3 rounded-2xl border px-4 py-3 transition-colors ${aktiv ? 'border-blue-300 bg-blue-50/60' : 'border-gray-200 bg-white'}`}>
-      <span className="min-w-0 flex-1 text-sm font-bold leading-tight text-gray-950">{label}</span>
-      <div className="flex shrink-0 items-center gap-1">
+    <div className={`flex items-center gap-2 rounded-2xl border px-3 py-3 transition-colors sm:gap-3 sm:px-4 ${aktiv ? 'border-blue-300 bg-blue-50/60' : 'border-gray-200 bg-white'}`}>
+      <span className="min-w-0 flex-1 break-words text-sm font-bold leading-tight text-gray-950">{label.replace('raumreinigung', TRENNSTELLE)}</span>
+      <div className="flex shrink-0 items-center sm:gap-1">
         <button
           type="button" onClick={() => onAnzahl(Math.max(0, anzahl - 1))} disabled={!aktiv} aria-label={`${label}: einen weniger`}
           className="flex h-11 w-11 items-center justify-center rounded-full border border-gray-200 bg-white text-gray-700 transition-colors hover:bg-gray-950 hover:text-white disabled:opacity-40 disabled:hover:bg-white disabled:hover:text-gray-700"
         >
           <Minus size={15} />
         </button>
-        <span aria-live="polite" className="w-8 text-center text-base font-bold tabular-nums text-gray-950">{anzahl}</span>
+        <span aria-live="polite" className="w-7 text-center text-base font-bold tabular-nums text-gray-950">{anzahl}</span>
         <button
           type="button" onClick={() => onAnzahl(Math.min(GUTSCHEIN_MAX_ANZAHL, anzahl + 1))} disabled={anzahl >= GUTSCHEIN_MAX_ANZAHL}
           aria-label={`${label}: einen mehr`}
@@ -74,6 +84,33 @@ const Zaehler: React.FC<{ label: string; anzahl: number; onAnzahl: (n: number) =
   );
 };
 
+/** Fahrzeuggroesse als echte Auswahlknoepfe (Pfeiltasten, Vorlesen); auf dem Handy untereinander. */
+const Fahrzeuggroesse: React.FC<{ wert: GutscheinFahrzeugId | ''; onWert: (w: GutscheinFahrzeugId) => void }> = ({ wert, onWert }) => (
+  <fieldset className="min-w-0">
+    <legend className={labelClass}>Für welches Fahrzeug?</legend>
+    <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+      {GUTSCHEIN_FAHRZEUGE.map((k) => (
+        <label
+          key={k.id}
+          className={`flex min-h-12 cursor-pointer items-center gap-3 rounded-2xl border px-4 py-2 transition-colors ${wert === k.id ? 'border-blue-300 bg-blue-50/60' : 'border-gray-200 bg-white'}`}
+        >
+          <input
+            type="radio" name="gutschein-fahrzeug" value={k.id} checked={wert === k.id} onChange={() => onWert(k.id)}
+            className="h-5 w-5 shrink-0 accent-blue-600"
+          />
+          <span className="min-w-0 text-sm font-bold leading-tight text-gray-950">
+            {k.label}
+            {k.aufpreis > 0 && <span className="mt-0.5 block text-xs font-medium text-gray-600">{k.aufpreis} % Aufpreis</span>}
+          </span>
+        </label>
+      ))}
+    </div>
+    <p className="pt-2 text-xs leading-relaxed text-gray-600">
+      Bei „Noch offen“ oder verschiedenen Fahrzeugen klären wir die Größe vor der Rechnung mit Ihnen.
+    </p>
+  </fieldset>
+);
+
 const Uebersicht: React.FC<{ titel: string; zeilen: string[]; onAendern: () => void }> = ({ titel, zeilen, onAendern }) => (
   <div className="rounded-2xl border border-gray-200 bg-white p-4">
     <div className="mb-2 flex items-center justify-between gap-3">
@@ -84,10 +121,20 @@ const Uebersicht: React.FC<{ titel: string; zeilen: string[]; onAendern: () => v
   </div>
 );
 
-const GutscheinFormular: React.FC = () => {
+interface GutscheinFormularProps {
+  /** Womit das Formular beginnt (ein Paket oder der Betrag). */
+  vorauswahl?: GutscheinVorauswahl;
+  /** Zaehlt mit, wenn im stehenden Formular eine Karte gewaehlt wird: Paket kommt dazu, Angefangenes bleibt. */
+  vorauswahlNr?: number;
+  /** Auf der Gutscheinseite: ohne eigenen Scrollbereich; wird nach jedem Schrittwechsel gerufen. */
+  imSeitenfluss?: boolean;
+  onSchritt?: () => void;
+}
+
+const GutscheinFormular: React.FC<GutscheinFormularProps> = ({ vorauswahl, vorauswahlNr = 0, imSeitenfluss = false, onSchritt }) => {
   const [schritt, setSchritt] = useState<Schritt>(1);
   const [richtung, setRichtung] = useState(1);
-  const [eingabe, setEingabe] = useState<GutscheinEingabe>(leereEingabe);
+  const [eingabe, setEingabe] = useState<GutscheinEingabe>(() => leereEingabe(vorauswahl));
   const [fehler, setFehler] = useState<string[]>([]);
   const [honigtopf, setHonigtopf] = useState('');
   // Fester Rahmen (OA-14): Schritte wechseln im selben Feld, das bei jedem Wechsel oben beginnt.
@@ -97,6 +144,26 @@ const GutscheinFormular: React.FC = () => {
   const [sendet, setSendet] = useState(false);
   const [ergebnis, setErgebnis] = useState<{ vorgang: string; bestaetigung: boolean } | null>(null);
   const { ready: bereit, disable } = useVersandBereitschaft();
+
+  const letzteNr = useRef(vorauswahlNr);
+  useEffect(() => {
+    if (letzteNr.current === vorauswahlNr) return;
+    letzteNr.current = vorauswahlNr;
+    if (!vorauswahl) return;
+    setFehler([]);
+    setSchritt(1);
+    // Nach einer abgeschickten Anfrage beginnt eine neue, sonst bleiben Adressen und andere Pakete stehen.
+    if (ergebnis) { setErgebnis(null); setEingabe(leereEingabe(vorauswahl)); return; }
+    setEingabe((e) => (vorauswahl === 'betrag'
+      ? { ...e, auswahl: 'betrag' }
+      : { ...e, auswahl: 'paket', pakete: { ...e.pakete, [vorauswahl]: Math.max(1, e.pakete[vorauswahl] ?? 0) } }));
+  }, [vorauswahl, vorauswahlNr, ergebnis]);
+
+  const gewechselt = useRef(false);
+  useEffect(() => {
+    if (gewechselt.current) onSchritt?.();
+    gewechselt.current = true;
+  }, [schritt, ergebnis, onSchritt]);
 
   const setze = (teil: Partial<GutscheinEingabe>) => { setFehler([]); setEingabe((e) => ({ ...e, ...teil })); };
   const setzeAdresse = (wo: 'rechnung' | 'versand', feld: string, wert: string) => {
@@ -184,7 +251,7 @@ const GutscheinFormular: React.FC = () => {
               <div className="h-1 overflow-hidden rounded-full bg-gray-200">
                 <motion.div className="h-full rounded-full bg-blue-600" initial={false} animate={{ width: erreicht ? '100%' : '0%' }} transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }} />
               </div>
-              <span className={`mt-2 block text-[10px] font-bold uppercase tracking-[0.14em] ${erreicht ? 'text-gray-950' : 'text-gray-500'}`}>
+              <span className={`mt-2 block text-[10px] font-bold uppercase tracking-[0.06em] sm:tracking-[0.14em] ${erreicht ? 'text-gray-950' : 'text-gray-500'}`}>
                 <span className="tabular-nums">{nr}</span> {name}
               </span>
             </li>
@@ -193,7 +260,11 @@ const GutscheinFormular: React.FC = () => {
       </ol>
 
       {/* Eigener Scroll: `data-lenis-prevent` laesst Mausrad und Wischen hier nativ scrollen. */}
-      <div ref={feldRef} data-lenis-prevent className="-mx-2 min-h-0 flex-1 overflow-y-auto overscroll-contain px-2 py-1">
+      <div
+        ref={feldRef}
+        {...(imSeitenfluss ? {} : { 'data-lenis-prevent': '' })}
+        className={imSeitenfluss ? 'flex-1 py-1' : '-mx-2 min-h-0 flex-1 overflow-y-auto overscroll-contain px-2 py-1'}
+      >
       <AnimatePresence mode="wait" initial={false} custom={richtung}>
         <motion.div
           key={schritt}
@@ -204,7 +275,7 @@ const GutscheinFormular: React.FC = () => {
           transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
         >
           {schritt === 1 && (
-            <fieldset>
+            <fieldset className="min-w-0">
               <legend className="mb-4 text-lg font-bold text-gray-950">Welchen Gutschein möchten Sie verschenken?</legend>
               <div role="radiogroup" aria-label="Art des Gutscheins" className="mb-5 grid grid-cols-2 gap-2 rounded-full border border-gray-200 bg-white p-1">
                 {(['paket', 'betrag'] as const).map((art) => (
@@ -226,6 +297,7 @@ const GutscheinFormular: React.FC = () => {
                     />
                   ))}
                   <p className="pt-1 text-xs leading-relaxed text-gray-600">Mehrere Pakete und mehrere Gutscheine je Paket sind möglich.</p>
+                  <div className="pt-4"><Fahrzeuggroesse wert={eingabe.fahrzeug} onWert={(fahrzeug) => setze({ fahrzeug })} /></div>
                 </div>
               ) : (
                 <div>
@@ -245,7 +317,7 @@ const GutscheinFormular: React.FC = () => {
           )}
 
           {schritt === 2 && (
-            <fieldset>
+            <fieldset className="min-w-0">
               <legend className="mb-4 text-lg font-bold text-gray-950">An wen geht die Rechnung?</legend>
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <AdressFelder praefix="gutschein-rechnung" adresse={r} onFeld={(f, w) => setzeAdresse('rechnung', f, w)} />
@@ -256,7 +328,7 @@ const GutscheinFormular: React.FC = () => {
           )}
 
           {schritt === 3 && (
-            <fieldset>
+            <fieldset className="min-w-0">
               <legend className="mb-4 text-lg font-bold text-gray-950">Wohin schicken wir den Gutschein?</legend>
               <label className="flex cursor-pointer items-center gap-3 rounded-2xl border border-gray-200 bg-white px-4 py-4">
                 <input
@@ -285,7 +357,10 @@ const GutscheinFormular: React.FC = () => {
             <div>
               <h3 className="mb-4 text-lg font-bold text-gray-950">Alles richtig?</h3>
               <div className="space-y-2.5">
-                <Uebersicht titel="Gutschein" zeilen={[auswahlZeile]} onAendern={() => gehe(1)} />
+                <Uebersicht
+                  titel="Gutschein" onAendern={() => gehe(1)}
+                  zeilen={eingabe.auswahl === 'paket' ? [auswahlZeile, `Fahrzeug: ${fahrzeugText(eingabe.fahrzeug, 'kunde')}`] : [auswahlZeile]}
+                />
                 <Uebersicht titel="Rechnungsadresse" zeilen={[...adresseZeilen(r), r.email, r.telefon]} onAendern={() => gehe(2)} />
                 <Uebersicht titel="Versandadresse" zeilen={eingabe.versandGleich ? ['Wie Rechnungsadresse'] : adresseZeilen(eingabe.versand)} onAendern={() => gehe(3)} />
               </div>
@@ -327,7 +402,9 @@ const GutscheinFormular: React.FC = () => {
         </p>
       )}
         {/* Weicher Auslauf: zeigt, dass unten noch etwas kommt (Schritt 4 auf kleinen Fenstern). */}
-        <div aria-hidden="true" className="pointer-events-none sticky bottom-0 -mb-1 mt-2 h-6 bg-gradient-to-t from-white to-transparent" />
+        {imSeitenfluss
+          ? <div aria-hidden="true" className="h-6" />
+          : <div aria-hidden="true" className="pointer-events-none sticky bottom-0 -mb-1 mt-2 h-6 bg-gradient-to-t from-white to-transparent" />}
       </div>
 
       <div className="flex shrink-0 items-center gap-3 border-t border-gray-100 pt-5">

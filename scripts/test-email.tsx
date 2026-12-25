@@ -110,7 +110,7 @@ try {
   // OA-14: Gutscheinanfrage. Zwei Mails (Betrieb, dann Bestaetigung an die anfragende Person), Pruefung der Schritte.
   failure = false;
   const adresse = { name: 'OALAB Test', firma: '', strasse: 'Teststr. 1', plz: '04103', ort: 'Leipzig' };
-  const gutschein = { auswahl: 'paket', pakete: { premium: 2, brillant: 1 }, betrag: '', rechnung: { ...adresse, email: 'kunde@example.com', telefon: '0341 000000' }, versandGleich: false, versand: { ...adresse, name: 'Beschenkte Person' }, einwilligung: true };
+  const gutschein = { auswahl: 'paket', pakete: { premium: 2, brillant: 1 }, fahrzeug: 'transporter', betrag: '', rechnung: { ...adresse, email: 'kunde@example.com', telefon: '0341 000000' }, versandGleich: false, versand: { ...adresse, name: 'Beschenkte Person' }, einwilligung: true };
   const gesendet: Record<string, unknown>[] = [];
   nodemailer.createTransport = (() => ({
     sendMail: async (value: Record<string, unknown>) => { gesendet.push(value); return { accepted: [value.to], rejected: [], messageId: 'test' }; }, close() {},
@@ -128,7 +128,17 @@ try {
   const betrag = await send({ art: 'gutschein', daten: { ...gutschein, auswahl: 'betrag', betrag: '75,50', versandGleich: true } });
   assert.equal(betrag.status, 200);
   assert.match(String(gesendet[2].text), /Wertgutschein über 75,50/);
+  assert.match(String(gesendet[0].text), /Transporter \(Aufpreis 50.%\)/, 'Fahrzeuggroesse steht in der Mail an den Betrieb');
+  assert.match(String(gesendet[1].text), /Transporter \(Aufpreis 50.%\)/, 'und in der Bestaetigung');
+  assert.doesNotMatch(String(gesendet[2].text), /Fahrzeug/, 'Wertgutschein ohne Fahrzeugzeile');
+  // Tab von vor der Frage: ohne das Feld kommt die Anfrage trotzdem an, als „noch offen“.
+  const alterTab: Record<string, unknown> = { ...gutschein };
+  delete alterTab.fahrzeug;
+  assert.equal((await send({ art: 'gutschein', daten: alterTab })).status, 200);
+  assert.match(String(gesendet[4].text), /Noch offen, bitte vor der Rechnung klären/);
+  gesendet.splice(4);
   for (const kaputt of [
+    { ...gutschein, fahrzeug: '' }, { ...gutschein, fahrzeug: 'bus' },
     { ...gutschein, einwilligung: false }, { ...gutschein, pakete: {} }, { ...gutschein, pakete: { shop: 1 } },
     { ...gutschein, pakete: { premium: 11 } }, { ...gutschein, auswahl: 'betrag', betrag: '5' },
     { ...gutschein, rechnung: { ...gutschein.rechnung, plz: '123' } }, { ...gutschein, rechnung: { ...gutschein.rechnung, email: 'x' } },

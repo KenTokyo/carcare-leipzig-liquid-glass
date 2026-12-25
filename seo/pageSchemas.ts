@@ -12,7 +12,7 @@ import {
 import { faqsByRoute } from '../data/faqs';
 import { offeneStellen, stellenTitel } from '../data/jobs';
 import { knowledgeArticles } from '../data/knowledgeArticles';
-import { angeboteAussen, angeboteInnen, carePackages, disinfectionServices, schemaAngebote, zusatzAngebote } from '../data/detailing';
+import { angeboteAussen, angeboteInnen, carePackages, disinfectionServices, gutscheinKarten, schemaAngebote, zusatzAngebote } from '../data/detailing';
 
 
 
@@ -82,6 +82,16 @@ export const pageSchemas: Record<string, unknown[]> = {
     serviceSchema('Innenaufbereitung Leipzig', 'Innenaufbereitung in Leipzig: Reinigung des gesamten Innenraumes inklusive Cockpit, Polstershampoonierung oder Lederpflege, Teppichreinigung, Scheibenreinigung und Geruchsentfernung. Intensiv Innenraumreinigung ab 199 €.', '/innenaufbereitung-leipzig'),
     offerCatalogSchema('Innenaufbereitung und Desinfektion', '/innenaufbereitung-leipzig', schemaAngebote([...angeboteInnen.pakete, ...angeboteInnen.zusatz])),
     faqSchema(faqsByRoute['/innenaufbereitung-leipzig']),
+  ],
+  '/gutschein-fahrzeugaufbereitung-leipzig': [
+    breadcrumbSchema([
+      { name: 'Startseite', path: '/' },
+      { name: 'Fahrzeugaufbereitung Leipzig', path: '/fahrzeugaufbereitung-leipzig' },
+      { name: 'Gutschein', path: '/gutschein-fahrzeugaufbereitung-leipzig' },
+    ]),
+    serviceSchema('Gutschein für Fahrzeugaufbereitung Leipzig', 'Gutscheine für die Fahrzeugaufbereitung in Leipzig: drei Aufbereitungspakete oder ein Wertgutschein mit frei wählbarem Betrag. Anfrage online, Zahlung auf Rechnung, Versand per Post ohne Versandkosten.', '/gutschein-fahrzeugaufbereitung-leipzig'),
+    offerCatalogSchema('Gutscheine für die Fahrzeugaufbereitung', '/gutschein-fahrzeugaufbereitung-leipzig', schemaAngebote(gutscheinKarten)),
+    faqSchema(faqsByRoute['/gutschein-fahrzeugaufbereitung-leipzig']),
   ],
   '/leasingrueckgabe-leipzig': [
     breadcrumbSchema([{ name: 'Startseite', path: '/' }, { name: 'Leasingrückgabe Leipzig', path: '/leasingrueckgabe-leipzig' }]),

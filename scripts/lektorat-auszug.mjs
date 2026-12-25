@@ -281,7 +281,7 @@ async function auszugGlobal(browser, basis, stand) {
   return { route: '(global)', woerter: pruef.reduce((n, p) => n + woerter(p.text), 0), funde };
 }
 
-const { basis, stopp } = await startePreview(4185);
+const { basis, stopp } = await startePreview(4212);
 const stand = `Build vom ${new Date(fs.statSync(path.join(wurzel, 'dist', 'index.html')).mtimeMs).toLocaleString('de-DE')}`;
 fs.mkdirSync(AUSZUEGE, { recursive: true });
 const browser = await puppeteer.launch({ headless: 'new', args: ['--force-prefers-no-reduced-motion'] });
