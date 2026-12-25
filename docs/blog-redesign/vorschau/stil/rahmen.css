@@ -1,0 +1,88 @@
+/* RAHMEN: Vorschauleiste, nachgestellte Navigation der Website, mobile Leiste, Kontakt, Fußzeile. */
+
+/* Vorschauleiste: gehört nicht zur Website, deshalb eigene dunkle Zeile ganz oben */
+.vleiste { position: sticky; top: 0; z-index: 60; display: flex; align-items: center; justify-content: space-between; gap: .75rem; height: var(--leiste); padding: 0 var(--spalt); background: var(--graphit); color: #dfe6ee; }
+.vleiste nav { display: flex; gap: .125rem; }
+.vleiste nav a { display: grid; place-items: center; height: 44px; padding: 0 clamp(.5rem, 2vw, .75rem); border-radius: 99px; font-size: .9375rem; font-weight: 600; text-decoration: none; }
+.vleiste nav a[aria-current] { color: var(--weiss); box-shadow: inset 0 -3px var(--signal); border-radius: 0; }
+.vleiste-neu { display: flex; align-items: center; gap: .5rem; min-height: 44px; font-size: .875rem; font-weight: 500; cursor: pointer; }
+.vleiste-neu input { appearance: none; width: 2.25rem; height: 1.375rem; margin: 0; flex: none; border-radius: 99px; background: radial-gradient(circle at .6875rem 50%, var(--weiss) .4375rem, transparent .5rem) #566273; cursor: pointer; transition: background-color .2s; }
+.vleiste-neu input:checked { background: radial-gradient(circle at calc(100% - .6875rem) 50%, var(--weiss) .4375rem, transparent .5rem) var(--signal); }
+
+/* „Neues markieren“: Rahmen und Schild an allem, was es heute auf der Seite nicht gibt */
+.zeigt-neu [data-neu] { outline: 3px dashed var(--signal); outline-offset: -3px; }
+.zeigt-neu [data-neu]::after { content: 'neu'; position: absolute; z-index: 5; top: .625rem; left: .625rem; padding: .2rem .55rem; border-radius: 99px; background: var(--signal); color: var(--weiss); font: 700 .8125rem/1.2 'Space Grotesk', sans-serif; letter-spacing: 0; }
+.zeigt-neu [data-neu]:not(.block) { position: relative; border-radius: var(--rund); }
+
+@media (max-width: 479px) { .vleiste-neu b { display: none; } }
+.vleiste-neu b { font-weight: inherit; }
+
+.seite { padding: 0 var(--spalt) var(--spalt); }
+.ansicht { display: block; }
+
+/* Navigation der Website: weißer Reiter, der aus dem oberen Rahmen hängt */
+.seitenkopf { position: sticky; top: var(--leiste); z-index: 40; height: 0; }
+.seitenkopf::before { content: ''; position: absolute; inset: 0 calc(var(--spalt) * -1) auto; height: var(--spalt); background: var(--weiss); }
+.reiter { position: absolute; top: 0; left: 50%; translate: -50% 0; display: flex; align-items: center; justify-content: space-between; width: min(284px, calc(100vw - 72px)); height: 70px; padding: 0 .75rem; background: var(--weiss); border-radius: 0 0 24px 24px; box-shadow: 0 12px 20px rgb(8 11 16 / .18), 0 4px 8px rgb(8 11 16 / .12); }
+.reiter::before, .reiter::after { content: ''; position: absolute; top: var(--spalt); width: 28px; height: 28px; pointer-events: none; }
+.reiter::before { right: 100%; background: radial-gradient(circle at 0 100%, transparent 27.5px, var(--weiss) 28px); }
+.reiter::after { left: 100%; background: radial-gradient(circle at 100% 100%, transparent 27.5px, var(--weiss) 28px); }
+.reiter-links { display: none; }
+.logo { display: flex; align-items: center; gap: .375rem; }
+.rund { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--eis-tief); border-radius: 50%; color: var(--tinte); }
+.rund--mobil:last-child { border-color: transparent; color: var(--blau); }
+.aussparung { display: none; }
+.menue { position: fixed; inset: calc(var(--leiste) + 84px) 1rem auto; width: auto; margin: 0 auto; max-width: 340px; padding: .75rem; border: 1px solid var(--eis-tief); border-radius: var(--rund); background: var(--weiss); box-shadow: 0 30px 60px -20px rgb(8 11 16 / .4); }
+.menue a { display: flex; align-items: center; min-height: 48px; padding: 0 1rem; border-radius: 1rem; font-size: 1.125rem; font-weight: 700; color: var(--tinte); text-decoration: none; }
+.menue a:first-of-type:nth-child(2) { background: var(--eis); }
+
+/* Breiten wie auf der Website (styles/aussparung.css): ab 1024 px das Aktionsfeld rechts, die Links erst ab 1280 px */
+@media (min-width: 1024px) {
+  .reiter { width: clamp(424px, calc(100vw - 600px), 580px); height: 100px; padding: 0 1.5rem; }
+  .menue { top: calc(var(--leiste) + 114px); }
+  .aussparung { position: absolute; top: 0; right: calc(var(--spalt) * -1); display: flex; flex-direction: column; justify-content: center; gap: .375rem; height: 100px; padding: 0 calc(var(--spalt) + .5rem) 0 .625rem; background: var(--weiss); border-bottom-left-radius: 24px; box-shadow: 0 12px 20px rgb(8 11 16 / .18), 0 4px 8px rgb(8 11 16 / .12); }
+  .aussparung::before, .aussparung::after { content: ''; position: absolute; width: 28px; height: 28px; pointer-events: none; }
+  .aussparung::before { right: 100%; top: var(--spalt); background: radial-gradient(circle at 0 100%, transparent 27.5px, var(--weiss) 28px); }
+  .aussparung::after { right: var(--spalt); top: 100%; background: radial-gradient(circle at 0 100%, transparent 27.5px, var(--weiss) 28px); }
+  .pille { display: flex; align-items: center; gap: .375rem; height: 2.25rem; padding: 0 .75rem 0 .3rem; border: 1px solid rgb(11 61 145 / .14); border-radius: 99px; background: rgb(216 232 255 / .6); color: var(--tinte); font-size: .8125rem; font-weight: 600; text-decoration: none; white-space: nowrap; }
+  .pille i { display: grid; place-items: center; width: 1.5rem; height: 1.5rem; border-radius: 50%; background: var(--weiss); color: var(--blau); }
+}
+@media (min-width: 1280px) {
+  .rund--mobil { display: none; }
+  .reiter { width: clamp(714px, calc(100vw - 566px), 860px); justify-content: center; gap: 1.125rem; padding: 0 1rem; }
+  .reiter-links { display: flex; align-items: center; gap: 1rem; flex: 1; }
+  .reiter-links:first-of-type { justify-content: flex-end; }
+  .reiter-links a { display: inline-flex; align-items: center; gap: .3rem; min-height: 44px; color: var(--tinte); font-size: .8125rem; font-weight: 700; text-transform: uppercase; letter-spacing: .09em; text-decoration: none; white-space: nowrap; }
+  .reiter-links a[aria-current] { color: var(--blau); box-shadow: inset 0 -2px var(--blau); }
+}
+
+/* Vier Glaskacheln am unteren Rand, wie auf der Website unter 1024 px */
+.mobilleiste { position: fixed; inset: auto 0 0; z-index: 35; display: grid; grid-template-columns: repeat(4, 1fr); gap: .625rem; padding: .5rem .75rem .75rem; pointer-events: none; }
+.mobilleiste a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .25rem; height: 58px; border-radius: 1rem; background: linear-gradient(180deg, rgb(255 255 255 / .72), rgb(255 255 255 / .56)), rgb(116 124 138 / .12); -webkit-backdrop-filter: blur(20px) saturate(180%); backdrop-filter: blur(20px) saturate(180%); box-shadow: inset 0 1px 1px rgb(255 255 255 / .85), inset 0 0 0 1px rgb(255 255 255 / .3), 0 0 0 .5px rgb(0 0 0 / .08), 0 8px 22px -10px rgb(0 0 0 / .3); color: var(--tinte); font-size: .8125rem; font-weight: 700; line-height: 1; text-decoration: none; pointer-events: auto; }
+@media (min-width: 1024px) { .mobilleiste { display: none; } }
+
+/* Kontakt: Text, Ruf, Adresse, Zeiten als vier Blöcke */
+.k-text p { max-width: 52ch; margin: 1rem 0 1.75rem; }
+.k-ruf { display: grid; align-content: center; gap: .5rem; }
+.k-ruf span { font-weight: 600; }
+.k-ruf strong { font-size: clamp(1.75rem, 3vw, 2.75rem); letter-spacing: -.02em; line-height: 1.05; white-space: nowrap; }
+.k-ruf small { font-size: .9375rem; line-height: 1.5; }
+:is(.k-ort, .k-zeit) .sym { color: var(--blau); margin-bottom: .75rem; }
+:is(.k-ort, .k-zeit) p { margin-top: .35rem; }
+@media (min-width: 700px) {
+  .kontakt { grid-template-columns: repeat(4, 1fr); }
+  .k-text { grid-column: span 4; }
+  .k-ruf { grid-column: span 2; }
+}
+@media (min-width: 1100px) {
+  .kontakt { grid-template-columns: 6fr 3fr 3fr; }
+  .k-text { grid-column: 1; grid-row: 1 / 3; align-content: center; display: grid; }
+  .k-ruf { grid-column: 2 / 4; }
+}
+
+.fuss { display: grid; gap: 2rem 1.5rem; margin-top: var(--spalt); background: var(--graphit); border-color: transparent; color: #cbd3dd; font-size: .9375rem; }
+.fuss h3 { margin-bottom: .75rem; color: var(--weiss); font-size: .9375rem; }
+.fuss img { margin-bottom: 1rem; }
+.fuss a { display: flex; align-items: center; min-height: 2.75rem; text-decoration: none; }
+@media (min-width: 700px) { .fuss { grid-template-columns: 2fr 1fr 1fr 1fr; padding-block: 3.5rem; } }
+@media (max-width: 1023px) { .seite { padding-bottom: 5.75rem; } }
