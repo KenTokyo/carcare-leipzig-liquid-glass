@@ -8,7 +8,6 @@ import DetailingProcessSection from '../components/DetailingProcessSection';
 import FAQSection from '../components/FAQSection';
 import GoogleBewertungen from '../components/GoogleBewertungen';
 import KontaktDaten from '../components/KontaktDaten';
-import GutscheinBereich from '../components/gutschein/GutscheinBereich';
 import { PageMeta } from '../components/PageBlocks';
 
 // Schlanke, conversion-fokussierte Startseite (8 Sektionen statt 13).
@@ -24,6 +23,8 @@ import { PageMeta } from '../components/PageBlocks';
 // Ersetzt: generische „Vertrauen"-Sektion -> echte Google-Bewertungen. Seit 2026-09-28 (Seitendurchgang mit dem
 // User) derselbe Block wie auf „Über uns", nach dem Aufbereitungsablauf und vor der FAQ; einzelne Bewertungen
 // erscheinen, sobald die Auswahl in data/bewertungen.ts steht (6.22).
+// Entfernt: Bereich der Gutscheinaktion samt Weihnachtsbild (User, 2026-12-25). Die Anfrage bleibt über den Knopf oben
+// rechts und das mobile Menü; letzter Stand des Bereichs: Commit f0c0ebd, `components/gutschein/GutscheinBereich.tsx`.
 const HomePage: React.FC = () => (
   <>
     <PageMeta
@@ -37,8 +38,6 @@ const HomePage: React.FC = () => (
     <TargetGroupCards />
     <AutoDetailingExpertiseSection />
     <DetailingProcessSection />
-    {/* OA-14: Gutscheinaktion, derselbe Weg wie der Knopf oben rechts. */}
-    <GutscheinBereich />
     {/* Wunsch des Users (2026-09-28): „nach dem Bereich Autoaufbereitung Leipzig und vor dem Bereich FAQ". */}
     <GoogleBewertungen />
     <FAQSection />

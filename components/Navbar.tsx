@@ -432,7 +432,7 @@ const Navbar: React.FC = () => {
                 <div data-lenis-prevent className={`${menueHoehe} overflow-y-auto overscroll-contain p-5`}>
                   {/* GUTSCHEIN (2026-12-25): Unter `lg` gibt es die Aussparung oben rechts nicht, hier ist der Zugang auf
                       jeder Seite. Oben im Menue, weil es bei 393 × 659 scrollt und ein Knopf am Ende unsichtbar waere.
-                      Ein KNOPF, kein Link `#gutschein`: `handleLinkClick` spraenge auf der Startseite zum Bereich.
+                      Ein KNOPF, kein Link `#gutschein`: `handleLinkClick` behandelt Anker auf der Startseite als Sprungziel.
                       Menue und Fenster wechseln im selben Render: React loest erst die Sperre des Menues (Effekt oben),
                       dann setzt das Fenster seine eigene, die Seite ist nach dem Schliessen wieder frei. */}
                   <button
