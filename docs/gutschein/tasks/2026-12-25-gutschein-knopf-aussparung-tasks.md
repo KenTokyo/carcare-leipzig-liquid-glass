@@ -59,7 +59,9 @@ Luft zwischen Navbar-Reiter und Aussparung: Regel mindestens 20 px.
 `scripts/check-navigation.mjs`
 
 ### 🟨 Phase 5: Messen und Bilder (offen: `zeichnen` am Mac, echte Anfrage)
-Alles am Build vom 25.12.2026, 04:03:46 (`npm run build` ohne Fehler).
+Alles am Build vom 25.12.2026, 04:03:46 (`npm run build` ohne Fehler). In diesem Ordner lagen auch ältere, nicht committete Änderungen vom Oktober.
+
+**Gegenprüfung am reinen Commit `a0e14a7`** (eigener Checkout, Build 25.12.2026, 09:41:00, ohne Fehler): `nav` 91 von 91, `aussparung` in Ordnung, `leerlauf --besucher` in Ordnung (2 bis 7 Bilder, kein Fenster von selbst).
 
 | Werkzeug | Ergebnis |
 |---|---|
@@ -71,7 +73,7 @@ Alles am Build vom 25.12.2026, 04:03:46 (`npm run build` ohne Fehler).
 | `zielgruppen` | alle Karten in Ordnung |
 | `lektorat` (globale Texte) | 0 Korrekturen, 2 Hinweise |
 | `tote-dateien` | in Ordnung |
-| `test:email` | in Ordnung, samt Gutschein-Mails (Versand nachgestellt, nichts verschickt) |
+| `test:email` | in Ordnung, samt Gutschein-Mails (Versand nachgestellt, nichts verschickt), mit der noch nicht committeten Testdatei vom Oktober. ⚠️ Mit der Testdatei auf `main` schlägt er fehl, siehe Auffälligkeit 4 |
 | `meta` | 29 Seiten im Korridor |
 | `zeichnen` | ⚠️ **kein Urteil:** 29 Routen × 4 Fenster ohne Meldung, aber die Gegenprobe schlägt auf diesem Windows-Rechner fehl (eingespielter Fehler: Lücke 0,0 %, 0 Masken). Nachholen am Mac |
 | `cls` | 0 harte Befunde, 8 Hinweise (0,010 bis 0,054, Verursacher `body` nach etwa 300 bis 465 ms; 0,054 und 0,043 standen so schon am 16.10. im Protokoll) |
@@ -85,3 +87,4 @@ Alles am Build vom 25.12.2026, 04:03:46 (`npm run build` ohne Fehler).
 1. 🟡 **Mittel:** `npm run zeichnen` erkennt auf dem Windows-Rechner den eingespielten Fehler gar nicht, weder als Lücke noch an den Ebenen (`--gegenprobe`, 25.12., Exit 1). Ein Lauf ohne Befund belegt dort also nichts, obwohl das Werkzeug „Ebenen in Ordnung“ meldet; Ursache nicht untersucht, passt zu R32-b in `docs/mac-zeichenluecken/tasks/2026-10-19-mac-zeichenluecken-optimierung-tasks.md`
 2. 🟢 **Gering:** Zwischen 1024 und 1714 px ist neben den beiden Pillen kein Platz (Lücke −65 px), dort steht der Gutschein darunter statt daneben. Daneben ginge nur mit kürzeren Menüpunkten oder Hamburger-Menü.
 3. 🟢 **Gering:** O2 bis O6 der Performance-Optimierung sind durch den Wegfall des Pop-ups erledigt, nachgetragen in `2026-11-30-gutschein-performance-optimierung-tasks.md`. O7 (Haupt-Bundle aufteilen) bleibt offen.
+4. 🟢 **Gering:** `npm run test:email` schlägt auf `main` fehl, unabhängig vom Gutschein: Die Testdatei erwartet ein normales Leerzeichen vor „€“, die Preise tragen seit dem Lektorat (Oktober) ein geschütztes. Der Versand selbst ist in Ordnung (mit angepasstem Muster geprüft). Die Korrektur liegt in den nicht committeten Oktober-Änderungen an `scripts/test-email.tsx`.
