@@ -13,6 +13,12 @@
 | O6 | 🟢 | `useGutschein` exportiert, nirgends benutzt; Kontextwert je Render neu | Codelesen | offen (ohne Wirkung, solange niemand ihn nutzt) |
 | O7 | 🟢 | Haupt-Bundle 470 KB / 132 KB gzip trägt den Code aller 29 Seiten; jede Seite lädt alles | Bundle-Größen Phase 5 | Vorschlag: Seiten per `React.lazy` aufteilen (größter Hebel für LCP/TBT am Handy), Prerender bleibt |
 
+**Nachtrag 2026-12-25:** Pop-up und Seitenleiste sind auf Wunsch des Users entfernt (`2026-12-25-gutschein-knopf-aussparung-tasks.md`)
+- O2, O3, O4: ✅ gegenstandslos (kein Pop-up, kein Pfeil, keine Unterbrechung nach Anker-Sprüngen)
+- O5: ✅ gegenstandslos für den Gutschein; Knopf und Menüeintrag stehen im ausgelieferten HTML, jedes Werkzeug sieht sie
+- O6: ✅ erledigt, `useGutschein` wird von Knopf und Menü benutzt, Kontextwert gemerkt
+- O7: offen, unverändert
+
 ## O1 im Einzelnen
 Erste Messung: Drossel per CDP erst gesetzt, als das Pop-up schon sichtbar war; das Umschalten selbst gab das lange Bild,
 deshalb alt wie neu an derselben Stelle. Mit Drossel vor dem Einhängen (`oeffnen-erst.mjs`, Scratchpad) bleibt jedes Bild

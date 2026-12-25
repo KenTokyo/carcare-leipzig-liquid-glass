@@ -1,13 +1,13 @@
 /**
  * Videos hinter einem offenen Fenster anhalten (R35, 2026-11-30).
  *
- * WARUM: Gutschein-Pop-up, Gutschein-Anfrage und Anfrage-Dialog legen einen seitenfuellenden Hintergrund mit
+ * WARUM: Gutschein-Anfrage und Anfrage-Dialog (bis 2026-12-25 auch das Gutschein-Pop-up) legen einen seitenfuellenden Hintergrund mit
  * `backdrop-filter: blur()` ueber die Seite. Laeuft darunter ein Video (Startseite: zwei), muss der Compositor jedes
  * Videobild neu weichzeichnen. Gemessen live, MacBook 1440 × 900 @2, Pop-up offen: GPU-Compositor 188 statt 101 ms je
  * 2 s; mit angehaltenen Videos 0 ms. Zu sehen ist das Video hinter dem dunklen Schleier ohnehin kaum.
  *
- * ZAEHLER statt An/Aus je Fenster: Gutschein-Pop-up → „Gutschein anfragen“ schliesst das eine und oeffnet das andere im
- * selben Render. Ohne Zaehler startete das Aufraeumen des Pop-ups die Videos, waehrend das Anfragefenster schon offen ist.
+ * ZAEHLER statt An/Aus je Fenster: Wechselt ein Fenster im selben Render in ein anderes (bis 2026-12-25 Gutschein-Pop-up →
+ * Anfrage), startete sonst das Aufraeumen des ersten die Videos, waehrend das zweite schon offen ist.
  * Wieder gestartet werden nur die Videos, die hier angehalten wurden, und erst nach der Ausblendung (NACHLAUF_MS), damit
  * der ausblendende Weichzeichner nicht nochmals Videobilder rechnet.
  *

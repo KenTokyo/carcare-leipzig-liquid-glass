@@ -1,10 +1,10 @@
-// Aktions-Aussparung oben rechts („Anrufen", „Schaden melden", `components/AktionsAussparung.tsx`):
+// Aktions-Aussparung oben rechts (Aufbereitung, Schaden, Gutschein, `components/AktionsAussparung.tsx`):
 // Liegt irgendwo DAUERHAFT Text oder ein Bedienelement der Seite darunter?
 //
 // AUFRUF:
 //   npm run aussparung                     alle Routen, drei Fenster
 //   npm run aussparung -- /karriere /      nur diese Routen
-//   npm run aussparung -- --gegenprobe     PRUEFT DEN PRUEFER: spielt vier bekannte Fehler per CSS
+//   npm run aussparung -- --gegenprobe     PRUEFT DEN PRUEFER: spielt bekannte Fehler per CSS
 //                                          ein und verlangt, dass jeder gemeldet wird (Exit 1 sonst)
 //   (unter Git Bash `MSYS_NO_PATHCONV=1` davor — sonst kommt `/karriere` als
 //    `C:/Program Files/Git/karriere` an, dieselbe Falle wie bei `npm run shots`)
@@ -72,16 +72,17 @@
 //     ⚠️ Was sie NICHT sieht: Etwas anderes als die beiden Uebergaenge, das ueber der Pille liegt.
 //
 // GEOMETRIE (seit der dritten Runde, 2026-09-24): Die Pillen tragen jetzt Beschriftungen, und
-// die brauchen Platz neben dem Navbar-Reiter. Je Fensterbreite (23 Stueck, alle Spannengrenzen
-// 1279/1280, 1439/1440, 1535/1536, 1595/1596 dabei) wird auf `/` geprueft:
+// die brauchen Platz neben dem Navbar-Reiter. Je Fensterbreite (28 Stueck, alle Spannengrenzen 1279/1280,
+// 1439/1440, 1535/1536, 1595/1596 und seit 2026-12-25 1714/1715, 1786/1787 der Gutschein-Kachel) wird auf `/` geprueft:
 //   - Luecke zwischen den konkaven Uebergaengen von Reiter und Aussparung >= 20 px
-//   - jede Pille liegt in der Aussparung, ihre Beschriftung ist sichtbar und nicht abgeschnitten
+//   - jede Pille liegt in der Aussparung, ihre Beschriftung ist sichtbar und nicht abgeschnitten,
+//     auch nicht in der Hoehe (die Gutschein-Kachel hat zwei Zeilen; eine dritte laege unsichtbar ausserhalb)
 //   - der sichtbare Text steht in der Ansage (`aria-label`, WCAG 2.5.3 „Label in Name")
 //   - die Navbar-Links liegen mit >= 12 px Rand im Reiter (sie ruecken dafuer 1280–1535 zusammen)
 // ⚠️ WAS DIE GEOMETRIE BESTEHT, OHNE DASS ES STIMMT: Sie misst Lage, nicht Lesbarkeit (Kontrast:
 // `npm run kontrast`, dort nur 1440) und nicht Verstaendlichkeit. Sie prueft mit der echten Schrift;
 // faellt die Webschrift beim Besucher aus, ist die Ersatzschrift breiter oder schmaler. Zwischen den
-// 23 Breiten misst sie nicht — die Breiten folgen aber `clamp()`-Geraden, deren Extreme an den
+// 28 Breiten misst sie nicht — die Breiten folgen aber `clamp()`-Geraden, deren Extreme an den
 // Spannengrenzen liegen, und die sind alle dabei.
 
 import path from 'node:path';
@@ -104,14 +105,15 @@ const SICHTBAR_MINDESTENS = 0.5;
 /** Geometrie der Aussparung neben dem Reiter — Breiten siehe Kopf. */
 const GEOMETRIE_BREITEN = [
   1024, 1100, 1152, 1200, 1279, 1280, 1300, 1366, 1380, 1400, 1439, 1440, 1500, 1535, 1536, 1566, 1595, 1596,
-  1600, 1680, 1800, 1920, 2560,
+  1600, 1680, 1714, 1715, 1728, 1786, 1787, 1800, 1920, 2560,
 ];
 const LUECKE_MIN = 20;
 const RAND_LINKS_MIN = 12;
 
 /**
  * GEGENPROBE: Fehler, die es schon gab oder die beim naechsten Umbau naheliegen — je einer per CSS
- * eingespielt. Wird einer NICHT gemeldet, ist die Pruefung an dieser Stelle blind geworden.
+ * eingespielt, bei 1440 px oder der genannten Breite. Wird einer NICHT gemeldet, ist die Pruefung an dieser Stelle
+ * blind geworden.
  */
 const GEGENPROBEN = {
   'Pillen ohne z-Index — Schatten des Uebergangs liegt darueber (der Fehler vom 2026-09-24)':
@@ -119,6 +121,10 @@ const GEGENPROBEN = {
   'Reiter zu breit — Luecke zwischen den Uebergaengen unter 20 px': ':root { --cc-nav-width: 1060px !important; }',
   'Beschriftung abgeschnitten': '.cc-aktion__rolle { max-width: 3em !important; }',
   'Navbar-Links ragen an den Reiterrand': ':root { --cc-nav-einzug: 190px !important; }',
+  'Gutschein-Kachel (1920 px): Fenster der Beschriftung nur eine Zeile hoch':
+    { breite: 1920, css: '.cc-aktion--gutschein { --aktion-zeilen: 1 !important; }' },
+  'Gutschein-Kachel (1728 px) neben dem vollen Reiter, wie ohne die Regel ab 1715 px':
+    { breite: 1728, css: ':root { --cc-nav-width: 1000px !important; }' },
 };
 
 const nurRouten = process.argv.slice(2).filter((a) => a.startsWith('/'));
@@ -263,6 +269,8 @@ const GEOMETRIE = ({ luckeMin, randMin }) => {
       continue;
     }
     if (rolle.scrollWidth > rolle.clientWidth + 0.5) fehler.push(`${name}: Beschriftung „${text}" abgeschnitten`);
+    const zeilen = rolle.querySelector('.cc-aktion__spur > span').getBoundingClientRect().height;
+    if (zeilen > rolle.clientHeight + 1) fehler.push(`${name}: Beschriftung „${text}" ${Math.round(zeilen)} px hoch, sichtbar nur ${rolle.clientHeight}`);
     if (rolle.getBoundingClientRect().right > p.right - 4) fehler.push(`${name}: Beschriftung stoesst an den Rand`);
     if (!name.includes(text)) fehler.push(`${name}: sichtbarer Text „${text}" fehlt in der Ansage (WCAG 2.5.3)`);
   }
@@ -318,12 +326,13 @@ let hinweise = 0;
 let geometrieFehler = 0;
 
 if (process.argv.includes('--gegenprobe')) {
-  // Je Fehler eine frische Seite bei 1440 × 900: Fehler-CSS einspielen, dann Geometrie und Pixelprobe.
+  // Je Fehler eine frische Seite: Fehler-CSS einspielen, dann Geometrie und Pixelprobe.
   let blind = 0;
   try {
-    for (const [fehler, css] of Object.entries(GEGENPROBEN)) {
+    for (const [fehler, probe] of Object.entries(GEGENPROBEN)) {
+      const { css, breite = 1440 } = typeof probe === 'string' ? { css: probe } : probe;
       const seite = await browser.newPage();
-      await seite.setViewport({ width: 1440, height: 900, deviceScaleFactor: 1 });
+      await seite.setViewport({ width: breite, height: 900, deviceScaleFactor: 1 });
       await seite.evaluateOnNewDocument('window.__CC_NO_PRELOADER__ = true;');
       await seite.goto(basis + '/', { waitUntil: 'networkidle0' });
       await seite.addStyleTag({ content: css });

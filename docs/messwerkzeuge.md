@@ -41,14 +41,13 @@
 
 - **Leerlauf jeder Route** (Smartphone 393 × 851 Touch, Desktop 1920 × 945; oben + Seitenmitte): ≤ 10 Hauptthread-Bilder in 1,5 s ohne Eingabe; bei Befund Quelle jedes rAF-Rückrufs (Datei, Zeile, Code aus `dist/`)
 - **Gleiten** bei Mausrad (Desktop, /), Anker-Tipp (Smartphone, /karriere), App-Navigation (/karriere → /#leistungen): Lenis gleitet (`lenis-smooth`), ≥ 8 Zwischenlagen, kein Schritt über 35 % des Wegs, Ankunft, danach Leerlauf; erster Schritt ≤ 1,5 × Dauerschleifen-Referenz
-- **Als Besucher** (seit 2026-11-30, R35): Chrome ohne Automatisierungskennung (`navigator.webdriver` false), denn Gutschein-Pop-up, -Leiste und Öffnungsuhr schalten sich im Prüfbrowser ab, **kein anderes Werkzeug sieht sie**
-  - Leerlauf mit Leiste: /, /karriere × Smartphone + Desktop, Pop-up erst schließen, 4 s (länger als eine Pfeil-Periode)
-  - hart (A): ≤ 10 rAF-Rückrufe mit allem, was läuft (keine JavaScript-Bildschleife, auch nicht an gewollten Animationen); hart (B): ≤ 10 Hauptthread-Bilder mit angehaltenen gewollten Animationen (`GEWOLLT` im Skript, mit Grund)
-  - gewollt: Pfeil der Gutschein-Leiste (`.cc-gutschein-pfeil`, Kundenwunsch OA-14 r2). Chrome erzeugt für jede Compositor-Animation leere Hauptthread-Bilder, solange die Seite einen Intersection Observer hat (jede Seite mit Video oder `whileInView`); gemessen ~66 je Stupser, nur Desktop, kein JavaScript, kein Malen
-  - Anker als Besucher: /karriere → /#faq wie ein Navbar-Link; `#faq` muss bei 88 px ankommen, Pop-up erst danach
-  - Messfehler (Exit 2), wenn webdriver doch true ist, das Pop-up nicht erscheint oder die Leiste am Desktop fehlt
-  - Stand 30.11.2026 (Build 19:27): Desktop 69–88 Bilder mit Pfeil / 1–5 ohne, 0 rAF; Handy 2–3; `#faq` bei 88 px. Gegen live vor R35 (`--basis https://www.carcare-center.de`): 9 Befunde (123–173 rAF in 4 s je Messung, `#faq` bei 215 px)
-- `-- --gegenprobe`: rAF-Dauerschleife + springende Uhr, dazu Dauerschleife als Besucher und ein Dialog, der Lenis mitten im Anker-Sprung anhält (`#contact-termin` 400 ms nach dem Wechsel); `-- /route` nur Leerlauf dieser Route(n); `-- --besucher` nur der Besucherteil; `-- --basis <url>` ein Deployment statt `dist/`
+- **Als Besucher** (seit 2026-11-30, R35): Chrome ohne Automatisierungskennung (`navigator.webdriver` false); was sich im Prüfbrowser abschaltet (heute die Öffnungsuhr, bis 2026-12-25 auch Gutschein-Pop-up und -Leiste), sieht **kein anderes Werkzeug**
+  - Leerlauf: /, /karriere × Smartphone + Desktop, 4 s ohne Eingabe; hart: je ≤ 10 Hauptthread-Bilder und rAF-Rückrufe
+  - Anker: /karriere → /#faq wie ein Navbar-Link; `#faq` muss bei 88 px ankommen
+  - **Kein Fenster von selbst** (seit 2026-12-25): Startseite, 4,5 s nach dem Laden und nach einem Klick aufs Logo darf kein modales Fenster offen sein; das Stellen-Fenster auf /karriere ist gewollt und nicht modal
+  - Messfehler (Exit 2), wenn webdriver doch true ist oder die Öffnungsuhr (`data-offen`) fehlt
+  - Stand 25.12.2026 (Build 04:03): 2–7 Bilder, 0 rAF, `#faq` bei 88 px, kein Fenster. Davor mit Pfeil der Leiste 69–88 Bilder am Desktop
+- `-- --gegenprobe`: rAF-Dauerschleife + springende Uhr, dazu Dauerschleife als Besucher und ein Dialog, der Lenis mitten im Anker-Sprung anhält (`#contact-termin` 400 ms nach dem Wechsel) und ein Gutschein-Fenster, das 1,8 s nach dem Laden von selbst aufgeht; `-- /route` nur Leerlauf dieser Route(n); `-- --besucher` nur der Besucherteil; `-- --basis <url>` ein Deployment statt `dist/`
 - Wann: nach Änderungen an `hooks/useSmoothScroll.ts`, Lenis-Optionen, Komponenten mit eigener rAF-Schleife oder Daueranimation, an `components/gutschein/*`, an Dialogen, die Lenis anhalten, oder an allem, was sich bei `navigator.webdriver` abschaltet
 
 ## `npm run faq-mobil`
@@ -65,6 +64,7 @@
 - Mobiles Menü mit Unterebene ohne Geste
 - **Mobiles Menü scrollt** je Fenster (393 × 659, auch mit 20 px Grundschrift, 360 × 560, 390 × 844 Touch; 393 × 659 und 1024 × 700 Maus): Hauptpunkte in Desktop-Reihenfolge samt „Karriere“; Menü endet über der Knopfleiste (`data-feste-leiste="unten"`); Finger, Mausrad, Trackpad scrollen bis zum letzten Link (sichtbar, treffbar); **Seite dahinter bleibt**, auch bei Rad/Wischen neben dem Menü; nach dem Schließen frei
 - **Logo** in sieben Lagen (Startseite unten, mit Anker, mit offenem Menü, Unterseiten, Desktop): `/`, Seite oben, Menü zu, Seite frei
+- **Gutschein-Knopf** in fünf Fällen (Aussparung am Desktop, Eintrag im mobilen Menü): sichtbar und treffbar, Fenster mit Formular geht auf, Escape schließt, Seite danach frei
 - `-- --basis <url>` misst einen anderen Stand (Bilder `output/nav-shots-basis/`, sonst `output/nav-shots/`)
 - Wann: nach Änderungen an `Navbar`, `NavMegaMenu`, `data/navigation.ts`, `data/services.ts`, Höhe der Knopfleiste (`MobileStickyCTA`), Lenis
 
@@ -83,9 +83,9 @@
 
 ## `npm run aussparung`
 
-- Aktions-Aussparung oben rechts (Pillen „Aufbereitung anfragen“ + „Schaden melden“, ab 1024 px): liegt Text oder Bedienelement **dauerhaft** darunter?
+- Aktions-Aussparung oben rechts („Aufbereitung anfragen“, „Schaden melden“, „Gutschein anfragen“, ab 1024 px; bis 1714 px drei Pillen im Stapel, ab 1715 px der Gutschein als Kachel links daneben): liegt Text oder Bedienelement **dauerhaft** darunter?
 - 29 Routen × 3 Fenster, Sichtbarkeit 100 % + Pixelprobe je Pille
-- **Geometrie an 23 Breiten:** Lücke zum Navbar-Reiter ≥ 20 px, Beschriftungen vollständig, Navbar-Links ≥ 12 px im Reiter, sichtbarer Text in der Ansage
+- **Geometrie an 28 Breiten:** Lücke zum Navbar-Reiter ≥ 20 px, Beschriftungen vollständig (auch in der Höhe, die Kachel hat zwei Zeilen), Navbar-Links ≥ 12 px im Reiter, sichtbarer Text in der Ansage
 - Wann: nach Änderungen an gepinnten Flächen (`position: sticky`), `AktionsAussparung`, Navbar-Höhe, Reiterbreite/Link-Abständen (`--cc-nav-*` in `styles/aussparung.css`)
 
 ## `npm run mobil`

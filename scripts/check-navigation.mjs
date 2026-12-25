@@ -41,6 +41,10 @@
 // neben dem Menue; nach dem Schliessen ist die Seite wieder frei. Logo aus sieben Lagen: `/`,
 // Seite oben, Menue zu, Sperre frei.
 // Gegenprobe: gegen den Build vor R34 (`--basis`) meldet sie alle drei Punkte.
+//
+// SEIT 2026-12-25 AUCH DER GUTSCHEIN (Knopf statt Pop-up): unter 1024 px im mobilen Menue, darueber in der Aussparung
+// oben rechts, beides ohne Scrollen sichtbar. Ein Tipp oeffnet genau das Anfragefenster samt nachgeladenem Formular, das
+// Menue geht zu, Escape schliesst, danach ist die Seite frei und scrollt wieder (Menue und Fenster sperren sie beide).
 // Was das NICHT abdeckt (Pflichtfrage):
 //  5. Touch ist emuliert (Chrome erkennt die Geste), nicht Safari: Gummiband, Schwung nach
 //     dem Loslassen und Safaris eigenes `overscroll-behavior` laufen hier nicht. Am iPhone
@@ -132,6 +136,15 @@ const LOGO_FAELLE = [
   { name: '/kontakt bei 900 px, Menue offen, Maus', start: '/kontakt', y: 900, fenster: FENSTER_MENUE[4], menue: true },
   { name: '/ bei 3000 px, Desktop', start: '/', y: 3000, fenster: { width: 1440, height: 900, touch: false } },
   { name: '/ueber-uns bei 1200 px, Desktop', start: '/ueber-uns', y: 1200, fenster: { width: 1440, height: 900, touch: false } },
+];
+
+/** Gutschein-Knopf: Handy (Menue) auf Start- und Unterseite, Aussparung im Stapel (1024, 1440) und als Kachel (1920). */
+const GUTSCHEIN_FAELLE = [
+  { name: '/, 393 × 659 Touch, Menue', start: '/', fenster: FENSTER_MENUE[0] },
+  { name: '/karriere, 360 × 560 Touch, Menue', start: '/karriere', fenster: FENSTER_MENUE[2] },
+  { name: '/, 1024 × 700, Aussparung', start: '/', fenster: FENSTER_MENUE[5] },
+  { name: '/kontakt, 1440 × 900, Aussparung', start: '/kontakt', fenster: { width: 1440, height: 900, touch: false } },
+  { name: '/, 1920 × 945, Aussparung', start: '/', fenster: { width: 1920, height: 945, touch: false } },
 ];
 
 const neueSeite = async (browser, f) => {
@@ -335,6 +348,48 @@ async function pruefeLogo(browser, basis, fall) {
   }
 }
 
+async function pruefeGutschein(browser, basis, fall) {
+  const f = fall.fenster;
+  const s = await neueSeite(browser, f);
+  const FENSTER = '[role="dialog"][aria-label="Gutschein anfragen"]';
+  try {
+    await s.goto(`${basis}${fall.start}`, { waitUntil: 'networkidle2' });
+    await warte(400);
+    const imMenue = f.width < 1024;
+    if (imMenue) await hamburger(s, f, 'Menü öffnen');
+    // Der sichtbare Knopf, den ein Tipp auch trifft: ohne Scrollen, nicht verdeckt.
+    const punkt = await s.evaluate((wurzelSel) => {
+      const knopf = [...document.querySelectorAll(`${wurzelSel} button`)].find((b) => b.textContent.includes('Gutschein anfragen') && b.getBoundingClientRect().width > 0);
+      if (!knopf) return null;
+      const r = knopf.getBoundingClientRect();
+      const x = r.left + r.width / 2;
+      const y = r.top + r.height / 2;
+      const hit = document.elementFromPoint(x, y);
+      return { x, y, treffbar: !!hit && (hit === knopf || knopf.contains(hit)) };
+    }, imMenue ? MOBILMENUE : '[data-aktions-aussparung]');
+    pruefe(`Gutschein ${fall.name}: Knopf ohne Scrollen sichtbar und treffbar`, !!punkt?.treffbar);
+    if (!punkt) return;
+    if (f.touch) await s.touchscreen.tap(punkt.x, punkt.y); else await s.mouse.click(punkt.x, punkt.y);
+    const offen = await s.waitForFunction((sel) => document.querySelector(sel)?.textContent.includes('Premiumpflege'), { timeout: 5000 }, FENSTER).then(() => true, () => false);
+    await warte(500);
+    const menueZu = !(await s.$(MOBILMENUE));
+    pruefe(`Gutschein ${fall.name}: Fenster mit Formular offen${imMenue ? ', Menue zu' : ''}`, offen && menueZu);
+    await s.screenshot({ path: path.join(AUS, `gutschein-${f.width}x${f.height}${fall.start === '/' ? '' : fall.start.replace(/\//g, '-')}.png`) });
+    await s.keyboard.press('Escape');
+    await warte(800);
+    const zu = await s.evaluate((sel) => ({
+      offen: !!document.querySelector(sel),
+      gesperrt: document.documentElement.classList.contains('lenis-stopped') || document.body.style.overflow === 'hidden',
+    }), FENSTER);
+    await s.evaluate(() => window.scrollTo(0, 500));
+    await warte(300);
+    const y = await s.evaluate(() => Math.round(window.scrollY));
+    pruefe(`Gutschein ${fall.name}: nach Escape zu, Seite frei`, !zu.offen && !zu.gesperrt && y > 0, `scrollt auf ${y}`);
+  } finally {
+    await s.close();
+  }
+}
+
 let stopp = () => {};
 let basis = basisArg;
 if (!basis) {
@@ -503,6 +558,9 @@ try {
 
   // --- Logo fuehrt immer zur Startseite, oben (R34) ----------------------------
   for (const fall of LOGO_FAELLE) await pruefeLogo(browser, basis, fall);
+
+  // --- Gutschein-Knopf statt Pop-up (2026-12-25) --------------------------------
+  for (const fall of GUTSCHEIN_FAELLE) await pruefeGutschein(browser, basis, fall);
 } finally {
   await browser.close();
   stopp();
@@ -512,6 +570,6 @@ const fehl = befunde.filter((b) => !b.ok).length;
 console.log(`\n[nav] ${befunde.length - fehl}/${befunde.length} bestanden. Bilder: ${path.relative(wurzel, AUS)}/`);
 if (fehl) {
   // Laeuft nicht im Build mit (kein Abbruch dort), Exit 1 fuer Aufrufer und Skripte.
-  console.error('[nav] FEHLER: Navigation stimmt nicht (Leistungskatalog, mobiles Menue oder Logo, siehe ✗ oben).');
+  console.error('[nav] FEHLER: Navigation stimmt nicht (Leistungskatalog, mobiles Menue, Logo oder Gutschein, siehe ✗ oben).');
   process.exit(1);
 }
