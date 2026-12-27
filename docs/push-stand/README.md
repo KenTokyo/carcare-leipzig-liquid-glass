@@ -1,28 +1,31 @@
 # Push-Stand
 
-> **Automatisch erzeugt** mit `npm run push-stand` am 25.12.2026, 21:14, vor dem Push — nicht von Hand bearbeiten.
+> **Automatisch erzeugt** mit `npm run push-stand` am 27.12.2026, 03:18, vor dem Push — nicht von Hand bearbeiten.
 > Wird bei jedem Push neu erzeugt und mitcommittet (Regel: `CLAUDE.md`, Abschnitt „Push-Stand").
 > Der oberste Commit eines Pushs ist diese Übersicht selbst („Docs: Push-Stand …"). Frühere Pushes: [verlauf.md](verlauf.md).
 
-Repository `KenTokyo/carcare-leipzig-liquid-glass` · Hauptbranch `main` · Remote-Stand: 25.12.2026, 21:14 (`git fetch`)
+Repository `KenTokyo/carcare-leipzig-liquid-glass` · Hauptbranch `main` · Remote-Stand: 27.12.2026, 03:18 (`git fetch`)
 
 ## 1. Branches: lokal und GitHub
 
 | Branch | Lokal | GitHub | Stand |
 |---|---|---|---|
-| `main` | `a21efe4` | `a8e6338` | 1 vor GitHub (kommt mit dem Push) |
-| `2026-12-25-gutscheinseite` | `a21efe4` | — | neu, 1 Commit(s) noch nicht auf GitHub, Branch wird nicht gepusht |
+| `main` | `c8ff251` | `64936c1` | 2 vor GitHub (kommt mit dem Push) |
+| `2026-12-25-gutscheinseite` | `ac9efb2` | — | neu, 1 Commit(s) noch nicht auf GitHub, Branch wird nicht gepusht |
+| `2026-12-27-gutschein-gueltigkeit` | `c8ff251` | — | neu, 2 Commit(s) noch nicht auf GitHub, Branch wird nicht gepusht |
 | `claude/frosty-chaum-e06c4d` | `318aaee` | — | neu, 1 Commit(s) noch nicht auf GitHub, Branch wird nicht gepusht |
 | `claude/gracious-nightingale-5061fb` | `a04f938` | — | neu, 1 Commit(s) noch nicht auf GitHub, Branch wird nicht gepusht |
-| `test` | `443fb7c` | `cbd1c1c` | 16 hinter GitHub (erst pullen) |
+| `test` | `443fb7c` | `92096cb` | 19 hinter GitHub (erst pullen) |
 | 16 weitere lokale Branches | – | – | gleich mit GitHub |
 | 1 weitere Branches nur auf GitHub | – | – | alle in `main` enthalten |
+| `2026-12-25-blog-redesign` (nur auf GitHub) | – | `5c3e280` | **nicht in `main`** |
 
 ## 2. Commits in diesem Push
 
 | Commit | Datum | Autor | Inhalt | Dateien | Abhängigkeiten | Auf GitHub |
 |---|---|---|---|---|---|---|
-| `a21efe4` | 25.12.2026, 21:14 | oalabhypercode | Gutschein dauerhaft: eigene Seite, Wege dorthin, Fahrzeuggröße im Formular | 36 (6 neu) | — | **kommt mit diesem Push** |
+| `ac9efb2` | 25.12.2026, 21:22 | oalabhypercode | Docs: Gutscheinseite live nachgesehen | 1 | — | **kommt mit diesem Push** |
+| `c8ff251` | 27.12.2026, 03:18 | oalabhypercode | Gutschein: Gültigkeit und Einlösen nach Angaben des Kunden | 6 | — | **kommt mit diesem Push** |
 
 Dazu als oberster Commit: diese Übersicht.
 
@@ -32,8 +35,7 @@ Dazu als oberster Commit: diese Übersicht.
 |---|---|
 | `git fetch --prune`, `git checkout main`, `git pull` | holt den Stand; ohne eigene lokale Änderungen reines Vorspulen |
 | kein `npm install` nötig | Abhängigkeiten und Lockfile ändern sich mit diesem Push nicht |
-| Konfiguration geändert | `.gitignore`, `vercel.json` |
-| Kontrolle | `git log --oneline -2 main`: oben „Docs: Push-Stand …", darunter `a21efe4` |
+| Kontrolle | `git log --oneline -3 main`: oben „Docs: Push-Stand …", darunter `c8ff251`, `ac9efb2` |
 
 ## 4. Nur auf dem Rechner, von dem gepusht wurde
 
