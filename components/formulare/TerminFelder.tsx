@@ -286,7 +286,7 @@ const TerminFelder: React.FC<TerminFelderProps> = ({ werte, onChange, onZusatzle
       </details>
       <div>
         <label className={labelClass} htmlFor="termin-description">Nachricht</label>
-        <textarea id="termin-description" name="description" rows={4} value={werte.description} onChange={onChange} className={inputClass} placeholder="Sonderwünsche, Fahrzeugzustand …" />
+        <textarea id="termin-description" name="description" rows={4} value={werte.description} onChange={onChange} className={inputClass} placeholder="Sonderwünsche, Fahrzeugzustand, Gutscheinnummer …" />
       </div>
     </>
   );

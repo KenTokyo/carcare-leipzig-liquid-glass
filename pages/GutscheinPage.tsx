@@ -1,5 +1,5 @@
 import React from 'react';
-import { FileText, MapPin, Phone, Truck } from 'lucide-react';
+import { CalendarCheck, FileText, MapPin, Phone, Truck } from 'lucide-react';
 import { BackdropLayout, FeatureGrid, PageCTA, PageFAQ, PageHero, PageMeta, PricingGrid, ProcessList, SectionIntro } from '../components/PageBlocks';
 import GutscheinSeitenformular from '../components/gutschein/GutscheinSeitenformular';
 import { AUFPREIS_SATZ, gutscheinKarten } from '../data/detailing';
@@ -10,7 +10,8 @@ import { GUTSCHEIN_SEITE, GUTSCHEIN_ZIEL } from '../data/gutscheinAngebot';
  *
  * EINE SUCHINTENTION: „Gutschein Autoaufbereitung Leipzig“, jemand will verschenken. Was die Pakete im Einzelnen leisten,
  * erklaert `/fahrzeugaufbereitung-leipzig`; hier stehen Auswahl, Ablauf und das Formular.
- * OFFEN BEIM KUNDEN: Gueltigkeitsdauer und Widerrufsrecht. Bis dahin steht dazu nichts auf der Seite.
+ * Gueltigkeit, Preisdifferenz und Einloesen: Angaben des Kunden vom 2026-12-26.
+ * OFFEN: Widerruf. Bis der Wortlaut geklaert ist, steht dazu nichts auf der Seite.
  * Planung: docs/gutschein/tasks/2026-12-25-gutscheinseite-tasks.md
  */
 
@@ -18,7 +19,7 @@ const steps = [
   { title: 'Gutschein wählen', description: 'Sie wählen im Formular ein oder mehrere Pakete oder einen Betrag und nennen uns Rechnungs- und Versandadresse.' },
   { title: 'Rechnung erhalten', description: 'Wir prüfen Ihre Anfrage und senden Ihnen die Rechnung. Auf der Website bezahlen Sie nichts.' },
   { title: 'Gutschein per Post', description: 'Nach Zahlungseingang schicken wir den Gutschein ohne Versandkosten los, auf Wunsch direkt an die beschenkte Person.' },
-  { title: 'Termin und Einlösen', description: 'Die beschenkte Person vereinbart mit uns einen Termin und löst den Gutschein bei uns in Leipzig ein.' },
+  { title: 'Termin und Einlösen', description: 'Die beschenkte Person nennt uns die Gutscheinnummer und vereinbart online, telefonisch oder vor Ort einen Termin bei uns in Leipzig.' },
 ];
 
 const anlaesse = [
@@ -38,6 +39,7 @@ const punkte = [
   { icon: FileText, text: 'Zahlung auf Rechnung, nicht online' },
   { icon: Truck, text: 'Versand per Post ohne Versandkosten' },
   { icon: MapPin, text: 'Eigene Versandadresse für die beschenkte Person möglich' },
+  { icon: CalendarCheck, text: 'Zeitlich unbegrenzt gültig' },
 ];
 
 const GutscheinPage: React.FC = () => (
