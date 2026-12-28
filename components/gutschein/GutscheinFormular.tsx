@@ -32,7 +32,7 @@ const Feld: React.FC<{
   <div className={breit ? 'sm:col-span-2' : undefined}>
     <label className={labelClass} htmlFor={id}>
       {label}
-      {optional && <span className="ml-1 font-medium normal-case tracking-normal text-gray-500">(optional)</span>}
+      {optional && <span className="ml-1 font-medium normal-case tracking-normal text-gray-600">(optional)</span>}
     </label>
     <input
       id={id} type={typ} value={wert} onChange={(e) => onWert(e.target.value)} required={!optional}
@@ -251,7 +251,7 @@ const GutscheinFormular: React.FC<GutscheinFormularProps> = ({ vorauswahl, vorau
               <div className="h-1 overflow-hidden rounded-full bg-gray-200">
                 <motion.div className="h-full rounded-full bg-blue-600" initial={false} animate={{ width: erreicht ? '100%' : '0%' }} transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }} />
               </div>
-              <span className={`mt-2 block text-[10px] font-bold uppercase tracking-[0.06em] sm:tracking-[0.14em] ${erreicht ? 'text-gray-950' : 'text-gray-500'}`}>
+              <span className={`mt-2 block text-[10px] font-bold uppercase tracking-[0.06em] sm:tracking-[0.14em] ${erreicht ? 'text-gray-950' : 'text-gray-600'}`}>
                 <span className="tabular-nums">{nr}</span> {name}
               </span>
             </li>
@@ -308,7 +308,7 @@ const GutscheinFormular: React.FC<GutscheinFormularProps> = ({ vorauswahl, vorau
                       onChange={(e) => setze({ betrag: e.target.value.replace(/[^\d,.]/g, '').slice(0, 8) })}
                       className={`${inputClass} pr-10 text-lg font-bold`}
                     />
-                    <span className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-lg font-bold text-gray-500">€</span>
+                    <span className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-lg font-bold text-gray-600">€</span>
                   </div>
                   <p className="mt-2 text-xs text-gray-600">Von {euro(GUTSCHEIN_BETRAG_MIN)} bis {euro(GUTSCHEIN_BETRAG_MAX)}, frei einlösbar für unsere Leistungen.</p>
                 </div>
