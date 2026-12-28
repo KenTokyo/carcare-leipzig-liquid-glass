@@ -11,6 +11,8 @@ export const WURZEL = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
 export const VORSCHAU = path.join(WURZEL, 'output/blog-vorschau');
 const TYP = { html: 'text/html; charset=utf-8', css: 'text/css', js: 'text/javascript', webp: 'image/webp', png: 'image/png', woff2: 'font/woff2', mp4: 'video/mp4' };
 
+export const starteBrowser = () => puppeteer.launch({ headless: true, args: ['--hide-scrollbars'] });
+
 export async function mitBrowser(arbeit) {
   const server = http.createServer(async (anfrage, antwort) => {
     const pfad = decodeURIComponent(new URL(anfrage.url, 'http://x').pathname).replace(/\/$/, '/index.html');
@@ -27,7 +29,7 @@ export async function mitBrowser(arbeit) {
     } catch { antwort.writeHead(404); antwort.end(); }
   });
   await new Promise((r) => server.listen(0, '127.0.0.1', r));
-  const browser = await puppeteer.launch({ headless: true, args: ['--hide-scrollbars'] });
+  const browser = await starteBrowser();
   const basis = process.env.VORSCHAU_ADRESSE ? new URL('/', process.env.VORSCHAU_ADRESSE).href : `http://127.0.0.1:${server.address().port}/`;
   try { return await arbeit({ browser, basis }); }
   finally { await browser.close(); server.close(); }

@@ -14,6 +14,8 @@ const MENUE = [
   ['/leistungen', 'Leistungen', true], ['#blog', 'Wissen'], ['/ueber-uns', 'Über uns'],
   ['/karriere', 'Karriere'], ['/kontakt', 'Kontakt', true],
 ];
+// Auf der Website öffnet der Knopf ein Fenster; die Vorschau führt auf die Gutscheinseite.
+const GUTSCHEIN = '/gutschein-fahrzeugaufbereitung-leipzig';
 const punkt = ([ziel, name, mehr]) => ziel.startsWith('#')
   ? `<a href="${ziel}" aria-current="page">${name}</a>`
   : live(ziel, `${name}${mehr ? symbol('chevron-down', 14) : ''}`, '');
@@ -29,9 +31,10 @@ export const navigation = () => `<header class="seitenkopf">
   <div class="aussparung">
     ${live('/kontakt#contact-termin', `<i>${symbol('calendar-clock', 15)}</i>Aufbereitung anfragen`, 'pille')}
     <a class="pille" href="https://reparatur.info/bs-carcare-gmbh" target="_blank" rel="noopener"><i>${symbol('triangle-alert', 15)}</i>Schaden melden${symbol('arrow-up-right', 14)}</a>
+    ${live(GUTSCHEIN, `<i>${symbol('gift', 15)}</i><span>Gutschein anfragen</span>`, 'pille pille--gutschein')}
   </div>
 </header>
-<nav class="menue" id="menue" popover aria-label="Menü">${MENUE.map(([ziel, name]) => (ziel.startsWith('#') ? `<a href="${ziel}">${name}</a>` : live(ziel, name, ''))).join('')}</nav>`;
+<nav class="menue" id="menue" popover aria-label="Menü">${live(GUTSCHEIN, `<i>${symbol('gift', 16)}</i>Gutschein anfragen`, 'menue-gutschein')}${MENUE.map(([ziel, name]) => (ziel.startsWith('#') ? `<a href="${ziel}">${name}</a>` : live(ziel, name, ''))).join('')}</nav>`;
 
 export const mobilleiste = () => `<nav class="mobilleiste" aria-label="Schnellzugriff">
   <a href="tel:+493412617790" aria-label="Anrufen, ${TELEFON}">${symbol('phone', 18)}<span>Anrufen</span></a>
@@ -58,6 +61,6 @@ export const kontakt = () => `<section class="feld kontakt" aria-labelledby="kon
 export const fusszeile = () => `<footer class="block fuss">
   <div><img src="bild/wortmarke-weiss.png" width="123" height="40" alt="CarCare Center" loading="lazy"><p>BS CarCare GmbH<br>${t('Ihr Premium-Partner für Fahrzeugaufbereitung und Unfallinstandsetzung in Leipzig.')}</p></div>
   <div><h3>Kontakt</h3><p>An den Tierkliniken 42<br>04103 Leipzig<br>${TELEFON.replaceAll(' ', '\u00a0')}</p></div>
-  <div><h3>Bereiche</h3><p>${[['/unfallinstandsetzung-leipzig', 'Unfall &amp; Schaden'], ['/fahrzeugaufbereitung-leipzig', 'Autoaufbereitung'], ['/leasingrueckgabe-leipzig', 'Leasingrückgabe']].map(([z, n]) => live(z, n, '')).join('')}</p></div>
+  <div><h3>Bereiche</h3><p>${[['/unfallinstandsetzung-leipzig', 'Unfall &amp; Schaden'], ['/fahrzeugaufbereitung-leipzig', 'Autoaufbereitung'], ['/leasingrueckgabe-leipzig', 'Leasingrückgabe'], [GUTSCHEIN, 'Gutschein']].map(([z, n]) => live(z, n, '')).join('')}</p></div>
   <div><h3>Rechtliches</h3><p>${live('/impressum', 'Impressum', '')}${live('/datenschutz', 'Datenschutz', '')}</p></div>
 </footer>`;

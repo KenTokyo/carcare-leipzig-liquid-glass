@@ -3,8 +3,8 @@
 import { oeffne } from './dienst.mjs';
 
 const warte = (ms) => new Promise((r) => setTimeout(r, ms));
-/** Wartet bis zu drei Sekunden auf eine Bedingung; mehrere Seiten teilen sich den Rechner, feste Pausen reichen da nicht. */
-const wird = (s, bedingung) => s.waitForFunction(bedingung, { polling: 40, timeout: 3000 }).then(() => true, () => false);
+/** Wartet bis zu zehn Sekunden auf eine Bedingung; mehrere Seiten teilen sich den Rechner, feste Pausen reichen da nicht. */
+const wird = (s, bedingung) => s.waitForFunction(bedingung, { polling: 40, timeout: 10000 }).then(() => true, () => false);
 
 async function uebersicht(s, pruefe) {
   // Suche
@@ -72,8 +72,11 @@ async function uebersicht(s, pruefe) {
     for (const w of [10, 50, 80, 100, 122]) {
       r.value = w;
       r.dispatchEvent(new Event('input', { bubbles: true }));
+      // Der Titel wechselt erst mit dem nächsten Bild; auf einem ausgelasteten Rechner reicht eine feste Pause dafür nicht.
+      const titel = () => document.querySelector('#schnitt-start [data-titel]').textContent;
+      for (let i = 0; i < 50 && titel() === namen.at(-1); i += 1) await new Promise((f) => setTimeout(f, 40));
       await new Promise((f) => setTimeout(f, 60));
-      namen.push(document.querySelector('#schnitt-start [data-titel]').textContent);
+      namen.push(titel());
     }
     return namen;
   });
@@ -84,8 +87,7 @@ async function uebersicht(s, pruefe) {
   const vorFarbe = await s.$eval('#schnitt-start svg', (x) => x.innerHTML);
   await s.$eval('#schnitt-start [data-farbe]:nth-child(3)', (k) => k.click());
   await s.$eval('#schnitt-start [data-haar]', (k) => k.click());
-  await warte(80);
-  pruefe('Lackfarbe und Haar ändern das Bild', vorFarbe !== await s.$eval('#schnitt-start svg', (x) => x.innerHTML));
+  pruefe('Lackfarbe und Haar ändern das Bild', await s.waitForFunction((vor) => document.querySelector('#schnitt-start svg').innerHTML !== vor, { polling: 40, timeout: 10000 }, vorFarbe).then(() => true, () => false));
 }
 
 async function artikel(s, pruefe) {
@@ -106,6 +108,14 @@ async function artikel(s, pruefe) {
   const gehe = async (h) => { await s.evaluate((x) => { location.hash = x; }, h); await s.waitForFunction((x) => !document.querySelector(`[data-ansicht="${x}"]`).hidden, {}, h); };
   await gehe('artikel-innenaufbereitung');
   pruefe('Trennlinie folgt dem Regler', await s.evaluate(() => { const r = document.querySelector('#geteilt-regler'); r.value = 70; r.dispatchEvent(new Event('input', { bubbles: true })); return document.querySelector('#geteilt').style.getPropertyValue('--teil') === '70%'; }));
+  await gehe('artikel-lackaufbereitung');
+  const verweise = await s.evaluate(async () => {
+    const r = document.querySelector('#schnitt-artikel-tiefe');
+    const link = document.querySelector('#schnitt-artikel [data-link]');
+    const lies = async (w) => { r.value = w; r.dispatchEvent(new Event('input', { bubbles: true })); for (let i = 0; i < 50; i += 1) { await new Promise((f) => setTimeout(f, 40)); if (r.style.getPropertyValue('--anteil') === `${(w / r.max) * 100}%`) break; } return link.checkVisibility() ? link.hash : 'keiner'; };
+    return [await lies(50), await lies(10), await lies(120)].join(' ');
+  });
+  pruefe(`Lackschnitt im Artikel verweist nie auf den eigenen Artikel (${verweise})`, verweise === '#artikel-spot-repair keiner #artikel-spot-repair');
   await gehe('artikel-leasingrueckgabe-vorbereiten');
   pruefe('Checkliste zählt mit', await s.evaluate(() => { const k = [...document.querySelectorAll('.b-liste input')]; k.slice(0, 5).forEach((x) => x.click()); return document.querySelector('#liste-stand strong').textContent === '5'; }));
   await gehe('artikel-dellen-ohne-lackieren-entfernen');

@@ -38,6 +38,7 @@ const aufbau = () => {
     const bilder = [...a.querySelectorAll('.art-kopf img, .art-raster img')].map((i) => i.getAttribute('src'));
     bilder.filter((b, i) => bilder.indexOf(b) !== i).forEach((b) => f.push(`${a.dataset.ansicht}: Bild doppelt ${b}`));
   });
+  document.querySelectorAll('[data-ansicht] a[href^="#"]:not([data-sprung], [hidden])').forEach((a) => { const ort = a.closest('[data-ansicht]').dataset.ansicht; if (a.hash.slice(1) === ort) f.push(`${ort}: Verweis auf sich selbst „${a.textContent.trim()}“`); });
   document.querySelectorAll('img:not([alt])').forEach((i) => f.push(`Bild ohne alt: ${i.src}`));
   document.querySelectorAll('button, a').forEach((b) => { if (!b.textContent.trim() && !b.getAttribute('aria-label')) f.push(`Ohne Namen: ${b.outerHTML.slice(0, 90)}`); });
   // Glas zeichnet nur weich, wenn kein umgebendes Element eine eigene Hintergrundebene aufmacht
@@ -109,13 +110,24 @@ const masse = () => {
   });
   // Konzept, Themen und Texte zeigen die Leiste der Website nicht
   if (!sichtbar(document.querySelector('.reiter'))) return f;
+  // Aktionsfeld oben rechts: Es darf ganz oben keinen Text verdecken, und die beiden Rundungen (je 28 px) zum Reiter hin dürfen sich nicht berühren
+  const feld = document.querySelector('.aussparung');
+  if (sichtbar(feld) && scrollY === 0) {
+    const a = feld.getBoundingClientRect();
+    const reiterRand = document.querySelector('.reiter').getBoundingClientRect().right;
+    if (a.left - reiterRand < 64) f.push(`${name}: Aktionsfeld nur ${Math.round(a.left - reiterRand)} px neben dem Reiter`);
+    document.querySelectorAll('[data-ansicht]:not([hidden]) :is(h1, h2, h3, p, button, a)').forEach((e) => {
+      const r = e.getBoundingClientRect();
+      if (r.width && r.right > a.left && r.top < a.bottom + 4) f.push(`${name}: Aktionsfeld verdeckt ${kurz(e)}`);
+    });
+  }
   // Navigation: Jeder Menüpunkt steht in der Leiste oder hinter dem Menüknopf, und in der Leiste stößt nichts aneinander
   const leiste = document.querySelector('.reiter');
   const rand = leiste.getBoundingClientRect();
   const teile = [...leiste.querySelectorAll('a, button')].filter(sichtbar).map((e) => ({ e, r: e.getBoundingClientRect() })).sort((a, b) => a.r.left - b.r.left);
   if (!teile.some(({ e }) => e.matches('[popovertarget="menue"]'))) {
     const da = new Set(teile.map(({ e }) => e.textContent.trim()));
-    document.querySelectorAll('#menue a').forEach((a) => { if (!da.has(a.textContent.trim())) f.push(`Navigation: „${a.textContent.trim()}“ nicht erreichbar`); });
+    document.querySelectorAll('#menue a:not(.menue-gutschein)').forEach((a) => { if (!da.has(a.textContent.trim())) f.push(`Navigation: „${a.textContent.trim()}“ nicht erreichbar`); });
   }
   teile.forEach(({ e, r }, i) => {
     if (r.left < rand.left || r.right > rand.right) f.push(`Navigation: ${kurz(e)} ragt aus der Leiste`);
@@ -147,7 +159,7 @@ await mitBrowser(async ({ browser, basis }) => {
 
   await Promise.all([
     pruefeBedienung({ browser, basis, fehler: funde.Browser }).then((x) => funde.Bedienung.push(...x)),
-    pruefeKontrast({ browser, basis, ansichten }).then((x) => funde.Kontrast.push(...x)),
+    pruefeKontrast({ basis, ansichten }).then((x) => funde.Kontrast.push(...x)),
   ]);
   console.log(`${texte.length} Textstellen, ${ansichten.length} Ansichten, ${FENSTER.length} Breiten, ${hinweise} Stilhinweise ohne Fehlerwert, ${((Date.now() - beginn) / 1000).toFixed(0)} s`);
 });

@@ -187,6 +187,7 @@ export function starteLackschnitt(wurzel, { ruhig = false } = {}) {
       text.textContent = s.text;
       link.firstChild.textContent = s.link;
       link.setAttribute('href', `#${s.ziel}`);
+      link.hidden = s.ziel === wurzel.closest('[data-ansicht]')?.dataset.ansicht;
       wurzel.querySelectorAll('[data-tiefe]').forEach((k) => k.setAttribute('aria-pressed', String(stufeZu(Number(k.dataset.tiefe)).id === s.id)));
     }
   };

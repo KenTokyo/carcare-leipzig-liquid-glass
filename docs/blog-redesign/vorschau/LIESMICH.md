@@ -9,7 +9,7 @@ Planung und Stand: `docs/blog-redesign/tasks/2026-12-25-blog-redesign-tasks.md`
 | Befehl | Wirkung |
 |---|---|
 | `npx tsx docs/blog-redesign/vorschau/bauen.mjs` | baut die Vorschau nach `output/blog-vorschau/` (`--neu` leert den Ordner vorher) |
-| `npx tsx docs/blog-redesign/vorschau/werkzeug/pruefen.mjs` | prüft Aufbau, Textregeln, Maße in neun Breiten, Bedienung und Kontrast (etwa 8 s) |
+| `npx tsx docs/blog-redesign/vorschau/werkzeug/pruefen.mjs` | prüft Aufbau, Textregeln, Maße in neun Breiten, Bedienung und Kontrast (etwa 15 s) |
 | `npx tsx docs/blog-redesign/vorschau/werkzeug/safari.mjs` | vergleicht die Aufteilung in Safaris Technik mit Chrome, alle Ansichten (etwa 8 s, nur am Mac) |
 | `npx tsx docs/blog-redesign/vorschau/werkzeug/bereitstellen.mjs` | bringt die gebaute Vorschau online und vergleicht jede Datei (`--pruefen` prüft nur; hochladen nur auf Wunsch des Users) |
 | `npx tsx docs/blog-redesign/vorschau/werkzeug/notizseite.mjs` | schreibt `docs/blog-redesign/hub-notizseite.md`, den Inhalt der Notizseite im oalab Hub |

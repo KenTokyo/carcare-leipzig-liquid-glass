@@ -64,6 +64,6 @@ const farbton = () => `<section class="block block--tief baustein b-farbton" id=
   <div class="farbton-text" aria-live="polite">${['code', 'gemessen'].map((k) => `<p data-tontext="${k}"${k === 'code' ? '' : ' hidden'}>${t(FARBTON[k][1])}</p>`).join('')}<p class="quelle">Vereinfachte Darstellung, kein echter Farbtonvergleich.</p></div>
 </section>`;
 
-const LISTE = { vergleich, vorher, checkliste, dellencheck, flaeche, farbton, lackschnitt: () => lackschnitt('schnitt-artikel', { klasse: 'baustein' }) };
+const LISTE = { vergleich, vorher, checkliste, dellencheck, flaeche, farbton, lackschnitt: () => lackschnitt('schnitt-artikel', { klasse: 'baustein', ort: 'artikel-lackaufbereitung' }) };
 export const baustein = (art) => LISTE[art]();
 export const BAUSTEIN_NAME = { vergleich: 'Wäsche oder Aufbereitung', vorher: 'Vorher und nachher', checkliste: 'Checkliste', dellencheck: 'Kurzprüfung', flaeche: 'Fläche im Vergleich', farbton: 'Blickwinkel testen', lackschnitt: 'Lackschnitt' };

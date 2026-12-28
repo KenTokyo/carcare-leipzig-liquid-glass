@@ -9,8 +9,10 @@
 
 ## Hier weitermachen
 
-**Stand 2026-12-25:** Dem User gefällt die Planung. Ob und wann sie umgesetzt wird, ist bewusst offen, die Entscheidung braucht Zeit.
-Bis dahin nichts in die Website einbauen und nicht nachfragen. Alles liegt auf dem Branch `2026-12-25-blog-redesign`, `main` und `test` enthalten davon nichts.
+**Stand 2026-12-29:** Der User will den **Entwurf weiter ausarbeiten** und sagt, was daran anders werden soll. In die Website kommt noch nichts.
+Entschieden sind die Adresse (`/wissen`, die acht alten Adressen mit 301) und die Hauptüberschrift („Autoaufbereitung, Karosserie und Lack verständlich erklärt.“).
+Alles liegt auf dem Branch `2026-12-25-blog-redesign` (`main` vom 27.12. ist eingemischt), `main` und `test` enthalten davon nichts. Zuletzt: Phase 7a.
+Die Vorschau online zeigt noch die Fassung vom 25.12., hochgeladen wird nur auf Wunsch des Users.
 
 **An einem anderen Rechner:**
 1. Projekt schon da: `git fetch`, dann `git switch 2026-12-25-blog-redesign`. Neuer Rechner: `git clone --branch 2026-12-25-blog-redesign https://github.com/KenTokyo/carcare-leipzig-liquid-glass.git`
@@ -218,7 +220,24 @@ Adressen zu allen Beispielen stehen in `docs/blog-redesign/vorschau/inhalt/konze
 
 ### ⏸️ Phase 7: Abnahme (Stopp-Punkt, der User nimmt sich Zeit für die Entscheidung)
 * [x] Planung gefällt dem User (2026-12-25)
-* [ ] User entscheidet, ob und wann umgesetzt wird, und gibt die offenen Entscheidungen frei
+* [x] Entscheidungen des Users (2026-12-29): zuerst den Entwurf weiter ausarbeiten, Adresse `/wissen` mit Weiterleitung, neue Hauptüberschrift
+* [ ] User nennt seine Änderungen am Entwurf
+* [ ] User gibt den Einbau in die Website frei
+
+### ✅ Phase 7a: Entwurf nachgezogen, Prüfung unter Windows
+**Ziel:** Der Entwurf passt zur heutigen Website, und seine Prüfung läuft auch an einem Windows-Rechner.
+* [x] `main` eingemischt; die sieben Artikel sind seit dem 25.12. unverändert, `bestand.mjs` findet alle Texte der Website wieder
+* [x] Ansicht „Konzept“: Adresse und Überschrift als entschieden gekennzeichnet
+* [x] Kopfzeile wie auf der Website seit dem 25.12.: „Gutschein anfragen“ als dritter Knopf (bis 1714 px im Stapel, darüber als Kachel), im Menü und in der Fußzeile; der Kratzer-Block rückt dafür 20 px nach unten
+* [x] Kratzer-Block im Artikel „Lackaufbereitung“ verwies auf den Artikel, in dem er steht; der Verweis entfällt dort
+* [x] `pruefen.mjs` blieb unter Windows ohne Ausgabe stehen: Gesamtaufnahmen hängen, sobald ein Browser mehrere Seiten offen hat. Jetzt ein Browser je Seite, Neustart nach 12 s, und nicht Gemessenes ist ein Fund
+* [x] Feste Pausen in der Bedienprüfung durch Warten auf das Ergebnis ersetzt (Fehlalarme bei ausgelastetem Rechner)
+* [x] Neue Prüfungen: Verweis auf sich selbst (mit Gegenprobe), Aktionsfeld verdeckt keinen Text und hält Abstand zum Reiter
+
+**Referenzen:**
+`docs/blog-redesign/vorschau/vorlage/rahmen.mjs`
+`docs/blog-redesign/vorschau/werkzeug/kontrast.mjs`
+`docs/blog-redesign/vorschau/werkzeug/pruefen.mjs`
 
 ### ⬜ Phase 8: Umsetzung in der Website (nach Freigabe)
 * [ ] eigener Branch, Blöcke als Komponenten unter 700 Zeilen, Daten aus `data/`
@@ -232,8 +251,8 @@ Adressen zu allen Beispielen stehen in `docs/blog-redesign/vorschau/inhalt/konze
 
 ## Offene Entscheidungen
 
-1. **Adresse:** `/autoaufbereitung-wissen` behalten oder jetzt auf `/wissen` umziehen (mit 301). Mit acht Adressen ist der Umzug so günstig wie nie wieder.
-2. **Überschrift:** heute „Autoaufbereitung, Fahrzeugpflege und Werterhalt …“, Vorschlag nennt alle drei Bereiche.
+1. ✅ **Adresse** (User, 2026-12-29): Umzug auf `/wissen`, die acht alten Adressen leiten mit 301 weiter.
+2. ✅ **Überschrift** (User, 2026-12-29): „Autoaufbereitung, Karosserie und Lack verständlich erklärt.“
 3. **Prüfung der Fachtexte:** wer in der Werkstatt liest gegen, wie schnell?
 4. **Servicegebiet:** `LIEFER_SERVICEGEBIET` steht noch auf „⚠️ ZU PRÜFEN“.
 5. **Englisch:** erst, wenn der deutsche Bestand steht.
@@ -294,3 +313,10 @@ Adressen zu allen Beispielen stehen in `docs/blog-redesign/vorschau/inhalt/konze
 **Eingehalten:** nur eigene Dateien im Commit ✅, `main` und `test` unberührt ✅, Vollständigkeit durch frischen Bau belegt ✅
 **Auffälligkeiten (nach Schwere):**
 1. 🟠 **Hoch:** Das Repo ist ohne Anmeldung lesbar, samt `docs/backlog/`. Umstellen kann das nur, wem es gehört. Vorher prüfen, ob Vercel danach weiter veröffentlicht.
+
+### Phase 7a
+**Eingehalten:** Website unberührt ✅, heutige Texte im Wortlaut ✅, gemessen statt geschätzt ✅, Gegenprobe ✅
+**Auffälligkeiten (nach Schwere), nicht geändert, weil der User die Änderungen am Entwurf vorgibt:**
+1. 🟠 **Hoch:** Am Handy (390 × 664) beginnt der erste Artikel erst bei 2.789 px, die ganze Übersicht ist 11.346 px hoch. Vorschlag: Artikel vor den Kratzer-Block oder den Block am Handy eingeklappt.
+2. 🟡 **Mittel:** Die Zeile über der Überschrift („Autoaufbereitung Wissen“) und der Einleitungstext nennen Karosserie und Lack nicht, die neue Überschrift schon.
+3. 🟢 **Gering:** Am Handy liegen die Stichworte unter dem Suchfeld beim Laden hinter der festen Leiste.

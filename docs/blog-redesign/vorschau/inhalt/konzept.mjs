@@ -39,9 +39,10 @@ export const BEWEGUNG = [
   ['Weniger Bewegung', 'Wer das am Gerät eingestellt hat, sieht alles sofort und ruhig.'],
 ];
 
+// `entschieden` = Datum, an dem der User der Empfehlung gefolgt ist
 export const ENTSCHEIDUNGEN = [
-  { frage: 'Welche Adresse bekommt die Seite?', heute: '/autoaufbereitung-wissen', rat: 'Auf /wissen umziehen, mit Weiterleitung. Karosserie und Lack passen nicht unter „Autoaufbereitung“, und mit acht Adressen ist der Umzug noch klein.' },
-  { frage: 'Bleibt die Überschrift?', heute: '„Autoaufbereitung, Fahrzeugpflege und Werterhalt verständlich erklärt.“', rat: '„Autoaufbereitung, Karosserie und Lack verständlich erklärt.“ nennt alle drei Bereiche des Betriebs.' },
+  { frage: 'Welche Adresse bekommt die Seite?', heute: '/autoaufbereitung-wissen', entschieden: '29. Dezember 2026', rat: 'Auf /wissen umziehen, mit Weiterleitung. Karosserie und Lack passen nicht unter „Autoaufbereitung“, und mit acht Adressen ist der Umzug noch klein.' },
+  { frage: 'Bleibt die Überschrift?', heute: '„Autoaufbereitung, Fahrzeugpflege und Werterhalt verständlich erklärt.“', entschieden: '29. Dezember 2026', rat: '„Autoaufbereitung, Karosserie und Lack verständlich erklärt.“ nennt alle drei Bereiche des Betriebs.' },
   { frage: 'Wer liest die Fachtexte gegen?', heute: 'nicht festgelegt', rat: 'Eine feste Person je Bereich in der Werkstatt, für Unfallthemen zusätzlich eine Anwaltskanzlei.' },
   { frage: 'Wohin gehört „Farbtongenauigkeit“?', heute: 'Smart Repair & kleine Schäden', rat: 'In den neuen Themenblock Lack & Lackierung, sobald dort weitere Artikel stehen.' },
   { frage: 'Auch auf Englisch?', heute: 'nur Deutsch', rat: 'Erst den deutschen Bestand aufbauen, er wirkt auch in Österreich und der Schweiz. Danach die meistgelesenen Artikel übersetzen.' },

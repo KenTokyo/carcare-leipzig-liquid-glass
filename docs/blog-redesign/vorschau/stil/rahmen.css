@@ -34,17 +34,20 @@
 .aussparung { display: none; }
 .menue { position: fixed; inset: calc(var(--leiste) + 84px) 1rem auto; width: auto; margin: 0 auto; max-width: 340px; padding: .75rem; border: 1px solid var(--eis-tief); border-radius: var(--rund); background: var(--weiss); box-shadow: 0 30px 60px -20px rgb(8 11 16 / .4); }
 .menue a { display: flex; align-items: center; min-height: 48px; padding: 0 1rem; border-radius: 1rem; font-size: 1.125rem; font-weight: 700; color: var(--tinte); text-decoration: none; }
-.menue a:first-of-type:nth-child(2) { background: var(--eis); }
+.menue a:nth-of-type(3) { background: var(--eis); }
+.menue .menue-gutschein { gap: .75rem; margin-bottom: .5rem; border: 1px solid var(--eis-tief); background: var(--eis); font-size: 1rem; }
+.menue-gutschein i { display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; background: var(--weiss); color: var(--blau); }
 
 /* Breiten wie auf der Website (styles/aussparung.css): ab 1024 px das Aktionsfeld rechts, die Links erst ab 1280 px */
 @media (min-width: 1024px) {
   .reiter { width: clamp(424px, calc(100vw - 600px), 580px); height: 100px; padding: 0 1.5rem; }
   .menue { top: calc(var(--leiste) + 114px); }
-  .aussparung { position: absolute; top: 0; right: calc(var(--spalt) * -1); display: flex; flex-direction: column; justify-content: center; gap: .375rem; height: 100px; padding: 0 calc(var(--spalt) + .5rem) 0 .625rem; background: var(--weiss); border-bottom-left-radius: 24px; box-shadow: 0 12px 20px rgb(8 11 16 / .18), 0 4px 8px rgb(8 11 16 / .12); }
+  .menue .menue-gutschein { display: none; }
+  .aussparung { position: absolute; top: 0; right: calc(var(--spalt) * -1); display: flex; flex-direction: column; justify-content: center; gap: .3125rem; height: 120px; padding: 0 calc(var(--spalt) + .5rem) 0 .625rem; background: var(--weiss); border-bottom-left-radius: 24px; box-shadow: 0 12px 20px rgb(8 11 16 / .18), 0 4px 8px rgb(8 11 16 / .12); }
   .aussparung::before, .aussparung::after { content: ''; position: absolute; width: 28px; height: 28px; pointer-events: none; }
   .aussparung::before { right: 100%; top: var(--spalt); background: radial-gradient(circle at 0 100%, transparent 27.5px, var(--weiss) 28px); }
   .aussparung::after { right: var(--spalt); top: 100%; background: radial-gradient(circle at 0 100%, transparent 27.5px, var(--weiss) 28px); }
-  .pille { display: flex; align-items: center; gap: .375rem; height: 2.25rem; padding: 0 .75rem 0 .3rem; border: 1px solid rgb(11 61 145 / .14); border-radius: 99px; background: rgb(216 232 255 / .6); color: var(--tinte); font-size: .8125rem; font-weight: 600; text-decoration: none; white-space: nowrap; }
+  .pille { display: flex; align-items: center; gap: .375rem; height: 2rem; padding: 0 .75rem 0 .2rem; border: 1px solid rgb(11 61 145 / .14); border-radius: 99px; background: rgb(216 232 255 / .6); color: var(--tinte); font-size: .8125rem; font-weight: 600; text-decoration: none; white-space: nowrap; }
   .pille i { display: grid; place-items: center; width: 1.5rem; height: 1.5rem; border-radius: 50%; background: var(--weiss); color: var(--blau); }
 }
 @media (min-width: 1280px) {
@@ -54,6 +57,21 @@
   .reiter-links:first-of-type { justify-content: flex-end; }
   .reiter-links a { display: inline-flex; align-items: center; gap: .3rem; min-height: 44px; color: var(--tinte); font-size: .8125rem; font-weight: 700; text-transform: uppercase; letter-spacing: .09em; text-decoration: none; white-space: nowrap; }
   .reiter-links a[aria-current] { color: var(--blau); box-shadow: inset 0 -2px var(--blau); }
+}
+/* Kompakter wie auf der Website, sonst wird es neben dem Reiter eng */
+@media (min-width: 1280px) and (max-width: 1439.98px) {
+  .aussparung { padding: 0 calc(var(--spalt) + .375rem) 0 .375rem; }
+  .pille { gap: .3rem; padding-right: .625rem; }
+  .pille > .sym { display: none; }
+}
+
+/* Ab 1715 px steht der Gutschein wie auf der Website als Kachel links, die Aussparung ist wieder so hoch wie der Reiter */
+@media (min-width: 1715px) {
+  .aussparung { display: grid; grid-template-columns: auto auto; align-content: center; gap: .375rem; height: 100px; }
+  .pille { grid-column: 2; height: 2.25rem; padding-left: .3rem; }
+  .pille--gutschein { grid-column: 1; grid-row: 1 / span 2; flex-direction: column; justify-content: center; gap: .3125rem; height: auto; padding: 0 .625rem; border-radius: 1.125rem; line-height: 1.25; text-align: center; }
+  .pille--gutschein i { width: 1.75rem; height: 1.75rem; }
+  .pille--gutschein span { width: min-content; white-space: normal; }
 }
 
 /* Vier Glaskacheln am unteren Rand, wie auf der Website unter 1024 px */
