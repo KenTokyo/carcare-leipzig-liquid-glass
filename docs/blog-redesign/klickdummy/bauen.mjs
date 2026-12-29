@@ -84,6 +84,8 @@ export const bauen = async () => {
     .replace('/*SKRIPT*/', () => lies('buehne.js'));
   mkdirSync(ZIEL, { recursive: true });
   writeFileSync(path.join(ZIEL, 'blog-klickdummy.html'), seite);
+  // Kurze Adresse: http://localhost:4401 (siehe LIESMICH) springt auf die Datei.
+  writeFileSync(path.join(ZIEL, 'index.html'), '<!doctype html><html lang="de"><head><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=blog-klickdummy.html"><title>Wissen, Vorschau Version 2</title></head><body><a href="blog-klickdummy.html">Zum Klick-Dummy</a></body></html>');
   const mb = (n) => `${(n / 1048576).toFixed(1)} MB`;
   console.log(`output/blog-klickdummy/blog-klickdummy.html: ${mb(seite.length)} (Skript ${mb(js.length)}, Stil ${mb(css.length)}, ${Object.keys(bilder).length} Bilder) in ${((Date.now() - start) / 1000).toFixed(1)} s`);
 };

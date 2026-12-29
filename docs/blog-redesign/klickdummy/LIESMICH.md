@@ -12,6 +12,7 @@ npx tsx docs/blog-redesign/klickdummy/pruefen.mjs   # alles, 2 Minuten
 
 - Braucht ein `dist/` (`npm run build`), daraus kommt der Suchindex.
 - Das Ergebnis ist **eine** Datei (3,7 MB) ohne Netzabruf. Sie geht per Doppelklick auf und liegt nicht im Git.
+- Mit Adresse statt Doppelklick: `npx vite preview --outDir output/blog-klickdummy --port 4401 --strictPort --host localhost`, dann `http://localhost:4401`. Unter `http://localhost:4400` läuft der ältere Entwurf (`output/blog-vorschau`).
 - Direkt zu einer Ansicht: `blog-klickdummy.html#lackaufbereitung`, am Handy `#handy/lackaufbereitung`.
 - Auf einem echten Handy geöffnet entfällt das Handybild, die Seite füllt das Fenster.
 - Teile der Prüfung laufen einzeln: `pruefen.mjs rundgang 390,1440`, `pruefen.mjs bedienung`, `pruefen.mjs rahmen`, `pruefen.mjs text`. Was sie nicht sieht, steht im Kopf von `pruefen.mjs`.

@@ -13,9 +13,9 @@
 .wi-abschnitt { display: block; padding: .24rem 0 .24rem .85rem; font-size: .875rem; line-height: 1.3; color: rgb(var(--cc-graphite-rgb) / .72); transition: color .3s; }
 .wi-gruppe[data-hier=true] > .wi-bereich, .wi-bereich[aria-current], .wi-artikel[aria-current], .wi-artikel[data-hier=true] { color: rgb(var(--cc-trust-blue-rgb)); }
 .wi-artikel[aria-current] { font-weight: 700; }
-.wi-gruppe[data-hier=true] .wi-artikel:not([aria-current]) { color: rgb(var(--cc-carbon-rgb)); }
+:where(.wi-gruppe[data-hier=true]) .wi-artikel:where(:not([aria-current])) { color: rgb(var(--cc-carbon-rgb)); }
 .wi-abschnitt[data-hier=true] { color: rgb(var(--cc-carbon-rgb)); }
-.wi-spur a:hover { color: rgb(var(--cc-signal-blue-rgb)); }
+.wi-spur a:hover { color: rgb(var(--cc-trust-blue-rgb)); }
 .wi-spur a:focus-visible { outline: 2px solid rgb(var(--cc-signal-blue-rgb)); outline-offset: 2px; border-radius: 4px; }
 
 .wi-klappe { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows .6s cubic-bezier(.22, 1, .36, 1), opacity .4s; }

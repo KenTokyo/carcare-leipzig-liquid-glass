@@ -12,6 +12,7 @@
 **Stand 2026-12-29 (nachts):** Der User hat **Vorschlag 1 „Wegweiser“** gewählt („vom Aufbau her viel, viel besser“), die Darstellung aber klar abgelehnt: zu schäbig, kein echter Klick-Dummy, keine Bewegung zu sehen, unten zu viele Kacheln.
 Deshalb gibt es seit Phase 7c einen **Klick-Dummy „Version 2“** mit den echten Bauteilen der Website: gleiche Aufteilung wie Vorschlag 1, neue Gestaltung. **Jetzt entscheidet der User**, ob das Aussehen so passt. Erst dann geht es in die Website (Phase 8). Entwurf und Website sind unverändert.
 Klick-Dummy bauen und prüfen (landet in `output/blog-klickdummy/`, nicht im Git): `npx tsx docs/blog-redesign/klickdummy/bauen.mjs`, danach `…/pruefen.mjs`. Aufbau und Regeln: `docs/blog-redesign/klickdummy/LIESMICH.md`.
+Ansehen am Rechner: `http://localhost:4401` = Klick-Dummy Version 2, `http://localhost:4400` = älterer Entwurf (nicht verwechseln, Startbefehl im LIESMICH).
 Entschieden sind die Adresse (`/wissen`, die acht alten Adressen mit 301) und die Hauptüberschrift („Autoaufbereitung, Karosserie und Lack verständlich erklärt.“).
 Alles liegt auf dem Branch `2026-12-25-blog-redesign` (`main` vom 27.12. ist eingemischt), `main` und `test` enthalten davon nichts.
 Die Vorschau online zeigt noch die Fassung vom 25.12., hochgeladen wird nur auf Wunsch des Users.
