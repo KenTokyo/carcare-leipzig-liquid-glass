@@ -5,7 +5,6 @@
 
 | Erzeugt | Branches | Neu auf GitHub | npm install | Hinweise |
 |---|---|---|---|---|
-| 29.12.2026, 13:45 | `test` | `8416c88` `dad48cf` `e7b94d6` `1e55fd2` (4) | nein | Konfiguration: vercel.json |
 | 27.12.2026, 03:18 | `main` | `ac9efb2` `c8ff251` (2) | nein | — |
 | 25.12.2026, 21:14 | `main` | `a21efe4` (1) | nein | Konfiguration: .gitignore, vercel.json |
 | 25.12.2026, 19:55 | `main` | `05a7e74` (1) | nein | — |

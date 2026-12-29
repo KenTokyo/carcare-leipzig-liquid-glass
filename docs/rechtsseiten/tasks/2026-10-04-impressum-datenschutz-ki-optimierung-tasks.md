@@ -14,8 +14,7 @@ begrenzt („erstmal nur diese Sachen“); Infrastruktur und Postfächer werden 
 Netz von KUPPER IT (`web01.trusted-datacenter.cloud`). Plesk kann Node.js per Erweiterung; sonst braucht `/api/anfrage` eine PHP-Fassung.
 Die Postfächer liegen bei Microsoft 365, nicht bei KUPPER IT; die Erklärung sagt das seit 23.10.*
 * [x] Mit KUPPER IT klären, ob dort Node.js für `/api/anfrage` läuft (Versand über netcup-SMTP, dieselben Umgebungsvariablen wie bei Vercel). *Laut User am 23.10. geregelt („1 und 5 sind geregelt“); wie, steht nicht im Repo.*
-* [x] 2026-12-29 (User): `regions: ["fra1"]` in `vercel.json`, wirkt mit dem nächsten Deploy. Nachweis: Weiterleitungsplan vom 16.10., Phase 6.
-* [ ] Nur falls der Versand doch bei Vercel bleibt: Vercel Inc. als Empfänger in „Hosting und E-Mail“ und „Anfrageformulare“ ergänzen (USA, EU-US Data Privacy Framework).
+* [ ] Nur falls der Versand doch bei Vercel bleibt: `regions: ["fra1"]` in `vercel.json` und Vercel Inc. als Empfänger in „Hosting und E-Mail“ und „Anfrageformulare“ ergänzen (USA, EU-US Data Privacy Framework).
 * [ ] Nach dem Umzug R10: alle drei Formulararten auf der echten Domain live testen, Empfang bei info@ und abosse@ prüfen, Stand-Datum der Erklärung mitziehen, falls sich am Weg etwas ändert.
 **Referenzen:**
 `api/anfrage.ts`

@@ -134,39 +134,6 @@ Förderhinweis der Fußzeile verlinkt („Unser Digitalisierungsvorhaben (PDF)�
 * [x] Was rund um die DNS-Umstellung zu tun ist (Inventar neu, Übergabe bei KUPPER IT, Live-Prüfung gegen die echte
   Domain, 404-Bericht der Search Console): Optimierung O2
 
-### 🟨 Phase 6 — Alte Zweitdomains und Formularfunktion in Frankfurt (2026-12-29)
-**Auftrag des Users:** „Weiterleitung der alten Domains und Formulare über Frankfurt, ohne Push“
-**Ziel:** Wer eine alte Zweitdomain aufruft, landet auf der passenden neuen Seite; Formulare laufen über Frankfurt.
-
-**Gemessen (29.12.):** `carcare-center.info`, `carcare-center.net`, `carcare-leipzig.de`, `carcare-nuernberg.de` (mit und
-ohne `www`) leiten per 301 auf `http://www.carcare-center.de/relaunch_static_v1/` und **hängen den Pfad an**
-(`/kontakt.html` → `/relaunch_static_v1/kontakt.html`). Dort antwortet die neue Seite mit 404. `/api/anfrage` läuft in
-`iad1` (`x-vercel-id: fra1::iad1::…`).
-
-**Lösungswege verglichen:**
-1. Ziel bei KUPPER IT ändern lassen: sauber, hängt aber an Dritten; bleibt als Verbesserung (O6).
-2. Zweitdomains in Vercel aufnehmen: braucht DNS-Änderungen an vier Domains.
-3. Ein Platzhalter `/relaunch_static_v1/(.*)` → `/$1`: kurz, aber eine Kette mehr je alter Seite, und `//fremd.de` im
-   Pfad kann aus der Regel eine offene Weiterleitung auf fremde Seiten machen. `:path*` träfe laut path-to-regexp im
-   strengen Modus ausgerechnet `/relaunch_static_v1/` mit Schrägstrich am Ende nicht. Verworfen.
-4. **Gewählt:** exakte Regeln, aus der bestehenden Liste abgeleitet: Startadresse (mit und ohne Schrägstrich,
-   `/index.html`) auf `/`, jede der 52 alten Adressen auch unter `/relaunch_static_v1/…` direkt auf ihr Ziel.
-   Unbekannte Unterseiten zeigen weiter die eigene 404-Seite.
-
-* [x] `scripts/lib/weiterleitungen.mjs`: `ALTDOMAIN_REGELN` (55, davon 3 für die Startadresse) aus der Liste abgeleitet;
-  `vercel.json`, Apache und nginx neu erzeugt (107 Regeln, keine Kette, keine Dublette)
-* [x] `scripts/generate-vercel-config.mjs`: `regions: ["fra1"]`. Vercel-Doku geprüft: eine Region geht in jedem Tarif,
-  der Eintrag hat Vorrang vor der Projekteinstellung. `vercel.json` gegen das Schema von Vercel geprüft
-* [x] Wächter: neue Art `altdomain-fehlt`, an der erzeugten `vercel.json` geprüft; Gegenprobe 11 von 11 gemeldet;
-  `--live` gegen `www` ruft auch die vier Domains auf (am heutigen Live-Stand erprobt: meldet 404)
-* [x] Build 29.12. grün, 31/31 vorgerendert, alle Wächter ohne Befund
-* [ ] Nach dem Deploy: `npm run weiterleitungen -- --live https://www.carcare-center.de`; Region mit
-  `curl -sI https://www.carcare-center.de/api/anfrage | grep -i x-vercel-id` (Soll `fra1::fra1::…`), ein Testformular
-**Referenzen:**
-`scripts/lib/weiterleitungen.mjs`
-`scripts/check-weiterleitungen.mjs`
-`scripts/generate-vercel-config.mjs`
-
 ---
 
 ## Kommentare
@@ -194,14 +161,5 @@ Gedankenstrich im sichtbaren Text, postbuild 0 Funde).
    geprüft, indem die nginx-Datei auf CRLF umgestellt wurde (Wächter grün), danach neu erzeugt.
 6. 🟢 **Niedrig:** Die Altseite zählte Besuche über Piwik bei KUPPER IT (`stats.kupper-computer.com`), obwohl ihre
    Datenschutzerklärung „kein Tracking“ sagte. Für 6.20 relevant: Die neue Seite hat keine Analyse.
-
-### Phase 6
-**Eingehalten:** Lösungswege verglichen ✅, Verhalten der Zweitdomains gemessen statt angenommen ✅, eine Liste für alle
-Ausgaben ✅, Gegenprobe und Pflichtfrage (Punkt 6) ✅, unter 700 Zeilen ✅ (`vercel.json` 681), Dev-Server nicht gestartet ✅
-**Auffälligkeiten (nach Schwere):**
-1. 🟠 **Hoch (nicht im Code lösbar, O6):** Das Zertifikat der vier Zweitdomains ist am 17.12.2026 abgelaufen. Über `https://`
-   zeigt der Browser eine Warnung, bevor irgendeine Weiterleitung greift. Über `http://` greifen die neuen Regeln.
-2. 🟡 **Mittel:** Wirkung erst nach dem Deploy belegbar, `vite preview` wertet `vercel.json` nicht aus (wie Phase 5, Punkt 1).
-3. 🟢 **Niedrig:** `vercel.json` hat 681 Zeilen. Jede weitere alte Adresse zählt doppelt (Domain und Zweitdomains).
 
 Optimierungsplan: `docs/weiterleitungen-altseite/tasks/2026-10-16-weiterleitungen-altseite-optimierung-tasks.md`
