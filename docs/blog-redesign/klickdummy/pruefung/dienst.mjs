@@ -17,11 +17,12 @@ export const ansichtHolen = () => {
   writeFileSync(EINZELN, JSON.parse(inhalt));
 };
 
-// Gegenprobe: baut absichtlich Fehler ein (Verzeichnis weg, Schrift zu hell, Abschnitt zu breit). Dann MUSS der Rundgang Funde melden.
-const FEHLER = '.wi-weg, .wi-ortszeile { visibility: hidden !important; } main p { color: #b9bec6 !important; } #definition, #aufbereitung { width: 130vw !important; }';
+// Gegenprobe: baut absichtlich Fehler ein (Verzeichnis weg, Schrift zu hell, Abschnitt zu breit, Scrollbalken
+// im Handy). Dann MÜSSEN Rundgang und Rahmen Funde melden.
+const FEHLER = '.wi-weg, .wi-ortszeile { visibility: hidden !important; } main p { color: #b9bec6 !important; } #definition, #aufbereitung { width: 130vw !important; } html { scrollbar-width: auto !important; } html::-webkit-scrollbar { display: block !important; width: 17px; }';
 
-export async function mitSeite({ breite, hoehe, rahmen = false, anker = '', fehler }, arbeit) {
-  const browser = await puppeteer.launch({ headless: true, protocolTimeout: 30000, args: ['--hide-scrollbars', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
+export async function mitSeite({ breite, hoehe, rahmen = false, anker = '', balken = false, fehler }, arbeit) {
+  const browser = await puppeteer.launch({ headless: true, protocolTimeout: 30000, ignoreDefaultArgs: ['--hide-scrollbars'], args: [...(balken ? [] : ['--hide-scrollbars']), '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
   try {
     const [seite] = await browser.pages();
     const wo = `${rahmen ? 'Rahmen ' : ''}${breite} px`;
@@ -32,7 +33,7 @@ export async function mitSeite({ breite, hoehe, rahmen = false, anker = '', fehl
     await seite.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]);
     await seite.setViewport({ width: breite, height: hoehe, deviceScaleFactor: 1, isMobile: !rahmen && breite < 700, hasTouch: !rahmen && breite < 1024 });
     await seite.goto(pathToFileURL(rahmen ? DATEI : EINZELN).href + anker, { waitUntil: 'load', timeout: 20000 });
-    if (process.env.GEGENPROBE) await seite.addStyleTag({ content: FEHLER });
+    if (process.env.GEGENPROBE) for (const f of seite.frames()) await f.addStyleTag({ content: FEHLER });
     await warte(1500);
     return await arbeit(seite);
   } finally { await browser.close(); }

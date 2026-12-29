@@ -1,6 +1,6 @@
 // PRÜFEN: npx tsx docs/blog-redesign/klickdummy/pruefen.mjs   (vorher bauen.mjs)
 //   Teile: … pruefen.mjs rundgang [390,1440] · bedienung [390] (wege, werkzeuge, nachschlagen, kopf) · rahmen · text
-//   Gegenprobe: GEGENPROBE=1 … pruefen.mjs rundgang 1280 muss Funde bei Ort, Maße und Kontrast melden.
+//   Gegenprobe: GEGENPROBE=1 … pruefen.mjs rundgang 1280 muss Funde bei Ort, Maße und Kontrast melden, … rahmen einen Scrollbalken.
 //
 // ⚠️ WAS DIESE PRÜFUNG BESTEHT, OHNE DASS DIE SACHE IN ORDNUNG IST (Pflichtfrage aus CLAUDE.md):
 //  1. Sie sieht nicht, ob etwas gut aussieht. Schiefe Bildausschnitte oder ein leerer Fleck fallen nur auf Aufnahmen auf.

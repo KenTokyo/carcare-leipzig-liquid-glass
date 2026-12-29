@@ -202,11 +202,16 @@ export const rahmenPruefen = async ({ funde, ab, bis }) => {
     await seite.click('#gruppen [data-id="spot-repair"]');
     await seite.waitForFunction(() => /Spot-Repair/.test(document.getElementById('wahl-name').textContent), { timeout: 4000 }).catch(() => melde('Auswahl aus der Liste springt nicht'));
   });
-  if (ab > 1) await mitSeite({ breite: 1168, hoehe: 941, rahmen: true, anker: '#handy/bedienung/inhalt', fehler: funde.Browser }, async (seite) => {
+  if (ab > 1) await mitSeite({ breite: 1168, hoehe: 941, rahmen: true, anker: '#handy/bedienung/inhalt', balken: true, fehler: funde.Browser }, async (seite) => {
     await warte(1200);
     const z = await zahl(seite);
     const innen = seite.frames().find((f) => f !== seite.mainFrame());
     if (z.geraet !== 'handy' || !await innen.evaluate(() => Boolean(document.querySelector('[role=dialog][aria-label=Inhalt]')))) melde(`Einstieg über die Adresse zeigt „${z.name}“ (${z.geraet})`);
+    // Erst ohne Blatt: Solange es offen ist, scrollt die Seite nicht und hat ohnehin keinen Balken.
+    await innen.evaluate(() => document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })));
+    await warte(900);
+    const platz = await innen.evaluate(() => document.documentElement.clientWidth);
+    if (platz !== 390) melde(`Scrollbalken im Handybild, ${platz} statt 390 px`);
   });
   return 1;
 };

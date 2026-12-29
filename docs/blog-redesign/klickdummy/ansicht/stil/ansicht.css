@@ -4,3 +4,7 @@
 @import './artikel.css';
 @import './werkzeuge.css';
 @import './handy.css';
+
+/* Scrollbalken im Rahmen: am Rechner schmal, im Handy keiner. Windows zeigt sonst einen breiten Balken mit Pfeilen im Handybild. */
+html { scrollbar-width: thin; scrollbar-color: #c2c9d4 transparent; }
+@media (max-width: 500px) { html { scrollbar-width: none; } html::-webkit-scrollbar { display: none; } }
