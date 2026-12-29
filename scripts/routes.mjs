@@ -3,9 +3,10 @@
 // werden automatisch aus data/knowledgeArticles.ts abgeleitet, damit neue Artikel
 // ohne Handarbeit in Sitemap + Prerender landen.
 
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, resolve } from 'node:path';
+import { MIT_ENTWUERFEN } from './lib/dist-ordner.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -44,6 +45,28 @@ const staticRoutes = [
   { path: '/datenschutz', changefreq: 'yearly', priority: '0.3' },
 ];
 
+/**
+ * Artikel mit eigener Datei (data/wissen/beitraege/). Welche freigegeben sind und welche Entwurf, steht in den beiden Listen
+ * der index.ts dort. Entwürfe gibt es nur mit `WISSEN_ENTWUERFE=1`, und auch dann nie in der Sitemap.
+ */
+function beitraege() {
+  const ordner = resolve(root, 'data/wissen/beitraege');
+  if (!existsSync(resolve(ordner, 'index.ts'))) return [];
+  const index = readFileSync(resolve(ordner, 'index.ts'), 'utf8');
+  const dateien = Object.fromEntries([...index.matchAll(/^import (\w+) from '\.\/([a-z0-9-]+)';/gm)].map(([, name, datei]) => [name, datei]));
+  const liste = (name) => {
+    const inhalt = index.match(new RegExp(`const ${name}\\b[^=]*= \\[([^\\]]*)\\]`))?.[1];
+    if (inhalt === undefined) throw new Error(`routes.mjs: Liste ${name} in data/wissen/beitraege/index.ts nicht gefunden.`);
+    return inhalt.split(',').map((x) => x.trim()).filter(Boolean);
+  };
+  const route = (entwurf) => (name) => {
+    const treffer = readFileSync(resolve(ordner, `${dateien[name]}.ts`), 'utf8').match(/path:\s*'(\/wissen\/[^']+)',\s*stand:\s*'(\d{4}-\d{2}-\d{2})'/);
+    if (!treffer) throw new Error(`routes.mjs: path und stand in data/wissen/beitraege/${dateien[name]}.ts nicht gelesen.`);
+    return { path: treffer[1], stand: treffer[2], changefreq: 'monthly', priority: '0.6', ...(entwurf && { entwurf: true, sitemap: false }) };
+  };
+  return [...liste('FREIGEGEBEN').map(route(false)), ...(MIT_ENTWUERFEN ? liste('ENTWUERFE').map(route(true)) : [])];
+}
+
 // Alle Routen (statisch + Artikel) inkl. Sitemap-Metadaten.
 // `stand` (JJJJ-MM-TT, nur Wissensbereich) = letzte inhaltliche Änderung aus data/knowledgeArticles.ts. Die Sitemap nennt
 // dieses Datum statt des Build-Tags: Google wertet `lastmod` nur, wenn es nachweislich stimmt.
@@ -60,6 +83,7 @@ export function getRoutes() {
   if (articleRoutes.length !== erwartet) {
     throw new Error(`routes.mjs: ${erwartet} Artikel in data/knowledgeArticles.ts, aber nur ${articleRoutes.length} mit path und stand gelesen.`);
   }
-  const neuester = articleRoutes.map((r) => r.stand).sort().at(-1);
+  articleRoutes.push(...beitraege());
+  const neuester = articleRoutes.filter((r) => !r.entwurf).map((r) => r.stand).sort().at(-1);
   return [...staticRoutes.map((r) => (r.path === '/wissen' ? { ...r, stand: neuester } : r)), ...articleRoutes];
 }

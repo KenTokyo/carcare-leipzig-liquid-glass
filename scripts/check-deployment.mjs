@@ -98,8 +98,7 @@ const mindestalter = mindestalterBestimmen(seitRoh, seitIndex >= 0);
  */
 const faqRouten = new Set([
   ...[...fs.readFileSync(path.join(wurzel, 'data/faqs.ts'), 'utf8').matchAll(/^ {2}'(\/[^']*)':/gm)].map((m) => m[1]),
-  ...[...fs.readFileSync(path.join(wurzel, 'data/knowledgeArticles.ts'), 'utf8')
-    .matchAll(/path:\s*'(\/wissen\/[^']+)'/g)].map((m) => m[1]),
+  ...getRoutes().map((r) => r.path).filter((p) => p.startsWith('/wissen/')),
 ]);
 
 /**

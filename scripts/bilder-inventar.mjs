@@ -46,6 +46,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { DIST_ORDNER } from './lib/dist-ordner.mjs';
 import { startePreview } from './lib/preview-server.mjs';
 import { rundgang } from './lib/bilder-rundgang.mjs';
 import { schreibeKontaktbogen } from './lib/bilder-kontaktbogen.mjs';
@@ -121,7 +122,7 @@ const lokalISO = (ms = Date.now()) => {
 /* ------------------------------------------------------------------ */
 /* 0. Ist dist/ aktuell?                                               */
 /* ------------------------------------------------------------------ */
-const distIndex = path.join(wurzel, 'dist', 'index.html');
+const distIndex = path.join(wurzel, DIST_ORDNER, 'index.html');
 if (!fs.existsSync(distIndex)) {
   console.error('[bilder] dist/ fehlt. Zuerst `npm run build`.');
   process.exit(1);

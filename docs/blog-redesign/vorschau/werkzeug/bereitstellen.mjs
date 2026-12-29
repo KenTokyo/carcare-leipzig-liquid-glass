@@ -19,6 +19,7 @@ import http from 'node:http';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { setTimeout as warte } from 'node:timers/promises';
+import { MIT_ENTWUERFEN } from '../../../../scripts/lib/dist-ordner.mjs';
 import { pruefeDistStand } from '../../../../scripts/lib/dist-stand.mjs';
 import { VORSCHAU as ADRESSE } from '../inhalt/verweise.mjs';
 import { WURZEL } from './dienst.mjs';
@@ -28,6 +29,7 @@ const KONTO = 'oalabs-projects';
 const START = '/wissen';
 const KOPFZEILEN = { 'X-Robots-Tag': 'noindex, nofollow, noarchive', 'Referrer-Policy': 'same-origin', 'X-Content-Type-Options': 'nosniff' };
 const DIST = path.join(WURZEL, 'dist');
+if (MIT_ENTWUERFEN) { console.error('[blog-testseite] Mit WISSEN_ENTWUERFE=1 wird nichts hochgeladen. Artikelentwürfe zeigt npm run wissen-entwuerfe.'); process.exit(1); }
 
 const dateienIn = (ordner) => readdirSync(ordner, { recursive: true }).map((d) => String(d).replaceAll('\\', '/')).filter((d) => statSync(path.join(ordner, d)).isFile());
 /** `wissen/index.html` → `wissen`: dieselben Adressen wie auf der Website. */

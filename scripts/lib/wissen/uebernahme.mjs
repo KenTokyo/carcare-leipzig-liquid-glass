@@ -10,6 +10,7 @@
 // Paket des Wissensbereichs; ein Hauptskript, das ausfällt, verhält sich gleich, wird aber nicht eigens gestellt. Der Lackschnitt ist
 // im HTML für ein Telefon gezeichnet und steht am Rechner bis zur App verkleinert in der Mitte: Dort wird nur sein Rahmen verglichen.
 // Zum größten Element (LCP) sieht sie nur, dass die App keines nachliefert. Wie viele Sekunden es im schwachen Netz braucht, misst sie nicht.
+import { MIT_BAUSTEINEN } from './bausteine.mjs';
 import { UEBERSICHT, adresseVon, mitSeite, warte } from './dienst.mjs';
 
 const ARTIKEL = `${UEBERSICHT}/spot-repair`;
@@ -114,7 +115,7 @@ export const tausch = lauf(async ({ seite, melde, vorDerApp }) => {
   // Man sieht den Tausch nicht: Alles, was im Fenster steht, bleibt Bild für Bild, wie und wo es war. Oben auf der Seite und
   // ebenso dort, wohin jemand vor der App gescrollt hat: an jedem Werkzeug, an den Haken, an den Fragen.
   const stellen = [[UEBERSICHT], [ARTIKEL], [ARTIKEL, '#wann'], [ARTIKEL, '#fragen'], [UEBERSICHT, '#fachwoerter'],
-    ...['was-ist-autoaufbereitung', 'innenaufbereitung', 'lackaufbereitung', 'leasingrueckgabe-vorbereiten', 'dellen-ohne-lackieren-entfernen', 'spot-repair', 'farbtongenauigkeit'].map((s) => [`${UEBERSICHT}/${s}`, '#werkzeug'])];
+    ...['was-ist-autoaufbereitung', 'innenaufbereitung', 'lackaufbereitung', 'leasingrueckgabe-vorbereiten', 'dellen-ohne-lackieren-entfernen', 'spot-repair', 'farbtongenauigkeit', ...MIT_BAUSTEINEN.map((a) => a.slug)].map((s) => [`${UEBERSICHT}/${s}`, '#werkzeug'])];
   for (const [pfad, ziel] of stellen) {
     const wo = pfad + (ziel ?? '');
     if (!await vorDerApp(pfad, async () => {

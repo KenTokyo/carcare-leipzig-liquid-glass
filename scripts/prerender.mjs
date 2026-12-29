@@ -22,11 +22,12 @@ import { dirname, resolve, join } from 'node:path';
 import { preview } from 'vite';
 import puppeteer from 'puppeteer';
 import { getRoutes } from './routes.mjs';
+import { DIST_ORDNER, MIT_ENTWUERFEN } from './lib/dist-ordner.mjs';
 import { HERAUSLOESEN, startskript } from './lib/erst-der-inhalt.mjs';
 import { SUCH_AUSZUG, entdopple, pruefeSuchindex } from './lib/suchindex.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const distDir = resolve(root, 'dist');
+const distDir = resolve(root, DIST_ORDNER);
 const PORT = 4319;
 /**
  * Harter Abbruch statt Warnung.
@@ -349,7 +350,8 @@ async function run() {
   writeFileSync(join(distDir, 'suchindex.json'), index);
   // Kopie fuer den Dev-Server (der liefert `public/` aus, nicht `dist/`). In .gitignore wie
   // `public/sitemap.xml` — dort ist sie so aktuell wie der letzte Build.
-  writeFileSync(join(root, 'public', 'suchindex.json'), index);
+  // Mit Artikelentwürfen nicht: `public/` wandert in jeden Build, auch in den ohne Entwürfe.
+  if (!MIT_ENTWUERFEN) writeFileSync(join(root, 'public', 'suchindex.json'), index);
   const abschnitte = indexSeiten.reduce((n, x) => n + x.a.length, 0);
   const fragen = indexSeiten.reduce((n, x) => n + x.f.length, 0);
   console.log(`[prerender] Suchindex: ${indexSeiten.length} Seiten, ${abschnitte} Abschnitte, ${fragen} FAQ (${doppelt} Doppelte entfernt), ${(index.length / 1024).toFixed(0)} KB.`);

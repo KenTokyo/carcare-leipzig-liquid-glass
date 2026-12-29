@@ -21,6 +21,7 @@
     "fotos": "node scripts/build-fotos.mjs",
     "wissensbilder": "tsx scripts/build-wissensbilder.mjs",
     "wissen": "tsx scripts/check-wissen.mjs",
+    "wissen-entwuerfe": "node scripts/wissen-entwuerfe.mjs",
     "blog-testseite": "node docs/blog-redesign/vorschau/werkzeug/bereitstellen.mjs",
     "preloader-assets": "node scripts/build-preloader-assets.mjs",
     "kopf-assets": "node scripts/build-kopf-assets.mjs",

@@ -3,11 +3,12 @@ import GanzwortTitel from '../../GanzwortTitel';
 import { lesezeit, type Artikel } from '../../../data/wissen/bereiche';
 import Auftritt from '../grund/Auftritt';
 import Bild from '../grund/Bild';
+import Entwurfsmarke from '../grund/Entwurfsmarke';
 import Kulisse from '../grund/Kulisse';
 import { useBlick } from '../grund/blick';
 
 /** Das Leerzeichen vorn sieht man nicht. Ohne Gestaltung (Suchmaschine, KI-Leser) klebte die Zahl sonst am Satz davor. */
-const Lesezeit = ({ a, className = '' }: { a: Artikel; className?: string }) => <span className={`whitespace-nowrap text-[0.95rem] text-gray-800 ${className}`}>{' '}{lesezeit(a)} Lesezeit</span>;
+const Lesezeit = ({ a, className = '' }: { a: Artikel; className?: string }) => <span className={`whitespace-nowrap text-[0.95rem] text-gray-800 ${className}`}>{a.entwurf && <Entwurfsmarke text="Entwurf" />}{' '}{lesezeit(a)} Lesezeit</span>;
 
 const Pfeil = ({ klein = false, className = 'grid' }: { klein?: boolean; className?: string }) => (
   <span aria-hidden="true" className={`wi-pfeil ${className} shrink-0 place-items-center overflow-hidden rounded-full border border-gray-200 bg-white text-blue-600 ${klein ? 'h-11 w-11' : 'h-12 w-12'}`}>

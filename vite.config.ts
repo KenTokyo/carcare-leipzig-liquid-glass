@@ -2,6 +2,7 @@ import { existsSync } from 'fs';
 import path from 'path';
 import { defineConfig, loadEnv } from 'vite';
 import react from '@vitejs/plugin-react';
+import { DIST_ORDNER } from './scripts/lib/dist-ordner.mjs';
 
 /** Worktrees anderer Claude-Code-Sessions in DIESEM Projekt, mit `/` getrennt (Pruefung siehe `server.watch`). */
 const WORKTREES = path.resolve(__dirname, '.claude', 'worktrees').split(path.sep).join('/');
@@ -76,6 +77,7 @@ export default defineConfig(({ mode }) => {
         },
       ],
       build: {
+        outDir: DIST_ORDNER,
         rollupOptions: {
           output: {
             /**
@@ -114,7 +116,9 @@ export default defineConfig(({ mode }) => {
       },
       define: {
         'process.env.API_KEY': JSON.stringify(env.GEMINI_API_KEY),
-        'process.env.GEMINI_API_KEY': JSON.stringify(env.GEMINI_API_KEY)
+        'process.env.GEMINI_API_KEY': JSON.stringify(env.GEMINI_API_KEY),
+        // Artikelentwürfe (data/wissen/beitraege/index.ts). Ohne den Schalter fallen sie beim Bündeln ganz heraus.
+        'process.env.WISSEN_ENTWUERFE': JSON.stringify(process.env.WISSEN_ENTWUERFE ?? '')
       },
       resolve: {
         alias: {

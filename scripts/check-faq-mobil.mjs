@@ -41,6 +41,7 @@
 //  6. DAS AUSGELIEFERTE HTML prueft `check-faq-html` (im `postbuild`), nicht dieser Check.
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { DIST_ORDNER } from './lib/dist-ordner.mjs';
 import fs from 'node:fs';
 import puppeteer from 'puppeteer';
 import { getRoutes } from './routes.mjs';
@@ -56,7 +57,7 @@ const MAX_TEMPO = 6;
 /** Wo die getippten Fragen vor dem Tipp stehen, als Anteil der Fensterhoehe (Kopf: GANZ SICHTBAR). */
 const LAGEN = [0.45, 0.85];
 
-if (!fs.existsSync(path.join(wurzel, 'dist', 'index.html'))) {
+if (!fs.existsSync(path.join(wurzel, DIST_ORDNER, 'index.html'))) {
   console.error('[faq-mobil] dist/ fehlt, bitte zuerst `npm run build`.');
   process.exit(1);
 }

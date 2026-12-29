@@ -61,8 +61,9 @@ const stand = ({ breit, artikel }) => {
         if (k.width < 4 || k.height < 6 || k.top < 18 || k.bottom > innerHeight - 18) continue;
         const im = el.closest('.wi-klappe');
         if (im && im.getBoundingClientRect().height < 4) continue;
-        // Liegt eine Ecke gerade unter Kopf, Ortszeile oder Leiste, zählt die Zeile erst an der nächsten Stelle.
-        const ecken = [[0.5, 0.5], [0.02, 0.04], [0.98, 0.04], [0.02, 0.96], [0.98, 0.96]].map(([x, y]) => document.elementFromPoint(k.left + k.width * x, k.top + k.height * y));
+        // Liegt ein Stück gerade unter Kopf, Ortszeile oder Leiste, zählt die Zeile erst an der nächsten Stelle. Geprüft wird
+        // bis an die Kante: Ragt die Zeile auch nur einen Bildpunkt darunter, misst sie dort das Weiß der Leiste statt ihres Grundes.
+        const ecken = [k.top + 0.5, k.top + k.height / 2, k.bottom - 0.5].flatMap((y) => [0.02, 0.26, 0.5, 0.74, 0.98].map((x) => document.elementFromPoint(k.left + k.width * x, y)));
         if (ecken.some((t) => t && !(el.contains(t) || t.contains(el)) && t.closest('header, [data-ortszeile], .mobile-sticky-cta, .solidroad-shell-frame-container, [class*=fixed]') && !t.closest('[data-ortszeile]')?.contains(el))) continue;
         if (k.right > innerWidth + 1 || k.left < -1) f.push(`Text ragt aus dem Fenster: ${kurz(el)}`);
         if (px < 13) f.push(`Schrift ${px} px: ${kurz(el)}`);
@@ -90,7 +91,8 @@ const messeKontrast = async (seite, stellen) => {
   const f = [];
   for (const s of stellen) {
     const werte = [];
-    for (let y = Math.max(0, Math.round(s.y)); y < Math.min(info.height, s.y + s.h); y += 2) {
+    // Die obersten und untersten zwei Bildpunkte einer Zeile sind leer. Dort liegt sonst schon die Kante der Leiste daneben.
+    for (let y = Math.max(0, Math.round(s.y) + 2); y < Math.min(info.height, s.y + s.h - 2); y += 2) {
       for (let x = Math.max(0, Math.round(s.x)); x < Math.min(info.width, s.x + s.b); x += 3) {
         const i = (y * info.width + x) * 3;
         const grund = [data[i], data[i + 1], data[i + 2]];
@@ -105,6 +107,9 @@ const messeKontrast = async (seite, stellen) => {
   }
   return f;
 };
+
+/** Was gerade zu sehen ist: Texte mit zu wenig Kontrast. Für Zustände, die erst durch Bedienen entstehen. */
+export const zuSchwach = async (seite, breit) => messeKontrast(seite, (await seite.evaluate(stand, { breit, artikel: false })).stellen);
 
 const OHNE_UEBERGAENGE = '*, *::before, *::after { transition-duration: 0s !important; transition-delay: 0s !important; }';
 

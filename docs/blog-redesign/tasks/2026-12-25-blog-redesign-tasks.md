@@ -561,7 +561,9 @@ Die Vercel-CLI auf diesem Rechner ist abgemeldet, die Anmeldung im Browser macht
 * [ ] von Hand auf einem iPhone und einem Android-Handy angesehen
 
 ### ⬜ Phase 9: Inhalte
-* [ ] erste Welle schreiben, von der Werkstatt prüfen lassen, veröffentlichen, im Hub nachtragen
+Acht Entwürfe der ersten Welle: [2026-12-29-wissen-artikel-tasks.md](2026-12-29-wissen-artikel-tasks.md)
+* [x] erste Welle geschrieben, als Entwurf, nicht im normalen Build
+* [ ] erste Welle von der Werkstatt prüfen lassen, veröffentlichen, im Hub nachtragen
 
 ---
 

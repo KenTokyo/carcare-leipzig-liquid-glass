@@ -46,6 +46,7 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 
 // `/` braucht keine Regel — dafuer liegt `dist/index.html` immer vor.
 const rewrites = getRoutes()
+  .filter((r) => !r.entwurf)
   .map((r) => r.path)
   .filter((p) => p !== '/')
   .map((p) => ({ source: p, destination: '/index.html' }));

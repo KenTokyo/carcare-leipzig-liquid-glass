@@ -9,6 +9,7 @@ import Wegweiser from '../components/wissen/grund/Wegweiser';
 import { useWissenswege } from '../components/wissen/grund/wege';
 import Uebersicht from '../components/wissen/uebersicht/Uebersicht';
 import { ARTIKEL, type Artikel } from '../data/wissen/bereiche';
+import { MIT_ENTWUERFEN } from '../data/wissen/beitraege';
 import { teilenbild } from '../data/wissen/bilder';
 import { META } from '../data/wissen/uebersicht';
 import { absoluteUrl } from '../seo/structuredData';
@@ -23,7 +24,7 @@ import '../styles/wissen/wissen.css';
  * ununterbrochen, in welchem Bereich und Artikel man ist. Nur der Inhalt daneben wird ausgetauscht, das Foto der Zeile
  * wächst dabei in den Artikelkopf (`components/wissen/grund/wege.ts`).
  *
- * NEUER ARTIKEL: Anleitung in data/wissen/artikel.ts. Seite, Verzeichnis, Sitemap, Suche und strukturierte Daten folgen
+ * NEUER ARTIKEL: Anleitung in data/wissen/beitraege/index.ts. Seite, Verzeichnis, Sitemap, Suche und strukturierte Daten folgen
  * daraus. Entwurf und Begründungen: docs/blog-redesign/tasks/2026-12-25-blog-redesign-tasks.md.
  */
 const Wissensbereich: React.FC<{ path: string; artikel: Artikel | null }> = ({ path, artikel }) => {
@@ -38,7 +39,8 @@ const Wissensbereich: React.FC<{ path: string; artikel: Artikel | null }> = ({ p
         title={titel}
         description={beschreibung}
         largePreview
-        og={{ type: artikel ? 'article' : 'website', title: titel, description: beschreibung, image: absoluteUrl(teilenbild(slug ?? 'uebersicht')) }}
+        noindex={MIT_ENTWUERFEN}
+        og={{ type: artikel ? 'article' : 'website', title: titel, description: beschreibung, image: absoluteUrl(teilenbild(slug && !artikel?.entwurf ? slug : 'uebersicht')) }}
       />
       <JsonLd data={wissenSchemas[path]} />
       {/* Eigener Grund wie auf jeder Seite: `npm run zeichnen` erkennt eine leere Kachel daran, dass <main> durchscheint. */}

@@ -13,10 +13,11 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { DIST_ORDNER } from './lib/dist-ordner.mjs';
 import { pruefeDistStand } from './lib/dist-stand.mjs';
 
 const wurzel = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const AUS = path.join(wurzel, 'dist');
+const AUS = path.join(wurzel, DIST_ORDNER);
 const T = [50, 60], D = [140, 160];
 const strikt = process.argv.includes('--strikt');
 pruefeDistStand();

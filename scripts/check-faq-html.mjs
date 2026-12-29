@@ -31,10 +31,11 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { DIST_ORDNER } from './lib/dist-ordner.mjs';
 import { getRoutes } from './routes.mjs';
 
 const wurzel = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const WURZEL = 'dist';
+const WURZEL = DIST_ORDNER;
 
 if (!fs.existsSync(WURZEL)) {
   console.error('[check-faq-html] dist/ fehlt — laeuft dieses Skript vor dem Prerender?');

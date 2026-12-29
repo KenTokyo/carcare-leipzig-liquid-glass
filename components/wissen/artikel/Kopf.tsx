@@ -6,6 +6,7 @@ import { bereichVon, datum, lesezeit, type Artikel } from '../../../data/wissen/
 import { standSchon } from '../../../lib/erstaufbau';
 import { RUHIG } from '../grund/Auftritt';
 import Bild from '../grund/Bild';
+import Entwurfsmarke from '../grund/Entwurfsmarke';
 import Kulisse from '../grund/Kulisse';
 
 /** `section`, nicht `header`: Die Suche der Website liest nur Abschnitte, und hier steht die kürzeste Antwort des Artikels. */
@@ -32,7 +33,7 @@ const Kopf = ({ a }: { a: Artikel }) => {
         </div>
       </motion.div>
       <Bild foto={a.foto} eilig daten={{ 'data-kopffoto': '' }} className="order-1 aspect-[16/9] rounded-[1.5rem] sm:aspect-[2/1] lg:order-none lg:mt-12 lg:rounded-[2rem]" />
-      <p className="order-4 flex flex-wrap gap-x-6 gap-y-1 pb-14 pt-7 text-[0.98rem] text-gray-800 lg:order-none lg:pb-24 lg:pt-5"><span>Stand {datum(a.stand)}</span>{' '}<span>{lesezeit(a)} Lesezeit</span></p>
+      <p className="order-4 flex flex-wrap gap-x-6 gap-y-1 pb-14 pt-7 text-[0.98rem] text-gray-800 lg:order-none lg:pb-24 lg:pt-5">{a.entwurf && <Entwurfsmarke text="Entwurf, fachlich noch nicht freigegeben" />}<span>Stand {datum(a.stand)}</span>{' '}<span>{lesezeit(a)} Lesezeit</span></p>
     </section>
   );
 };

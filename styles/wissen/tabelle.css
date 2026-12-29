@@ -1,0 +1,26 @@
+/* Tabelle in einem Artikel: feine Linien, keine Kästen. */
+.wi-tabelle { width: 100%; border-collapse: collapse; text-align: left; font-size: 1.05rem; line-height: 1.45; color: rgb(var(--cc-carbon-rgb)); }
+.wi-tabelle th, .wi-tabelle td { padding: 1rem 1.25rem 1rem 0; vertical-align: top; border-top: 1px solid rgb(var(--cc-ice-blue-rgb)); }
+.wi-tabelle thead th { padding-top: 0; border-top: 0; font-size: 1.15rem; color: rgb(var(--cc-trust-blue-rgb)); }
+.wi-tabelle tbody th { width: 24%; font-weight: 700; }
+/* Handy: Der Zeilenkopf steht als eigene Zeile über den Werten, die Spalten bleiben lesbar breit. */
+@media (max-width: 639px) {
+  .wi-tabelle, .wi-tabelle thead, .wi-tabelle tbody { display: block; }
+  .wi-tabelle tr { display: grid; grid-template-columns: repeat(var(--spalten), minmax(0, 1fr)); column-gap: .9rem; }
+  .wi-tabelle thead th:first-child { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); }
+  .wi-tabelle thead th { font-size: 1.02rem; padding-right: 0; }
+  .wi-tabelle tbody th { grid-column: 1 / -1; width: auto; padding: .95rem 0 .2rem; font-size: 1rem; }
+  .wi-tabelle tbody td { border-top: 0; padding: 0 0 .95rem; font-size: .95rem; }
+}
+
+/* Reparieren oder auszahlen */
+.wi-teil { display: block; min-width: 0; transition: width .5s cubic-bezier(.22, 1, .36, 1); }
+.wi-teilpunkt { flex: none; width: .75rem; height: .75rem; border-radius: 50%; }
+[data-teil=voll] { background: #fff; }
+[data-teil=selbst] { background: rgb(var(--cc-signal-blue-rgb)); }
+[data-teil=leer] { background: rgb(255 255 255 / .28); }
+
+/* Frontscheibe in der Kurzprüfung */
+.wi-scheibentext { fill: #fff; font-size: 46px; font-weight: 700; font-family: inherit; }
+.wi-zone { opacity: 0; transition: opacity .5s ease-out; }
+.wi-zone[data-an] { opacity: 1; }

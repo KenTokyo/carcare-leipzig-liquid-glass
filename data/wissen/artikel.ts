@@ -2,9 +2,8 @@
  * Was ein Wissensartikel über seinen Text hinaus braucht: Fotos, Werkzeug, Preisangabe, passende Leistung und zu jedem
  * Abschnitt die zweite Zeile seiner Überschrift. Die Artikeltexte selbst stehen in data/knowledgeArticles.ts.
  *
- * NEUER ARTIKEL: 1. Titel in data/wissen/titel.ts und Text in data/knowledgeArticles.ts, 2. Eintrag hier in `ZUSATZ`,
- * 3. Kurzname in data/wissen/bereiche.ts beim passenden Bereich, 4. `npm run wissensbilder`, 5. ein Link von der passenden
- * Leistungsseite (components/Weiterlesen.tsx). Fehlt etwas davon, bricht der Build mit einer Meldung ab.
+ * NEUER ARTIKEL: eine eigene Datei in data/wissen/beitraege/, zuerst als Entwurf. Die Anleitung bis zur Freigabe steht dort
+ * in index.ts. Hier und in data/knowledgeArticles.ts stehen nur die ersten sieben Artikel.
  *
  * UNTERZEILEN (Prüfung für Google und KI-Suche, 2026-12-29): „Ablauf“ stand siebenmal gleich und sagt allein nichts. Die
  * Zeile darunter nennt das Thema so, wie Kunden suchen, meist als Frage. Der Abschnitt muss sie wirklich beantworten.
@@ -12,6 +11,7 @@
  * PREISE kommen aus data/detailing.ts. Hier nie eine Zahl von Hand eintragen.
  */
 import { AUFPREIS_SATZ, paketPreis } from '../detailing';
+import type { Quelle, Vertiefung, Werkzeugdaten } from './bausteine';
 import type { Fotoname } from './bilder';
 
 /** Impressum, „Redaktionell verantwortlich“ nach § 18 Abs. 2 MStV. */
@@ -25,16 +25,21 @@ export interface Zusatz {
   foto: Fotoname;
   ablaufFoto: Fotoname;
   tippFoto: Fotoname;
-  werkzeug: Werkzeugart;
+  /** Name eines Werkzeugs aus data/wissen/werkzeuge.ts oder die Daten für eines, das mehrere Artikel nutzen können. */
+  werkzeug: Werkzeugart | Werkzeugdaten;
   leistung: Leistung;
-  /** `pakete` zeigt die Preisliste, sonst steht der Satz aus `OHNE_PREIS`. */
-  preis: 'pakete' | keyof typeof OHNE_PREIS;
+  /** `pakete` zeigt die Preisliste, `ohne` nichts, sonst steht der Satz aus `OHNE_PREIS`. */
+  preis: 'pakete' | 'ohne' | keyof typeof OHNE_PREIS;
   /** Kurzform für die Ortszeile am Telefon, wo der Name neben dem Bereich in einer Zeile steht. */
   kurz?: string;
   /** Zweite Zeile der Überschrift, steht im selben `h2`. */
   unterzeile: Record<Abschnittsart, string>;
   /** Erster Satz unter „Kostenfaktoren“: die Antwort zuerst, danach die Liste. */
   kosten: string;
+  /** Eigene Überschriften, wo „Definition“ oder „Kostenfaktoren“ nicht passt. */
+  namen?: Partial<Record<Abschnittsart, string>>;
+  vertiefung?: Vertiefung[];
+  quellen?: Quelle[];
 }
 
 const [aussen, innen, beides] = [paketPreis('p1'), paketPreis('p2'), paketPreis('p3')];

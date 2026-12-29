@@ -40,6 +40,15 @@ export const FOTOS = {
   pinsel: { src: '/assets/galerie/cockpit-detailpinsel-leipzig-carcare.webp', alt: 'Detailpinsel reinigt die Tasten rund um den Wählhebel', fokus: '50% 50%', breite: 900, hoehe: 1200 },
   felge: { src: '/assets/galerie/felgenreinigung-buerste-leipzig-carcare.webp', alt: 'Felge wird mit einer Bürste von Hand gereinigt', fokus: '55% 50%', breite: 900, hoehe: 1200 },
   sportheck: { src: '/assets/galerie/aussenreinigung-sportwagen-leipzig-carcare.webp', alt: 'Hellgraues Sportwagenheck mit sauberen Übergängen zwischen Seitenwand und Stoßfänger', fokus: '60% 50%', breite: 900, hoehe: 1200 },
+  lackierhalle: { src: '/assets/carcare-bereich-lack-standbild.webp', alt: 'Zwei Lackierkabinen, in der rechten steht ein abgeklebtes gelbes Fahrzeug', fokus: '58% 55%', breite: 1920, hoehe: 1080 },
+  polierteam: { src: '/assets/carcare-bereich-aufbereitung-standbild.webp', alt: 'Zwei Mitarbeiter bereiten schwarze Fahrzeuge in der Werkstatthalle auf', fokus: '60% 45%', breite: 1920, hoehe: 1080 },
+  hebebuehne: { src: '/assets/carcare-bereich-karosserie-standbild.webp', alt: 'Dunkles Fahrzeug mit offener Motorhaube auf der Hebebühne in der Karosseriewerkstatt', fokus: '48% 60%', breite: 1880, hoehe: 1058 },
+  halle: { src: '/assets/carcare-betriebsrundgang-standbild.webp', alt: 'Werkstatthalle mit mehreren Fahrzeugen, vorn ein hellblauer Sportwagen', fokus: '70% 65%', breite: 1920, hoehe: 1080 },
+  arbeitsplatz: { src: '/assets/carcare-arbeitsplatz-standbild.webp', alt: 'Zwei Mitarbeiter arbeiten an der geöffneten Fahrertür einer grauen Limousine', fokus: '50% 55%', breite: 1920, hoehe: 1080 },
+  seitenfenster: { src: '/assets/kacheln/karriere-aufbereiter-leipzig-carcare.webp', alt: 'Mitarbeiter wischt mit einem weichen Tuch über den Fensterrahmen eines dunkelgrauen Fahrzeugs', fokus: '60% 35%', breite: 2000, hoehe: 1500 },
+  zugwerkzeug: { src: '/assets/kacheln/karriere-fahrzeugbau-leipzig-carcare.webp', alt: 'Karosseriebauer mit Schutzbrille setzt eine Zugklammer an der Dachkante an', fokus: '40% 72%', breite: 2000, hoehe: 1500 },
+  transporter: { src: '/assets/kacheln/autohaeuser-und-fuhrparks-leipzig-carcare.webp', alt: 'Grüner Geländewagen mit großen Alufelgen auf einem Fahrzeugtransporter', fokus: '55% 60%', breite: 2000, hoehe: 1500 },
+  front: { src: '/assets/hero-leipzig-carcare-desktop.webp', alt: 'Front und Stoßfänger eines blauen Sportwagens in der Werkstatthalle, dahinter ein roter', fokus: '72% 60%', breite: 2400, hoehe: 1029 },
 } satisfies Record<string, Foto>;
 export type Fotoname = keyof typeof FOTOS;
 

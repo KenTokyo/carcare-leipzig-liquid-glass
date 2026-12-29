@@ -44,7 +44,7 @@ if (!fs.existsSync(datei)) {
 
 /** `/` braucht keine Regel — dafuer liegt `dist/index.html` immer vor. Gleiche Logik
  *  wie in generate-vercel-config.mjs; weicht sie dort ab, schlaegt diese Pruefung an. */
-const erwartet = new Set(getRoutes().map((r) => r.path).filter((p) => p !== '/'));
+const erwartet = new Set(getRoutes().filter((r) => !r.entwurf).map((r) => r.path).filter((p) => p !== '/'));
 const vorhanden = new Set((JSON.parse(fs.readFileSync(datei, 'utf8')).rewrites ?? []).map((r) => r.source));
 
 const fehlen = [...erwartet].filter((p) => !vorhanden.has(p));

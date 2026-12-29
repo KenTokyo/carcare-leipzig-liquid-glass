@@ -29,6 +29,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { DIST_ORDNER } from './lib/dist-ordner.mjs';
 import puppeteer from 'puppeteer';
 import { getRoutes } from './routes.mjs';
 import { startePreview } from './lib/preview-server.mjs';
@@ -66,7 +67,7 @@ const zeile = (b) => {
 /** Woerter je Route laut Suchindex (Inhalt + FAQ, ohne Kopf und Fuss) als Vergleich fuer die Vollstaendigkeit. */
 const indexWoerter = (() => {
   try {
-    const s = JSON.parse(fs.readFileSync(path.join(wurzel, 'dist', 'suchindex.json'), 'utf8'));
+    const s = JSON.parse(fs.readFileSync(path.join(wurzel, DIST_ORDNER, 'suchindex.json'), 'utf8'));
     return Object.fromEntries(s.seiten.map((e) => [e.u, woerter(e.t) + woerter(e.d)
       + (e.a ?? []).reduce((n, a) => n + woerter(a.h) + woerter(a.x), 0)
       + (e.f ?? []).reduce((n, q) => n + woerter(q.q ?? q.f) + woerter(q.a), 0)]));
@@ -282,7 +283,7 @@ async function auszugGlobal(browser, basis, stand) {
 }
 
 const { basis, stopp } = await startePreview(4212);
-const stand = `Build vom ${new Date(fs.statSync(path.join(wurzel, 'dist', 'index.html')).mtimeMs).toLocaleString('de-DE')}`;
+const stand = `Build vom ${new Date(fs.statSync(path.join(wurzel, DIST_ORDNER, 'index.html')).mtimeMs).toLocaleString('de-DE')}`;
 fs.mkdirSync(AUSZUEGE, { recursive: true });
 const browser = await puppeteer.launch({ headless: 'new', args: ['--force-prefers-no-reduced-motion'] });
 const ergebnisse = [];

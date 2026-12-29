@@ -1,6 +1,7 @@
 // BEDIENUNG: klickt sich durch, wie es ein Mensch täte. Getippt wird mit der Maus an die Stelle, die wirklich obenauf liegt,
 // deshalb fällt auch ein verdeckter Knopf auf. `erwarte` wartet auf den richtigen Endzustand, nicht auf eine feste Zeit.
 import { ARTIKEL } from '../../../data/wissen/bereiche.ts';
+import { MIT_ENTWUERFEN } from '../dist-ordner.mjs';
 import { UEBERSICHT, mitSeite, oeffne, warte } from './dienst.mjs';
 
 const helfer = (seite, wo, funde) => {
@@ -35,10 +36,10 @@ const h1 = (t) => document.querySelector('main h1')?.textContent.includes(t);
 const ruhig = async (seite) => { let y = -1; for (let i = 0; i < 40; i += 1) { const neu = await seite.evaluate(() => Math.round(scrollY)); if (neu === y) return; y = neu; await warte(110); } };
 const oberkante = (seite, auswahl) => seite.evaluate((a) => Math.round(document.querySelector(a)?.getBoundingClientRect().top ?? -1), auswahl);
 const springe = async (seite, y) => { await seite.evaluate((z) => window.scrollTo({ top: z, behavior: 'instant' }), y); await warte(500); };
-const regler = (seite, auswahl, wert) => seite.evaluate((a, w) => { const e = document.querySelector(a); Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(e, w); e.dispatchEvent(new Event('input', { bubbles: true })); }, auswahl, String(wert));
-const zeigen = async (seite, auswahl) => { await springe(seite, await seite.evaluate((a) => scrollY + document.querySelector(a).getBoundingClientRect().top - 170, auswahl)); await warte(500); };
+export const regler = (seite, auswahl, wert) => seite.evaluate((a, w) => { const e = document.querySelector(a); Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(e, w); e.dispatchEvent(new Event('input', { bubbles: true })); }, auswahl, String(wert));
+export const zeigen = async (seite, auswahl) => { await springe(seite, await seite.evaluate((a) => scrollY + document.querySelector(a).getBoundingClientRect().top - 170, auswahl)); await warte(500); };
 
-const lauf = (arbeit) => ({ breite, hoehe, funde }) => mitSeite({ breite, hoehe, fehler: funde.Browser }, async (seite) => {
+export const lauf = (arbeit) => ({ breite, hoehe, funde }) => mitSeite({ breite, hoehe, fehler: funde.Browser }, async (seite) => {
   const breit = breite >= 1024;
   const h = helfer(seite, `${breite} px`, funde);
   /** Ein Punkt der Kopfzeile. Am Handy steckt er im Menü. */
@@ -120,8 +121,9 @@ export const wege = lauf(async ({ seite, breit, melde, erwarte, tippe }) => {
   await warte(900); await springe(seite, 0);
   await klick('.wi-weg a[href$="/farbtongenauigkeit"]');
   await erwarte('Artikel öffnet nicht von ganz oben', h1, 'Farbton');
-  await warte(900); await klick('.wi-weg .wi-bereich');
-  await erwarte('Foto bleibt beim Rückweg ohne Gegenstück stehen, statt auszublenden', () => window.fotoGeht === 1 && window.fotoSteht === 0);
+  // Gezählt wird ab hier: Auch der Rückweg davor kann schon ohne Gegenstück gewesen sein, je nachdem, wie lang die Übersicht ist.
+  await warte(900); const gegangen = await seite.evaluate(() => window.fotoGeht); await klick('.wi-weg .wi-bereich');
+  await erwarte('Foto bleibt beim Rückweg ohne Gegenstück stehen, statt auszublenden', (n) => window.fotoGeht === n + 1 && window.fotoSteht === 0, gegangen);
 
   // Zwei Klicks kurz hintereinander: Der zweite löst den ersten Wechsel ab, läuft selbst sauber durch und räumt am Ende auf.
   await warte(900);
@@ -240,7 +242,7 @@ export const kopf = lauf(async ({ seite, erwarte, tippe, kopfpunkt, suche }) => 
   await warte(700);
   await suche('Farbtongenauigkeit', '/wissen/farbtongenauigkeit');
   await erwarte('Suchtreffer öffnet den Artikel nicht', h1, 'Farbton');
-  await erwarte('Artikel ohne eigene Angaben für Suchmaschinen', () => /max-image-preview:large/.test(document.querySelector('meta[name=robots]').content) && document.querySelector('link[rel=canonical]').href.endsWith('/wissen/farbtongenauigkeit') && /wissen-farbtongenauigkeit/.test(document.querySelector('meta[property="og:image"]').content));
+  await erwarte('Artikel ohne eigene Angaben für Suchmaschinen', (entwurf) => (entwurf ? /noindex/.test(document.querySelector('meta[name=robots]').content) : /max-image-preview:large/.test(document.querySelector('meta[name=robots]').content) && document.querySelector('link[rel=canonical]').href.endsWith('/wissen/farbtongenauigkeit')) && /wissen-farbtongenauigkeit/.test(document.querySelector('meta[property="og:image"]').content), MIT_ENTWUERFEN);
   // Absichtlich mitten im Seitenwechsel: Der Klick darf nicht verloren gehen.
   await warte(700); await springe(seite, 0);
   await tippe('[data-kopfknopf]', '');
@@ -272,7 +274,7 @@ export const adressen = lauf(async ({ seite, breit, melde, erwarte, kopfpunkt })
   }
   await oeffne(seite, '/wissen/');
   await erwarte('Adresse mit Schrägstrich zeigt die Übersicht nicht', h1, 'verständlich erklärt');
-  await erwarte('Adresse mit Schrägstrich nennt nicht /wissen als bevorzugte', () => document.querySelector('link[rel=canonical]').href.endsWith('/wissen'));
+  if (!MIT_ENTWUERFEN) await erwarte('Adresse mit Schrägstrich nennt nicht /wissen als bevorzugte', () => document.querySelector('link[rel=canonical]').href.endsWith('/wissen'));
   await oeffne(seite, '/wissen/gibt-es-nicht');
   await erwarte('unbekannter Artikel zeigt keine Fehlerseite', () => /nicht gefunden/.test(document.querySelector('main h1').textContent) && /noindex/.test(document.querySelector('meta[name=robots]').content));
 

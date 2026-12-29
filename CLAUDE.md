@@ -105,6 +105,7 @@ Abgenommen, nicht wegoptimieren:
 | `npm run gedankenstriche` | Textregel 6 | im `postbuild`; nach Textänderung |
 | `npm run bilder` | Bildstellen mit fester Nummer B<n> | nach Bildtausch; vor Bildwünschen |
 | `npm run lektorat` | sichtbarer Text je Route gegen Duden, Stilblatt, Textregeln | bei jeder Textänderung |
+| `npm run wissen-entwuerfe` | nichts: zeigt die Artikelentwürfe unter `localhost:4403/wissen`; `WISSEN_ENTWUERFE=1` vor einem Werkzeug misst diesen Build | vor dem Gegenlesen; Freigeben steht in `data/wissen/beitraege/index.ts` |
 | `npm run wissen` | Wissensbereich: Ort, Bedienung, Werkzeuge, Fotos dahinter, Inhalt vor der App | nach Änderung an `components/wissen/`, `data/wissen/`, `styles/wissen/`, `App.tsx`, `lib/erstaufbau.ts`, `scripts/prerender.mjs`, Navbar, Suche, Lenis |
 
 ### Fallen beim Messen

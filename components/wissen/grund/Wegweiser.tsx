@@ -1,7 +1,7 @@
 // Das Verzeichnis links: nur Schrift an einer feinen Linie. Auf der Übersicht umfasst die Marke den Bereich, in dem man
 // ist. Im Artikel klappen die übrigen Bereiche zu, unter dem Artikel stehen seine Abschnitte und die Linie füllt sich.
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
-import { BEREICHE, abschnitteVon, artikelVon } from '../../../data/wissen/bereiche';
+import { ARTIKEL, BEREICHE, abschnitteVon, artikelVon } from '../../../data/wissen/bereiche';
 import { NACHSCHLAGEN } from '../../../data/wissen/uebersicht';
 import { useStelle, type Stelle } from './stelle';
 
@@ -53,6 +53,10 @@ const Wegweiser = ({ slug }: { slug: string | null }) => {
   if (slug) offenGewesen.add(slug);
 
   const hier = (id: string) => (!slug && stelle === id) || undefined;
+  // Bis zwölf Artikel passt das ganze Verzeichnis in ein Laptopfenster. Darüber ist auch auf der Übersicht nur der Bereich
+  // offen, in dem man gerade ist. Ganz oben sind alle zu, dort zeigt es die drei Bereiche. Die Artikel heißen dann kurz wie in der
+  // Handyleiste, sonst bräuchte jeder zweite Name zwei Zeilen und das Verzeichnis liefe unten aus dem Fenster.
+  const langes = ARTIKEL.length > 12;
   const imNachschlagen = !slug && NACHSCHLAGEN.some((n) => n.id === stelle);
   return (
     <nav aria-label="Wegweiser" className="wi-weg hidden lg:block">
@@ -60,7 +64,7 @@ const Wegweiser = ({ slug }: { slug: string | null }) => {
         <span ref={marke} className="wi-marke" /><span ref={lauf} className="wi-lauf" />
         <a href="/wissen" data-weg="start" className="wi-bereich" aria-current={hier('start')}>Übersicht</a>
         {BEREICHE.map((b) => {
-          const offen = !artikel || artikel.bereich === b.id;
+          const offen = artikel ? artikel.bereich === b.id : !langes || stelle === b.id;
           return (
             <div key={b.id} data-weg={b.id} className="wi-gruppe" data-hier={artikel ? artikel.bereich === b.id : stelle === b.id}>
               <a href={`/wissen#${b.id}`} className="wi-bereich" aria-current={artikel ? undefined : hier(b.id)}>{b.titel}</a>
@@ -68,7 +72,7 @@ const Wegweiser = ({ slug }: { slug: string | null }) => {
                 <ul>
                   {b.artikel.map((a) => (
                     <li key={a.slug} data-weg={a.slug === slug ? 'artikel' : undefined}>
-                      <a href={a.path} className="wi-artikel" aria-current={a.slug === slug ? 'page' : undefined}>{a.cardTitle}</a>
+                      <a href={a.path} className="wi-artikel" aria-current={a.slug === slug ? 'page' : undefined}>{langes ? a.kurzname : a.cardTitle}</a>
                       <Klappe offen={a.slug === slug}>
                         {offenGewesen.has(a.slug) && (
                           <ul className="pb-1.5">

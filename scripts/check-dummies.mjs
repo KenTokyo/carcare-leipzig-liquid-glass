@@ -43,6 +43,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { DIST_ORDNER } from './lib/dist-ordner.mjs';
 import { transform } from 'esbuild';
 import { getRoutes } from './routes.mjs';
 
@@ -164,7 +165,7 @@ const ANERKANNT = [
 const anerkanntFuer = (text) => ANERKANNT.find((a) => a.text === text);
 
 const HART = Boolean(process.env.VERCEL || process.env.CI);
-const AUSGABE = 'dist';
+const AUSGABE = DIST_ORDNER;
 
 // ------------------------------------------------- Netz 1: ueber das Feld ----
 

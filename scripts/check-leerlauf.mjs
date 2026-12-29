@@ -82,6 +82,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { DIST_ORDNER } from './lib/dist-ordner.mjs';
 import puppeteer from 'puppeteer';
 import { getRoutes } from './routes.mjs';
 import { startePreview } from './lib/preview-server.mjs';
@@ -149,7 +150,7 @@ const FEHLER = {
   },
 };
 
-if (!BASIS_URL && !fs.existsSync(path.join(wurzel, 'dist', 'index.html'))) {
+if (!BASIS_URL && !fs.existsSync(path.join(wurzel, DIST_ORDNER, 'index.html'))) {
   console.error('[leerlauf] dist/ fehlt, bitte zuerst `npm run build`.');
   process.exit(1);
 }
@@ -163,7 +164,7 @@ let markenNr = 0;
 /** Code an einer Stelle des ausgelieferten Bundles, damit eine Quelle ohne Quellkarte lesbar ist. */
 const codeAn = (url, zeile, spalte) => {
   try {
-    const datei = path.join(wurzel, 'dist', new URL(url).pathname);
+    const datei = path.join(wurzel, DIST_ORDNER, new URL(url).pathname);
     const text = fs.readFileSync(datei, 'utf8').split('\n')[zeile] ?? '';
     return text.slice(Math.max(0, spalte - 30), spalte + 70).replace(/\s+/g, ' ');
   } catch {

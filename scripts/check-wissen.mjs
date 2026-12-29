@@ -2,12 +2,14 @@
  * Prüft den Wissensbereich (`/wissen` und alle Artikel) im Browser, gegen `vite preview` (also gegen dist/).
  * AUFRUF: npm run wissen                         alles
  *         npm run wissen -- rundgang 390,1440    nur ein Teil, optional nur diese Breiten
- *         npm run wissen -- wege,werkzeuge       einzelne Teile der Bedienung: wege, werkzeuge, nachschlagen, kopf, adressen, tausch, uebernahme, rueckkehr
+ *         npm run wissen -- wege,werkzeuge       einzelne Teile der Bedienung: wege, werkzeuge, nachschlagen, kopf, adressen, tausch, uebernahme, rueckkehr, bausteine
  *         ADRESSE=https://… npm run wissen        gegen eine Adresse im Netz statt gegen dist/, etwa die Blog-Testseite
+ *         WISSEN_ENTWUERFE=1 npm run wissen      gegen den Build mit den Entwürfen (dist-entwuerfe/)
  *         GEGENPROBE=1 npm run wissen -- rundgang 1280   muss Funde bei Ort, Maße und Kontrast melden, `kulisse 1440` bei Bild
  *
  * RUNDGANG  Steht an jeder Stelle da, in welchem Bereich und Artikel man ist? Ragt etwas hinaus? Ist jede Schrift lesbar?
  * BEDIENUNG Verzeichnis, Blatt am Handy, Werkzeuge, Fachwörter, Suche, Zurück-Taste, Einstieg über jede Adresse.
+ * BAUSTEINE Werkzeuge der neueren Artikel, geprüft gegen die Angaben im Artikel selbst.
  * TAUSCH    Der Inhalt steht vor der App da. Sieht man, wie sie ihn übernimmt? Oben, an jedem Werkzeug, an Haken und Fragen.
  * ÜBERNAHME Bleibt man dabei an seiner Stelle, geht etwas verloren, und was, wenn die App nie kommt?
  * RÜCKKEHR  Von einer Leistungsseite zurück an dieselbe Stelle, kein Rahmen um Sprungziele, Doppelklick löst nur einmal aus.
@@ -22,6 +24,7 @@
  */
 import { ARTIKEL } from '../data/wissen/bereiche.ts';
 import { startePreview } from './lib/preview-server.mjs';
+import { bausteine, MIT_BAUSTEINEN } from './lib/wissen/bausteine.mjs';
 import { adressen, kopf, nachschlagen, wege, werkzeuge } from './lib/wissen/bedienung.mjs';
 import { UEBERSICHT, setzeBasis } from './lib/wissen/dienst.mjs';
 import { kulisse } from './lib/wissen/kulisse.mjs';
@@ -37,11 +40,13 @@ const ALLE = [UEBERSICHT, ...ARTIKEL.map((a) => a.path)];
 const haelfte = [ALLE.filter((_, i) => i % 2 === 0), ALLE.filter((_, i) => i % 2)];
 
 const gang = (breite, hoehe, seiten) => ({ art: 'rundgang', breite, los: (funde) => rundgang({ breite, hoehe, seiten, funde }) });
+const FENSTER = [[1440, 900], [390, 760]];
 const laeufe = [
   ...haelfte.map((h) => gang(390, 760, h)), ...haelfte.map((h) => gang(1440, 900, h)),
   gang(360, 640, [UEBERSICHT, artikel('dellen-ohne-lackieren-entfernen')]), gang(820, 1180, [UEBERSICHT, artikel('lackaufbereitung')]),
   gang(1024, 768, [UEBERSICHT, artikel('spot-repair')]), gang(1280, 720, [UEBERSICHT, artikel('farbtongenauigkeit')]), gang(1920, 940, [UEBERSICHT, artikel('innenaufbereitung')]),
-  ...Object.entries({ wege, werkzeuge, nachschlagen, kopf, adressen, tausch, uebernahme, rueckkehr }).flatMap(([name, t]) => [[1440, 900], [390, 760]].map(([breite, hoehe]) => ({ art: 'bedienung', name, breite, los: (funde) => t({ breite, hoehe, funde }) }))),
+  ...Object.entries({ wege, werkzeuge, nachschlagen, kopf, adressen, tausch, uebernahme, rueckkehr }).flatMap(([name, t]) => FENSTER.map(([breite, hoehe]) => ({ art: 'bedienung', name, breite, los: (funde) => t({ breite, hoehe, funde }) }))),
+  ...(MIT_BAUSTEINEN.length ? [0, 1] : []).flatMap((h) => FENSTER.map(([breite, hoehe]) => ({ art: 'bedienung', name: 'bausteine', breite, los: (funde) => bausteine(h)({ breite, hoehe, funde }) }))),
   ...[[1440, 900], [390, 760], [1536, 730, 1.25], [2560, 1300, 1.5], [393, 780, 2.75]].map(([breite, hoehe, schaerfe]) => ({ art: 'kulisse', breite, los: (funde) => kulisse({ breite, hoehe, schaerfe, funde }) })),
 ].filter((l) => !nur || ([l.art, l.name].some((n) => nur.split(',').includes(n)) && (!wert || wert.split(',').includes(String(l.breite)))));
 
