@@ -31,6 +31,14 @@ export const springe = (y: number) => {
 export const ABSTAND = () => (window.innerWidth >= 1024 ? 132 : window.innerWidth >= 768 ? 170 : 146);
 /** Gesprungen wird auf die Überschrift, nicht auf den Weißraum davor. Dunkle Flächen und der Schluss stehen mit ihrer Oberkante. */
 export const stelleVon = (id: string) => {
+  // Ganz unten steht am Handy keine Ortszeile mehr. Näher am Kopf ragt auch nichts vom Abschnitt davor daneben herein.
+  const luft = ABSTAND() - (window.innerWidth < 1024 && ['schluss', 'fuss'].includes(id) ? 52 : 0);
+  if (id === 'fuss') {
+    // Am Rechner liegt die Fußzeile fest unter der Seite und ist erst ganz unten frei, am Handy steht sie im Fluss.
+    const fuss = document.querySelector<HTMLElement>('footer');
+    if (!fuss || getComputedStyle(fuss).position === 'fixed') return document.documentElement.scrollHeight - window.innerHeight;
+    return fuss.getBoundingClientRect().top + window.scrollY - luft;
+  }
   const ziel = document.getElementById(id);
   if (!ziel || id === 'start') return 0;
   const flaeche = id === 'schluss' || ziel.classList.contains('wi-dunkel');
@@ -38,7 +46,7 @@ export const stelleVon = (id: string) => {
   // Über offsetTop, denn eine Überschrift, die gleich einblendet, steht noch 26 px tiefer als am Ende.
   let oben = 0;
   for (let e: HTMLElement | null = kante; e; e = e.offsetParent as HTMLElement | null) oben += e.offsetTop;
-  return Math.max(0, oben - ABSTAND() - (flaeche ? 0 : window.innerWidth >= 1024 ? 30 : 16));
+  return Math.max(0, oben - luft - (flaeche ? 0 : window.innerWidth >= 1024 ? 12 : 16));
 };
 export const gleiteZu = (id: string) => {
   const y = stelleVon(id);

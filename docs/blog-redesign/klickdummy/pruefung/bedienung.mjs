@@ -200,7 +200,11 @@ export const rahmenPruefen = async ({ funde, ab, bis }) => {
       if (ziel) {
         await warte(900);
         const lage = await innen().evaluate((z) => { const e = document.getElementById(z) ?? document.querySelector('[data-kopffoto]'); return e ? Math.round(e.getBoundingClientRect().top) : null; }, ziel);
-        if (lage === null || lage > 760 || lage < -200) melde(`${id} steht bei ${lage} px`);
+        if (id === 'fuss') { if (!await innen().evaluate(() => scrollY + innerHeight >= document.documentElement.scrollHeight - 4)) melde('Fußzeile ist nicht ganz zu sehen'); }
+        else if (lage === null || lage > 760 || lage < -200) melde(`${id} steht bei ${lage} px`);
+        // Über der Überschrift soll kein Rest des vorigen Fotos hereinragen. Was der weiße Seitenrahmen verdeckt, zählt nicht.
+        const rest = await innen().evaluate((z) => { const e = document.getElementById(z), h = e?.querySelector('h2')?.getBoundingClientRect(); if (!h || z === 'start') return 0; const rahmen = document.querySelector('.solidroad-shell-border-top').offsetHeight; return Math.max(0, ...[...document.querySelectorAll('[data-foto], #start > :last-child, .wi-auto')].map((b) => b.getBoundingClientRect()).filter((r) => r.width && r.bottom < h.top).map((r) => r.bottom - rahmen)); }, id);
+        if (rest > 0.5) melde(`über ${id} ragen noch ${Math.round(rest)} px Foto herein`);
       }
     }
     if (bis <= alle) return;

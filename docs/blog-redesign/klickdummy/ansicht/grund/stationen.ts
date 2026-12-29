@@ -1,5 +1,5 @@
 // Verbindung zum Rahmen: Liste aller Ansichten, Sprung dorthin und Rückmeldung, wo man gerade ist.
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ARTIKEL, BEREICHE, NACHSCHLAGEN, WERKZEUGNAME } from './inhalt';
 import { gehe, useLage } from './wege';
 import { useStelle } from './stelle';
@@ -16,7 +16,8 @@ export const STATIONEN: Station[] = [
   uebersicht('start', 'Einstieg'),
   ...BEREICHE.map((b) => uebersicht(b.id, b.titel)),
   ...NACHSCHLAGEN.map((n) => uebersicht(n.id, n.titel)),
-  uebersicht('schluss', 'Anfrage und Fußzeile'),
+  uebersicht('schluss', 'Anfrage'),
+  uebersicht('fuss', 'Fußzeile'),
   ...ARTIKEL.map((a) => ({ id: a.slug, gruppe: 'Artikel', name: a.cardTitle, oeffnen: (sofort: boolean) => gehe({ slug: a.slug, sofort }) })),
   ...ARTIKEL.map((a) => ({ id: `probe/${a.slug}`, gruppe: 'Zum Ausprobieren', name: WERKZEUGNAME[a.werkzeug], oeffnen: (sofort: boolean) => gehe({ slug: a.slug, anker: 'werkzeug', sofort }) })),
   { id: 'bedienung/suche', gruppe: 'Bedienung', name: 'Suche', oeffnen: danach({ slug: null, anker: 'start' }, klick('header button[aria-label*="uche"]')) },
@@ -31,7 +32,8 @@ const schliesseOffenes = () => document.dispatchEvent(new KeyboardEvent('keydown
 
 export const useRahmen = () => {
   const { slug } = useLage();
-  const stelle = useStelle(slug ?? 'uebersicht');
+  const [unten, setUnten] = useState(false);
+  const stelle = useStelle(slug ?? 'uebersicht', (s) => setUnten(s.id === 'schluss' && s.anteil >= 1));
   // Eine Ansicht aus „Bedienung“ gilt, bis jemand selbst etwas tut. Sonst zeigte die Leiste statt „Suche“ die Seite dahinter.
   const fest = useRef(false);
   const hier = useRef('start');
@@ -57,7 +59,7 @@ export const useRahmen = () => {
   }, []);
   useEffect(() => {
     if (!stelle) return;
-    hier.current = slug ? (stelle === 'werkzeug' ? `probe/${slug}` : slug) : stelle;
+    hier.current = slug ? (stelle === 'werkzeug' ? `probe/${slug}` : slug) : unten && stelle === 'schluss' ? 'fuss' : stelle;
     if (!fest.current) melde({ bei: hier.current });
-  }, [slug, stelle]);
+  }, [slug, stelle, unten]);
 };

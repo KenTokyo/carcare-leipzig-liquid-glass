@@ -8,3 +8,11 @@
 /* Scrollbalken im Rahmen: am Rechner schmal, im Handy keiner. Windows zeigt sonst einen breiten Balken mit Pfeilen im Handybild. */
 html { scrollbar-width: thin; scrollbar-color: #c2c9d4 transparent; }
 @media (max-width: 500px) { html { scrollbar-width: none; } html::-webkit-scrollbar { display: none; } }
+
+/* Runde Ecken des Seitenrahmens: Die Website zeichnet sie als Schatten um ein leeres Kästchen. Verkleinert der Rahmen die
+   Ansicht auf eine krumme Größe, bleibt an dessen Kanten eine feine Linie stehen. Hier als Fläche gezeichnet, Aussehen gleich. */
+[class*='solidroad-shell-corner-'] { --m: 100% 100%; box-sizing: content-box; border-radius: 0; box-shadow: none; background: radial-gradient(circle at var(--m), transparent calc(var(--cc-shell-radius) - 0.5px), var(--cc-white) calc(var(--cc-shell-radius) + 0.5px)); }
+.solidroad-shell-corner-tl { margin: -1px 0 0 -1px; padding: 1px 0 0 1px; }
+.solidroad-shell-corner-tr { --m: 0 100%; margin: -1px -1px 0 0; padding: 1px 1px 0 0; }
+.solidroad-shell-corner-bl { --m: 100% 0; margin: 0 0 -1px -1px; padding: 0 0 1px 1px; }
+.solidroad-shell-corner-br { --m: 0 0; margin: 0 -1px -1px 0; padding: 0 1px 1px 0; }

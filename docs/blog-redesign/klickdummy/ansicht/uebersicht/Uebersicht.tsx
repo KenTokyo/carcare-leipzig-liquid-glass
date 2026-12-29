@@ -77,7 +77,7 @@ export const Zeile = ({ a }: { a: Artikel }) => (
 const Kapitel = ({ b }: { b: Bereich }) => {
   const [erster, ...weitere] = b.artikel;
   return (
-    <section id={b.id} data-stelle={b.id} aria-labelledby={`${b.id}-titel`} className="pt-24 lg:pt-32">
+    <section id={b.id} data-stelle={b.id} aria-labelledby={`${b.id}-titel`} className="pt-24 lg:pt-[8.4rem]">
       <Auftritt id={`kopf-${b.id}`} className="flex flex-wrap items-end justify-between gap-x-10 gap-y-4 pb-8 lg:pb-10">
         <div>
           <div className="flex items-center gap-4">

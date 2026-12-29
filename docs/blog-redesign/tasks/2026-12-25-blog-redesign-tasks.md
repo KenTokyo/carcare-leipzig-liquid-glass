@@ -351,7 +351,7 @@ Recherche: [Lokale Navigation](https://www.nngroup.com/articles/local-navigation
 **To-dos**
 * [x] Klick-Dummies aus unseren anderen Projekten als Maßstab angesehen (Rahmen, Leiste, Bewegung), Schwächen von Version 1 festgehalten
 * [x] Alle Bauteile der Website gelesen, die im Dummy laufen sollen
-* [x] Grundlage: `bauen.mjs` macht aus der App **eine** Datei (3,7 MB, 6 s, kein Netzabruf); Adresse, Bilder, Suchindex und Versand umgelenkt; Rahmen mit Leiste: ‹ ›, 25 Ansichten, Computer oder Handy, „Neu in Version 2“
+* [x] Grundlage: `bauen.mjs` macht aus der App **eine** Datei (3,7 MB, 6 s, kein Netzabruf); Adresse, Bilder, Suchindex und Versand umgelenkt; Rahmen mit Leiste: ‹ ›, 26 Ansichten, Computer oder Handy, „Neu in Version 2“
 * [x] Übersicht: Einstieg mit Foto, drei Kapitel mit je einem großen Artikel und Zeilen darunter, Verzeichnis mit gleitender Marke
 * [x] Nachschlagen: Autofoto mit sieben beschrifteten Stellen und Kamerafahrt, 23 Fachwörter als Schriftbild
 * [x] Artikel: Foto wächst aus der Zeile und zurück, Ablauf mit laufender Linie, sieben Werkzeuge (Vergleich, Vorher und nachher, Lackschnitt im Maßstab, Checkliste, Dellencheck, Fläche, Farbton unter Hallenlicht), Weiterlesen durch alle Artikel
@@ -461,7 +461,7 @@ Recherche: [Lokale Navigation](https://www.nngroup.com/articles/local-navigation
 
 ### Phase 7c
 **Eingehalten:** Planung vor Code ✅, Lösungswege verglichen ✅, Website nur gelesen ✅, echte Texte und nur echte Fotos ✅ (21, alle in `data/bildherkunft.ts` als „echt“), Dateien unter 700 Zeilen ✅ (größte unter 250), CSS vor JavaScript ✅, keine Endlos-Animation mit framer-motion ✅, keine Gedankenstriche ✅, gemessen statt geschätzt ✅
-**Behoben während der Arbeit:** Beim Wachsen überstrahlte das Foto, weil der Browser altes und neues Bild addiert; ein Klick mitten im Seitenwechsel ging verloren; „Spot-Repair“ färbte am Rechner fast die ganze Tür statt der Stelle (`cqw` am Behälter selbst misst das Fenster); Sprünge landeten 26 px zu hoch, solange die Überschrift noch einblendete; der Rückweg am Handy landete oben statt an der alten Stelle; Links am Handy waren nur 36 bis 40 px hoch; Windows zeigte im Handybild einen breiten Scrollbalken; ein zweiter schneller Klick nahm dem laufenden Wechsel die Richtung; auf einem echten Handy geöffnet schob ein langer Name in der Leiste die Seite bis zu 90 px über den Rand.
+**Behoben während der Arbeit:** Beim Wachsen überstrahlte das Foto, weil der Browser altes und neues Bild addiert; ein Klick mitten im Seitenwechsel ging verloren; „Spot-Repair“ färbte am Rechner fast die ganze Tür statt der Stelle (`cqw` am Behälter selbst misst das Fenster); Sprünge landeten 26 px zu hoch, solange die Überschrift noch einblendete; der Rückweg am Handy landete oben statt an der alten Stelle; Links am Handy waren nur 36 bis 40 px hoch; Windows zeigte im Handybild einen breiten Scrollbalken; ein zweiter schneller Klick nahm dem laufenden Wechsel die Richtung; auf einem echten Handy geöffnet schob ein langer Name in der Leiste die Seite bis zu 90 px über den Rand; nach einem Sprung ragte über der Überschrift ein Streifen des vorigen Fotos herein.
 **Auffälligkeiten (nach Schwere), beim Einbau in die Website zu beachten:**
 1. 🟠 **Hoch:** Die abgelehnten Kacheln kommen aus `components/ContactCTA.tsx` und stehen auch auf der heutigen Wissensseite (nur dort). Mit dem Einbau entfallen sie samt Datei.
 2. 🟡 **Mittel:** Der Einleitungstext nennt Karosserie und Lack nicht, die neue Überschrift schon. Wortlaut noch der heutige, Vorschlag machen.
