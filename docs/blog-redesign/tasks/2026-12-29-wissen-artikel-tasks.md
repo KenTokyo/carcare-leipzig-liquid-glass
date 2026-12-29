@@ -110,4 +110,4 @@ teilen sich den Ablauf der Fragen, die Checkliste gab es schon.
 2. 🔴 Stoßfänger: Ob vor einem Radarsensor nachlackiert werden darf, hängt vom Hersteller ab. Der erste Text war zu großzügig
 3. 🟠 Frisch lackiert, Vogelkot, Versiegelung, Steinschlag, Felge, Verkauf: einzelne Aussagen enger an die Quelle gerückt
 4. 🟡 Zwei Falschmeldungen in `npm run wissen` am Telefon: Der oberste Bildpunkt einer Zeile gehörte schon zur Leiste daneben. Die leeren zwei Bildpunkte oben und unten zählen nicht mehr, die Gegenprobe schlägt weiter an (49, 11 und 45 Funde)
-5. 🟡 `npm run wissen` zählte beim Rückweg das ausblendende Foto ab dem Seitenaufruf statt ab dem Klick und schlug bei längerer Übersicht falsch an. Die Seite war in Ordnung, die Prüfung ist berichtigt
+5. 🟡 `npm run wissen` zählte beim Rückweg das ausblendende Foto ab dem Seitenaufruf statt ab dem Klick und schlug bei längerer Übersicht falsch an. Bei viel Last tippte sie außerdem auf eine Zeile, die das Verzeichnis noch gar nicht aufgeklappt hatte. Die Seite war beide Male in Ordnung, die Prüfung ist berichtigt

@@ -16,8 +16,8 @@ const helfer = (seite, wo, funde) => {
     if (!el) { melde(`nicht gefunden: ${auswahl} „${text}“`); return false; }
     if (bleib) await el.evaluate((e) => { const kasten = e.closest('[data-lenis-prevent]'); if (kasten) e.scrollIntoView({ block: 'center', behavior: 'instant' }); });
     else if (await el.evaluate((e) => { const r = e.getBoundingClientRect(); if (r.top >= 170 && r.bottom <= innerHeight - 110) return false; window.scrollTo({ top: scrollY + r.top - innerHeight * 0.45, behavior: 'instant' }); return true; })) await warte(800);
-    // Fährt eine Leiste gerade herein, wartet man, bis sie da ist.
-    await seite.waitForFunction((e) => { const r = e.getBoundingClientRect(); return document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); }, { timeout: 2000, polling: 60 }, el).catch(() => {});
+    // Fährt eine Leiste gerade herein oder klappt das Verzeichnis erst auf, wartet man, bis der Knopf selbst obenauf liegt.
+    await seite.waitForFunction((e) => { const r = e.getBoundingClientRect(); return e.contains(document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2)); }, { timeout: 2000, polling: 60 }, el).catch(() => {});
     const ort = await el.evaluate((e) => {
       const r = e.getBoundingClientRect();
       const x = r.left + r.width / 2, y = r.top + r.height / 2;
