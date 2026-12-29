@@ -1,0 +1,166 @@
+/* GEMEINSAM: was in beiden Vorschlägen gleich ist. Grundfarben, Knöpfe und Kopfzeile kommen aus dem Entwurf (vorschau/stil/).
+   Regel für beide: Kräftiges Blau heißt „Hier sind Sie“ und kommt sonst nicht als Fläche vor. */
+:root {
+  --linie: #d5dfeb;
+  --kopfhoehe: 70px;
+  --rand: clamp(.5rem, 1.6vw, 1.5rem);
+  --reiterbreite: min(284px, calc(100vw - 72px));
+}
+@media (min-width: 1024px) { :root { --kopfhoehe: 100px; --reiterbreite: clamp(424px, calc(100vw - 600px), 580px); } }
+@media (min-width: 1280px) { :root { --reiterbreite: clamp(714px, calc(100vw - 566px), 860px); } }
+main { display: flow-root; }
+/* „Weniger Bewegung“ (Windows meldet das oft systemweit) heißt hier: gar kein Übergang. Mit 0,01 ms wie im Entwurf misst das Skript direkt
+   nach dem Umschalten noch die alten Abstände, und das Schild lag am Seitenanfang über den Reitern. */
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after, *::details-content { transition: none !important; } }
+html { scroll-padding-top: calc(var(--leiste) + var(--kopfhoehe) + 3rem); }
+@media (max-width: 1023.98px) { html { scroll-padding-top: calc(var(--leiste) + var(--kopfhoehe) + 4rem); } }
+:root[data-rein] { --leiste: 0px; }
+[data-rein] .waehler { display: none; }
+
+/* Wähler: gehört nicht zur Seite, deshalb eine eigene dunkle Zeile */
+.waehler { position: sticky; top: 0; z-index: 60; display: flex; align-items: center; justify-content: center; gap: .25rem; height: var(--leiste); background: var(--graphit); color: #dfe6ee; }
+.waehler button { display: flex; align-items: center; gap: .375rem; height: 40px; padding: 0 1.125rem; border-radius: 99px; font-size: .9375rem; font-weight: 500; transition: background-color .2s, color .2s; }
+.waehler button b { font-weight: 700; }
+.waehler button[aria-pressed='true'] { background: var(--weiss); color: var(--tinte); }
+@media (max-width: 479px) { .waehler span { display: none; } }
+
+[data-ansicht='artikel'] .nur-uebersicht { display: none; }
+h1:focus { outline: 0; }
+.ganz { white-space: nowrap; }
+
+.zeichen { flex: none; display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 50%; background: var(--eis); color: var(--blau); transition: background-color .25s, color .25s; }
+
+/* ÜBERSICHT */
+.kopf h1 { font-size: clamp(1.95rem, 1.05rem + 2.75vw, 3.75rem); }
+.kopf p { margin-top: 1.125rem; font-size: clamp(1rem, .95rem + .25vw, 1.125rem); }
+.bereich-kopf { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 0 1rem; }
+.bereich-kopf h2 { font-size: clamp(1.75rem, 1.3rem + 1.4vw, 2.5rem); line-height: 1.05; }
+.bereich-kopf p { grid-column: 2; font-size: 1rem; line-height: 1.35; }
+.bereich-kopf .zeichen { grid-row: span 2; }
+.nachschlagen .bereich-kopf h2 { grid-row: span 2; }
+.bereich-zahl { grid-column: 3; grid-row: 1 / span 2; color: var(--tinte); font-weight: 600; }
+
+.eintrag { position: relative; color: var(--text); text-decoration: none; }
+.e-foto { display: block; overflow: hidden; background: var(--eis); }
+.e-foto img { width: 100%; height: 100%; object-fit: cover; transition: transform .9s var(--weich); }
+.e-text { display: grid; gap: .3rem; }
+.e-text h3 { font-size: clamp(1.125rem, 1rem + .55vw, 1.5rem); letter-spacing: -.02em; line-height: 1.15; transition: color .2s; }
+.e-kurz { font-size: 1rem; line-height: 1.5; }
+.e-zeit { color: var(--leise); font-size: .9375rem; font-weight: 500; white-space: nowrap; }
+.e-pfeil { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 50%; background: var(--eis); color: var(--blau); transition: background-color .25s, color .25s; }
+@media (hover: hover) {
+  .eintrag:hover .e-foto img { transform: scale(1.04); }
+  .eintrag:hover h3 { color: var(--blau); }
+  .eintrag:hover .e-pfeil { background: var(--blau); color: var(--weiss); }
+}
+
+/* NACHSCHLAGEN: alles, was kein Artikel ist, zugeklappt an einem Ort */
+.klappen { border-top: 2px solid var(--tinte); margin-top: 1rem; }
+.klappe { border-bottom: 1px solid var(--linie); interpolate-size: allow-keywords; }
+.klappe summary, .faqfrage summary { display: flex; align-items: center; justify-content: space-between; gap: 1.25rem; min-height: 5rem; padding: .875rem 0; list-style: none; cursor: pointer; }
+.klappe summary::-webkit-details-marker, .faqfrage summary::-webkit-details-marker { display: none; }
+.klappe summary > span { display: grid; gap: .15rem; }
+.klappe summary strong { font-size: 1.25rem; letter-spacing: -.015em; line-height: 1.25; }
+.klappe summary .sym, .faqfrage summary .sym { color: var(--blau); transition: rotate .3s var(--weich); }
+:is(.klappe, .faqfrage)[open] > summary .sym { rotate: 135deg; }
+.klappe-inhalt { padding: .5rem 0 2rem; }
+.auto { display: grid; gap: 1.25rem; }
+.auto-foto { position: relative; aspect-ratio: 1400 / 1045; border-radius: 1.15rem; overflow: hidden; }
+.auto-foto img { width: 100%; height: 100%; object-fit: cover; }
+.punkt { position: absolute; display: grid; place-items: center; width: 44px; height: 44px; margin: -22px 0 0 -22px; }
+.punkt i { width: 22px; height: 22px; border-radius: 50%; background: var(--weiss); box-shadow: inset 0 0 0 6px var(--weiss), inset 0 0 0 20px var(--blau), 0 0 0 5px rgb(255 255 255 / .35), 0 4px 14px rgb(8 11 16 / .5); }
+.auto li { border-top: 1px solid var(--linie); }
+.auto li:first-child { border-top: 0; }
+.auto li a { display: grid; grid-template-columns: 7rem 1fr; align-items: center; gap: .75rem; min-height: 48px; text-decoration: none; line-height: 1.3; }
+.auto li span { color: var(--blau); font-weight: 600; }
+.fachliste { columns: 19rem 3; column-gap: 2.5rem; }
+.fachliste div { break-inside: avoid; padding: .875rem 0; border-top: 1px solid var(--linie); }
+.fachliste dt { color: var(--tinte); font-weight: 700; }
+.fachliste dd { font-size: .9375rem; line-height: 1.5; }
+
+.betrieb { display: grid; gap: 1.5rem; }
+.betrieb figure { border-radius: var(--rund); overflow: hidden; aspect-ratio: 16 / 10; }
+.betrieb img { width: 100%; height: 100%; object-fit: cover; }
+.betrieb p { max-width: 60ch; margin-top: 1rem; }
+.betrieb dl { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem 1.5rem; margin-top: 1.75rem; }
+.betrieb dt { color: var(--tinte); font-size: 1.375rem; font-weight: 700; letter-spacing: -.025em; line-height: 1.1; }
+.betrieb dd { margin-top: .25rem; font-size: .9375rem; line-height: 1.4; }
+
+/* ARTIKEL: Text ohne Kästen, Listen mit feinen Linien. Hervorgehoben ist nur das eine Werkzeug. */
+.be-ort { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1rem; font-weight: 600; }
+.be-ort a { display: inline-flex; align-items: center; gap: .625rem; min-height: 44px; font-size: 1.125rem; font-weight: 700; text-decoration: none; }
+.be-ort .zeichen { width: 2.25rem; height: 2.25rem; }
+.be-worte h1 { font-size: clamp(1.85rem, 1.15rem + 2.1vw, 3.125rem); line-height: 1.06; }
+.be-antwort { font-size: clamp(1.0625rem, 1rem + .3vw, 1.25rem); line-height: 1.55; }
+.be-worte .knopfreihe { align-items: center; gap: .5rem 1.5rem; }
+.be-foto { overflow: hidden; }
+.be-foto img { width: 100%; height: 100%; object-fit: cover; }
+.be-fakten { display: flex; flex-wrap: wrap; gap: .25rem 1.75rem; color: var(--leise); font-size: .9375rem; line-height: 1.5; }
+.teil h2 { font-size: clamp(1.5rem, 1.25rem + .8vw, 2rem); line-height: 1.12; }
+.teil p, .teil li { font-size: 1.0625rem; line-height: 1.6; }
+.teil > div > p + p { margin-top: 1rem; }
+.punkte li { padding: .75rem 0; border-top: 1px solid var(--linie); }
+:is(.punkte, .schrittfolge) li:first-child { border-top: 0; padding-top: 0; }
+.punkte--ja li, .punkte--nein li { display: grid; grid-template-columns: 1.25rem 1fr; gap: .875rem; }
+.punkte--ja li::before, .punkte--nein li::before { content: ''; width: 1.25rem; height: 1.25rem; margin-top: .2rem; background: var(--blau); mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / contain no-repeat; }
+.punkte--nein li::before { background: var(--repair); mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 6 6 18M6 6l12 12'/%3E%3C/svg%3E"); }
+.schrittfolge { counter-reset: s; }
+.schrittfolge li { counter-increment: s; display: grid; grid-template-columns: 1.75rem 1fr; gap: .875rem; padding: .75rem 0; border-top: 1px solid var(--linie); }
+.schrittfolge li::before { content: counter(s); color: var(--tinte); font-weight: 700; font-variant-numeric: tabular-nums; }
+.preisfeld { margin-top: 1.25rem; padding: 1.25rem 1.5rem; border-radius: 1.15rem; background: var(--eis); }
+.preisfeld p { margin-top: .5rem; font-size: .9375rem; }
+.preisfeld .link { margin-top: .25rem; }
+.preisfeld dl { margin: .5rem 0; }
+.preisfeld dl div { display: flex; justify-content: space-between; gap: 1rem; padding: .5rem 0; border-top: 1px solid #c4dbfa; }
+.preisfeld dl div:first-child { border-top: 0; }
+.preisfeld dd { color: var(--tinte); font-weight: 700; white-space: nowrap; }
+.faqfrage { border-top: 1px solid var(--linie); interpolate-size: allow-keywords; }
+.faqfrage:first-child { border-top: 0; }
+.faqfrage summary { min-height: 3.75rem; color: var(--tinte); font-size: 1.125rem; font-weight: 700; line-height: 1.3; }
+.faqfrage:first-child summary { min-height: 2.75rem; padding-top: 0; }
+.faqfrage p { padding: 0 2.5rem 1.25rem 0; }
+:is(.klappe, .faqfrage)::details-content { block-size: 0; overflow: clip; transition: block-size .35s var(--weich), content-visibility .35s allow-discrete; }
+:is(.klappe, .faqfrage)[open]::details-content { block-size: auto; }
+.be-ruf { display: grid; gap: 1.5rem; padding: clamp(1.5rem, 3vw, 2.5rem); border-radius: var(--rund); background: var(--hauch); }
+.be-ruf h2 { font-size: clamp(1.375rem, 1.2rem + .6vw, 1.75rem); }
+.be-ruf p { max-width: 58ch; margin-top: .625rem; }
+.be-weiter h2 { font-size: clamp(1.5rem, 1.25rem + .8vw, 2rem); }
+.be-weiter > .link { margin-top: .75rem; }
+
+.abschluss { margin-top: clamp(4rem, 7vw, 7rem); }
+
+@media (min-width: 700px) {
+  .auto { grid-template-columns: 1.7fr 1fr; align-items: start; gap: 2rem; }
+  .betrieb { grid-template-columns: 5fr 7fr; align-items: center; gap: clamp(2rem, 4vw, 4rem); }
+  .be-ruf { grid-template-columns: 1fr auto; align-items: center; }
+}
+@media (min-width: 1024px) { .be-ruf .knopfreihe { flex-direction: column; } }
+
+/* SCHILD unter 1024 px: blaue Zeile unter dem Logo, oben der Bereich, darunter der Artikel. Immer gleich breit und gleich hoch, nur die Worte
+   wechseln; daneben bleiben keine Textreste stehen. Ab 1024 px gestaltet es jeder Vorschlag selbst. */
+.schild-taste { display: flex; align-items: center; gap: .625rem; text-align: left; }
+.schild-text { display: grid; }
+.schild .zeichen { width: auto; height: auto; background: none; color: inherit; }
+.schild [data-nur] { display: none; }
+.schild[data-bereich='aufbereitung'] [data-nur='aufbereitung'], .schild[data-bereich='karosserie'] [data-nur='karosserie'], .schild[data-bereich='lack'] [data-nur='lack'] { display: grid; }
+@media (max-width: 1023.98px) {
+  .schild { position: absolute; z-index: 2; top: 62px; left: 50%; translate: -50% 0; width: calc(100vw - 1rem); max-width: 27rem; }
+  .schild-text { flex: 1; }
+  .schild-taste { width: 100%; min-height: 48px; padding: .3rem 1rem; border-radius: 1.15rem; background: var(--blau); box-shadow: 0 10px 22px -10px rgb(8 11 16 / .55); color: var(--weiss); }
+  .schild strong { color: #dbe7fb; font-size: .8125rem; font-weight: 600; line-height: 1.2; }
+  .schild span span { font-size: .9375rem; font-weight: 700; line-height: 1.2; }
+}
+
+/* FRAGEN auf der Übersicht */
+.hubfragen h2 { font-size: clamp(1.5rem, 1.25rem + .8vw, 2rem); line-height: 1.12; }
+.hubfragen > div { margin-top: 1rem; border-top: 2px solid var(--tinte); border-bottom: 1px solid var(--linie); }
+.hubfragen .faqfrage summary { min-height: 4rem; padding: .75rem 0; }
+.hubfragen .faqfrage p { max-width: 70ch; }
+
+/* ABSCHNITTE eines Artikels mit Lesestand, für beide Vorschläge gleich */
+.be-inhalt { display: none; }
+:is(.w-abschnitte, .be-abschnitte) { position: relative; border-left: 2px solid var(--linie); }
+:is(.w-abschnitte, .be-abschnitte) a { display: flex; align-items: center; color: var(--leise); font-size: .875rem; font-weight: 500; line-height: 1.2; text-decoration: none; }
+:is(.w-abschnitte, .be-abschnitte) a:hover { color: var(--blau); }
+:is(.w-abschnitte, .be-abschnitte) a[data-an] { color: var(--blau); font-weight: 700; }
+:is(.w-abschnitte, .be-abschnitte) a[data-an]::before { content: ''; position: absolute; left: -2px; width: 2px; height: 1.5rem; background: var(--blau); }

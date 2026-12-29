@@ -1,0 +1,169 @@
+/* VORSCHLAG 2, REGISTER: Drei Reiter wie in einem Ordner, einer ist offen. Reiter und Fach sind ein Stück, darin nur die Artikel dieses Bereichs. */
+[data-vorschlag='2'] {
+  & .wegweiser { display: none !important; }
+  & main { padding: 0 calc(var(--rand) - var(--spalt)); }
+
+  & .kopf { max-width: 64rem; margin: 0 auto; padding-top: calc(var(--kopfhoehe) + 2rem); }
+
+  /* REITER */
+  & .register { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--spalt); margin-top: 1.75rem; }
+  & .reiterkarte { position: relative; display: grid; justify-items: center; align-content: center; gap: .125rem; min-height: 4rem; margin-bottom: var(--spalt); padding: .5rem .25rem; border-radius: 1.15rem; background: var(--eis); color: var(--tinte); text-decoration: none; text-align: center; }
+  & .reiterkarte .zeichen, & .r-worum { display: none; }
+  & .r-name { font-size: clamp(.9375rem, 3.9vw, 1.125rem); font-weight: 700; letter-spacing: -.015em; line-height: 1.15; }
+  & .r-zahl { font-size: .8125rem; font-weight: 500; }
+  & .reiterkarte[aria-current] { margin-bottom: 0; padding-bottom: calc(.5rem + var(--spalt)); border-radius: 1.15rem 1.15rem 0 0; background: var(--blau); color: var(--weiss); }
+  /* Hohlkehlen: Der offene Reiter läuft weich in das Fach über */
+  & .reiterkarte[aria-current]::before, & .reiterkarte[aria-current]::after { content: ''; position: absolute; bottom: 0; width: var(--spalt); height: var(--spalt); }
+  & .reiterkarte[aria-current]::before { right: 100%; background: radial-gradient(circle at 0 0, transparent calc(var(--spalt) - .5px), var(--blau) var(--spalt)); }
+  & .reiterkarte[aria-current]::after { left: 100%; background: radial-gradient(circle at 100% 0, transparent calc(var(--spalt) - .5px), var(--blau) var(--spalt)); }
+  & .reiterkarte:first-child[aria-current]::before, & .reiterkarte:last-child[aria-current]::after { display: none; }
+
+  /* FACH */
+  & .bereich { display: none; padding: clamp(.625rem, 1.1vw, 1.125rem); border-radius: var(--rund); background: var(--blau); }
+  &[data-bereich='aufbereitung'] .bereich[data-bereich='aufbereitung'], &[data-bereich='karosserie'] .bereich[data-bereich='karosserie'], &[data-bereich='lack'] .bereich[data-bereich='lack'] { display: block; }
+  &[data-ansicht='artikel'] .bereich { display: none !important; }
+  & .bereich[data-bereich='aufbereitung'], & .beitrag[data-bereich='aufbereitung'] .be-kopf { border-top-left-radius: 0; }
+  & .bereich[data-bereich='lack'], & .beitrag[data-bereich='lack'] .be-kopf { border-top-right-radius: 0; }
+  & .bereich-kopf { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  & .eintraege { display: grid; gap: clamp(.5rem, 1vw, .875rem); }
+  /* Rund per Ausschnitt statt per Eckenradius: Weiß mit Radius auf kräftigem Blau zeichnet Chrome mit feinen blauen Haarlinien innen am Rand */
+  & .eintrag { display: grid; grid-template-columns: 6.75rem 1fr; gap: 0 1rem; clip-path: inset(0 round 1rem); background: var(--weiss); outline-offset: -4px; }
+  & .e-foto { grid-row: 1 / span 2; min-height: 6.5rem; }
+  & .e-foto img { position: absolute; width: 6.75rem; }
+  & .e-text { align-self: end; padding: .75rem .875rem 0 0; }
+  & .e-kurz, & .e-pfeil { display: none; }
+  & .e-zeit { padding: .2rem 0 .75rem; }
+  & .bereich .leistung { margin: .375rem .5rem -.25rem; color: var(--weiss); }
+
+  & :is(.nachschlagen, .hubfragen, .betrieb) { max-width: 64rem; margin: clamp(3rem, 6vw, 6rem) auto 0; }
+  & .nachschlagen .bereich-kopf { position: static; width: auto; height: auto; overflow: visible; clip-path: none; }
+
+  /* ARTIKEL: Das Fach trägt jetzt den Artikel, die Reiter bleiben darüber stehen */
+  &[data-ansicht='artikel'] .register { margin-top: calc(var(--kopfhoehe) + 1.25rem); }
+  & .be-kopf { display: grid; gap: 1.25rem; padding: clamp(.75rem, 1.4vw, 1.25rem); border-radius: var(--rund); background: var(--blau); color: #dbe7fb; }
+  & .be-geschwister { display: flex; gap: .5rem; margin: 0 calc(clamp(.75rem, 1.4vw, 1.25rem) * -1); padding: 0 clamp(.75rem, 1.4vw, 1.25rem); overflow-x: auto; scrollbar-width: none; }
+  & .be-geschwister a { flex: none; display: flex; align-items: center; min-height: 44px; padding: 0 1.125rem; border-radius: 99px; background: rgb(255 255 255 / .13); color: var(--weiss); font-size: .9375rem; font-weight: 600; text-decoration: none; transition: background-color .2s; }
+  & .be-geschwister a[aria-current] { background: var(--weiss); color: var(--blau); font-weight: 700; }
+  & .be-worte { display: grid; align-content: center; justify-items: start; gap: 1rem; padding: 0 .375rem; }
+  & .be-ort a { display: none; }
+  & .be-worte h1 { color: var(--weiss); }
+  & .be-worte .link { color: var(--weiss); }
+  & .be-worte .knopf { background: var(--weiss); color: var(--tinte); box-shadow: none; }
+  & .be-foto { min-height: 14rem; border-radius: 1rem; position: relative; }
+  & .be-foto img { position: absolute; inset: 0; }
+  & .be-fakten, & .be-text, & .be-ruf, & .be-weiter { width: 100%; max-width: 47rem; margin-inline: auto; }
+  & .be-fakten { margin-top: 1.25rem; }
+  & .be-text { margin-top: 2.5rem; padding: 0 .5rem; }
+  & .be-fakten { padding: 0 .5rem; }
+  & .teil { margin-top: 3rem; }
+  & .teil:first-child { margin-top: 0; }
+  & .teil h2 { margin-bottom: 1rem; }
+  & .be-werkzeug { margin: 3rem -.5rem 0; }
+  & .be-ruf { max-width: 64rem; margin-top: 4rem; }
+  & .be-weiter { max-width: 64rem; margin-top: 4rem; }
+  & .be-weiter h2 { margin-bottom: 1rem; }
+  & .be-weiter .eintrag { background: var(--hauch); }
+  & .be-weiter h3 { font-size: 1.125rem; }
+
+  /* SCHILD: erscheint, sobald die Reiter aus dem Bild sind */
+  & .schild { visibility: hidden; opacity: 0; transition: transform .25s var(--weich), opacity .15s, visibility .25s; }
+  &[data-schild] .schild { visibility: visible; opacity: 1; transform: none; }
+  & .schild-taste > .sym:last-child { rotate: 180deg; }
+
+  /* Weiß wie am Rechner: Auf dem blauen Fach wäre eine blaue Zeile nicht zu sehen */
+  @media (max-width: 1023.98px) {
+    & .schild { transform: translateY(-14px); }
+    & .schild-taste { background: var(--weiss); color: var(--blau); box-shadow: 0 12px 20px rgb(8 11 16 / .18), 0 4px 8px rgb(8 11 16 / .12); }
+    & .schild .zeichen { width: 2rem; height: 2rem; background: var(--blau); color: var(--weiss); }
+    & .schild strong { color: var(--blau); }
+    & .schild span span { color: var(--tinte); }
+  }
+
+  /* Sehr schmale Handys: Auch der längste Titel bleibt im Schild auf einer Zeile */
+  @media (max-width: 379px) {
+    & .schild-taste { gap: .5rem; padding-inline: .75rem; }
+    & .schild .zeichen { width: 1.75rem; height: 1.75rem; }
+    & .schild span span { font-size: .875rem; }
+  }
+
+  @media (min-width: 700px) {
+    & .kopf { text-align: center; }
+    & .kopf p { max-width: 74ch; margin-inline: auto; }
+    & .reiterkarte { grid-template-columns: auto 1fr; justify-items: start; text-align: left; gap: 0 .875rem; min-height: 5.5rem; padding: .75rem 1.125rem; border-radius: var(--rund); }
+    & .reiterkarte[aria-current] { padding-bottom: calc(.75rem + var(--spalt)); border-radius: var(--rund) var(--rund) 0 0; }
+    & .reiterkarte .zeichen { display: grid; grid-row: 1 / span 2; background: var(--weiss); }
+    & .r-name { align-self: end; font-size: clamp(1.125rem, 2vw, 1.75rem); }
+    & .r-zahl { grid-column: 2; align-self: start; font-size: .9375rem; }
+    & .eintraege { grid-template-columns: 1fr 1fr; }
+    & .be-kopf { grid-template-columns: 1.15fr 1fr; }
+    & .be-geschwister { grid-column: 1 / -1; }
+  }
+
+  @media (min-width: 1024px) {
+    & .kopf { max-width: 72rem; padding-top: calc(var(--kopfhoehe) + 2.25rem); }
+    & .kopf h1 { font-size: clamp(2.5rem, 3.6vw, 3.75rem); }
+    & .kopf p { max-width: 96ch; margin-top: .875rem; }
+    & .register { margin-top: 1.875rem; }
+    & .reiterkarte { grid-template-columns: auto 1fr auto; min-height: 6.25rem; padding: 1rem 1.5rem; }
+    & .reiterkarte[aria-current] { padding-bottom: calc(1rem + var(--spalt)); }
+    & .r-name { grid-row: 1 / span 2; align-self: center; }
+    & .r-zahl { grid-column: 3; grid-row: 1 / span 2; align-self: center; font-weight: 600; }
+
+    /* Alle drei Fächer liegen übereinander in derselben Rasterzelle: Das Fach bleibt beim Umschalten gleich hoch, nichts darunter springt.
+       Vier Karten stehen nebeneinander, zwei liegen quer, eine füllt das Fach. */
+    & .faecher { display: grid; }
+    & .bereich { display: flex !important; flex-direction: column; grid-area: 1 / 1; visibility: hidden; }
+    &[data-bereich='aufbereitung'] .bereich[data-bereich='aufbereitung'], &[data-bereich='karosserie'] .bereich[data-bereich='karosserie'], &[data-bereich='lack'] .bereich[data-bereich='lack'] { visibility: visible; }
+    &[data-ansicht='artikel'] .faecher { display: none; }
+    & .bereich .eintraege { flex: 1; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    & .bereich .eintrag { display: flex; flex-direction: column; }
+    & .bereich .e-foto { flex: none; position: relative; height: clamp(9rem, 11.5vw, 13rem); min-height: 0; }
+    & .bereich .e-foto img { inset: 0; width: 100%; }
+    & .bereich .e-text { flex: 1; align-content: start; align-self: stretch; padding: 1.125rem 1.25rem 0; }
+    & .bereich .e-kurz { display: block; font-size: .9375rem; }
+    & .bereich .e-zeit { padding: .875rem 1.25rem 1.25rem; }
+    & .bereich .e-pfeil { display: grid; position: absolute; right: .875rem; bottom: .75rem; width: 2.5rem; height: 2.5rem; }
+    & .bereich .eintraege:not(:has(> :nth-child(3))) .eintrag { grid-column: span 2; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr auto; }
+    & .bereich .eintraege:not(:has(> :nth-child(3))) .e-foto { grid-row: 1 / span 2; height: 100%; }
+    & .bereich .eintraege:not(:has(> :nth-child(3))) .e-text { align-content: center; padding: 1.5rem 1.75rem 0; }
+    & .bereich .eintraege:not(:has(> :nth-child(3))) .e-zeit { padding: 0 1.75rem 1.5rem; }
+    & .bereich .eintrag:only-child { grid-column: 1 / -1 !important; }
+    & .bereich .eintrag:only-child .e-text { padding-inline: 3rem !important; }
+    & .bereich .eintrag:only-child .e-zeit { padding-inline: 3rem !important; }
+    & .bereich .eintrag:only-child h3 { font-size: 2.25rem; }
+    & .bereich .eintrag:only-child .e-kurz { max-width: 42ch; font-size: 1.125rem; }
+
+    &[data-ansicht='artikel'] .register { margin-top: calc(var(--kopfhoehe) + 2.5rem); }
+    &[data-ansicht='artikel'] .reiterkarte { min-height: 4rem; padding-block: .5rem; }
+    &[data-ansicht='artikel'] .reiterkarte[aria-current] { padding-bottom: calc(.5rem + var(--spalt)); }
+    &[data-ansicht='artikel'] .r-name { font-size: 1.25rem; }
+    &[data-ansicht='artikel'] .reiterkarte .zeichen { width: 2.5rem; height: 2.5rem; }
+    & .be-kopf { min-height: 28rem; gap: 1.25rem 2rem; }
+    & .be-worte { padding: 1rem 0 1.5rem 1rem; }
+    & .be-text, & .be-fakten { padding: 0; }
+    & .be-werkzeug { margin-inline: 0; }
+    & .be-weiter .eintraege { grid-template-columns: repeat(3, 1fr); }
+
+    /* Schild am Rechner: Gegenstück zum Aktionsfeld oben rechts, in der freien Ecke neben dem Menü */
+    & .schild { position: absolute; top: 0; left: calc(var(--spalt) * -1); transform: translateY(-105%); height: 100px; max-width: min(24rem, calc(50vw - var(--reiterbreite) / 2 - 64px)); padding: 0 1.25rem 0 calc(var(--spalt) + .25rem); background: var(--weiss); border-bottom-right-radius: 24px; box-shadow: 0 12px 20px rgb(8 11 16 / .18), 0 4px 8px rgb(8 11 16 / .12); }
+    & .schild::before, & .schild::after { content: ''; position: absolute; width: 28px; height: 28px; pointer-events: none; }
+    & .schild::before { left: 100%; top: var(--spalt); background: radial-gradient(circle at 100% 100%, transparent 27.5px, var(--weiss) 28px); }
+    & .schild::after { left: var(--spalt); top: 100%; background: radial-gradient(circle at 100% 100%, transparent 27.5px, var(--weiss) 28px); }
+    & .schild-taste { gap: .75rem; height: 100%; }
+    & .schild-taste > .sym:last-child { display: none; }
+    & .schild .zeichen { flex: none; width: 2.5rem; height: 2.5rem; background: var(--blau); color: var(--weiss); }
+    & .schild-text { gap: .125rem; }
+    & .schild strong { color: var(--blau); font-size: 1.125rem; line-height: 1.15; }
+    & .schild span span { color: var(--tinte); font-size: .875rem; font-weight: 600; line-height: 1.25; }
+  }
+
+  @media (min-width: 1280px) {
+    &[data-ansicht='uebersicht'] .r-worum { display: block; grid-column: 2; align-self: start; font-size: .9375rem; line-height: 1.35; }
+    &[data-ansicht='uebersicht'] .r-name { grid-row: 1; align-self: end; }
+    /* Abschnitte des Artikels unter dem Schild: Bereich, Artikel, Abschnitt an einer Stelle */
+    & .be-inhalt { display: block; float: left; position: sticky; top: calc(var(--leiste) + var(--kopfhoehe) + 2.25rem); width: 13rem; margin-left: -15rem; }
+    & .be-inhalt p { margin-bottom: .5rem; color: var(--tinte); font-size: .9375rem; font-weight: 700; }
+    & .be-abschnitte { padding-left: .875rem; }
+    & .be-abschnitte a { min-height: 32px; }
+  }
+}

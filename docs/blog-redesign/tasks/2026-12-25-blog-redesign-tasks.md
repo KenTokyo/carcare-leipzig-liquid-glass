@@ -9,9 +9,11 @@
 
 ## Hier weitermachen
 
-**Stand 2026-12-29:** Der User will den **Entwurf weiter ausarbeiten** und sagt, was daran anders werden soll. In die Website kommt noch nichts.
+**Stand 2026-12-29 (abends):** Der User findet den Entwurf zu unübersichtlich: „Es muss sauber eingesehen werden können, welcher Bereich gerade betroffen ist und welcher Artikel es ist.“
+Dazu liegen **zwei fertige Vorschläge als Bild und zum Durchklicken** vor: 1 „Wegweiser“ und 2 „Register“ (Phase 7b). **Als Nächstes wählt der User einen davon**, erst dann wird der Entwurf in `vorschau/` umgebaut. Entwurf und Website sind unverändert.
+Beide Vorschläge erzeugen (landen in `output/blog-aufteilung/`, nicht im Git): `npx tsx docs/blog-redesign/aufteilung/bauen.mjs`, danach `…/pruefen.mjs` (Prüfung) und `…/tafeln.mjs` (je Vorschlag ein Bild).
 Entschieden sind die Adresse (`/wissen`, die acht alten Adressen mit 301) und die Hauptüberschrift („Autoaufbereitung, Karosserie und Lack verständlich erklärt.“).
-Alles liegt auf dem Branch `2026-12-25-blog-redesign` (`main` vom 27.12. ist eingemischt), `main` und `test` enthalten davon nichts. Zuletzt: Phase 7a.
+Alles liegt auf dem Branch `2026-12-25-blog-redesign` (`main` vom 27.12. ist eingemischt), `main` und `test` enthalten davon nichts.
 Die Vorschau online zeigt noch die Fassung vom 25.12., hochgeladen wird nur auf Wunsch des Users.
 
 **An einem anderen Rechner:**
@@ -221,7 +223,8 @@ Adressen zu allen Beispielen stehen in `docs/blog-redesign/vorschau/inhalt/konze
 ### ⏸️ Phase 7: Abnahme (Stopp-Punkt, der User nimmt sich Zeit für die Entscheidung)
 * [x] Planung gefällt dem User (2026-12-25)
 * [x] Entscheidungen des Users (2026-12-29): zuerst den Entwurf weiter ausarbeiten, Adresse `/wissen` mit Weiterleitung, neue Hauptüberschrift
-* [ ] User nennt seine Änderungen am Entwurf
+* [x] User nennt seine Änderung am Entwurf (2026-12-29): aufgeräumteres Design, Bereich und Artikel jederzeit erkennbar; zwei Vorschläge zuerst als Bild (Phase 7b)
+* [ ] User wählt eine der beiden Aufteilungen
 * [ ] User gibt den Einbau in die Website frei
 
 ### ✅ Phase 7a: Entwurf nachgezogen, Prüfung unter Windows
@@ -238,6 +241,81 @@ Adressen zu allen Beispielen stehen in `docs/blog-redesign/vorschau/inhalt/konze
 `docs/blog-redesign/vorschau/vorlage/rahmen.mjs`
 `docs/blog-redesign/vorschau/werkzeug/kontrast.mjs`
 `docs/blog-redesign/vorschau/werkzeug/pruefen.mjs`
+
+### 🔄 Phase 7b: Zwei Aufteilungen zur Auswahl (beide fertig, der User wählt)
+**Ziel:** Der User sieht zwei aufgeräumte Aufteilungen, bevor etwas auf die Seite kommt. In beiden steht an jeder Stelle, welcher Bereich und welcher Artikel gerade offen ist.
+
+**Befund am Entwurf (gemessen am 2026-12-29, 1440 × 900 und 393 × 851):**
+
+| Punkt | Entwurf heute |
+|---|---|
+| Artikelname beim Lesen im Bild | an 8 % der Scrollstellen am Rechner, an 3 % am Handy |
+| Thema beim Lesen im Bild | an 15 % und 13 % |
+| Ordnungen nebeneinander | sechs: drei Bereiche, drei Themen, fünf Kartenlabels, Care/Repair, fünf Stichworte, sieben Stellen am Auto |
+| Eindeutigkeit | „Lackaufbereitung“ liegt in zwei Bereichen, auf keiner Karte steht ihr Bereich |
+| Kästen auf der Übersicht | 98, dazu 86 Klickziele und vier Kartengrößen |
+| Erster Artikel | nach 1.529 px am Rechner, nach 2.790 px am Handy |
+| Fotos | alle dunkel überblendet, weil Text darauf steht; dadurch sehen sie gleich aus |
+
+**Was daraus für beide Vorschläge folgt:**
+1. **Eine** Ordnung statt sechs: Aufbereitung, Karosserie, Lack, in der Reihenfolge der Überschrift. Jeder Artikel gehört zu genau einem Bereich (4 / 1 / 2, nach dem Themenplan 9 / 15 / 6).
+2. **Ein** Format für alle Artikel, Fotos unverdunkelt, Text daneben oder darunter.
+3. Kräftiges Blau heißt nur noch: **Hier sind Sie.**
+4. Werkzeuge stehen im passenden Artikel, nicht zwischen den Artikeln.
+
+**Lösungswege:**
+
+| Weg | Dafür | Dagegen |
+|---|---|---|
+| **Wegweiser:** Verzeichnis links, alle Bereiche untereinander | alles auf einen Blick, Bereich und Artikel stehen dauerhaft im Verzeichnis | braucht am Handy einen eigenen Knopf |
+| **Register:** drei Reiter, ein Bereich offen | wenig auf einmal, sehr klare Trennung | die anderen Bereiche liegen hinter einem Klick |
+| Tafel: drei Spalten nebeneinander | alle Artikel auf einen Blick | am Handy dasselbe wie der Wegweiser, Spalten werden mit 15 / 9 / 6 Artikeln ungleich lang |
+| Filterleiste über Kacheln | bekannt | das ist der heutige Entwurf: Karten springen um, der Bereich steht nur am Filter |
+
+**Gewählt: Wegweiser und Register.** Sie unterscheiden sich in der Grundidee, nicht nur in der Farbe.
+Recherche: [Lokale Navigation](https://www.nngroup.com/articles/local-navigation/), [„Sie sind hier“](https://www.nngroup.com/articles/navigation-you-are-here/), [Reiter richtig einsetzen](https://www.nngroup.com/articles/tabs-used-right/), [feste Kopfzeilen](https://www.nngroup.com/articles/sticky-headers/) (alle NN/g), [WCAG 2.4.8 Standort](https://www.w3.org/WAI/WCAG21/Understanding/location). Übernommen: Jede Seite kann die Einstiegsseite sein und braucht ihren Standort selbst; der offene Reiter ist an zwei Merkmalen erkennbar; feste Leisten so klein wie möglich und deckend.
+
+* [x] Ursache gemessen, Muster recherchiert, vier Wege verglichen
+* [x] Vorschlag 1 „Wegweiser“: Übersicht und alle sieben Artikel, Rechner und Handy
+* [x] Vorschlag 2 „Register“: Übersicht und alle sieben Artikel, Rechner und Handy
+* [x] Beide in einer Datei zum Umschalten, mit den echten Texten, Fotos und Werkzeugen (`blog-aufteilung.html`, öffnet sich per Doppelklick)
+* [x] Prüfung über sieben Fenstergrößen: Standort an jeder Scrollstelle, Überlauf, Trefferflächen, Schriftgröße, Kontrast, Textregeln, Bedienung; mit Gegenprobe
+* [x] Bilder für den User (`vorschlag-1-wegweiser.jpg`, `vorschlag-2-register.jpg`)
+* [ ] User wählt, danach Umbau des Entwurfs
+
+**So unterscheiden sie sich:**
+
+| | 1 „Wegweiser“ | 2 „Register“ |
+|---|---|---|
+| Übersicht | alle drei Bereiche untereinander, jede Zeile ein Artikel | drei Reiter, ein Bereich offen, darin seine Karten |
+| Wo bin ich? Rechner | feste Spalte links: Bereich, Artikel und Abschnitt blau markiert | oben die Reiter, beim Lesen ein Schild oben links |
+| Wo bin ich? Handy | blaue Zeile unter dem Logo, Antippen öffnet das ganze Verzeichnis | weiße Zeile unter dem Logo, Antippen führt zu den Reitern |
+| Stärke | alle Bereiche und Artikel stehen immer im Blick, ein Klick zu jedem Artikel | sehr kurze Übersicht, kräftiges Bild |
+| Schwäche | mehr Scrollen auf der Übersicht | andere Bereiche liegen hinter einem Klick |
+
+**Gemessen (1440 × 900 / 393 × 851):**
+
+| Punkt | Entwurf heute | 1 „Wegweiser“ | 2 „Register“ |
+|---|---|---|---|
+| Artikelname beim Lesen im Bild | 8 % / 3 % | 100 % / 100 % | 100 % / 100 % |
+| Bereich beim Lesen im Bild | 15 % / 13 % | 100 % / 100 % | 100 % / 100 % |
+| Erster Artikel beginnt bei | 1.529 / 2.790 px | 534 / 514 px | 476 / 457 px |
+| Übersicht ohne Kontakt und Fußzeile | 5.731 / 9.594 px | 3.277 / 3.174 px | 2.008 / 2.449 px |
+| Kästen auf der Übersicht | 98 | 9 / 7 | 7 / 7 |
+| Klickziele auf der Übersicht | 86 / 88 | 27 / 15 | 13 / 13 |
+
+**Wohin die Blöcke der heutigen Übersicht kommen (in beiden gleich):**
+- Kratzer-Block: nur noch im Artikel „Lackaufbereitung“, wo er hingehört
+- „Am Auto einsteigen“ und Fachwörter: zugeklappt unter „Nachschlagen“ hinter den Artikeln; am Auto führt jede Stelle direkt zum Artikel, die sieben Kurzantworten dort entfallen
+- Drei Verweiskarten: stattdessen je Bereich ein Verweis zur Leistungsseite
+- Entfallen: eigenes Suchfeld und Stichworte (die Suche der Website steht in der Kopfzeile), „Kurz beantwortet“ (dieselben Antworten stehen in den Artikeln), Werkstattclips, die Beschreibungen der alten Themenblöcke
+- Bleiben: FAQ, Meisterbetrieb, Kontakt, Fußzeile
+- Artikel: alle Texte und Werkzeuge sind da. Entfallen sind zwei der drei Fotos je Artikel und der allgemeine Satz unter „Häufige Fragen“; statt Artikeln aus anderen Bereichen folgen die des eigenen
+
+**Referenzen:**
+`docs/blog-redesign/aufteilung/vorlage.mjs`
+`docs/blog-redesign/aufteilung/skript.js`
+`docs/blog-redesign/aufteilung/pruefen.mjs`
 
 ### ⬜ Phase 8: Umsetzung in der Website (nach Freigabe)
 * [ ] eigener Branch, Blöcke als Komponenten unter 700 Zeilen, Daten aus `data/`
@@ -320,3 +398,13 @@ Adressen zu allen Beispielen stehen in `docs/blog-redesign/vorschau/inhalt/konze
 1. 🟠 **Hoch:** Am Handy (390 × 664) beginnt der erste Artikel erst bei 2.789 px, die ganze Übersicht ist 11.346 px hoch. Vorschlag: Artikel vor den Kratzer-Block oder den Block am Handy eingeklappt.
 2. 🟡 **Mittel:** Die Zeile über der Überschrift („Autoaufbereitung Wissen“) und der Einleitungstext nennen Karosserie und Lack nicht, die neue Überschrift schon.
 3. 🟢 **Gering:** Am Handy liegen die Stichworte unter dem Suchfeld beim Laden hinter der festen Leiste.
+
+### Phase 7b
+**Eingehalten:** Entwurf und Website unberührt ✅, zuerst sichtbar gemacht statt eingebaut ✅, echte Texte und Fotos ✅, gemessen statt geschätzt ✅, Dateien unter 700 Zeilen ✅, keine Gedankenstriche ✅
+**Behoben während der Arbeit:** Bei „weniger Bewegung“ (Windows meldet das oft systemweit) lag das Schild am Seitenanfang über den Reitern, weil das Skript mitten im Übergang maß; die Marke sprang schon auf den nächsten Bereich, als noch Zeilen des vorigen zu lesen waren; feine blaue Linien in weißen Karten auf Blau (Rundung per `clip-path` statt `border-radius`); der Verweis jedes Artikels zu seiner Leistungsseite fehlte zuerst.
+**Auffälligkeiten (nach Schwere), beim Umbau des Entwurfs zu beachten:**
+1. 🟡 **Mittel, betrifft Vorschlag 1:** Mit 30 Artikeln wird das Verzeichnis auf der Übersicht doppelt so hoch wie das Fenster. Ab etwa zwölf Artikeln dort nur die Titel des offenen Bereichs zeigen, wie es im Artikel schon ist.
+2. 🟡 **Mittel, betrifft Vorschlag 2:** Ab etwa sechs Artikeln je Bereich passt die Reihe der Artikel im Artikelkopf nicht mehr auf eine Zeile und muss seitlich geschoben werden (am Handy schon ab zwei).
+3. 🟢 **Gering:** Unter rund 670 px Fensterhöhe rollt das Verzeichnis in sich; die blaue Marke bleibt dabei im Bild.
+4. 🟢 **Gering:** Geprüft in Chrome. Safari nach der Wahl am echten Gerät ansehen.
+5. 🟢 **Gering:** Der Entwurf kürzt Übergänge bei „weniger Bewegung“ auf 0,01 ms. Beim Umbau auf `transition: none` stellen, sonst misst das Skript alte Abstände.
