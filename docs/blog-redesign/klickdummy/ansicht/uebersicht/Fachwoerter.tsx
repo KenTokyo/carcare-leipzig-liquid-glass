@@ -25,7 +25,7 @@ const Fachwoerter = () => {
   const zu = useCallback(() => setBlatt(false), []);
   const w = WOERTER[nr];
   return (
-    <section id="fachwoerter" data-stelle="fachwoerter" aria-labelledby="fachwoerter-titel" className="pt-28 lg:pt-36">
+    <section id="fachwoerter" data-stelle="fachwoerter" aria-labelledby="fachwoerter-titel" className="pt-12 lg:pt-[4.2rem]">
       <Auftritt id="wort-kopf" className="pb-8 lg:pb-12">
         <h2 id="fachwoerter-titel" className="text-[2.1rem] font-bold leading-[1.05] tracking-[-0.03em] text-gray-950 lg:text-[3.1rem]">Fachwörter von&nbsp;A&nbsp;bis&nbsp;Z</h2>
         <p className="mt-3 text-lg text-gray-700">Begriffe aus Karosserie, Lack und Aufbereitung, in ein bis zwei Sätzen erklärt.</p>

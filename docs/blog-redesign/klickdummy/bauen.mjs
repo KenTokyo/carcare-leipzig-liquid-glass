@@ -1,4 +1,4 @@
-// Baut den Klick-Dummy „Wegweiser, Version 2“ als EINE Datei: output/blog-klickdummy/blog-klickdummy.html
+// Baut den Klick-Dummy „Wegweiser, Version 3“ als EINE Datei: output/blog-klickdummy/blog-klickdummy.html
 //   npx tsx docs/blog-redesign/klickdummy/bauen.mjs
 // `ansicht/` ist eine kleine React-App mit den echten Bauteilen der Website, `buehne/` der Rahmen mit der Leiste darunter.
 // Dateien der Website werden nur GELESEN. Was in der Vorschau anders laufen muss (Adresse, Bilder, Versand), lenken
@@ -85,7 +85,7 @@ export const bauen = async () => {
   mkdirSync(ZIEL, { recursive: true });
   writeFileSync(path.join(ZIEL, 'blog-klickdummy.html'), seite);
   // Kurze Adresse: http://localhost:4401 (siehe LIESMICH) springt auf die Datei.
-  writeFileSync(path.join(ZIEL, 'index.html'), '<!doctype html><html lang="de"><head><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=blog-klickdummy.html"><title>Wissen, Vorschau Version 2</title></head><body><a href="blog-klickdummy.html">Zum Klick-Dummy</a></body></html>');
+  writeFileSync(path.join(ZIEL, 'index.html'), '<!doctype html><html lang="de"><head><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=blog-klickdummy.html"><title>Wissen, Vorschau Version 3</title></head><body><a href="blog-klickdummy.html">Zum Klick-Dummy</a></body></html>');
   const mb = (n) => `${(n / 1048576).toFixed(1)} MB`;
   console.log(`output/blog-klickdummy/blog-klickdummy.html: ${mb(seite.length)} (Skript ${mb(js.length)}, Stil ${mb(css.length)}, ${Object.keys(bilder).length} Bilder) in ${((Date.now() - start) / 1000).toFixed(1)} s`);
 };

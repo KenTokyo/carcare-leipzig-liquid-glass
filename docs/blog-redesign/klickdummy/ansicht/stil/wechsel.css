@@ -13,6 +13,8 @@ html[data-wechsel] .fixed.bottom-0.z-40 { view-transition-name: handyleiste; }
 ::view-transition-old(artikelfoto), ::view-transition-new(artikelfoto) { width: 100%; height: 100%; object-fit: cover; mix-blend-mode: normal; }
 ::view-transition-old(artikelfoto) { animation: none; }
 ::view-transition-new(artikelfoto) { animation: wi-kommt .4s ease-out both; }
+/* Zurück an eine Stelle, an der die Zeile des Artikels nicht zu sehen ist: Das große Foto geht mit der alten Seite. */
+::view-transition-old(artikelfoto):only-child { animation: wi-geht .2s ease-out both; }
 
 ::view-transition-old(root) { animation: wi-geht .2s ease-out both; }
 ::view-transition-new(root) { animation: wi-kommt .45s .12s ease-out both; }

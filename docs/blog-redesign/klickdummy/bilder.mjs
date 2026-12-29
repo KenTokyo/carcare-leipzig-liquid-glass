@@ -5,11 +5,12 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import path from 'node:path';
 import sharp from 'sharp';
+import { VORHER_NACHHER } from '../vorschau/inhalt/bilder.mjs';
 
 const K = '/assets/kacheln/';
 const G = '/assets/galerie/';
 
-// [Pfad, größte Breite in px]
+// [Pfad, größte Breite in px, Teil einer anderen Datei]
 const FOTOS = [
   [`${K}fahrzeugaufbereitung-leipzig-carcare.webp`, 1400],
   [`${K}innenaufbereitung-leipzig-carcare.webp`, 1500],
@@ -32,6 +33,8 @@ const FOTOS = [
   [`${G}cockpit-detailpinsel-leipzig-carcare.webp`, 800],
   [`${G}felgenreinigung-buerste-leipzig-carcare.webp`, 800],
   [`${G}aussenreinigung-sportwagen-leipzig-carcare.webp`, 800],
+  // Nur im Klick-Dummy: die helle linke Hälfte von „vorher | nachher“ als eigenes Bild für den Hintergrund. Beim Einbau als Datei anlegen.
+  [`${K}alcantara-lenkrad-vorher-leipzig-carcare.webp`, 996, { quelle: VORHER_NACHHER.quelle, ausschnitt: VORHER_NACHHER.vorher }],
 ];
 
 // Bausteine von Kopf und Fußzeile, unverändert übernommen.
@@ -49,10 +52,10 @@ const daten = (typ, puffer) => `data:${typ};base64,${puffer.toString('base64')}`
 export const bilderLaden = async (wurzel) => {
   const lager = path.join(wurzel, 'output/blog-klickdummy/.lager');
   mkdirSync(lager, { recursive: true });
-  const paare = await Promise.all(FOTOS.map(async ([pfad, breite]) => {
-    const roh = readFileSync(path.join(wurzel, 'public', pfad));
-    const fertig = path.join(lager, `${createHash('sha1').update(roh).update(`${breite}/72`).digest('hex').slice(0, 16)}.webp`);
-    if (!existsSync(fertig)) writeFileSync(fertig, await sharp(roh).resize({ width: breite, withoutEnlargement: true }).webp({ quality: 72, effort: 5 }).toBuffer());
+  const paare = await Promise.all(FOTOS.map(async ([pfad, breite, teil]) => {
+    const roh = readFileSync(path.join(wurzel, teil?.quelle ?? path.join('public', pfad)));
+    const fertig = path.join(lager, `${createHash('sha1').update(roh).update(`${breite}/72${teil ? `/ab ${teil.ausschnitt.left}` : ''}`).digest('hex').slice(0, 16)}.webp`);
+    if (!existsSync(fertig)) writeFileSync(fertig, await (teil ? sharp(roh).extract({ left: teil.ausschnitt.left, top: teil.ausschnitt.top, width: teil.ausschnitt.width, height: teil.ausschnitt.height }) : sharp(roh)).resize({ width: breite, withoutEnlargement: true }).webp({ quality: 72, effort: 5 }).toBuffer());
     return [pfad, daten('image/webp', readFileSync(fertig))];
   }));
   for (const pfad of UNVERAENDERT) {

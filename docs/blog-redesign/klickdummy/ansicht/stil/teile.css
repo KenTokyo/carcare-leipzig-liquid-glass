@@ -18,7 +18,11 @@
 .wi-link:focus-visible { outline: 3px solid rgb(var(--cc-signal-blue-rgb)); outline-offset: 6px; border-radius: 1.75rem; }
 
 /* Stellen am Auto: beschriftete Marken, nie nur ein Punkt. Der Ring atmet, solange nichts gewählt ist. */
-.wi-stelle { position: absolute; display: flex; align-items: center; gap: .5rem; height: 2.25rem; margin: -1.125rem 0 0 -1.125rem; padding: 0 .95rem 0 .55rem; border-radius: 2rem; background: #fff; color: rgb(var(--cc-carbon-rgb)); font-size: .92rem; font-weight: 700; white-space: nowrap; box-shadow: 0 8px 24px rgb(8 11 16 / .3); transform-origin: 1.125rem 50%; transition: background-color .3s, color .3s, opacity .4s; }
+/* `--rand` und der halbe Punkt ergeben die Mitte des Punkts, die genau auf der Stelle am Auto liegt. */
+.wi-stelle { --rand: .55rem; --weg: calc(var(--rand) + .575rem); position: absolute; display: flex; align-items: center; gap: .5rem; height: 2.25rem; margin: -1.125rem 0 0 calc(var(--weg) * -1); padding: 0 .95rem 0 var(--rand); border-radius: 2rem; background: #fff; color: rgb(var(--cc-carbon-rgb)); font-size: .92rem; font-weight: 700; white-space: nowrap; box-shadow: 0 8px 24px rgb(8 11 16 / .3); transform-origin: var(--weg) 50%; transition: background-color .3s, color .3s, opacity .4s; }
+/* Nahe am rechten Bildrand öffnet das Schild nach links, sonst schnitte die Bildkante es an. */
+.wi-stelle[data-seite=links] { flex-direction: row-reverse; margin: -1.125rem calc(var(--weg) * -1) 0 0; padding: 0 var(--rand) 0 .95rem; transform-origin: calc(100% - var(--weg)) 50%; }
+@media (min-width: 1024px) and (max-width: 1199px) { .wi-stelle, .wi-stelle[data-seite=links] { --rand: .45rem; gap: .35rem; padding-inline: var(--rand) .7rem; font-size: .84rem; } .wi-stelle[data-seite=links] { padding-inline: .7rem var(--rand); } }
 .wi-stelle i { position: relative; width: 1.15rem; height: 1.15rem; flex: none; border-radius: 50%; background: rgb(var(--cc-trust-blue-rgb)); box-shadow: inset 0 0 0 .32rem #cfe0fb; transition: box-shadow .3s, background-color .3s; }
 .wi-stelle i::after { content: ''; position: absolute; inset: 0; border-radius: 50%; border: 2px solid rgb(var(--cc-trust-blue-rgb)); animation: wi-atem 3.4s calc(var(--nr) * .45s) ease-out infinite; }
 @keyframes wi-atem { 0% { transform: scale(1); opacity: .85; } 45%, 100% { transform: scale(1.62); opacity: 0; } }

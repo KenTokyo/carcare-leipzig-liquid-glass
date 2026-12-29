@@ -1,0 +1,26 @@
+/* Fotos durchscheinend hinter Text und Bild (Kulisse.tsx). Wie auf der Startseite reicht die Fläche über die ganze
+   Seitenbreite: `--aussen` ist der Rand neben dem Inhalt, `--links` die Spalte des Verzeichnisses. */
+.wi-buehne { position: relative; isolation: isolate; }
+.wi-kulisse { --schleier: .52; --behaelter: 40rem; --links: 0rem; --aussen: max(1.5rem, calc((100vw - 2 * var(--cc-shell-gap) - var(--behaelter)) / 2)); position: absolute; z-index: -1; pointer-events: none; inset: -3rem calc(var(--aussen) * -1) -3.5rem calc((var(--aussen) + var(--links)) * -1); }
+.wi-kulisse:is([data-art=start], [data-art=kopf]) { top: 0; bottom: 0; }
+.wi-kulisse-stand { position: relative; height: 100%; }
+/* Der weiße Rand deckt die letzten Bildzeilen. Bei 125, 150 oder 275 Prozent Bildschirmgröße rundet der Browser das Foto eine
+   Zeile größer als die Verläufe darüber, und die stünde als graue Linie im Weiß. */
+.wi-kulisse-stand::after { content: ''; position: absolute; inset: -1px 0; background: rgb(255 255 255 / var(--schleier)); box-shadow: inset 0 3px #fff, inset 0 -3px #fff; }
+.wi-kulisse[data-art=grau] img { filter: grayscale(1); }
+@media (min-width: 768px) { .wi-kulisse { --behaelter: 48rem; } }
+/* Am Handy beginnt das Foto erst bei den Bildern, die Überschrift darüber steht auf reinem Weiß. */
+@media (max-width: 1023px) { .wi-bilder { position: relative; } }
+/* Am Rechner liegt es hinter dem ganzen Abschnitt und bleibt stehen, solange der höher ist als das Fenster. */
+@media (min-width: 1024px) {
+  .wi-kulisse { --schleier: .46; --behaelter: 64rem; --links: 16rem; top: 1px; bottom: 1px; }
+  .wi-kulisse-stand { position: sticky; top: 0; height: min(100%, 100vh); }
+  /* Ein Pixel Abstand zum Abschnitt, sonst verdeckte dieser Rand die feine Trennlinie darüber. */
+  .wi-kulisse-stand::after { inset: -1px; box-shadow: inset 0 0 0 3px #fff; }
+  .wi-kulisse[data-art=start] .wi-kulisse-stand::after { background: linear-gradient(to right, rgb(255 255 255 / .52) 58%, rgb(255 255 255 / .25) 78%); }
+  /* Breite Fotos verdecken die Mitte des Verlaufs. Er sitzt dort höher, damit er hinter der Überschrift zu sehen ist. */
+  .wi-kulisse[data-art=breit] { --schleier: .32; bottom: 30%; }
+  .wi-weg { z-index: 1; }
+}
+@media (min-width: 1280px) { .wi-kulisse { --behaelter: 80rem; --links: 18.25rem; } }
+@media (min-width: 1536px) { .wi-kulisse { --behaelter: 96rem; } }

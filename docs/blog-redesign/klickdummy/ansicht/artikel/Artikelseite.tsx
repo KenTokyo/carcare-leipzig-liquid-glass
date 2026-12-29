@@ -3,7 +3,7 @@ import FaqListe from '../../../../../components/FaqListe';
 import Auftritt from '../grund/Auftritt';
 import Bild from '../grund/Bild';
 import { PAKETE, artikelVon, bereichVon, naechster, type Artikel } from '../grund/inhalt';
-import { Leitartikel, Zeile } from '../uebersicht/Uebersicht';
+import { Reihe } from '../uebersicht/Uebersicht';
 import Werkzeug from '../werkzeuge/Werkzeug';
 import Ablauf from './Ablauf';
 import Kopf from './Kopf';
@@ -41,7 +41,7 @@ const Artikelseite = ({ a }: { a: Artikel }) => {
       <Abschnitt id="wann" titel="Wann lohnt sich das?" schluessel={a.slug}><Liste punkte={a.whenItPays} art="haken" schluessel={`${a.slug}-wann`} /></Abschnitt>
       <Ablauf a={a} />
       <Abschnitt id="kosten" titel="Kostenfaktoren" schluessel={a.slug}><Liste punkte={a.costFactors} schluessel={`${a.slug}-kosten`} /><Preise a={a} /></Abschnitt>
-      <Abschnitt id="tipps" titel="Profi-Tipps" schluessel={a.slug} breit>
+      <Abschnitt id="tipps" titel="Profi-Tipps" schluessel={a.slug} breit foto={a.tippFoto.src}>
         <div className="grid gap-8 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,1fr)] lg:gap-14">
           <ul className="wi-liste order-2 lg:order-none lg:self-center">
             {a.tips.map((t, i) => <li key={t}><Auftritt id={`${a.slug}-tipp-${i}`} hub={16} className="py-6 text-[1.2rem] leading-[1.5] text-gray-950">{gross(t)}</Auftritt></li>)}
@@ -51,13 +51,12 @@ const Artikelseite = ({ a }: { a: Artikel }) => {
       </Abschnitt>
       <Abschnitt id="fehler" titel="Häufige Fehler" schluessel={a.slug}><Liste punkte={a.mistakes} art="kreuz" schluessel={`${a.slug}-fehler`} /></Abschnitt>
       <Abschnitt id="fragen" titel="Fragen" schluessel={a.slug}><FaqListe faqs={a.faqs} idPraefix={`wissen-${a.slug}`} /></Abschnitt>
-      <section id="weiter" aria-labelledby="weiter-titel" className="border-t border-gray-200 pt-14 lg:pt-20">
+      <section id="weiter" aria-labelledby="weiter-titel" className="wi-buehne border-t border-gray-200 pb-14 pt-14 lg:pb-[4.2rem] lg:pt-20">
         <Auftritt id={`${a.slug}-weiter`} className="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2 pb-8 lg:pb-10">
           <h2 id="weiter-titel" className="text-[1.85rem] font-bold leading-[1.1] tracking-[-0.028em] text-gray-950 lg:text-[2.1rem]">Weiterlesen</h2>
-          <p className="text-lg text-gray-700">{folgt.bereich === a.bereich ? `Nächster Artikel in ${bereichVon(a.bereich).titel}` : `Nächster Bereich: ${bereichVon(folgt.bereich).titel}`}</p>
+          <p className="text-lg text-gray-900">{folgt.bereich === a.bereich ? `Nächster Artikel in ${bereichVon(a.bereich).titel}` : `Nächster Bereich: ${bereichVon(folgt.bereich).titel}`}</p>
         </Auftritt>
-        <Leitartikel a={folgt} />
-        {weitere.length > 0 && <div className="mt-8 lg:mt-10">{weitere.map((x) => <Zeile key={x.slug} a={x} />)}</div>}
+        <Reihe artikel={[folgt, ...weitere]} />
       </section>
     </article>
   );

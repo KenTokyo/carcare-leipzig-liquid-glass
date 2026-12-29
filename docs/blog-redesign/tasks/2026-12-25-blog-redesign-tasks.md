@@ -9,10 +9,10 @@
 
 ## Hier weitermachen
 
-**Stand 2026-12-29 (nachts):** Der User hat **Vorschlag 1 „Wegweiser“** gewählt („vom Aufbau her viel, viel besser“), die Darstellung aber klar abgelehnt: zu schäbig, kein echter Klick-Dummy, keine Bewegung zu sehen, unten zu viele Kacheln.
-Deshalb gibt es seit Phase 7c einen **Klick-Dummy „Version 2“** mit den echten Bauteilen der Website: gleiche Aufteilung wie Vorschlag 1, neue Gestaltung. **Jetzt entscheidet der User**, ob das Aussehen so passt. Erst dann geht es in die Website (Phase 8). Entwurf und Website sind unverändert.
+**Stand 2026-12-29 (nachts):** Der User hat **Vorschlag 1 „Wegweiser“** gewählt, dafür gibt es einen **Klick-Dummy** mit den echten Bauteilen der Website. Version 2 hat das Aussehen getroffen („OK das ist hammer“, Phase 7c), dazu kam ein Wunsch: hinter jedem Foto dasselbe Foto groß und durchscheinend, wie auf der Startseite.
+Das zeigt **Version 3** (Phase 7d). **Jetzt entscheidet der User**, ob sie in die Wissensseite eingebaut wird (Phase 8, zuerst nur auf diesem Branch). Entwurf und Website sind unverändert.
 Klick-Dummy bauen und prüfen (landet in `output/blog-klickdummy/`, nicht im Git): `npx tsx docs/blog-redesign/klickdummy/bauen.mjs`, danach `…/pruefen.mjs`. Aufbau und Regeln: `docs/blog-redesign/klickdummy/LIESMICH.md`.
-Ansehen am Rechner: `http://localhost:4401` = Klick-Dummy Version 2, `http://localhost:4400` = älterer Entwurf (nicht verwechseln, Startbefehl im LIESMICH).
+Ansehen am Rechner: `http://localhost:4401` = Klick-Dummy Version 3, `http://localhost:4400` = älterer Entwurf (nicht verwechseln, Startbefehl im LIESMICH).
 Entschieden sind die Adresse (`/wissen`, die acht alten Adressen mit 301) und die Hauptüberschrift („Autoaufbereitung, Karosserie und Lack verständlich erklärt.“).
 Alles liegt auf dem Branch `2026-12-25-blog-redesign` (`main` vom 27.12. ist eingemischt), `main` und `test` enthalten davon nichts.
 Die Vorschau online zeigt noch die Fassung vom 25.12., hochgeladen wird nur auf Wunsch des Users.
@@ -360,7 +360,7 @@ Recherche: [Lokale Navigation](https://www.nngroup.com/articles/local-navigation
 * [x] Handyfassung: Zeile unter dem Logo mit Bereich und Artikel, das Verzeichnis öffnet als Blatt an der Stelle, an der man ist
 * [x] Prüfung `pruefen.mjs`: 19 Läufe, rund 8.000 Messstellen, sechs Breiten von 360 bis 1920 px, ohne Fund, mit Gegenprobe. Geprüft unter „weniger Bewegung“, wie Windows es beim User meldet
 * [x] Dem User gezeigt (2026-12-29)
-* [ ] Entscheidung des Users zum Aussehen
+* [x] Entscheidung des Users zum Aussehen (2026-12-29): „OK das ist hammer“, dazu eine Anpassung, siehe Phase 7d
 
 **Stopp-Punkt:** Nichts davon geht in den Entwurf, in die Website oder ins Netz, bevor der User es sagt.
 
@@ -369,9 +369,43 @@ Recherche: [Lokale Navigation](https://www.nngroup.com/articles/local-navigation
 `docs/blog-redesign/klickdummy/ansicht/uebersicht/Uebersicht.tsx`
 `docs/blog-redesign/klickdummy/ansicht/artikel/Artikelseite.tsx`
 
+### ✅ Phase 7d: Fotos auch durchscheinend dahinter, Version 3
+**Ziel:** Wunsch des Users vom 2026-12-29: „Wenn die Bilder gezeigt werden soll hinter den Bilder, wie auf der Hauptseite die selben bilder als Teiltransparent mit radialen Verlauf hinter dem Textbereich und Bildbereich sein.“ Nur im Klick-Dummy, die Website bleibt unberührt.
+
+**Vorbild auf der Startseite (gelesen und fotografiert):** „Leistungen“ und „Autoaufbereitung“ legen das Foto der offenen Karte groß hinter Kopf und Karten (`components/PhotoBackdrop.tsx`). Darüber drei weiße Schleier: senkrecht (75, 18, 45 %), links für den Text (85 % bis 0 bei der Mitte) und radial (ab 33 % des Radius bis ganz weiß bei 90 %). Wechselt die offene Karte, blendet das Foto in 0,6 s über.
+
+**Lösungswege**
+
+| Weg | Gut | Schlecht |
+|---|---|---|
+| A: ein stehendes Foto hinter der ganzen Seite, wie auf vier Unterseiten | sehr ruhig | Fachwörter, Fragen und Listen haben kein eigenes Foto, lägen aber trotzdem auf einem |
+| B: je Bereich das Foto seines großen Artikels, scrollt mit | wie die Startseite am Rechner | neben den Zeilen darunter stünde das falsche Foto |
+| **C: wie B, aber das Foto folgt dem Artikel, um den es gerade geht** (Maus darüber, sonst der in der Fenstermitte) und steht, solange der Bereich höher als das Fenster ist | entspricht „Foto der offenen Karte“ auf der Startseite, dazu eine ruhige Bewegung beim Scrollen | braucht einen gleichmäßigeren Schleier, weil überall Schrift stehen kann |
+
+**Gewählt: C** mit dem Bauteil der Website, im Klick-Dummy kommen nur Fläche und Schleier dazu.
+
+**To-dos**
+* [x] Hintergrund überall, wo ein Foto steht: Einstieg, drei Bereiche, „Wo sitzt das Problem?“, Artikelkopf, „Vorher und nachher“, „Fläche im Vergleich“ (dort in Grau wie das Foto davor), Ablauf, Profi-Tipps und Weiterlesen
+* [x] Das Foto folgt dem Artikel: Maus oder Tastaturfokus, sonst die Zeile in der Fenstermitte. Es blendet in 0,6 s über und bleibt stehen, solange der Abschnitt höher als das Fenster ist
+* [x] Schleier so gewählt, dass jede Schrift lesbar bleibt (am Rechner 46 % Weiß zusätzlich zum Verlauf, am Handy 52 %), Texte auf dem Foto eine Stufe dunkler, Verzeichnis links steht auf Weiß
+* [x] Am Handy beginnt das Foto erst bei den Bildern, die Überschrift darüber bleibt auf reinem Weiß (Vorgabe des Users vom 16. und 17.10. für die Startseite)
+* [x] Angesehen: 1440, 1920 und 2560 px (150 %), Tablet 820, 1024 und 1100 px, Handy 393 px; Überblenden mit Maus, Tastatur und beim Scrollen, Seitenwechsel hin und zurück
+* [x] Neue Prüfung `kulisse`: Liegt hinter jedem Foto dasselbe Foto, ist es zu sehen, endet es ohne Kante, folgt es dem Artikel? Fünf Fenster, auch bei 125, 150 und 275 Prozent
+* [x] „Neu in Version 3“, LIESMICH und Prüfung nachgezogen; alles am fertigen Stand geprüft: 25 Läufe, 8952 Messstellen, keine Funde; keine graue Naht am Seitenrand in sechs Fenstern; `npx tsc --noEmit` ohne Fehler
+* [x] Dem User gezeigt (2026-12-29)
+* [ ] Entscheidung des Users: Version 3 in die Wissensseite einbauen?
+
+**Stopp-Punkt:** wie in Phase 7c.
+
+**Referenzen:**
+`docs/blog-redesign/klickdummy/ansicht/grund/Kulisse.tsx`
+`docs/blog-redesign/klickdummy/ansicht/stil/kulisse.css`
+`components/PhotoBackdrop.tsx` (nur gelesen)
+
 ### ⬜ Phase 8: Umsetzung in der Website (nach Freigabe)
 * [ ] eigener Branch, Blöcke als Komponenten unter 700 Zeilen, Daten aus `data/`
 * [ ] Datum und verantwortliche Person sichtbar und als `dateModified`/`author` im Schema (L20-07)
+* [ ] Auffälligkeiten aus den Kommentaren zu Phase 7c und 7d mitnehmen
 * [ ] alle Messwerkzeuge gegen den neuen Build
 
 ### ⬜ Phase 9: Inhalte
@@ -473,3 +507,12 @@ Recherche: [Lokale Navigation](https://www.nngroup.com/articles/local-navigation
 6. 🟢 **Gering:** Geprüft in Chrome ohne Grafikkarte. Safari und echte Handys vor dem Livegang ansehen, vor allem Fotowechsel, Lackansicht (WebGL) und die Glasleiste am Handy.
 7. 🟢 **Gering:** Steht Windows auf 125 oder 150 Prozent Bildschirmgröße, zeigte die Seite links und rechts eine feine graue Linie, sobald die Fußzeile dahinterliegt. Seite und weißer Rahmen enden im selben Bildpunkt (`--cc-shell-gap` ist 1vw, also krumm). Im Klick-Dummy behoben: Die Seite reicht 2px unter den Rahmen (`ansicht.css`). **Die heutige Website hat die Linie auch**, etwas schwächer (gemessen auf der Wissensseite, Helligkeit 230 bis 241 statt 255). Beim Einbau dieselbe Zeile an `.site-main-shell` in `index.css` versuchen und nachmessen.
 **Nachtrag 2026-12-29:** Im Verzeichnis zeigten Nachbarartikel unter der Maus keine Farbe und die übrigen ein zu helles Blau, jetzt überall das lesbare Blau der Website. Der Klick-Dummy ist zusätzlich unter `http://localhost:4401` zu sehen.
+
+### Phase 7d
+**Eingehalten:** Planung vor Code ✅, Lösungswege verglichen ✅, Bauteil der Startseite unverändert mitbenutzt und nur gelesen ✅, Website unberührt ✅, gemessen statt geschätzt ✅, jede neue Prüfung mit Gegenprobe am alten Stand ✅, Dateien unter 700 Zeilen ✅ (größte 262), CSS vor JavaScript ✅, keine Endlos-Animation ✅, keine Gedankenstriche ✅
+**Behoben während der Arbeit:** Der weiße Rand des Hintergrunds verdeckte zuerst das Verzeichnis; bei 150 und 275 Prozent Bildschirmgröße stand an Ober- und Unterkante eine feine graue Linie (die Prüfung maß bis dahin nur bei 100 Prozent); der Schutz dagegen verdeckte zunächst die Trennlinien der Abschnitte; beim Weg zurück zur Übersicht blieb das große Artikelfoto eine halbe Sekunde stehen und verschwand dann auf einen Schlag, wenn seine Zeile gerade nicht zu sehen war (schon in Version 2); am Autofoto stieß das Schild „Stoßfänger“ an den Bildrand, bei 1024 px lagen „Seitenwand“ und „Laderaum“ übereinander (beide Schilder öffnen jetzt nach links, der Rundgang prüft Schilder mit); stürzte ein Browser ab, brach die ganze Prüfung ab (jetzt wiederholt sie den Lauf, und ein Lauf ohne Messung zählt als Fund).
+**Auffälligkeiten (nach Schwere), beim Einbau in die Website zu beachten:**
+1. 🟡 **Mittel:** Die heutige Startseite hat dieselbe graue Linie an Ober- und Unterkante des Fotos hinter „Leistungen“ (gemessen am Build vom 27.12.: bis 21 Helligkeitsstufen bei 125 Prozent, 12 bei 150, 28 am Handy). Foto und Verläufe werden bei krummen Bildpunkten verschieden gerundet. Am besten zentral in `components/PhotoBackdrop.tsx` beheben, dann entfällt der weiße Rand in `kulisse.css`.
+2. 🟡 **Mittel:** Das Foto hinter „Vorher und nachher“ gibt es nur im Klick-Dummy, `bilder.mjs` schneidet es aus der Vergleichsaufnahme. Für die Website als eigene Datei anlegen, mit Eintrag in `data/bildherkunft.ts`.
+3. 🟢 **Gering:** Drei Kleinigkeiten beim Einbau mitnehmen: höherer `z-index` am Verzeichnis (sonst deckt der weiße Auslauf es zu), die Regel für `::view-transition-old(artikelfoto):only-child` in `wechsel.css` (sonst steht das alte Foto beim Rückweg kurz über der neuen Seite) und die dunkleren Texte auf dem Foto (`gray-900` statt `gray-700`, damit ist der Kontrast überall gemessen in Ordnung).
+4. 🟢 **Gering:** Flüssigkeit mit echter Grafikkarte bei 2560 × 1300 und 150 Prozent ohne Unterschied (215 Bilder je Sekunde mit, 214 ohne), am nachgestellten Handy mit viermal langsamerem Prozessor 222 zu 235. Echte Handys und Safari bleiben eine Prüfung von Hand.

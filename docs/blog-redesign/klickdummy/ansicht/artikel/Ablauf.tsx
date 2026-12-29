@@ -16,7 +16,7 @@ const Ablauf = ({ a }: { a: Artikel }) => {
   }, []);
   const n = a.process.length;
   return (
-    <Abschnitt id="ablauf" titel="Ablauf" schluessel={a.slug} breit>
+    <Abschnitt id="ablauf" titel="Ablauf" schluessel={a.slug} breit foto={a.ablaufFoto.src}>
       <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.08fr)] lg:gap-14">
         <Auftritt id={`${a.slug}-ablauf-foto`} className="lg:sticky lg:top-[calc(9.5rem+var(--cc-shell-gap,0px))] lg:self-start">
           <Bild foto={a.ablaufFoto} className="aspect-[3/2] rounded-[1.75rem] lg:aspect-[5/6] lg:max-h-[calc(100vh-12rem)] lg:w-full" />

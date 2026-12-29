@@ -28,6 +28,16 @@ const stand = ({ breit, artikel }) => {
     else if (artikel && innerWidth >= 390) { const n = [...zeile.children].at(-1); if (n.scrollWidth > n.clientWidth + 1) f.push(`Ortszeile gekürzt: ${zeile.textContent}`); }
   }
 
+  // Schilder am Autofoto: ganz im Foto und nicht übereinander. Der Ausschnitt des Fotos schneidet sie sonst still ab.
+  if (breit && !document.querySelector('.wi-auto[data-gewaehlt=true]')) {
+    const foto = document.querySelector('.wi-auto')?.getBoundingClientRect();
+    const schilder = [...document.querySelectorAll('.wi-stelle')].map((e) => ({ name: e.textContent, r: e.getBoundingClientRect() }));
+    schilder.forEach(({ name, r }, i) => {
+      if (r.left < foto.left + 6 || r.right > foto.right - 6 || r.top < foto.top + 6 || r.bottom > foto.bottom - 6) f.push(`Schild „${name}“ ragt an den Rand des Fotos`);
+      schilder.slice(i + 1).forEach((n) => { if (r.left < n.r.right && n.r.left < r.right && r.top < n.r.bottom && n.r.top < r.bottom) f.push(`Schilder „${name}“ und „${n.name}“ liegen übereinander`); });
+    });
+  }
+
   const stellen = [];
   const flaeche = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
   const rgba = (farbe) => { flaeche.clearRect(0, 0, 1, 1); flaeche.fillStyle = farbe; flaeche.fillRect(0, 0, 1, 1); return [...flaeche.getImageData(0, 0, 1, 1).data]; };

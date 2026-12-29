@@ -43,9 +43,10 @@ button:focus-visible{outline:2px solid #2f80ed;outline-offset:2px}
 .gruppe button{display:block;width:100%;text-align:left;padding:8px 12px;border-radius:12px;font-weight:500;transition:background .15s}
 .gruppe button:hover{background:#eef4fd}
 .gruppe button[aria-current=true]{background:#0b3d91;color:#fff;font-weight:700}
-#neues{left:min(420px,calc(100vw - 416px));width:400px;padding:24px 26px 22px}
+#neues{left:min(420px,calc(100vw - 446px));width:430px;max-height:calc(100% - 90px);overflow:auto;padding:24px 26px 18px}
 #neues h2{font-size:20px;letter-spacing:-.02em;margin-bottom:12px}
 #neues ul{padding:0}
+#neues ul+h2{margin-top:14px;font-size:16px}
 #neues li{list-style:none;padding:10px 0;border-top:1px solid #d8e8ff;color:#3d454f}
 #neues b{color:#080b10}
 

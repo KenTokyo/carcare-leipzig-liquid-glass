@@ -4,15 +4,17 @@ import BereichsPlakette from '../../../../../components/BereichsPlakette';
 import GanzwortTitel from '../../../../../components/GanzwortTitel';
 import { RUHIG } from '../grund/Auftritt';
 import Bild from '../grund/Bild';
+import Kulisse from '../grund/Kulisse';
 import { bereichVon, datum, type Artikel } from '../grund/inhalt';
 
 const Kopf = ({ a }: { a: Artikel }) => {
   const b = bereichVon(a.bereich);
   const rein = (verzug: number) => ({ initial: { opacity: 0, y: 22 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.75, delay: verzug, ease: RUHIG } });
   return (
-    <header id="kopf" data-stelle="kopf" className="flex flex-col pt-[9.75rem] md:pt-[11.5rem] lg:pt-[9.5rem]">
+    <header id="kopf" data-stelle="kopf" className="wi-buehne flex flex-col pt-[9.75rem] md:pt-[11.5rem] lg:pt-[9.5rem]">
+      <Kulisse src={a.foto.src} art="kopf" />
       <nav aria-label="Ort" className="hidden items-center gap-2 text-[1.02rem] font-bold lg:flex">
-        <a href="/wissen" className="wi-verweis py-1 text-gray-700">Wissen</a>
+        <a href="/wissen" className="wi-verweis py-1 text-gray-900">Wissen</a>
         <ChevronRight size={17} aria-hidden="true" className="text-gray-600" />
         <a href={`/wissen#${b.id}`} className="wi-verweis py-1 text-blue-600">{b.titel}</a>
         <BereichsPlakette bereich={b.art} className="ml-2" />
@@ -28,7 +30,7 @@ const Kopf = ({ a }: { a: Artikel }) => {
         </div>
       </motion.div>
       <Bild foto={a.foto} daten={{ 'data-kopffoto': '' }} className="order-1 aspect-[16/9] rounded-[1.5rem] sm:aspect-[2/1] lg:order-none lg:mt-12 lg:rounded-[2rem]" />
-      <p className="order-4 flex flex-wrap gap-x-6 gap-y-1 pb-14 pt-7 text-[0.98rem] text-gray-600 lg:order-none lg:pb-24 lg:pt-5"><span>Stand {datum(a.stand)}</span><span>{a.readTime} Lesezeit</span></p>
+      <p className="order-4 flex flex-wrap gap-x-6 gap-y-1 pb-14 pt-7 text-[0.98rem] text-gray-800 lg:order-none lg:pb-24 lg:pt-5"><span>Stand {datum(a.stand)}</span><span>{a.readTime} Lesezeit</span></p>
     </header>
   );
 };

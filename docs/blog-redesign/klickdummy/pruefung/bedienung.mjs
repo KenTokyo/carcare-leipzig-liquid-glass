@@ -41,11 +41,21 @@ const lauf = (arbeit) => ({ breite, hoehe, funde }) => mitSeite({ breite, hoehe,
 
 export const wege = lauf(async ({ seite, breit, melde, erwarte, tippe }) => {
   if (await seite.evaluate(() => matchMedia('(prefers-reduced-motion: reduce)').matches)) melde('Bewegungen sind abgeschaltet');
-  // Zählt die Wechsel, bei denen das Foto wirklich wächst.
+  // Zählt die Wechsel, bei denen das Foto wirklich wächst, und die, bei denen es ohne Gegenstück stehen bleibt, statt auszublenden.
   await seite.evaluate(() => {
     const echt = document.startViewTransition.bind(document);
-    window.fotoWechsel = 0;
-    document.startViewTransition = (f) => { const u = echt(f); u.ready.then(() => { if (document.getAnimations().some((a) => a.effect?.pseudoElement === '::view-transition-group(artikelfoto)')) window.fotoWechsel += 1; }, () => {}); return u; };
+    window.fotoWechsel = 0; window.fotoSteht = 0; window.fotoGeht = 0;
+    const traeger = () => document.querySelectorAll('[style*="artikelfoto"]').length;
+    const laeuft = (teil) => document.getAnimations().some((a) => a.effect?.pseudoElement === `::view-transition-${teil}(artikelfoto)`);
+    document.startViewTransition = (f) => {
+      const alt = traeger();
+      const u = echt(f);
+      u.ready.then(() => {
+        if (laeuft('group')) window.fotoWechsel += 1;
+        if (alt && !traeger()) { if (laeuft('old')) window.fotoGeht += 1; else window.fotoSteht += 1; }
+      }, () => {});
+      return u;
+    };
   });
 
   // Verzeichnis: Artikel öffnen, zum Abschnitt springen, zurück an die alte Stelle
@@ -87,6 +97,15 @@ export const wege = lauf(async ({ seite, breit, melde, erwarte, tippe }) => {
   }
   if (gesehen.size !== 7) melde(`Weiterlesen zeigt ${gesehen.size} statt 7 Artikel`);
   await erwarte('Foto wächst beim Weiterlesen nicht jedes Mal', () => window.fotoWechsel >= 8);
+  // Zurück an eine Stelle, an der die Zeile des Artikels nicht zu sehen ist: Das große Foto blendet aus, statt stehen zu bleiben.
+  const klick = (ziel) => seite.evaluate((a) => document.querySelector(a).click(), ziel);
+  await warte(700); await klick('.wi-weg .wi-bereich');
+  await erwarte('Übersicht öffnet nicht aus dem Artikel', h1, 'verständlich erklärt');
+  await warte(900); await seite.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+  await warte(400); await klick('.wi-weg a[href$="/farbtongenauigkeit"]');
+  await erwarte('Artikel öffnet nicht von ganz oben', h1, 'Farbton');
+  await warte(900); await klick('.wi-weg .wi-bereich');
+  await erwarte('Foto bleibt beim Rückweg ohne Gegenstück stehen, statt auszublenden', () => window.fotoGeht === 1 && window.fotoSteht === 0);
 
   // Zwei Klicks kurz hintereinander: Der zweite löst den ersten Wechsel ab, läuft selbst sauber durch und räumt am Ende auf.
   await warte(900);
@@ -213,7 +232,7 @@ export const rahmenPruefen = async ({ funde, ab, bis }) => {
     const b = await innen().evaluate(() => innerWidth);
     if (b !== 390) melde(`Handy ist ${b} px breit`);
     await seite.click('#neu');
-    if (await seite.evaluate(() => document.getElementById('neues').hidden)) melde('„Neu in Version 2“ öffnet nicht');
+    if (await seite.evaluate(() => document.getElementById('neues').hidden)) melde('„Neu in Version 3“ öffnet nicht');
     await seite.click('#wahl');
     await seite.click('#gruppen [data-id="spot-repair"]');
     await seite.waitForFunction(() => /Spot-Repair/.test(document.getElementById('wahl-name').textContent), { timeout: 4000 }).catch(() => melde('Auswahl aus der Liste springt nicht'));

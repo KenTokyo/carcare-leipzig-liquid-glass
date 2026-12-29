@@ -17,11 +17,11 @@ export const ansichtHolen = () => {
   writeFileSync(EINZELN, JSON.parse(inhalt));
 };
 
-// Gegenprobe: baut absichtlich Fehler ein (Verzeichnis weg, Schrift zu hell, Abschnitt zu breit, Scrollbalken
-// im Handy). Dann MÜSSEN Rundgang und Rahmen Funde melden.
-const FEHLER = '.wi-weg, .wi-ortszeile { visibility: hidden !important; } main p { color: #b9bec6 !important; } #definition, #aufbereitung { width: 130vw !important; } html { scrollbar-width: auto !important; } html::-webkit-scrollbar { display: block !important; width: 17px; }';
+// Gegenprobe: baut absichtlich Fehler ein (Verzeichnis weg, Schrift zu hell, Abschnitt zu breit, Foto dahinter
+// fast weg, Scrollbalken im Handy). Dann MÜSSEN Rundgang, Kulisse und Rahmen Funde melden.
+const FEHLER = '.wi-weg, .wi-ortszeile { visibility: hidden !important; } main p { color: #b9bec6 !important; } .wi-kulisse img { opacity: 0.02; } #definition, #aufbereitung { width: 130vw !important; } html { scrollbar-width: auto !important; } html::-webkit-scrollbar { display: block !important; width: 17px; }';
 
-export async function mitSeite({ breite, hoehe, rahmen = false, anker = '', balken = false, fehler }, arbeit) {
+export async function mitSeite({ breite, hoehe, schaerfe = 1, rahmen = false, anker = '', balken = false, fehler }, arbeit) {
   const browser = await puppeteer.launch({ headless: true, protocolTimeout: 30000, ignoreDefaultArgs: ['--hide-scrollbars'], args: [...(balken ? [] : ['--hide-scrollbars']), '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
   try {
     const [seite] = await browser.pages();
@@ -31,7 +31,7 @@ export async function mitSeite({ breite, hoehe, rahmen = false, anker = '', balk
     seite.on('request', (a) => { if (/^https?:/.test(a.url())) fehler.push(`${wo}: Netzabruf ${a.url().slice(0, 120)}`); });
     // Windows meldet am Rechner des Auftraggebers „Bewegung verringern“. Der Klick-Dummy muss sich trotzdem bewegen.
     await seite.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]);
-    await seite.setViewport({ width: breite, height: hoehe, deviceScaleFactor: 1, isMobile: !rahmen && breite < 700, hasTouch: !rahmen && breite < 1024 });
+    await seite.setViewport({ width: breite, height: hoehe, deviceScaleFactor: schaerfe, isMobile: !rahmen && breite < 700, hasTouch: !rahmen && breite < 1024 });
     await seite.goto(pathToFileURL(rahmen ? DATEI : EINZELN).href + anker, { waitUntil: 'load', timeout: 20000 });
     if (process.env.GEGENPROBE) for (const f of seite.frames()) await f.addStyleTag({ content: FEHLER });
     await warte(1500);
