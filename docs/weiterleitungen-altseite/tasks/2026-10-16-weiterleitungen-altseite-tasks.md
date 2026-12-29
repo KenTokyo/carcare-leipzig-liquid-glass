@@ -160,6 +160,10 @@ ohne `www`) leiten per 301 auf `http://www.carcare-center.de/relaunch_static_v1/
 * [x] Wächter: neue Art `altdomain-fehlt`, an der erzeugten `vercel.json` geprüft; Gegenprobe 11 von 11 gemeldet;
   `--live` gegen `www` ruft auch die vier Domains auf (am heutigen Live-Stand erprobt: meldet 404)
 * [x] Build 29.12. grün, 31/31 vorgerendert, alle Wächter ohne Befund
+* [x] Testseite 29.12. (`d7d4c35`): 9 Stichproben 301 aufs richtige Ziel (Startadresse in drei Schreibweisen, Unterseiten,
+  PDF, mit Parametern), unbekannte Unterseite 404, `//example.com/…` bleibt auf der eigenen Domain; `/api/anfrage` in
+  `fra1::fra1`; neue Koordinaten im HTML. `bereit: false` dort ist kein Befund: Die SMTP-Zugangsdaten liegen nur in
+  Production (R10), frühere Test-Builds melden dasselbe. Der Versand aus Frankfurt ist damit erst live prüfbar
 * [ ] Nach dem Deploy: `npm run weiterleitungen -- --live https://www.carcare-center.de`; Region mit
   `curl -sI https://www.carcare-center.de/api/anfrage | grep -i x-vercel-id` (Soll `fra1::fra1::…`), ein Testformular
 **Referenzen:**
