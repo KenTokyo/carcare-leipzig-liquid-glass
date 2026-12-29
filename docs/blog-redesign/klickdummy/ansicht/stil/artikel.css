@@ -1,0 +1,21 @@
+/* Artikel: Listen an feinen Linien, gezeichnete Haken, Schritte mit laufender Linie. */
+.wi-liste > li + li { border-top: 1px solid rgb(var(--cc-ice-blue-rgb)); }
+.wi-liste > li:first-child > div { padding-top: .2rem; }
+
+.wi-haken { fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+
+.wi-schritte { position: relative; padding-left: 4.4rem; counter-reset: s; }
+.wi-schritte::before, .wi-schritte::after { content: ''; position: absolute; left: 1.45rem; top: 1.4rem; bottom: 1.4rem; width: 2px; border-radius: 2px; background: rgb(var(--cc-ice-blue-rgb)); }
+.wi-schritte::after { background: rgb(var(--cc-trust-blue-rgb)); transform-origin: 50% 0; transform: scaleY(var(--anteil)); transition: transform .8s cubic-bezier(.22, 1, .36, 1); }
+.wi-schritte li { position: relative; min-height: 9.5rem; padding: .45rem 0 2.4rem; }
+.wi-schritte li:last-child { min-height: 0; padding-bottom: .5rem; }
+.wi-schritte b { position: absolute; z-index: 1; left: -4.4rem; top: 0; display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 50%; background: #fff; box-shadow: inset 0 0 0 2px rgb(var(--cc-ice-blue-rgb)); font-size: 1.12rem; font-weight: 700; color: rgb(var(--cc-graphite-rgb) / .72); transition: background-color .5s, color .5s, box-shadow .5s; }
+.wi-schritte span { display: block; font-size: 1.35rem; font-weight: 700; line-height: 1.32; letter-spacing: -.015em; color: rgb(var(--cc-graphite-rgb) / .62); transition: color .5s; }
+.wi-schritte li[data-an=true] b { background: rgb(var(--cc-trust-blue-rgb)); box-shadow: none; color: #fff; }
+.wi-schritte li[data-an=true] span { color: rgb(var(--cc-carbon-rgb)); }
+@media (min-width: 1024px) {
+  .wi-schritte { padding-block: 4vh 10vh; }
+  .wi-schritte::before, .wi-schritte::after { top: calc(4vh + 1.4rem); bottom: calc(10vh + 1.4rem); }
+  .wi-schritte li { min-height: 11.5rem; }
+  .wi-schritte span { font-size: 1.6rem; line-height: 1.26; letter-spacing: -.02em; }
+}

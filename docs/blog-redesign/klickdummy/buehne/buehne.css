@@ -1,0 +1,59 @@
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{display:grid;grid-template-rows:minmax(0,1fr) auto;background:#0a0d12;color:#fff;font:500 14px/1.35 "Space Grotesk",system-ui,sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:2px solid #2f80ed;outline-offset:2px}
+
+#buehne{position:relative;overflow:hidden;background:radial-gradient(120% 90% at 50% 0,#26364c 0,#151a21 55%,#0a0d12 100%)}
+#geraet{position:absolute;left:0;top:0;transform-origin:0 0;background:#fff;overflow:hidden}
+#ansicht{display:block;width:100%;height:100%;border:0;background:#fff}
+#status{display:none}
+[data-geraet=handy] #geraet{border-radius:54px;box-shadow:0 0 0 2px #3a414c,0 0 0 12px #0d1016,0 0 0 13.5px #4a5260,0 40px 90px rgb(0 0 0/.55);display:grid;grid-template-rows:50px minmax(0,1fr)}
+[data-geraet=handy] #status{display:flex;align-items:center;justify-content:space-between;padding:12px 28px 0 40px;color:#080b10;font-size:15px;position:relative;background:#fff}
+#status i{position:absolute;left:50%;top:11px;width:112px;height:32px;margin-left:-56px;border-radius:20px;background:#080b10}
+#status span{display:flex;gap:7px;align-items:center}
+#status svg{fill:currentColor}
+#geraet.springt{transition:transform .5s cubic-bezier(.22,1,.36,1)}
+
+#leiste{display:flex;align-items:center;gap:8px;padding:9px 16px calc(9px + env(safe-area-inset-bottom));background:#0a0d12;border-top:1px solid rgb(255 255 255/.08);position:relative;z-index:3}
+#leiste svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.rund{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:rgb(255 255 255/.08);transition:background .2s}
+.rund:hover{background:rgb(255 255 255/.18)}
+#wahl{height:38px;border-radius:19px;padding:0 12px 0 16px;background:#0b3d91;display:flex;align-items:center;gap:10px;font-weight:700;min-width:0;transition:background .2s}
+#wahl:hover{background:#1450b5}
+#wahl-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#wahl-zahl{font-weight:500;color:#c4d8fb;white-space:nowrap;font-variant-numeric:tabular-nums}
+#wahl svg{transition:transform .3s}
+#wahl[aria-expanded=true] svg{transform:rotate(180deg)}
+.schalter{position:relative;display:flex;padding:3px;border-radius:19px;background:rgb(255 255 255/.08);margin-left:4px}
+.schalter button{position:relative;height:32px;padding:0 15px;border-radius:16px;font-weight:700;color:#c9d3e0;transition:color .25s}
+.schalter button[aria-pressed=true]{color:#080b10}
+.schalter i{position:absolute;top:3px;left:0;height:32px;border-radius:16px;background:#fff;transition:transform .38s cubic-bezier(.22,1,.36,1),width .38s cubic-bezier(.22,1,.36,1)}
+#neu{height:38px;padding:0 14px;border-radius:19px;font-weight:700;color:#dbe6f6;transition:background .2s}
+#neu:hover,#neu[aria-expanded=true]{background:rgb(255 255 255/.1)}
+#leiste p{margin-left:auto;color:#9aa7b8;white-space:nowrap}
+
+#auswahl,#neues{position:absolute;z-index:2;bottom:calc(64px + env(safe-area-inset-bottom));background:#fff;color:#151a21;border-radius:24px;box-shadow:0 30px 80px rgb(0 0 0/.45);animation:auf .32s cubic-bezier(.22,1,.36,1)}
+@keyframes auf{from{opacity:0;transform:translateY(14px) scale(.985)}}
+#auswahl{left:16px;max-width:calc(100vw - 32px);max-height:calc(100% - 90px);overflow:auto;padding:22px 20px 18px}
+#gruppen{display:flex;gap:8px 12px;flex-wrap:wrap}
+.gruppe{width:216px}
+.gruppe h2{font-size:13px;font-weight:700;color:#0b3d91;padding:0 12px 6px}
+.gruppe button{display:block;width:100%;text-align:left;padding:8px 12px;border-radius:12px;font-weight:500;transition:background .15s}
+.gruppe button:hover{background:#eef4fd}
+.gruppe button[aria-current=true]{background:#0b3d91;color:#fff;font-weight:700}
+#neues{left:min(420px,calc(100vw - 416px));width:400px;padding:24px 26px 22px}
+#neues h2{font-size:20px;letter-spacing:-.02em;margin-bottom:12px}
+#neues ul{padding:0}
+#neues li{list-style:none;padding:10px 0;border-top:1px solid #d8e8ff;color:#3d454f}
+#neues b{color:#080b10}
+
+@media(max-width:900px){#leiste p{display:none}}
+@media(max-width:720px){
+  #leiste{gap:6px;padding-inline:10px}
+  #leiste .schalter,#neu,#wahl-zahl{display:none}
+  #wahl{flex:1;justify-content:space-between}
+  .gruppe{width:100%}
+  #auswahl{left:10px;right:10px}
+}

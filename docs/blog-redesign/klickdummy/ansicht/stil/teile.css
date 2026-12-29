@@ -1,0 +1,42 @@
+/* Artikelzeilen: Beim Überfahren fährt das Foto heran, der Pfeil läuft durch, die Linie zieht sich nach. */
+.wi-zoom { transform: scale(1.001); transition: transform 1.1s cubic-bezier(.22, 1, .36, 1); }
+.wi-zeile { position: relative; }
+.wi-zeile::before, .wi-zeile::after { content: ''; position: absolute; inset: 0 0 auto; height: 1px; background: rgb(var(--cc-ice-blue-rgb)); }
+.wi-zeile::after { background: rgb(var(--cc-trust-blue-rgb)); transform: scaleX(0); transform-origin: 0 50%; transition: transform .7s cubic-bezier(.22, 1, .36, 1); }
+.wi-titel { transition: color .3s; }
+.wi-pfeil { transition: background-color .35s, border-color .35s, color .35s; }
+.wi-pfeil svg { transition: transform .45s cubic-bezier(.22, 1, .36, 1); }
+@media (hover: hover) {
+  .wi-link:hover .wi-zoom { transform: scale(1.055); }
+  .wi-link:hover .wi-titel { color: rgb(var(--cc-trust-blue-rgb)); }
+  .wi-link:hover.wi-zeile::after { transform: scaleX(1); }
+  .wi-link:hover .wi-pfeil { background: rgb(var(--cc-trust-blue-rgb)); border-color: rgb(var(--cc-trust-blue-rgb)); color: #fff; }
+  .wi-link:hover .wi-pfeil svg { animation: wi-durch .5s cubic-bezier(.22, 1, .36, 1); }
+  .wi-verweis:hover { text-decoration: underline; text-underline-offset: .3em; text-decoration-thickness: 1px; }
+}
+@keyframes wi-durch { 0% { transform: none; } 45% { transform: translateX(140%); } 46% { transform: translateX(-140%); } 100% { transform: none; } }
+.wi-link:focus-visible { outline: 3px solid rgb(var(--cc-signal-blue-rgb)); outline-offset: 6px; border-radius: 1.75rem; }
+
+/* Stellen am Auto: beschriftete Marken, nie nur ein Punkt. Der Ring atmet, solange nichts gewählt ist. */
+.wi-stelle { position: absolute; display: flex; align-items: center; gap: .5rem; height: 2.25rem; margin: -1.125rem 0 0 -1.125rem; padding: 0 .95rem 0 .55rem; border-radius: 2rem; background: #fff; color: rgb(var(--cc-carbon-rgb)); font-size: .92rem; font-weight: 700; white-space: nowrap; box-shadow: 0 8px 24px rgb(8 11 16 / .3); transform-origin: 1.125rem 50%; transition: background-color .3s, color .3s, opacity .4s; }
+.wi-stelle i { position: relative; width: 1.15rem; height: 1.15rem; flex: none; border-radius: 50%; background: rgb(var(--cc-trust-blue-rgb)); box-shadow: inset 0 0 0 .32rem #cfe0fb; transition: box-shadow .3s, background-color .3s; }
+.wi-stelle i::after { content: ''; position: absolute; inset: 0; border-radius: 50%; border: 2px solid rgb(var(--cc-trust-blue-rgb)); animation: wi-atem 3.4s calc(var(--nr) * .45s) ease-out infinite; }
+@keyframes wi-atem { 0% { transform: scale(1); opacity: .85; } 45%, 100% { transform: scale(1.62); opacity: 0; } }
+.wi-stelle:hover, .wi-stelle[data-an=true] { background: rgb(var(--cc-trust-blue-rgb)); color: #fff; }
+.wi-stelle:hover i, .wi-stelle[data-an=true] i { background: #fff; box-shadow: inset 0 0 0 .32rem rgb(255 255 255 / .35); }
+.wi-stelle:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.wi-auto[data-gewaehlt=true] .wi-stelle:not([data-an=true]) { opacity: 0; pointer-events: none; }
+.wi-auto[data-gewaehlt=true] .wi-stelle i::after { animation: none; opacity: 0; }
+@media (max-width: 1023px) {
+  .wi-stelle { width: 2.75rem; height: 2.75rem; margin: -1.375rem 0 0 -1.375rem; padding: 0; justify-content: center; background: none; box-shadow: none; }
+  .wi-stelle:hover, .wi-stelle[data-an=true] { background: none; }
+  .wi-stelle i, .wi-stelle:hover i, .wi-stelle[data-an=true] i { width: .8rem; height: .8rem; background: rgb(var(--cc-trust-blue-rgb)); box-shadow: 0 0 0 .3rem #fff, 0 4px 14px .3rem rgb(8 11 16 / .45); }
+  .wi-stelle i::after { inset: -.3rem; border-color: #fff; }
+  .wi-stelle[data-an=true] i { width: 1.4rem; height: 1.4rem; box-shadow: 0 0 0 .5rem #fff, 0 6px 22px .5rem rgb(8 11 16 / .45); }
+  .wi-stelle span { display: none; }
+}
+
+.wi-wort { min-height: 2.75rem; padding: .3rem 0; font-size: 1.3rem; font-weight: 700; line-height: 1.25; letter-spacing: -.02em; color: rgb(var(--cc-carbon-rgb)); background: linear-gradient(rgb(var(--cc-trust-blue-rgb)) 0 0) 0 calc(100% - .28rem) / 0 2px no-repeat; transition: color .25s, background-size .45s cubic-bezier(.22, 1, .36, 1); }
+@media (min-width: 1024px) { .wi-wort { min-height: 0; font-size: 1.6rem; } }
+.wi-wort:hover { color: rgb(var(--cc-trust-blue-rgb)); }
+.wi-wort[aria-pressed=true] { color: rgb(var(--cc-trust-blue-rgb)); background-size: 100% 2px; }

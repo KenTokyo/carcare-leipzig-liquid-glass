@@ -1,0 +1,20 @@
+/* Seitenwechsel: Kopf, Rahmen, Verzeichnis und Handyleiste bleiben stehen, das Foto wächst, der übrige Inhalt blendet. */
+html[data-wechsel] .solidroad-shell-frame-container { view-transition-name: rahmen; }
+html[data-wechsel] .wi-weg { view-transition-name: wegweiser; }
+html[data-wechsel] [data-ortszeile] { view-transition-name: ortszeile; }
+html[data-wechsel] .fixed.bottom-0.z-40 { view-transition-name: handyleiste; }
+::view-transition-old(rahmen), ::view-transition-old(wegweiser), ::view-transition-old(ortszeile), ::view-transition-old(handyleiste) { display: none; }
+::view-transition-new(rahmen), ::view-transition-new(wegweiser), ::view-transition-new(ortszeile), ::view-transition-new(handyleiste) { animation: none; }
+::view-transition-group(rahmen), ::view-transition-group(wegweiser), ::view-transition-group(ortszeile), ::view-transition-group(handyleiste) { animation: none; }
+
+/* Das neue Foto blendet über das alte. Eigene Bewegung, weil die des Browsers beide Bilder addiert und sie dabei überstrahlen. */
+::view-transition-group(artikelfoto) { animation-duration: .68s; animation-timing-function: cubic-bezier(.3, .9, .25, 1); }
+::view-transition-image-pair(artikelfoto) { overflow: hidden; border-radius: 1.75rem; }
+::view-transition-old(artikelfoto), ::view-transition-new(artikelfoto) { width: 100%; height: 100%; object-fit: cover; mix-blend-mode: normal; }
+::view-transition-old(artikelfoto) { animation: none; }
+::view-transition-new(artikelfoto) { animation: wi-kommt .4s ease-out both; }
+
+::view-transition-old(root) { animation: wi-geht .2s ease-out both; }
+::view-transition-new(root) { animation: wi-kommt .45s .12s ease-out both; }
+@keyframes wi-geht { to { opacity: 0; } }
+@keyframes wi-kommt { from { opacity: 0; } }

@@ -9,9 +9,9 @@
 
 ## Hier weitermachen
 
-**Stand 2026-12-29 (abends):** Der User findet den Entwurf zu unübersichtlich: „Es muss sauber eingesehen werden können, welcher Bereich gerade betroffen ist und welcher Artikel es ist.“
-Dazu liegen **zwei fertige Vorschläge als Bild und zum Durchklicken** vor: 1 „Wegweiser“ und 2 „Register“ (Phase 7b). **Als Nächstes wählt der User einen davon**, erst dann wird der Entwurf in `vorschau/` umgebaut. Entwurf und Website sind unverändert.
-Beide Vorschläge erzeugen (landen in `output/blog-aufteilung/`, nicht im Git): `npx tsx docs/blog-redesign/aufteilung/bauen.mjs`, danach `…/pruefen.mjs` (Prüfung) und `…/tafeln.mjs` (je Vorschlag ein Bild).
+**Stand 2026-12-29 (nachts):** Der User hat **Vorschlag 1 „Wegweiser“** gewählt („vom Aufbau her viel, viel besser“), die Darstellung aber klar abgelehnt: zu schäbig, kein echter Klick-Dummy, keine Bewegung zu sehen, unten zu viele Kacheln.
+Deshalb gibt es seit Phase 7c einen **Klick-Dummy „Version 2“** mit den echten Bauteilen der Website: gleiche Aufteilung wie Vorschlag 1, neue Gestaltung. **Jetzt entscheidet der User**, ob das Aussehen so passt. Erst dann geht es in die Website (Phase 8). Entwurf und Website sind unverändert.
+Klick-Dummy bauen und prüfen (landet in `output/blog-klickdummy/`, nicht im Git): `npx tsx docs/blog-redesign/klickdummy/bauen.mjs`, danach `…/pruefen.mjs`. Aufbau und Regeln: `docs/blog-redesign/klickdummy/LIESMICH.md`.
 Entschieden sind die Adresse (`/wissen`, die acht alten Adressen mit 301) und die Hauptüberschrift („Autoaufbereitung, Karosserie und Lack verständlich erklärt.“).
 Alles liegt auf dem Branch `2026-12-25-blog-redesign` (`main` vom 27.12. ist eingemischt), `main` und `test` enthalten davon nichts.
 Die Vorschau online zeigt noch die Fassung vom 25.12., hochgeladen wird nur auf Wunsch des Users.
@@ -224,7 +224,7 @@ Adressen zu allen Beispielen stehen in `docs/blog-redesign/vorschau/inhalt/konze
 * [x] Planung gefällt dem User (2026-12-25)
 * [x] Entscheidungen des Users (2026-12-29): zuerst den Entwurf weiter ausarbeiten, Adresse `/wissen` mit Weiterleitung, neue Hauptüberschrift
 * [x] User nennt seine Änderung am Entwurf (2026-12-29): aufgeräumteres Design, Bereich und Artikel jederzeit erkennbar; zwei Vorschläge zuerst als Bild (Phase 7b)
-* [ ] User wählt eine der beiden Aufteilungen
+* [x] User wählt eine der beiden Aufteilungen: Vorschlag 1 „Wegweiser“ (2026-12-29), Darstellung wird neu gemacht (Phase 7c)
 * [ ] User gibt den Einbau in die Website frei
 
 ### ✅ Phase 7a: Entwurf nachgezogen, Prüfung unter Windows
@@ -242,7 +242,7 @@ Adressen zu allen Beispielen stehen in `docs/blog-redesign/vorschau/inhalt/konze
 `docs/blog-redesign/vorschau/werkzeug/kontrast.mjs`
 `docs/blog-redesign/vorschau/werkzeug/pruefen.mjs`
 
-### 🔄 Phase 7b: Zwei Aufteilungen zur Auswahl (beide fertig, der User wählt)
+### ✅ Phase 7b: Zwei Aufteilungen zur Auswahl (gewählt: 1 „Wegweiser“)
 **Ziel:** Der User sieht zwei aufgeräumte Aufteilungen, bevor etwas auf die Seite kommt. In beiden steht an jeder Stelle, welcher Bereich und welcher Artikel gerade offen ist.
 
 **Befund am Entwurf (gemessen am 2026-12-29, 1440 × 900 und 393 × 851):**
@@ -281,7 +281,7 @@ Recherche: [Lokale Navigation](https://www.nngroup.com/articles/local-navigation
 * [x] Beide in einer Datei zum Umschalten, mit den echten Texten, Fotos und Werkzeugen (`blog-aufteilung.html`, öffnet sich per Doppelklick)
 * [x] Prüfung über sieben Fenstergrößen: Standort an jeder Scrollstelle, Überlauf, Trefferflächen, Schriftgröße, Kontrast, Textregeln, Bedienung; mit Gegenprobe
 * [x] Bilder für den User (`vorschlag-1-wegweiser.jpg`, `vorschlag-2-register.jpg`)
-* [ ] User wählt, danach Umbau des Entwurfs
+* [x] User hat gewählt: Vorschlag 1. Vor dem Umbau kommt ein echter Klick-Dummy (Phase 7c)
 
 **So unterscheiden sie sich:**
 
@@ -316,6 +316,56 @@ Recherche: [Lokale Navigation](https://www.nngroup.com/articles/local-navigation
 `docs/blog-redesign/aufteilung/vorlage.mjs`
 `docs/blog-redesign/aufteilung/skript.js`
 `docs/blog-redesign/aufteilung/pruefen.mjs`
+
+### ✅ Phase 7c: Klick-Dummy zum Wegweiser, Version 2
+**Ziel:** Vorschlag 1 so zeigen, wie er auf der Website wirklich aussähe und sich anfühlt: durchklickbar, mit sichtbarer Bewegung, ruhig und hochwertig. Der Aufbau bleibt, die Gestaltung wird neu.
+
+**Rückmeldung des Users (2026-12-29):** Aufbau von Vorschlag 1 ja, Vorschlag 2 nein. Beide wirkten „schäbig“, unten seien es „ganz viele Kacheln“, das wirke „unseriös und nicht professionell“. Erwartet wird ein Klick-Dummy, in dem man sich durchklickt und die Animationen sieht.
+
+**Ursachen in Version 1**
+| Befund | Folge | Jetzt |
+|---|---|---|
+| Kopf, Kontakt und Fuß waren nachgebaut | sah nach Baukasten aus | echte Bauteile der Website: Kopf, Suche, Anfragefenster, Fragenliste, Fußzeile |
+| Bewegung war bei „weniger Bewegung“ ganz aus, Windows meldet das hier systemweit | der User sah gar keine Animation | Projektregel: keine solche Sperre |
+| unter 1.280 px Breite sprang die Ansicht in die Tabletfassung | am Bildschirmrand geöffnet war es nie die Rechnerfassung | Rahmen rechnet immer mit 1.280 px und verkleinert |
+| Verzeichnis als getönter Kasten, kleine Vorschaubilder, graue Zeilen | wirkt wie eine Verwaltungsliste | Schrift, Weißraum und große echte Fotos statt Kästen |
+| unten Kontaktkacheln, drei gleiche Knöpfe, zwei Klappkästen | die abgelehnten Kacheln | ein ruhiger Schluss mit einer Handlung, dann die echte Fußzeile |
+
+**Lösungswege**
+| Weg | Dafür | Dagegen |
+|---|---|---|
+| A: HTML-Vorlage von Version 1 verschönern | schnell | Kopf, Fenster und Fuß bleiben nachgebaut, genau das fiel auf |
+| B: gebaute Website (`dist/`) kopieren und die Seite hineinsetzen | sieht echt aus | jede Änderung von Hand, nichts davon lässt sich übernehmen |
+| **C: eigene kleine App mit den echten Bauteilen, von außen importiert** | sieht aus wie die Website, bewegt sich wie sie, die neuen Teile lassen sich später fast unverändert übernehmen | Adresse, Bilder und Versand müssen für die Vorschau umgelenkt werden |
+
+**Gewählt: C**, als **eine** HTML-Datei. Die Website-Dateien werden nur gelesen.
+
+**Gestaltung**
+* Durchgehend weiß, feine Linien, viel Luft, linke und rechte Kante wie auf allen anderen Seiten
+* **Links das Verzeichnis:** nur Schrift an einer dünnen Linie. Eine Marke gleitet beim Scrollen zum Bereich, im Artikel zu Artikel und Abschnitt und zeigt den Lesefortschritt
+* **Rechts je Bereich ein Kapitel:** großer Name, Plakette „Care“ oder „Repair“ wie auf der Website, ein großer Artikel mit Foto, die weiteren als Zeilen mit Foto
+* **Artikel:** Foto wächst aus der Zeile in den Artikelkopf und zurück. Ablauf mit stehendem Foto, ein Werkzeug je Artikel, Fragen aus der echten Fragenliste, am Ende der nächste Artikel
+* **Nachschlagen:** großes Autofoto, das zur gewählten Stelle fährt; Fachwörter als Schriftbild statt als Kacheln
+* **Handy:** eigene Fassung mit Ortszeile am Kopf und Verzeichnis als Blatt von unten
+
+**To-dos**
+* [x] Klick-Dummies aus unseren anderen Projekten als Maßstab angesehen (Rahmen, Leiste, Bewegung), Schwächen von Version 1 festgehalten
+* [x] Alle Bauteile der Website gelesen, die im Dummy laufen sollen
+* [x] Grundlage: `bauen.mjs` macht aus der App **eine** Datei (3,7 MB, 6 s, kein Netzabruf); Adresse, Bilder, Suchindex und Versand umgelenkt; Rahmen mit Leiste: ‹ ›, 25 Ansichten, Computer oder Handy, „Neu in Version 2“
+* [x] Übersicht: Einstieg mit Foto, drei Kapitel mit je einem großen Artikel und Zeilen darunter, Verzeichnis mit gleitender Marke
+* [x] Nachschlagen: Autofoto mit sieben beschrifteten Stellen und Kamerafahrt, 23 Fachwörter als Schriftbild
+* [x] Artikel: Foto wächst aus der Zeile und zurück, Ablauf mit laufender Linie, sieben Werkzeuge (Vergleich, Vorher und nachher, Lackschnitt im Maßstab, Checkliste, Dellencheck, Fläche, Farbton unter Hallenlicht), Weiterlesen durch alle Artikel
+* [x] Unterer Teil ohne Kacheln: ein Satz, „Anfrage starten“, Telefonnummer, dann die echte Fußzeile
+* [x] Handyfassung: Zeile unter dem Logo mit Bereich und Artikel, das Verzeichnis öffnet als Blatt an der Stelle, an der man ist
+* [x] Prüfung `pruefen.mjs`: 19 Läufe, rund 8.000 Messstellen, sechs Breiten von 360 bis 1920 px, ohne Fund, mit Gegenprobe. Geprüft unter „weniger Bewegung“, wie Windows es beim User meldet
+* [ ] Dem User zeigen und auf seine Entscheidung warten
+
+**Stopp-Punkt:** Nichts davon geht in den Entwurf, in die Website oder ins Netz, bevor der User es sagt.
+
+**Referenzen:**
+`docs/blog-redesign/klickdummy/ansicht/grund/wege.ts`
+`docs/blog-redesign/klickdummy/ansicht/uebersicht/Uebersicht.tsx`
+`docs/blog-redesign/klickdummy/ansicht/artikel/Artikelseite.tsx`
 
 ### ⬜ Phase 8: Umsetzung in der Website (nach Freigabe)
 * [ ] eigener Branch, Blöcke als Komponenten unter 700 Zeilen, Daten aus `data/`
@@ -408,3 +458,14 @@ Recherche: [Lokale Navigation](https://www.nngroup.com/articles/local-navigation
 3. 🟢 **Gering:** Unter rund 670 px Fensterhöhe rollt das Verzeichnis in sich; die blaue Marke bleibt dabei im Bild.
 4. 🟢 **Gering:** Geprüft in Chrome. Safari nach der Wahl am echten Gerät ansehen.
 5. 🟢 **Gering:** Der Entwurf kürzt Übergänge bei „weniger Bewegung“ auf 0,01 ms. Beim Umbau auf `transition: none` stellen, sonst misst das Skript alte Abstände.
+
+### Phase 7c
+**Eingehalten:** Planung vor Code ✅, Lösungswege verglichen ✅, Website nur gelesen ✅, echte Texte und nur echte Fotos ✅ (21, alle in `data/bildherkunft.ts` als „echt“), Dateien unter 700 Zeilen ✅ (größte unter 250), CSS vor JavaScript ✅, keine Endlos-Animation mit framer-motion ✅, keine Gedankenstriche ✅, gemessen statt geschätzt ✅
+**Behoben während der Arbeit:** Beim Wachsen überstrahlte das Foto, weil der Browser altes und neues Bild addiert; ein Klick mitten im Seitenwechsel ging verloren; „Spot-Repair“ färbte am Rechner fast die ganze Tür statt der Stelle (`cqw` am Behälter selbst misst das Fenster); Sprünge landeten 26 px zu hoch, solange die Überschrift noch einblendete; der Rückweg am Handy landete oben statt an der alten Stelle; Links am Handy waren nur 36 bis 40 px hoch.
+**Auffälligkeiten (nach Schwere), beim Einbau in die Website zu beachten:**
+1. 🟠 **Hoch:** Die abgelehnten Kacheln kommen aus `components/ContactCTA.tsx` und stehen auch auf der heutigen Wissensseite (nur dort). Mit dem Einbau entfallen sie samt Datei.
+2. 🟡 **Mittel:** Der Einleitungstext nennt Karosserie und Lack nicht, die neue Überschrift schon. Wortlaut noch der heutige, Vorschlag machen.
+3. 🟡 **Mittel:** Mit 30 Artikeln wird das Verzeichnis zu lang. Ab etwa zwölf nur den Bereich aufklappen, in dem man gerade ist (`Wegweiser.tsx`, Wert `offen`).
+4. 🟡 **Mittel:** Während eines Seitenübergangs nimmt Chrome keine Klicks an. `wege.ts` zieht den Wechsel dann vor und reicht den Klick weiter; beim Einbau mitnehmen.
+5. 🟢 **Gering:** Sprungziele heißen neu (`definition` statt `definition-heading`, `fragen` statt `artikel-faq`). Der Suchindex zieht beim Bauen von selbst nach, Links von außen auf die alten Ziele landen am Seitenanfang.
+6. 🟢 **Gering:** Geprüft in Chrome ohne Grafikkarte. Safari und echte Handys vor dem Livegang ansehen, vor allem Fotowechsel, Lackansicht (WebGL) und die Glasleiste am Handy.
