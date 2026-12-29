@@ -16,3 +16,7 @@ html { scrollbar-width: thin; scrollbar-color: #c2c9d4 transparent; }
 .solidroad-shell-corner-tr { --m: 0 100%; margin: -1px -1px 0 0; padding: 1px 1px 0 0; }
 .solidroad-shell-corner-bl { --m: 100% 0; margin: 0 0 -1px -1px; padding: 0 0 1px 1px; }
 .solidroad-shell-corner-br { --m: 0 0; margin: 0 -1px -1px 0; padding: 0 1px 1px 0; }
+
+/* Bei 125 und 150 Prozent Bildschirmgröße liegt die Kante zwischen Seite und Rahmen mitten in einem Bildpunkt, die dunkle
+   Fußzeile dahinter schien dort als graue Linie durch. Das Weiß der Seite reicht deshalb 2px unter den Rahmen. */
+.site-main-shell { margin-inline: calc(var(--cc-shell-gap) - 2px); padding-inline: 2px; }
