@@ -1,31 +1,44 @@
 # Push-Stand
 
-> **Automatisch erzeugt** mit `npm run push-stand` am 27.12.2026, 03:18, vor dem Push — nicht von Hand bearbeiten.
+> **Automatisch erzeugt** mit `npm run push-stand` am 29.12.2026, 15:18, vor dem Push — nicht von Hand bearbeiten.
 > Wird bei jedem Push neu erzeugt und mitcommittet (Regel: `CLAUDE.md`, Abschnitt „Push-Stand").
 > Der oberste Commit eines Pushs ist diese Übersicht selbst („Docs: Push-Stand …"). Frühere Pushes: [verlauf.md](verlauf.md).
 
-Repository `KenTokyo/carcare-leipzig-liquid-glass` · Hauptbranch `main` · Remote-Stand: 27.12.2026, 03:18 (`git fetch`)
+Repository `KenTokyo/carcare-leipzig-liquid-glass` · Hauptbranch `main` · Remote-Stand: 29.12.2026, 15:18 (`git fetch`)
 
 ## 1. Branches: lokal und GitHub
 
 | Branch | Lokal | GitHub | Stand |
 |---|---|---|---|
-| `main` | `c8ff251` | `64936c1` | 2 vor GitHub (kommt mit dem Push) |
-| `2026-12-25-gutscheinseite` | `ac9efb2` | — | neu, 1 Commit(s) noch nicht auf GitHub, Branch wird nicht gepusht |
-| `2026-12-27-gutschein-gueltigkeit` | `c8ff251` | — | neu, 2 Commit(s) noch nicht auf GitHub, Branch wird nicht gepusht |
+| `main` | `9ec1570` | `e3eb802` | 5 hinter GitHub (erst pullen) |
+| `2026-12-25-blog-redesign` | `d400929` | `5c3e280` | 19 vor GitHub (kommt mit dem Push) |
 | `claude/frosty-chaum-e06c4d` | `318aaee` | — | neu, 1 Commit(s) noch nicht auf GitHub, Branch wird nicht gepusht |
 | `claude/gracious-nightingale-5061fb` | `a04f938` | — | neu, 1 Commit(s) noch nicht auf GitHub, Branch wird nicht gepusht |
-| `test` | `443fb7c` | `92096cb` | 19 hinter GitHub (erst pullen) |
+| `startseite-ladezeit` | `a683f58` | — | neu, 13 Commit(s) noch nicht auf GitHub, Branch wird nicht gepusht |
+| `test` | `443fb7c` | `be77fcd` | 33 hinter GitHub (erst pullen) |
 | 16 weitere lokale Branches | – | – | gleich mit GitHub |
 | 1 weitere Branches nur auf GitHub | – | – | alle in `main` enthalten |
-| `2026-12-25-blog-redesign` (nur auf GitHub) | – | `5c3e280` | **nicht in `main`** |
 
 ## 2. Commits in diesem Push
 
 | Commit | Datum | Autor | Inhalt | Dateien | Abhängigkeiten | Auf GitHub |
 |---|---|---|---|---|---|---|
-| `ac9efb2` | 25.12.2026, 21:22 | oalabhypercode | Docs: Gutscheinseite live nachgesehen | 1 | — | **kommt mit diesem Push** |
-| `c8ff251` | 27.12.2026, 03:18 | oalabhypercode | Gutschein: Gültigkeit und Einlösen nach Angaben des Kunden | 6 | — | **kommt mit diesem Push** |
+| `f456a85` | 28.12.2026, 23:55 | oalabhypercode | Merge main in 2026-12-25-blog-redesign (Stand 27.12.: Gutschein-Gültigkeit) | 8 | — | **kommt mit diesem Push** |
+| `1a124b5` | 29.12.2026, 00:18 | oalabhypercode | Blog-Entwurf: Adresse und Überschrift entschieden, Kopfzeile wie live, Prüfung läuft unter Windows | 15 | — | **kommt mit diesem Push** |
+| `7b1ea6d` | 29.12.2026, 01:34 | oalabhypercode | Blog-Entwurf: zwei Aufteilungen zur Auswahl (Wegweiser, Register) | 10 (9 neu) | — | **kommt mit diesem Push** |
+| `b349125` | 29.12.2026, 03:07 | oalabhypercode | Blog: Klick-Dummy zum Wegweiser, Version 2 | 55 (54 neu) | — | **kommt mit diesem Push** |
+| `5886a93` | 29.12.2026, 03:12 | oalabhypercode | Blog: Klick-Dummy ohne Scrollbalken im Handybild, Prüfung mit Gegenprobe | 6 | — | **kommt mit diesem Push** |
+| `b8ba861` | 29.12.2026, 03:19 | oalabhypercode | Blog: Klick-Dummy auch am echten Handy im Rahmen, schnelle Klicks sauber | 5 | — | **kommt mit diesem Push** |
+| `f8ebd88` | 29.12.2026, 03:26 | oalabhypercode | Blog: Klick-Dummy mit eigener Ansicht für die Fußzeile, Sprünge aufgeräumt | 6 | — | **kommt mit diesem Push** |
+| `a328fe3` | 29.12.2026, 03:31 | oalabhypercode | Blog: Klick-Dummy Version 2 gezeigt, Lackschnitt ohne gestückelte Haarlinien | 2 | — | **kommt mit diesem Push** |
+| `a651045` | 29.12.2026, 04:14 | oalabhypercode | Blog: Klick-Dummy unter localhost:4401 erreichbar, Verzeichnis zeigt die Maus überall in lesbarem Blau | 4 | — | **kommt mit diesem Push** |
+| `ac2f5a1` | 29.12.2026, 04:19 | oalabhypercode | Blog: Klick-Dummy ohne graue Linie am Rand bei 125 und 150 Prozent Bildschirmgröße | 2 | — | **kommt mit diesem Push** |
+| `7ad6966` | 29.12.2026, 05:06 | oalabhypercode | Blog: Klick-Dummy Version 3, jedes Foto liegt groß und durchscheinend auch hinter Text und Bild | 27 (4 neu) | — | **kommt mit diesem Push** |
+| `c2c8cc2` | 29.12.2026, 05:44 | oalabhypercode | Blog: Version 3 abgenommen, Prüfung für Google und KI-Suche und Plan für den Einbau in die Wissensseite | 1 | — | **kommt mit diesem Push** |
+| `a683f58` | 29.12.2026, 11:47 | oalabhypercode | Blog: Version 3 als echte Wissensseite unter /wissen, geprüft für Google und KI-Suche | 161 (88 neu) | package.json | **kommt mit diesem Push** |
+| `d71a169` | 29.12.2026, 14:44 | oalabhypercode | Blog: acht neue Artikel als Entwürfe, nur in der eigenen Entwurfsfassung zu sehen | 79 (33 neu) | package.json | **kommt mit diesem Push** |
+| `9a23dcb` | 29.12.2026, 15:04 | oalabhypercode | Blog: Prüfung des Wissensbereichs tippt erst, wenn der Knopf wirklich zu sehen ist | 2 | — | **kommt mit diesem Push** |
+| `d400929` | 29.12.2026, 15:17 | oalabhypercode | Blog: neue Wissensseite steht auf der Blog-Testseite und ist dort geprüft | 3 | — | **kommt mit diesem Push** |
 
 Dazu als oberster Commit: diese Übersicht.
 
@@ -33,9 +46,11 @@ Dazu als oberster Commit: diese Übersicht.
 
 | Schritt | Warum |
 |---|---|
-| `git fetch --prune`, `git checkout main`, `git pull` | holt den Stand; ohne eigene lokale Änderungen reines Vorspulen |
+| `git fetch --prune`, `git checkout 2026-12-25-blog-redesign` | holt den Branch; `main` ändert sich mit diesem Push nicht |
 | kein `npm install` nötig | Abhängigkeiten und Lockfile ändern sich mit diesem Push nicht |
-| Kontrolle | `git log --oneline -3 main`: oben „Docs: Push-Stand …", darunter `c8ff251`, `ac9efb2` |
+| npm-Skripte | neu: `npm run wissensbilder`, neu: `npm run wissen`, neu: `npm run wissen-entwuerfe`, neu: `npm run blog-testseite`, neu: `npm run kopf-assets` |
+| Konfiguration geändert | `vercel.json`, `vite.config.ts`, `.gitignore`, `tsconfig.json` |
+| Kontrolle | `git log --oneline -9 2026-12-25-blog-redesign`: oben „Docs: Push-Stand …", darunter `d400929`, `9a23dcb`, `d71a169`, `a683f58`, `c2c8cc2`, `7ad6966`, `ac2f5a1`, `a651045` |
 
 ## 4. Nur auf dem Rechner, von dem gepusht wurde
 
@@ -43,15 +58,17 @@ Dazu als oberster Commit: diese Übersicht.
 |---|---|
 | Unversioniert | `parallax-scroll-kit/` |
 | Uncommittete Änderungen | 1 Datei(en): `.claude/launch.json` |
-| Lokale Branches ohne GitHub-Gegenstück | 31, alle Commits schon auf GitHub: `2026-09-25-schleife-5-import`, `2026-09-27-schleife-5-paket-1`, `2026-09-28-schleife-6-import`, `2026-09-28-schleife-6-umsetzung`, `2026-10-02-stimmen-zusatzregeln`, `2026-10-04-rechtsseiten-und-texte`, `2026-10-05-karriere-fotos`, `2026-10-05-performance-glas`, `2026-10-06-lektorat`, `2026-10-16-r23-fusszeile-cls`, `2026-10-17-r24-404-seite`, `2026-11-19-design-schrift`, `2026-12-25-bewerbungsformular`, `2026-12-25-gutschein-knopf`, `2026-12-25-gutscheinaktion-entfernen`, `aussparung-beschriftete-aktionen`, `claude/affectionate-shirley-ebfce4`, `claude/hopeful-colden-aa3a3f`, `claude/mystifying-heisenberg-57ec44`, `fix/dummy-waechter-anerkennung`, `fix/matomo-aussage`, `fix/prerender-vercel`, `nachtraege/versand-und-waechterdoku`, `optimierung/react-typen`, `paket-d/karriere-navigation`, `paket-e/formularversand`, `paket-e/vorauswahl-und-alle-anfragearten`, `paket-e/zusatzleistungen-zeitstrahl-dialog`, `paket-f/schadenformular`, `rechtsseiten/impressum-datenschutz`, `schleife-1/paket-b` |
-| Weitere Worktrees | 9 |
+| Lokale Branches ohne GitHub-Gegenstück | 34, alle Commits schon auf GitHub: `2026-09-25-schleife-5-import`, `2026-09-27-schleife-5-paket-1`, `2026-09-28-schleife-6-import`, `2026-09-28-schleife-6-umsetzung`, `2026-10-02-stimmen-zusatzregeln`, `2026-10-04-rechtsseiten-und-texte`, `2026-10-05-karriere-fotos`, `2026-10-05-performance-glas`, `2026-10-06-lektorat`, `2026-10-16-r23-fusszeile-cls`, `2026-10-17-r24-404-seite`, `2026-11-19-design-schrift`, `2026-12-25-bewerbungsformular`, `2026-12-25-gutschein-knopf`, `2026-12-25-gutscheinaktion-entfernen`, `2026-12-25-gutscheinseite`, `2026-12-27-gutschein-gueltigkeit`, `aussparung-beschriftete-aktionen`, `claude/affectionate-shirley-ebfce4`, `claude/hopeful-colden-aa3a3f`, `claude/mystifying-heisenberg-57ec44`, `claude/xenodochial-swartz-56b9db`, `fix/dummy-waechter-anerkennung`, `fix/matomo-aussage`, `fix/prerender-vercel`, `nachtraege/versand-und-waechterdoku`, `optimierung/react-typen`, `paket-d/karriere-navigation`, `paket-e/formularversand`, `paket-e/vorauswahl-und-alle-anfragearten`, `paket-e/zusatzleistungen-zeitstrahl-dialog`, `paket-f/schadenformular`, `rechtsseiten/impressum-datenschutz`, `schleife-1/paket-b` |
+| Weitere Worktrees | 10 |
 | Stash-Einträge | 1 |
 
 ## 5. Inhaltlich offen
 
 ### Folgepunkte aus den Planungen dieses Pushs
 
-Keine offenen Folgepunkte in den berührten Planungsdateien.
+| Punkt | Planung |
+|---|---|
+| Phase 9: Inhalte | `docs/blog-redesign/tasks/2026-12-25-blog-redesign-tasks.md` |
 
 ### Backlog gesamt: 18 offene Punkte
 
