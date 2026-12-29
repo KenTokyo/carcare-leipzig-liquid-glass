@@ -1,0 +1,90 @@
+/* Werkzeuge der Artikel. Dunkle Flächen tragen den Verlauf der Website-Knöpfe. */
+.wi-dunkel { background: radial-gradient(90% 120% at 88% 108%, #1d5cc0 0, rgb(29 92 192 / 0) 62%), linear-gradient(150deg, #10151c 0, #18222f 60%, #152a4a 100%); }
+
+/* Autowäsche oder Aufbereitung */
+.wi-vergleich { --spalte: 27%; }
+.wi-vergleich-spalte { position: absolute; inset: 0 0 0 auto; width: var(--spalte); border-radius: 1.5rem; background: linear-gradient(170deg, #0f4cb0 0, rgb(var(--cc-trust-blue-rgb)) 45%, #082c6c 100%); }
+.wi-vergleich thead th { padding: 1.5rem 0 1.1rem; font-size: 1.08rem; font-weight: 700; color: rgb(var(--cc-carbon-rgb)); width: 23%; }
+.wi-vergleich thead th:first-child { width: auto; }
+.wi-vergleich thead th:last-child { width: var(--spalte); padding-left: 1.75rem; color: #fff; }
+.wi-vergleich tbody tr { position: relative; }
+.wi-vergleich tbody th, .wi-vergleich tbody td { padding: 1.15rem 0; vertical-align: middle; border-top: 1px solid rgb(var(--cc-ice-blue-rgb)); }
+.wi-vergleich tbody th { padding-right: 1.25rem; font-size: 1.12rem; font-weight: 500; line-height: 1.4; color: rgb(var(--cc-carbon-rgb)); }
+.wi-vergleich tbody td { font-size: .95rem; line-height: 1.35; color: rgb(var(--cc-graphite-rgb) / .8); }
+.wi-vergleich tbody td:last-child { padding-left: 1.75rem; padding-right: 1rem; color: #fff; border-color: rgb(255 255 255 / .2); }
+.wi-vergleich td > span:not(.sr-only):not(.wi-strich) { display: block; margin-top: .3rem; }
+.wi-vergleich tbody tr:last-child > * { padding-bottom: 1.6rem; }
+.wi-strich { display: block; width: 1.1rem; height: 2px; margin-left: .3rem; border-radius: 2px; background: rgb(var(--cc-graphite-rgb) / .35); }
+@media (max-width: 639px) {
+  .wi-vergleich { --spalte: 32%; }
+  .wi-vergleich-spalte { border-radius: 1.15rem; }
+  .wi-vergleich thead th { padding: 1rem 0 .8rem; font-size: .85rem; letter-spacing: -.01em; width: 25%; }
+  .wi-vergleich thead th:last-child, .wi-vergleich tbody td:last-child { padding-left: .8rem; padding-right: .5rem; }
+  .wi-vergleich tbody th { padding-right: .75rem; font-size: 1rem; line-height: 1.35; }
+  .wi-vergleich tbody td { font-size: .82rem; }
+}
+
+/* Vorher und nachher */
+.wi-etikett { position: absolute; bottom: 1.25rem; padding: .5rem 1rem; border-radius: 2rem; background: rgb(8 11 16 / .74); color: #fff; font-size: .95rem; font-weight: 700; transition: opacity .3s; }
+
+/* Checkliste */
+.wi-abhaken { display: grid; grid-template-columns: 1.75rem minmax(0, 1fr); align-items: start; gap: 1rem; padding: 1.05rem 0; border-top: 1px solid rgb(var(--cc-ice-blue-rgb)); font-size: 1.1rem; line-height: 1.5; color: rgb(var(--cc-carbon-rgb)); cursor: pointer; }
+.wi-abhaken input { position: absolute; opacity: 0; width: 1.75rem; height: 1.75rem; }
+.wi-abhaken svg { width: 1.75rem; height: 1.75rem; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.wi-abhaken circle { stroke: rgb(var(--cc-trust-blue-rgb) / .55); transition: fill .3s, stroke .3s; }
+.wi-abhaken path { stroke: #fff; stroke-width: 2.6; stroke-dasharray: 1.05; stroke-dashoffset: 1.05; transition: stroke-dashoffset .35s .08s cubic-bezier(.4, 0, .2, 1); }
+.wi-abhaken span { width: fit-content; background: linear-gradient(rgb(var(--cc-graphite-rgb) / .6) 0 0) 0 53% / 0 1.5px no-repeat; transition: background-size .5s cubic-bezier(.22, 1, .36, 1), color .4s; }
+.wi-abhaken:hover circle { stroke: rgb(var(--cc-trust-blue-rgb)); fill: rgb(var(--cc-ice-blue-rgb) / .6); }
+.wi-abhaken input:checked + svg circle { fill: rgb(var(--cc-trust-blue-rgb)); stroke: rgb(var(--cc-trust-blue-rgb)); }
+.wi-abhaken input:checked + svg path { stroke-dashoffset: 0; }
+.wi-abhaken input:checked ~ span { color: rgb(var(--cc-graphite-rgb) / .72); }
+.wi-abhaken input:focus-visible + svg { outline: 3px solid rgb(var(--cc-signal-blue-rgb)); outline-offset: 2px; border-radius: 50%; }
+
+/* Fläche: Grau ist der alte Lack, Farbe der neue. Der Radius ist eine angemeldete Größe, damit er gleiten kann. */
+@property --wi-r { syntax: '<length>'; inherits: true; initial-value: 0px; }
+/* Der Halbmesser steht am Bild, nicht am Rahmen: cqw misst immer den Behälter darüber, am Rahmen selbst also das Fenster. */
+.wi-flaeche { container-type: inline-size; }
+.wi-flaeche-farbe { --wi-r: 0px; transition: --wi-r 1.25s cubic-bezier(.45, .05, .2, 1); }
+.wi-flaeche[data-art=spot] .wi-flaeche-farbe { --wi-r: 15cqw; }
+.wi-flaeche[data-art=ganz] .wi-flaeche-farbe { --wi-r: 118cqw; }
+.wi-flaeche-grau { filter: grayscale(1) brightness(1.06) contrast(.94); }
+.wi-flaeche-farbe { position: absolute; inset: 0; width: 100%; height: 100%; filter: saturate(1.12) brightness(1.08); -webkit-mask-image: radial-gradient(circle at var(--sx) var(--sy), #000 calc(var(--wi-r) * .5), transparent var(--wi-r)); mask-image: radial-gradient(circle at var(--sx) var(--sy), #000 calc(var(--wi-r) * .5), transparent var(--wi-r)); }
+
+/* Lackschnitt: Der Regler zeigt die Schichten in ihrer echten Dicke. */
+/* Die Höhe steht hier und nicht im Skript, sonst schöbe sich die Seite, sobald die App da ist (Lackschnitt.tsx, `h`). */
+.wi-schnittrahmen { container-type: inline-size; }
+.wi-schnitt { height: clamp(300px, 62cqi, 400px); overflow: visible; font-family: inherit; }
+@container (max-width: 429px) { .wi-schnitt { height: 268px; } }
+/* Haarlinien zwischen den Schichten: liegen zwischen zwei Bildpunkten und erscheinen dann gestückelt. Die Farben trennen genug. */
+.wi-schnitt > path:first-of-type { stroke: none; }
+.wi-schnitt .lage text { fill: rgb(255 255 255 / .78); font-size: 14.5px; font-weight: 700; transition: fill .3s; }
+.wi-schnitt .lage .wert { font-size: 13.5px; font-weight: 400; }
+.wi-schnitt .lage path { stroke: rgb(255 255 255 / .35); }
+.wi-schnitt .lage--an text { fill: #fff; }
+.wi-schnitt .lage--an path { stroke: #fff; stroke-width: 2; }
+.wi-schnitt .haar circle { fill: rgb(8 11 16 / .5); stroke: #fff; stroke-width: 1.5; stroke-dasharray: 5 4; }
+.wi-schnitt .haar text { fill: #fff; font-size: 13.5px; font-weight: 700; text-anchor: middle; }
+
+.wi-lackregler { position: relative; --griff: 2.4rem; }
+.wi-lackspur { display: flex; gap: 3px; height: 1.05rem; border-radius: 1rem; overflow: hidden; }
+.wi-lackspur span { opacity: .3; transition: opacity .4s; }
+.wi-lackspur span[data-an=true] { opacity: 1; }
+.wi-lackregler input { position: absolute; left: 0; top: -.9rem; width: 100%; height: 2.85rem; margin: 0; appearance: none; -webkit-appearance: none; background: none; cursor: grab; touch-action: pan-y; }
+.wi-lackregler input:active { cursor: grabbing; }
+.wi-lackregler input::-webkit-slider-thumb { -webkit-appearance: none; width: var(--griff); height: var(--griff); border: 0; border-radius: 50%; background: radial-gradient(circle, rgb(var(--cc-trust-blue-rgb)) 0 27%, #fff 29%); box-shadow: 0 6px 20px rgb(0 0 0 / .5); }
+.wi-lackregler input::-moz-range-thumb { width: var(--griff); height: var(--griff); border: 0; border-radius: 50%; background: radial-gradient(circle, rgb(var(--cc-trust-blue-rgb)) 0 27%, #fff 29%); box-shadow: 0 6px 20px rgb(0 0 0 / .5); }
+.wi-lacknamen { display: flex; padding-top: .7rem; }
+.wi-lacknamen button { min-height: 2.75rem; font-size: .95rem; font-weight: 500; color: rgb(255 255 255 / .75); text-align: left; transition: color .3s; }
+.wi-lacknamen button:hover, .wi-lacknamen button[data-an=true] { color: #fff; }
+.wi-lacknamen button[data-an=true] { font-weight: 700; }
+@media (max-width: 767px) { .wi-lacknamen { display: none; } .wi-lackregler { margin-bottom: 1.6rem; } }
+.wi-tupfer { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; }
+.wi-tupfer::before { content: ''; width: 1.65rem; height: 1.65rem; border-radius: 50%; background: linear-gradient(135deg, rgb(255 255 255 / .5), transparent 45%) var(--f); box-shadow: 0 0 0 1px rgb(255 255 255 / .4); transition: box-shadow .25s, transform .25s; }
+.wi-tupfer[aria-checked=true]::before { box-shadow: 0 0 0 3px #18222f, 0 0 0 5px #fff; transform: scale(.92); }
+
+/* Farbton im Licht */
+.wi-effektlack { border-radius: 1.4rem; }
+.wi-regler { display: block; width: 100%; height: 2.75rem; margin: 0; appearance: none; -webkit-appearance: none; background: linear-gradient(90deg, #fff var(--stand), rgb(255 255 255 / .28) 0) 0 50% / 100% 4px no-repeat; cursor: grab; touch-action: pan-y; }
+.wi-regler::-webkit-slider-thumb { -webkit-appearance: none; width: 2.1rem; height: 2.1rem; border: 0; border-radius: 50%; background: radial-gradient(circle, rgb(var(--cc-trust-blue-rgb)) 0 27%, #fff 29%); box-shadow: 0 6px 20px rgb(0 0 0 / .45); }
+.wi-regler::-moz-range-thumb { width: 2.1rem; height: 2.1rem; border: 0; border-radius: 50%; background: radial-gradient(circle, rgb(var(--cc-trust-blue-rgb)) 0 27%, #fff 29%); box-shadow: 0 6px 20px rgb(0 0 0 / .45); }
+.wi-dunkel :is(button, a, input):focus-visible { outline: 2px solid #fff; outline-offset: 3px; }

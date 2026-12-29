@@ -14,11 +14,13 @@ import { gutscheinVorladen, useGutschein } from './gutschein/GutscheinDialog';
  * Decoder pro Seite. Befehl und Vergleich: docs/performance/tasks/2026-10-05-ruckeln-und-cta-glas-tasks.md.
  */
 const logoMarkVideoSrc = '/assets/carcare-center-mark-animated.mp4';
-const logoWordmarkSrc = '/assets/carcare-center-wordmark.png';
+/** Erstes Bild des Videos und die Wortmarke in 927 px (statt 3711), beide aus `npm run kopf-assets`. */
+const logoMarkStandbildSrc = '/assets/carcare-center-mark-standbild.webp';
+const logoWordmarkSrc = '/assets/carcare-center-wordmark-927.webp';
 
 const navLinks = [
   { label: 'Leistungen', href: '/leistungen', hasDropdown: true, dropdownKey: 'leistungen' },
-  { label: 'Wissen', href: '/autoaufbereitung-wissen' },
+  { label: 'Wissen', href: '/wissen' },
   { label: 'Über uns', href: '/ueber-uns' },
   { label: 'Karriere', href: '/karriere' },
   { label: 'Kontakt', href: '/kontakt', hasDropdown: true, dropdownKey: 'kontakt' },
@@ -329,6 +331,7 @@ const Navbar: React.FC = () => {
               <span className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-lg sm:h-11 sm:w-11">
                 <video
                   src={logoMarkVideoSrc}
+                  poster={logoMarkStandbildSrc}
                   className="h-full w-full object-contain object-center"
                   autoPlay
                   loop

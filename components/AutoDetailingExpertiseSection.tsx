@@ -6,7 +6,7 @@ import BereichsPlakette from './BereichsPlakette';
 import PhotoBackdrop, { FOTO_UEBER_KARTEN } from './PhotoBackdrop';
 import { aufbereitungKacheln } from '../data/detailing';
 import { bereichVon } from '../data/services';
-import { getKnowledgeArticleBySlug } from '../data/knowledgeArticles';
+import { artikelweg, type Artikelslug } from '../data/wissen/titel';
 
 /** Kachel-Foto je Karte — gleiche Quelle/Benennung wie Leistungsuebersicht (ServiceGrid). */
 
@@ -63,15 +63,12 @@ const expertiseCards: ExpandingCardItem[] = [
 ].map((karte) => ({ ...karte, bereich: bereichVon(karte.href) }));
 
 /**
- * Ratgeber zum Aufbereitungs-Cluster — Titel und Pfad aus `data/knowledgeArticles.ts`, damit ein
+ * Ratgeber zum Aufbereitungs-Cluster — Titel und Pfad aus `data/wissen/titel.ts`, damit ein
  * umbenannter Artikel hier nicht als toter Link stehen bleibt. Fehlt ein Artikel, bricht der Build
- * (lieber laut als ein Link ins Leere).
+ * schon beim Typecheck (lieber laut als ein Link ins Leere).
  */
-const ratgeber = ['was-ist-autoaufbereitung', 'innenaufbereitung', 'lackaufbereitung', 'leasingrueckgabe-vorbereiten'].map((slug) => {
-  const artikel = getKnowledgeArticleBySlug(slug);
-  if (!artikel) throw new Error(`AutoDetailingExpertiseSection: Ratgeber „${slug}" fehlt in data/knowledgeArticles.ts`);
-  return { titel: artikel.cardTitle, pfad: artikel.path };
-});
+const RATGEBER: Artikelslug[] = ['was-ist-autoaufbereitung', 'innenaufbereitung', 'lackaufbereitung', 'leasingrueckgabe-vorbereiten'];
+const ratgeber = RATGEBER.map(artikelweg);
 
 const AutoDetailingExpertiseSection: React.FC = () => {
   // Full-Bleed-Section-Hintergrund: das Akkordeon meldet via onActiveImageChange das Bild der
@@ -155,7 +152,7 @@ const AutoDetailingExpertiseSection: React.FC = () => {
             </a>
           ))}
           <a
-            href="/autoaufbereitung-wissen"
+            href="/wissen"
             className="inline-flex min-h-12 items-center gap-2 px-2 text-sm font-bold text-blue-600 underline-offset-4 hover:underline"
           >
             Alle Ratgeber

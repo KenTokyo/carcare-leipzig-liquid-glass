@@ -66,6 +66,19 @@ const autoRepair = {
 export const baseOrganizationSchemas = [organization, localBusiness, autoRepair];
 
 /**
+ * Name der Website im Suchergebnis (SEO-GEO-STANDARDS §5.1, seit 2026-12-29). Google liest ihn nur von der Startseite.
+ * Ohne diese Angabe leitet es den Namen aus Titel, Ueberschrift und Adresse ab.
+ */
+export const webSiteSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: 'CarCare Center Leipzig',
+  alternateName: 'CarCare Center',
+  url: `${siteUrl}/`,
+  inLanguage: 'de-DE',
+};
+
+/**
  * Unternehmensseite auszeichnen.
  *
  * Nur Angaben, die auf `/ueber-uns` auch sichtbar stehen (SEO-GEO-STANDARDS.md §5):
@@ -203,19 +216,38 @@ export const jobPostingSchema = (job: { title: string; description: string; date
   employmentType: 'FULL_TIME',
 });
 
-export const articleSchema = (article: { category: string; description: string; path: string; title: string }) => ({
+/**
+ * Artikel im Wissensbereich. `image` und `dateModified` empfiehlt Google ausdruecklich (Vorschaubild und Datum im
+ * Suchergebnis), beides steht auf der Seite. Verfasser ist der Betrieb, sein Verweis fuehrt auf „Über uns“.
+ * BEWUSST OHNE `datePublished` (2026-12-29): Das Datum der ersten Veroeffentlichung ist nicht belegt.
+ */
+export const articleSchema = (article: {
+  about: string;
+  accountable: string;
+  description: string;
+  image: string;
+  modified: string;
+  path: string;
+  section: string;
+  title: string;
+}) => ({
   '@context': 'https://schema.org',
   '@type': 'Article',
   headline: article.title,
   description: article.description,
+  image: [absoluteUrl(article.image)],
   url: absoluteUrl(article.path),
+  mainEntityOfPage: absoluteUrl(article.path),
   inLanguage: 'de-DE',
-  about: article.category,
+  articleSection: article.section,
+  about: article.about,
+  dateModified: article.modified,
   author: {
     '@type': 'Organization',
     name: 'BS CarCare GmbH',
-    url: siteUrl,
+    url: absoluteUrl('/ueber-uns'),
   },
+  accountablePerson: { '@type': 'Person', name: article.accountable },
   publisher: {
     '@type': 'Organization',
     name: 'BS CarCare GmbH',

@@ -1,0 +1,11 @@
+/* Wissensbereich (/wissen, Backlog 3.22). Alles beginnt mit `wi-` und gilt nur dort. Hier steht, was Tailwind nicht kann:
+   Verzeichnis, Fotowechsel, Kulisse, Listen, Werkzeuge der Artikel, Leiste und Blatt am Handy. */
+@import './ziele.css';
+@import './wegweiser.css';
+@import './wechsel.css';
+@import './teile.css';
+@import './stapel.css';
+@import './kulisse.css';
+@import './artikel.css';
+@import './werkzeuge.css';
+@import './handy.css';

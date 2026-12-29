@@ -21,7 +21,7 @@ const body = routes
   .map(
     (r) => `  <url>
     <loc>${SITE}${r.path}</loc>
-    <lastmod>${today}</lastmod>
+    <lastmod>${r.stand ?? today}</lastmod>
     <changefreq>${r.changefreq}</changefreq>
     <priority>${r.priority}</priority>
   </url>`
@@ -36,7 +36,7 @@ ${body}
 `;
 
 writeFileSync(resolve(root, 'public/sitemap.xml'), xml);
-const articleCount = routes.filter((r) => r.path.startsWith('/autoaufbereitung-wissen/')).length;
+const articleCount = routes.filter((r) => r.path.startsWith('/wissen/')).length;
 console.log(
   `sitemap.xml erzeugt: ${routes.length} URLs (${articleCount} Artikel, ${routes.length - articleCount} statische Seiten)` +
     (ausgeschlossen ? `, ${ausgeschlossen} Route(n) bewusst nicht indexiert.` : '.')

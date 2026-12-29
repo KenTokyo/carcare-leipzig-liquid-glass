@@ -63,7 +63,7 @@ Abgenommen, nicht wegoptimieren:
 - **Vor jedem neuen Build-Wächter/Prüfskript beantworten:** *Was besteht diese Prüfung, ohne dass die Sache in Ordnung ist?* (Fälle: `docs/waechter/2026-09-03-notwendig-aber-nicht-hinreichend.md`)
 - **Kein runder Beschnitt um große Behälter** (`border-radius` + `overflow: hidden/clip` an `main`, Seiten- oder Sektionshüllen): Chrome legt dann je Glas-/Video-/`will-change`-Ebene darin eine Maske in Behältergröße an → leere Kacheln (prüft `npm run zeichnen`)
 - **Unsichtbares Glas** (`backdrop-filter` mit `opacity: 0`) zusätzlich `visibility: hidden`, sonst bleibt es eine Ebene
-- **Keine Endlos-Animation mit framer-motion** (`repeat: Infinity`): Bildschleife im Hauptthread auf jeder Seite, auch unter `display: none` (R35, früherer Gutschein-Pfeil: 30–41 Bilder je Sekunde); Daueranimation als CSS auf `transform`/`opacity`
+- **Keine Endlos-Animation mit framer-motion** (`repeat: Infinity`): Bildschleife im Hauptthread auf jeder Seite, auch unter `display: none` (R35, früherer Gutschein-Pfeil: 30–41 Bilder je Sekunde); endlos nur CSS auf `opacity`; Bewegung (`transform`) endlich und nur, solange sie zu sehen ist (Chrome rechnet dabei sonst die ganze Seite 60-mal je Sekunde, auf `/wissen` gemessen)
 - **Dialog mit Weichzeichner über der Seite** hält Videos an (`lib/hintergrundVideos.ts`), öffnet nie mitten in ein Lenis-Gleiten (`getLenis()?.isScrolling` abwarten)
 - Was sich bei `navigator.webdriver` abschaltet (Öffnungsuhr), sieht nur `npm run leerlauf` im Besucherdurchgang
 - **Gutschein:** Knopf statt Pop-up (User, 2026-12-25): ab 1024 px in der Aussparung oben rechts, darunter im mobilen Menü; kein Fenster geht auf der Startseite von selbst auf (`npm run leerlauf` meldet es)
@@ -98,13 +98,14 @@ Abgenommen, nicht wegoptimieren:
 | `npm run aussparung` | Aktions-Aussparung oben rechts, Navbar-Geometrie | nach Änderung an Sticky-Flächen, `AktionsAussparung`, Navbar |
 | `npm run mobil` | Überlauf, Anschnitt, Trefferflächen, Fußzeile, Einblendungen, erster Bildschirm | nach Layout-/Schrift-/Fußzeilenänderung; vor Mobile-Review |
 | `npm run cls` | Layout-Sprünge beim Laden (CPU 4×) | nach Änderung an nachmessenden Komponenten, `scripts/prerender.mjs`; vor Livegang |
-| `npm run zeichnen` | Zeichenlücken + Masken in Seitengröße | nach Änderung an Glas, `will-change`, Videos, Rundungen mit `overflow`; vor Livegang |
+| `npm run zeichnen` | Zeichenlücken + Masken in Seitengröße (Urteil nur am Mac, Windows zeigt den Fehler nicht) | nach Änderung an Glas, `will-change`, Videos, Rundungen mit `overflow`; vor Livegang |
 | `npm run nummern` | Backlog-Nummern gegen Kundenräume | im `prebuild` |
 | `npm run weiterleitungen` | 301 der alten Website | im `prebuild`; `--live` nach Deploy und DNS-Umstellung |
 | `npm run tote-dateien` | unerreichbare Quelldateien | vor dem Löschen „ungenutzter“ Komponenten |
 | `npm run gedankenstriche` | Textregel 6 | im `postbuild`; nach Textänderung |
 | `npm run bilder` | Bildstellen mit fester Nummer B<n> | nach Bildtausch; vor Bildwünschen |
 | `npm run lektorat` | sichtbarer Text je Route gegen Duden, Stilblatt, Textregeln | bei jeder Textänderung |
+| `npm run wissen` | Wissensbereich: Ort, Bedienung, Werkzeuge, Fotos dahinter, Inhalt vor der App | nach Änderung an `components/wissen/`, `data/wissen/`, `styles/wissen/`, `App.tsx`, `lib/erstaufbau.ts`, `scripts/prerender.mjs`, Navbar, Suche, Lenis |
 
 ### Fallen beim Messen
 

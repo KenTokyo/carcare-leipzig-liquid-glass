@@ -4,6 +4,7 @@ import { BackdropLayout, FeatureGrid, PageCTA, PageFAQ, PageHero, PageMeta, Pric
 import { bereichVon } from '../data/services';
 import DetailingGallery from '../components/DetailingGallery';
 import GanzwortTitel from '../components/GanzwortTitel';
+import Weiterlesen from '../components/Weiterlesen';
 import { AUFPREIS_SATZ, carePackages, detailingScopes, detailingSteps, disinfectionServices, zusatzAngebote, zusatzPreis } from '../data/detailing';
 import { regelSaetze } from '../data/zusatzregeln';
 import { GUTSCHEIN_SEITE } from '../data/gutscheinAngebot';
@@ -196,7 +197,7 @@ const VehicleDetailingPage: React.FC = () => (
           <a href="/leasingrueckgabe-leipzig" className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-blue-600">
             Alles zur Leasingrückgabe <ArrowRight size={14} />
           </a>
-          <a href="/autoaufbereitung-wissen/leasingrueckgabe-vorbereiten" className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-blue-600">
+          <a href="/wissen/leasingrueckgabe-vorbereiten" className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-blue-600">
             Ratgeber Leasingrückgabe <ArrowRight size={14} />
           </a>
           <a href="/dellenentfernung-leipzig" className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-blue-600">
@@ -239,6 +240,15 @@ const VehicleDetailingPage: React.FC = () => (
         <PageFAQ route="/fahrzeugaufbereitung-leipzig" />
       </div>
     </section>
+
+    <Weiterlesen
+      beschreibung="Was zu einer Autoaufbereitung gehört, wann sie sich lohnt und wovon der Preis abhängt, erklären die Ratgeber unabhängig von der Beauftragung."
+      ratgeber={[
+        { label: 'Was ist Autoaufbereitung?', artikel: 'was-ist-autoaufbereitung' },
+        { label: 'Ratgeber Innenaufbereitung', artikel: 'innenaufbereitung' },
+        { label: 'Ratgeber Lackaufbereitung', artikel: 'lackaufbereitung' },
+      ]}
+    />
 
     <PageCTA
       title="Ihr Fahrzeug soll sichtbar gepflegter wirken?"

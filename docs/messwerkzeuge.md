@@ -6,6 +6,7 @@
 
 - Alle brauchen aktuelles `dist/` (`npm run build`), starten `vite preview` selbst; **nie** `npm run dev` dafür
 - Beim Start nennen sie den gemessenen Build (`[dist] Build vom …`) und brechen ab, wenn eine getrackte Quelldatei neuer ist als `dist/` (`scripts/lib/dist-stand.mjs`; alten Stand absichtlich messen: `CC_ALTEN_STAND_MESSEN=1`)
+- `vite preview` liefert seit 2026-12-29 jeder Adresse ihr eigenes vorgerendertes HTML wie der Server im Netz (`vite.config.ts`, Plugin `cc-vorschau-wie-im-netz`; vorher bekam jede Unterseite das der Startseite)
 - Ergebnisse in der Doku mit diesem Build belegen; nach jeder Korrektur **alle** Werkzeuge gegen den neuen Build, nicht nur das mit dem Befund
 - `-- --gegenprobe` spielt bekannte Fehler ein und verlangt jede Meldung (wo vorhanden)
 - Lagen nach jedem Bild lesen, nicht im eigenen rAF-Rückruf (`scripts/lib/bahn.mjs`; sonst Scheinsprünge, weil Lenis sich erst beim Gleiten anmeldet)
@@ -40,6 +41,8 @@
 ## `npm run leerlauf`
 
 - **Leerlauf jeder Route** (Smartphone 393 × 851 Touch, Desktop 1920 × 945; oben + Seitenmitte): ≤ 10 Hauptthread-Bilder in 1,5 s ohne Eingabe; bei Befund Quelle jedes rAF-Rückrufs (Datei, Zeile, Code aus `dist/`)
+  - Seit 2026-12-29 wartet jede Messung bis zu 20 s, bis endliche Animationen fertig sind (grüner Punkt an „Anrufen“ während der Öffnungszeit, Ringe am Auto auf `/wissen`); vorher meldete der Besucherdurchgang werktags rund 80 Bilder und nachts keines
+  - **Endlos nur `opacity`:** Eine CSS-Animation auf `transform` lässt Chrome jedes Bild im Hauptthread rechnen, sobald auf der Seite irgendein IntersectionObserver oder ein von selbst laufendes Video hängt (hier immer: Logo). Gemessen an einer Seite mit einem Ring: 47 gegen 0 Bilder je Sekunde
 - **Gleiten** bei Mausrad (Desktop, /), Anker-Tipp (Smartphone, /karriere), App-Navigation (/karriere → /#leistungen): Lenis gleitet (`lenis-smooth`), ≥ 8 Zwischenlagen, kein Schritt über 35 % des Wegs, Ankunft, danach Leerlauf; erster Schritt ≤ 1,5 × Dauerschleifen-Referenz
 - **Als Besucher** (seit 2026-11-30, R35): Chrome ohne Automatisierungskennung (`navigator.webdriver` false); was sich im Prüfbrowser abschaltet (heute die Öffnungsuhr, bis 2026-12-25 auch Gutschein-Pop-up und -Leiste), sieht **kein anderes Werkzeug**
   - Leerlauf: /, /karriere × Smartphone + Desktop, 4 s ohne Eingabe; hart: je ≤ 10 Hauptthread-Bilder und rAF-Rückrufe
@@ -52,7 +55,7 @@
 
 ## `npm run faq-mobil`
 
-- FAQ auf **jeder** Route mit FAQ (überall dasselbe Akkordeon `FaqListe`): Frage als Knopf in `h3`, Antwort mit Text im DOM (geschlossen `inert` + `aria-hidden`), am Start nur Frage 1 offen
+- FAQ auf **jeder** Route mit FAQ (überall dasselbe Akkordeon `FaqListe`): Frage als Knopf in `h3`, Antwort mit Text im DOM (geschlossen `hidden="until-found"`: kein Fokus, kein Vorlesen, aber der Browser findet den Satz und öffnet die Frage; im ausgelieferten HTML steht weder `hidden` noch `aria-hidden`, das prüft `check-faq-html` im `postbuild`, weil einfache KI-Leser beides wegwerfen), am Start nur Frage 1 offen
 - Echter Tipp bei 45 % und 85 % der Fensterhöhe: **Nachbarn bleiben** (kein Auto-Schließen), **kein Sprung**, danach **Frage samt Antwort ganz im freien Bereich**
 - Seite mit `FAQPage`-Markup ohne Akkordeon = Befund
 - `-- --gegenprobe`: Auto-Schließen und abgeschaltetes Nachscrollen getrennt; `-- /route` nur diese Route
@@ -111,8 +114,10 @@
 
 - **Zeichenlücken:** Stellen, an denen der Browser Seiteninhalt nicht zeichnet (sieht kein anderes Werkzeug)
 - Seitengrund + Fußzeile magenta, Grund von `main` türkis; jede Route in 1440 × 790 Retina, 1920 × 945, 1024 × 700 Retina, 390 × 844 durchscrollen; Aufnahme aus dem Compositor; Lücke ab 0,5 % der Fläche
-- **Ebenenbaum** je Position: **Masken in Seitengröße** (gleich große Ebenen höher als drei Fenster ohne eigenen Grund = runder Beschnitt auf Glas-/Video-/`will-change`-Ebenen); hart ab 4, Hinweis ab 2; Soll 0; Ursache rechnerunabhängig
-- **Eichung** vorab mit eingespieltem Altfehler; zeigt der Rechner ihn nicht als Lücke → kein Urteil (**Exit 2**); Seite ohne `main` (z. B. Vercel-Sicherheitsprüfung bei `--url`) ebenfalls Exit 2
+- **Ebenenbaum** je Position: **Masken in Seitengröße** (gleich große Ebenen höher als drei Fenster ohne eigenen Grund = runder Beschnitt auf Glas-/Video-/`will-change`-Ebenen); hart ab 4, Hinweis ab 2; Soll 0
+- **Voraussetzung:** Jede Seite hat in `main` einen eigenen Grund (`bg-white`), sonst scheint das Türkis überall durch: 32 Fehlalarme im Wissensbereich am 2026-12-29
+- In einem Zug 25 bis 40 Minuten; schneller in drei Teilen nebeneinander: `-- --teil 1/3`, `2/3`, `3/3`, jeder mit eigenem Port und Ordner (`output/zeichnen/teil-1/`)
+- **Eichung** vorab mit eingespieltem Altfehler; zeigt der Rechner ihn nicht als Lücke → kein Urteil (**Exit 2**). Am Windows-Rechner (Chrome 150, 2026-12-29) hinterlässt er auch keine Masken, ein Urteil gibt es nur am Mac; Seite ohne `main` (z. B. Vercel-Sicherheitsprüfung bei `--url`) ebenfalls Exit 2
 - `-- --gegenprobe`, `-- --url <deployment>`, `-- --sichtbar` (echtes Fenster, echte Grafikkarte), `-- --protokoll` (Aufnahme jeder Position); Bericht `output/zeichnen/bericht.md`
 - Wann: nach Änderungen an Glas (`backdrop-filter`, `.cc-liquid`), `will-change`, Videos, runden Ecken mit `overflow` an großen Behältern, `Layout`/`.site-main-shell`; vor jedem Livegang
 
@@ -141,6 +146,19 @@
 - Jede Bildstelle mit **fester Nummer B<n>**, Ort (Seite › Sektion › Karte), Datei, Git-Datum; je Datei alle Stellen; Platzhalter; Gegenprobe gegen Ordner und Code
 - Schreibt `docs/bilder/README.md` + Kontaktbogen `output/bilder/bilder-uebersicht.html`
 - Wann: nach jedem Bildtausch und bevor Bildwünsche des Kunden umgesetzt werden
+
+## `npm run wissen`
+
+- Wissensbereich (`/wissen` + alle Artikel) im Browser, drei Teile, einzeln aufrufbar: `-- rundgang 390,1440`, `-- bedienung` (oder `wege`, `werkzeuge`, `nachschlagen`, `kopf`, `adressen`, `tausch`, `uebernahme`, `rueckkehr`, mehrere mit Komma), `-- kulisse`; `ZEITEN=1` nennt die Dauer je Lauf
+- **Rundgang:** Ist an jeder Stelle zu sehen, in welchem Bereich und Artikel man ist? Überlauf, Trefferflächen, Schriftgröße, Kontrast aus den Bildpunkten hinter der Schrift
+- **Bedienung:** Verzeichnis, Blatt am Handy, wachsendes Foto, „Zurück“ an die alte Stelle, sieben Werkzeuge, Fachwörter, Suche, Einstieg über jede Adresse (Anker, alte Anker, Schrägstrich, unbekannter Artikel), **Link auf einen Satz** (`#:~:text=`, so verlinken Google und KI-Antworten) in Wissensbereich und Leistungsseite, auch in eine geschlossene Frage, je zweimal, Wechsel von der Startseite, solange das Paket noch lädt
+- **Tausch und Übernahme:** Der Inhalt steht schon da, bevor die App geladen ist (`lib/erstaufbau.ts`, `scripts/lib/erst-der-inhalt.mjs`). Das Paket kommt 1,7 s zu spät oder nie: An zwölf Stellen (oben, Haken, Fragen, Fachwörter, alle sieben Werkzeuge) bleibt alles im Fenster Bild für Bild, wie und wo es war, und nichts zeichnet sich neu; das große Foto hinter dem Kopf steht schon vor der App, und sie liefert kein größeres Element nach (deren Ankunft zählte Google sonst als Ladezeit, LCP); Anker stehen vor und mit der App gleich; Neuladen und Zurück beginnen an der alten Stelle; Haken, Tastaturfokus und ein früher Tipp gehen nicht verloren; ohne App ist jeder Text zu sehen; kommt die Schrift oder das große Foto nicht, stehen Text und App trotzdem
+  - Falle, wenn man Ladezeiten mit einem eigenen Server nachmisst: Er muss die Größe jeder Datei mitschicken (`Content-Length`), wie es jeder echte Server tut. Ohne sie zählte Chrome das Foto hinter dem Kopf erst mit der App (3,3 statt 1,7 s, 2026-12-29)
+- **Rückkehr:** aus dem Zwischenspeicher des Browsers an dieselbe Stelle zurück, auch wenn man gleich nach dem Scrollen geht; kein Rahmen um Sprungziele; ein Doppelklick löst auf der neuen Seite nichts aus. Was nur Safari täte, wird an der Voraussetzung geprüft, nicht gesehen
+- **Kulisse:** hinter jedem Foto dasselbe Foto, sichtbar, ohne Kante, auch bei 125, 150 und 275 Prozent
+- Gegen eine Adresse im Netz statt gegen `dist/`: `ADRESSE=https://carcare-blog-vorschlag.vercel.app npm run wissen` (Blog-Testseite, hochladen mit `docs/blog-redesign/vorschau/werkzeug/bereitstellen.mjs`)
+- Gegenprobe: `GEGENPROBE=1 npm run wissen -- rundgang 1280` und `… kulisse 1440` müssen Funde melden
+- Dazu im `postbuild`: `scripts/check-wissen-html.mjs`. Jeder Satz aus `data/wissen/` steht im HTML, auch der gerade nicht sichtbare; Links, Anker, Vorschaubilder, Datum und Lesezeit stimmen; jeder Artikel ist von einer Leistungsseite verlinkt; keine Zahl klebt am Nachbarwort, wenn die Gestaltung fehlt („Dezember 20262 Min.“); kein Block halb eingeblendet, kein Werkzeug mitten in seiner Vorführung, keine Lesezeit doppelt; Wissensseiten behalten ihren Inhalt, alle anderen haben genau einen Flash-Guard; das Foto hinter dem Kopf steht im HTML und braucht keine eigene Datei (`npx tsx scripts/check-wissen-html.mjs --gegenprobe`)
 
 ## `npm run lektorat`
 

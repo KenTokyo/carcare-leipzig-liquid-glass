@@ -1,17 +1,11 @@
 import { FAQItem } from '../types';
-
-export interface KnowledgeCategory {
-  id: string;
-  title: string;
-  description: string;
-  articleSlugs: string[];
-}
+import { ARTIKELTITEL } from './wissen/titel';
 
 export interface KnowledgeArticle {
   slug: string;
   path: string;
-  category: string;
-  readTime: string;
+  /** Letzte inhaltliche Änderung (JJJJ-MM-TT): steht am Artikel, im Schema (`dateModified`) und in der Sitemap (`lastmod`). */
+  stand: string;
   title: string;
   metaTitle: string;
   metaDescription: string;
@@ -31,14 +25,13 @@ export interface KnowledgeArticle {
 export const knowledgeArticles: KnowledgeArticle[] = [
   {
     slug: 'was-ist-autoaufbereitung',
-    path: '/autoaufbereitung-wissen/was-ist-autoaufbereitung',
-    category: 'Grundlagen',
-    readTime: '6 Min.',
+    path: '/wissen/was-ist-autoaufbereitung',
+    stand: '2026-12-29',
     title: 'Was ist Autoaufbereitung?',
     metaTitle: 'Autoaufbereitung: Definition & Ablauf | CarCare Center',
     metaDescription:
       'Was Autoaufbereitung bedeutet, wann sie sich lohnt, wie der Ablauf aussieht und welche Fehler Sie vermeiden sollten. Fachlicher Ratgeber vom CarCare Center.',
-    cardTitle: 'Was ist Autoaufbereitung?',
+    cardTitle: ARTIKELTITEL['was-ist-autoaufbereitung'],
     cardDescription: 'Grundlagen zu professioneller Fahrzeugpflege, Werterhalt, Ablauf und sinnvoller Vorbereitung.',
     introAnswer:
       'Autoaufbereitung ist die fachgerechte Reinigung, Pflege und optische Aufwertung eines Fahrzeugs. Sie verbindet Innenraumreinigung, Außenpflege, Lackbearbeitung und Materialpflege mit dem Ziel, Zustand, Eindruck und Werterhalt sichtbar zu verbessern.',
@@ -103,14 +96,13 @@ export const knowledgeArticles: KnowledgeArticle[] = [
   },
   {
     slug: 'innenaufbereitung',
-    path: '/autoaufbereitung-wissen/innenaufbereitung',
-    category: 'Innenraum',
-    readTime: '7 Min.',
+    path: '/wissen/innenaufbereitung',
+    stand: '2026-12-29',
     title: 'Was gehört zu einer professionellen Innenaufbereitung?',
     metaTitle: 'Innenaufbereitung: Ablauf und Kosten | CarCare Center',
     metaDescription:
       'Innenaufbereitung verständlich erklärt: Polster, Leder, Cockpit und Gerüche. Ablauf, Kostenfaktoren, Profi-Tipps und die häufigsten Fehler im Überblick.',
-    cardTitle: 'Innenaufbereitung',
+    cardTitle: ARTIKELTITEL['innenaufbereitung'],
     cardDescription: 'Polster, Leder, Cockpit, Geruchsentfernung und saubere Innenraumdetails fachlich erklärt.',
     introAnswer:
       'Eine Innenaufbereitung reinigt und pflegt den Fahrzeuginnenraum gründlich. Dazu gehören je nach Zustand Cockpit, Kunststoffe, Polster, Teppiche, Leder, Scheiben, Lüftungsbereiche und Geruchsquellen.',
@@ -175,14 +167,13 @@ export const knowledgeArticles: KnowledgeArticle[] = [
   },
   {
     slug: 'lackaufbereitung',
-    path: '/autoaufbereitung-wissen/lackaufbereitung',
-    category: 'Lackpflege',
-    readTime: '8 Min.',
+    path: '/wissen/lackaufbereitung',
+    stand: '2026-12-29',
     title: 'Wie funktioniert eine professionelle Lackaufbereitung?',
     metaTitle: 'Lackaufbereitung: Politur und Versiegelung | CarCare Center',
     metaDescription:
       'Lackaufbereitung fachlich erklärt: Lackreinigung, Hochglanzpolitur und Versiegelung. Wann sie sich lohnt, was sie kostet und welche Fehler teuer werden.',
-    cardTitle: 'Lackaufbereitung',
+    cardTitle: ARTIKELTITEL['lackaufbereitung'],
     cardDescription: 'Lackreinigung, Politur, Glanz, Schutz und Grenzen professioneller Lackpflege verständlich erklärt.',
     introAnswer:
       'Lackaufbereitung ist die kontrollierte Reinigung, Korrektur und Pflege von Fahrzeuglack. Sie kann Glanz verbessern, leichte Spuren reduzieren und den Lack durch eine passende Versiegelung schützen.',
@@ -247,14 +238,13 @@ export const knowledgeArticles: KnowledgeArticle[] = [
   },
   {
     slug: 'leasingrueckgabe-vorbereiten',
-    path: '/autoaufbereitung-wissen/leasingrueckgabe-vorbereiten',
-    category: 'Werterhalt',
-    readTime: '7 Min.',
+    path: '/wissen/leasingrueckgabe-vorbereiten',
+    stand: '2026-12-29',
     title: 'Wie bereitet man ein Auto auf die Leasingrückgabe vor?',
     metaTitle: 'Leasingrückgabe vorbereiten | CarCare Center Wissen',
     metaDescription:
       'Leasingrückgabe vorbereiten: typische Gebrauchsspuren erkennen, Aufbereitung und Smart Repair richtig einsetzen, Kosten einschätzen und Nachzahlungen vermeiden.',
-    cardTitle: 'Leasingrückgabe vorbereiten',
+    cardTitle: ARTIKELTITEL['leasingrueckgabe-vorbereiten'],
     cardDescription: 'Checkpunkte für Innenraum, Lack, Felgen, Dellen und eine realistische Vorbereitung vor der Rückgabe.',
     introAnswer:
       'Eine gute Vorbereitung auf die Leasingrückgabe beginnt mit einer ehrlichen Zustandsprüfung. Innenraum, Lack, Felgen, Scheiben und kleine Schäden sollten rechtzeitig bewertet und sinnvoll aufbereitet oder repariert werden.',
@@ -319,14 +309,13 @@ export const knowledgeArticles: KnowledgeArticle[] = [
   },
   {
     slug: 'dellen-ohne-lackieren-entfernen',
-    path: '/autoaufbereitung-wissen/dellen-ohne-lackieren-entfernen',
-    category: 'Smart Repair',
-    readTime: '7 Min.',
+    path: '/wissen/dellen-ohne-lackieren-entfernen',
+    stand: '2026-12-29',
     title: 'Kann man Dellen ohne Lackieren entfernen?',
     metaTitle: 'Dellen ohne Lackieren entfernen | CarCare Center Wissen',
     metaDescription:
       'Dellen ohne Lackieren entfernen: Wann die lackfreie Methode funktioniert, wo ihre Grenzen liegen, wie der Ablauf aussieht und wovon die Kosten abhängen.',
-    cardTitle: 'Dellen ohne Lackieren entfernen',
+    cardTitle: ARTIKELTITEL['dellen-ohne-lackieren-entfernen'],
     cardDescription: 'Wann lackschadenfreie Dellenentfernung funktioniert und wann Lack- oder Karosseriearbeiten nötig sind.',
     introAnswer:
       'Viele kleine Dellen lassen sich ohne Lackieren entfernen, wenn der Lack intakt ist und die Stelle gut erreichbar bleibt. Die Methode ist besonders bei Parkdellen, kleinen Druckstellen und Hagelschäden interessant.',
@@ -391,14 +380,13 @@ export const knowledgeArticles: KnowledgeArticle[] = [
   },
   {
     slug: 'spot-repair',
-    path: '/autoaufbereitung-wissen/spot-repair',
-    category: 'Smart Repair',
-    readTime: '6 Min.',
+    path: '/wissen/spot-repair',
+    stand: '2026-12-29',
     title: 'Was ist Spot-Repair?',
     metaTitle: 'Was ist Spot-Repair? Ablauf und Grenzen | CarCare Center',
     metaDescription:
       'Spot-Repair erklärt: Was die punktuelle Lackreparatur leistet, wann sie funktioniert, wo ihre Grenzen liegen und wovon die Kosten im Einzelfall abhängen.',
-    cardTitle: 'Was ist Spot-Repair?',
+    cardTitle: ARTIKELTITEL['spot-repair'],
     cardDescription: 'Punktuelle Lackreparatur statt Komplettlackierung. Wann sie funktioniert und wo ihre Grenzen liegen.',
     introAnswer:
       'Spot-Repair ist die punktuelle Reparatur eines begrenzten Lackschadens: Statt das ganze Bauteil neu zu lackieren, wird nur die beschädigte Stelle bearbeitet und der Übergang in den vorhandenen Lack ausgeblendet. Das spart Material und Zeit und erhält den umgebenden Originallack.',
@@ -465,14 +453,13 @@ export const knowledgeArticles: KnowledgeArticle[] = [
   },
   {
     slug: 'farbtongenauigkeit',
-    path: '/autoaufbereitung-wissen/farbtongenauigkeit',
-    category: 'Smart Repair',
-    readTime: '6 Min.',
+    path: '/wissen/farbtongenauigkeit',
+    stand: '2026-12-29',
     title: 'Was bedeutet Farbtongenauigkeit beim Lackieren?',
     metaTitle: 'Farbtongenauigkeit beim Lackieren | CarCare Center Wissen',
     metaDescription:
       'Warum der Farbcode allein nicht reicht, wie der passende Lackton ermittelt wird und warum Effektlacke schwieriger sind. Fachlicher Ratgeber.',
-    cardTitle: 'Farbtongenauigkeit beim Lackieren',
+    cardTitle: ARTIKELTITEL['farbtongenauigkeit'],
     cardDescription: 'Warum der Farbcode allein nicht reicht und wie ein unsichtbarer Übergang entsteht.',
     introAnswer:
       'Farbtongenauigkeit heißt, dass eine reparierte Stelle farblich nicht vom übrigen Fahrzeug zu unterscheiden ist. Der Farbcode aus dem Fahrzeugpapier ist dabei nur der Startpunkt: Serienlackierungen streuen ab Werk, und Lack verändert sich über die Jahre. Deshalb wird der tatsächliche Ist-Ton am Fahrzeug ermittelt statt aus der Dose übernommen.',
@@ -538,28 +525,3 @@ export const knowledgeArticles: KnowledgeArticle[] = [
     relatedSlugs: ['spot-repair', 'lackaufbereitung', 'dellen-ohne-lackieren-entfernen'],
   },
 ];
-
-export const knowledgeCategories: KnowledgeCategory[] = [
-  {
-    id: 'grundlagen',
-    title: 'Grundlagen & Pflege',
-    description: 'Was Autoaufbereitung leistet, wie Innenraum und Lack fachgerecht gepflegt werden und wo die Grenzen liegen.',
-    articleSlugs: ['was-ist-autoaufbereitung', 'innenaufbereitung', 'lackaufbereitung'],
-  },
-  {
-    id: 'werterhalt',
-    title: 'Werterhalt & Leasing',
-    description: 'Wissenswertes zu Leasingrückgabe, Aufbereitung vor dem Verkauf und sinnvoller Vorbereitung vor Bewertung oder Übergabe.',
-    articleSlugs: ['leasingrueckgabe-vorbereiten'],
-  },
-  {
-    id: 'smart-repair',
-    title: 'Smart Repair & kleine Schäden',
-    description: 'Einordnung kleiner Dellen, Lackspuren und reparaturnaher Themen, die vor Rückgabe oder Verkauf wichtig werden.',
-    articleSlugs: ['dellen-ohne-lackieren-entfernen', 'spot-repair', 'farbtongenauigkeit'],
-  },
-];
-
-export const getKnowledgeArticleByPath = (path: string) => knowledgeArticles.find((article) => article.path === path);
-
-export const getKnowledgeArticleBySlug = (slug: string) => knowledgeArticles.find((article) => article.slug === slug);

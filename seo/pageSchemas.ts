@@ -1,17 +1,15 @@
 import {
   aboutPageSchema,
-  articleSchema,
   breadcrumbSchema,
   faqSchema,
   homeServiceListSchema,
-  itemListSchema,
   jobPostingSchema,
   offerCatalogSchema,
   serviceSchema,
+  webSiteSchema,
 } from './structuredData';
 import { faqsByRoute } from '../data/faqs';
 import { offeneStellen, stellenTitel } from '../data/jobs';
-import { knowledgeArticles } from '../data/knowledgeArticles';
 import { angeboteAussen, angeboteInnen, carePackages, disinfectionServices, gutscheinKarten, schemaAngebote, zusatzAngebote } from '../data/detailing';
 
 
@@ -35,6 +33,7 @@ import { angeboteAussen, angeboteInnen, carePackages, disinfectionServices, guts
 
 export const pageSchemas: Record<string, unknown[]> = {
   '/': [
+    webSiteSchema,
     breadcrumbSchema([{ name: 'Startseite', path: '/' }]),
     homeServiceListSchema(),
     faqSchema(faqsByRoute['/']),
@@ -178,36 +177,5 @@ export const pageSchemas: Record<string, unknown[]> = {
   '/kontakt': [
     breadcrumbSchema([{ name: 'Startseite', path: '/' }, { name: 'Kontakt', path: '/kontakt' }]),
   ],
-  '/autoaufbereitung-wissen': [
-    breadcrumbSchema([{ name: 'Startseite', path: '/' }, { name: 'Autoaufbereitung Wissen', path: '/autoaufbereitung-wissen' }]),
-    itemListSchema(
-      'Autoaufbereitung Wissen',
-      'Ratgeberartikel zu Autoaufbereitung, Fahrzeugpflege, Werterhalt, Leasingrückgabe und Smart Repair.',
-      knowledgeArticles.map((article) => ({
-        name: article.cardTitle,
-        description: article.cardDescription,
-        path: article.path,
-      }))
-    ),
-    faqSchema(faqsByRoute['/autoaufbereitung-wissen']),
-  ],
-  ...Object.fromEntries(
-    knowledgeArticles.map((article) => [
-      article.path,
-      [
-        breadcrumbSchema([
-          { name: 'Startseite', path: '/' },
-          { name: 'Autoaufbereitung Wissen', path: '/autoaufbereitung-wissen' },
-          { name: article.cardTitle, path: article.path },
-        ]),
-        articleSchema({
-          category: article.category,
-          description: article.metaDescription,
-          path: article.path,
-          title: article.title,
-        }),
-        faqSchema(article.faqs),
-      ],
-    ])
-  ),
+  // `/wissen` und die Artikel stehen in seo/wissenSchemas.ts, sie laden mit dem Wissensbereich.
 };

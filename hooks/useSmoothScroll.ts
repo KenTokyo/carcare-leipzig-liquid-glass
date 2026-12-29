@@ -23,8 +23,8 @@ import Lenis from 'lenis';
  *   Glaettung jetzt, die CSS-Regel wuerde native Spruenge doppelt animieren.
  * - In-Page-Anker (#contact-schaden …) scrollt Lenis (seit 2026-10-16 ueber `beiAnkerKlick` statt `anchors: true`,
  *   Begruendung dort). BEWUSST ohne eigenen
- *   Offset: die Ankerziele tragen bereits `scroll-mt-32` (= 128 px, siehe ContactSection /
- *   ArticleLayout) und Lenis respektiert `scroll-margin-top`. Ein zusaetzlicher Offset
+ *   Offset: die Ankerziele tragen bereits `scroll-mt-32` (= 128 px, siehe ContactSection)
+ *   und Lenis respektiert `scroll-margin-top`. Ein zusaetzlicher Offset
  *   wuerde den Navbar-Abstand doppelt zaehlen (gemessen: 128 + 88 = 216 px statt 128).
  * - BEWUSST kein `prefers-reduced-motion`-Gate: Windows meldet reduced-motion systemweit
  *   (siehe HeroSection / mobile-accordion-animation-tasks.md, Phase 5) — ein Gate wuerde die

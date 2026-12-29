@@ -162,7 +162,7 @@ const ImpressumPage: React.FC = () => (
 
       {/*
         REDAKTIONELL VERANTWORTLICH nach § 18 Abs. 2 MStV, seit 2026-10-23 (Rechtspruefung). Der Wissensbereich
-        (`/autoaufbereitung-wissen`, sieben Ratgeberbeitraege, Ausbau mit 3.22) kann als journalistisch-redaktionell
+        (`/wissen`, sieben Ratgeberbeitraege, Ausbau mit 3.22) kann als journalistisch-redaktionell
         gestaltetes Angebot gelten; ob ein Firmenratgeber darunter faellt, ist umstritten, die Nennung kostet nichts.
         Verlangt ist eine NATUERLICHE Person (keine Firma) mit Name und Anschrift. Vorbelegt mit dem Geschaeftsfuehrer;
         verantwortet jemand anderes die Beitraege, wird nur der Name getauscht (offener Punkt im Plan, Phase 6).

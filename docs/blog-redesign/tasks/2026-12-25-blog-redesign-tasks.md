@@ -9,16 +9,16 @@
 
 ## Hier weitermachen
 
-**Stand 2026-12-29 (abends):** Der User hat Version 3 des Klick-Dummys abgenommen und zwei Aufträge gegeben (wörtlich): „OK hammer, das gefällt mir jetzt extrem gut. Jetzt überprüfe, inwiefern wir mit dieser Seite unser SEO Ranking und KI Suchmaschinenranking verbessern können. Ansonsten deploy das auf die Blog-Testseite bitte“.
-Daraus wird **Phase 8**: Version 3 wird die echte Wissensseite unter `/wissen`, dabei werden die Verbesserungen für Google und die KI-Suche gleich eingebaut, danach geht sie auf die Blog-Testseite. Wo es gerade steht, zeigen die Haken in Phase 8a bis 8f.
-Entschieden sind die Adresse (`/wissen`, die acht alten Adressen mit 301) und die Hauptüberschrift („Autoaufbereitung, Karosserie und Lack verständlich erklärt.“).
+**Stand 2026-12-29 (12 Uhr):** Version 3 ist als echte Wissensseite unter `/wissen` eingebaut und geprüft, zusammen mit allen Verbesserungen für Google und die KI-Suche, die ohne neue Angaben vom Kunden gehen (Phase 8a bis 8e). Auftrag dazu, wörtlich: „OK hammer, das gefällt mir jetzt extrem gut. Jetzt überprüfe, inwiefern wir mit dieser Seite unser SEO Ranking und KI Suchmaschinenranking verbessern können. Ansonsten deploy das auf die Blog-Testseite bitte“.
+**Als Nächstes, Phase 8f:** hochladen auf die Blog-Testseite. Die Vercel-CLI auf diesem Rechner ist abgemeldet, anmelden kann sich nur der User: `npm run blog-testseite` im Terminal starten und im Browser mit dem OALAB-Konto bestätigen, Hochladen und Vergleich laufen dann von allein. Danach dort nachprüfen (Befehle in Phase 8f).
+**Danach:** Der User sieht sich die Testseite an. Größter Hebel für die Suche ist Phase 9 (Inhalte). Auf `test` oder `main` kommt der Branch erst, wenn der User es sagt, und vorher lesen die Fachleute der Werkstatt Fachwörter und neue Texte gegen.
 Alles liegt auf dem Branch `2026-12-25-blog-redesign` (`main` vom 27.12. ist eingemischt), `main` und `test` enthalten davon nichts.
-Klick-Dummy als Vorlage: `npx tsx docs/blog-redesign/klickdummy/bauen.mjs`, danach `…/pruefen.mjs`, Aufbau und Regeln in `docs/blog-redesign/klickdummy/LIESMICH.md`. Am Rechner: `http://localhost:4401` = Klick-Dummy Version 3, `http://localhost:4400` = älterer Entwurf.
+Am Rechner ansehen: `npm run build`, dann `npm run blog-testseite -- --ansehen` → `http://localhost:4402/wissen`. Der abgenommene Klick-Dummy bleibt als Vorlage (`docs/blog-redesign/klickdummy/LIESMICH.md`, `http://localhost:4401`), der ältere Entwurf ebenso (`http://localhost:4400`).
 
-**An einem anderen Rechner:**
+**An einem anderen Rechner** (dafür muss der Branch gepusht sein):
 1. Projekt schon da: `git fetch`, dann `git switch 2026-12-25-blog-redesign`. Neuer Rechner: `git clone --branch 2026-12-25-blog-redesign https://github.com/KenTokyo/carcare-leipzig-liquid-glass.git`
 2. `npm install`
-3. `npx tsx docs/blog-redesign/vorschau/bauen.mjs`, ansehen mit `npx vite preview --outDir output/blog-vorschau --port 4400`
+3. `npm run build`, dann `npm run blog-testseite -- --ansehen`
 
 **In einer neuen Claude-Sitzung** genügt: „Lies `docs/blog-redesign/tasks/2026-12-25-blog-redesign-tasks.md` und mach dort weiter.“
 
@@ -26,7 +26,7 @@ Klick-Dummy als Vorlage: `npx tsx docs/blog-redesign/klickdummy/bauen.mjs`, dana
 
 ⚠️ **Dieses Repo ist öffentlich.** Interne Fragen zum Kunden gehören nur in die Notizseite im Hub, nie hierher und nie in die Vorschau. Auch Hub-Adressen stehen hier nicht.
 
-**Vorschau (geht in jedem Browser auf, ohne Anmeldung):** <https://carcare-blog-vorschlag.vercel.app> · dieselbe als Artefakt, nur für den Eigentümer: <https://claude.ai/artifact/QLc8PDfrq1MHjy8kjib1h8>
+**Blog-Testseite (geht in jedem Browser auf, ohne Anmeldung):** <https://carcare-blog-vorschlag.vercel.app>, bis zum Hochladen steht dort noch der Entwurf vom 25.12. · derselbe Entwurf als Artefakt, nur für den Eigentümer: <https://claude.ai/artifact/QLc8PDfrq1MHjy8kjib1h8>
 **Bauen und prüfen:** `docs/blog-redesign/vorschau/LIESMICH.md` · **Notizseite im oalab Hub:** Kunde „BS CarCare GmbH“, Projekt „Aufbau und Erweiterung der Blogseite“, Seite „Inhalte der Blogseite“ (Text: `docs/blog-redesign/hub-notizseite.md`)
 
 ## Auftrag in einem Satz
@@ -414,6 +414,10 @@ Recherche: [Lokale Navigation](https://www.nngroup.com/articles/local-navigation
 | 9 | Fotos ohne Maße, ohne Nachladen, am Handy in voller Größe | Artikelköpfe bis 416 KB | Maße, spätes Laden, kleinere Fassung fürs Handy |
 | 10 | **Größter Hebel, nicht durch Technik zu lösen:** Die Artikel sind kurz, und es sind nur sieben. Eigene Fälle, eigene Fotos und Zahlen aus der Werkstatt fehlen | 23 Themenvorschläge liegen vor | Phase 9, braucht die Werkstatt |
 | 11 | `robots.txt` erlaubt alle Suchmaschinen und die KI-Leser ausdrücklich | in Ordnung | nichts zu tun |
+| 12 | **Gefunden bei der Prüfung am Build:** Am Telefon mit schwachem Netz bleibt die Seite lange weiß. Der fertige Text liegt im ausgelieferten HTML, ein Skript leert ihn aber sofort wieder, bis die App geladen ist (Flash-Guard, `scripts/prerender.mjs`). Google empfiehlt den Hauptinhalt nach höchstens 2,5 s, so steht es auch in `SEO-GEO-STANDARDS.md` 2.2 | erster Inhalt nach 3,7 bis 3,9 s, größtes Element nach 4,5 bis 4,7 s (1,6 MBit/s, 150 ms, CPU 4×) | der ausgelieferte Inhalt bleibt stehen, bis die App ihn übernimmt. **Jetzt 1,7 bis 1,8 s**, erster Inhalt und größtes Element fast zugleich (siehe auch D16) |
+| 13 | Die Wortmarke im Seitenkopf ist 3711 × 1205 px groß und 86 KB schwer, gezeigt wird sie rund 100 px breit. Sie lädt auf jeder Seite der Website mit | 84 KB | 927 px, verlustfrei, 11 KB, im Seitenkopf nicht zu unterscheiden (gemessen in sechs Fenstern) |
+| 14 | **Betrifft die ganze Website, auch live:** Jede geschlossene Frage trägt im HTML `aria-hidden="true"`. Zwei verbreitete Textleser (Mozilla Readability, Trafilatura) werfen solche Teile weg. Welche Leser die KI-Suchen benutzen, ist nicht veröffentlicht | nachgestellt: 2.835 von 21.488 Wörtern auf 30 Seiten fehlen, überall bleibt nur die erste Antwort | geschlossen ist eine Frage erst im Browser (`hidden="until-found"`), im HTML steht jede offen lesbar. **Jetzt fehlen 31 Wörter**, alles Schmuck |
+| 15 | **Betrifft die ganze Website, auch live:** Google und KI-Antworten verlinken gern auf einen einzelnen Satz (`#:~:text=`). Die App holte die Seite danach wieder nach oben, in einer geschlossenen Frage fand der Browser den Satz gar nicht | live 6 von 6 Aufrufen oben auf der Seite | der Browser entscheidet beim ersten Aufruf selbst, die Frage geht auf. Jetzt steht der Satz in der Bildmitte, auch das Neuladen behält auf allen 30 Seiten die Stelle |
 
 **Was die Quellen sagen (gelesen am 2026-12-29)**
 * Google, Leitfaden für KI-Funktionen: <https://developers.google.com/search/docs/fundamentals/ai-optimization-guide>. Für die KI-Antworten zählt dasselbe wie für die normale Suche: auffindbar, mit Textauszug erlaubt, eigene Erfahrung statt Allerweltstext, klare Abschnitte und Überschriften, gute Bilder. Besondere Dateien für KI (`llms.txt` und Ähnliches) wertet Google nicht aus. In der Search Console gibt es dafür einen eigenen Schalter und einen Bericht.
@@ -425,7 +429,7 @@ Recherche: [Lokale Navigation](https://www.nngroup.com/articles/local-navigation
 
 Keine Quelle verspricht einen Platz. Ob es wirkt, zeigt erst die Search Console nach dem Livegang.
 
-### ⬜ Phase 8b: Adresse und Daten
+### ✅ Phase 8b: Adresse und Daten
 **Ziel:** Die Website kennt `/wissen`, alle alten Adressen leiten weiter, die Texte des Klick-Dummys liegen in `data/`.
 
 **Lösungswege für den Einbau**
@@ -438,20 +442,31 @@ Keine Quelle verspricht einen Platz. Ob es wirkt, zeigt erst die Search Console 
 
 **Gewählt: B.**
 
-* [ ] `data/wissen/`: Fotos, Übersicht, Artikelzusätze, Bereiche, Lackschnitt (die Vorlagen unter `docs/` bleiben, damit der Klick-Dummy baubar bleibt)
-* [ ] `stand` je Artikel in `data/knowledgeArticles.ts`, Lesezeit aus dem Text berechnet
-* [ ] alle Stellen mit der alten Adresse umgestellt, acht neue 301, Sitemap mit echtem Datum
-* [ ] Prüfskripte kennen die neue Adresse
+* [x] `data/wissen/`: Titel und Adressen, Fotos, Artikelzusätze, Werkzeugtexte, Übersicht, Bereiche. Die Vorlagen unter `docs/` bleiben baubar, sie lesen den Artikelstand jetzt aus `vorschau/inhalt/artikelstand.mjs`
+* [x] `stand` je Artikel in `data/knowledgeArticles.ts`; Lesezeit aus dem Text berechnet (200 Wörter je Minute), also 2 bis 3 statt 6 bis 8 Minuten
+* [x] alle Stellen mit der alten Adresse umgestellt (Seiten, Fragen, Suche, Skripte), acht neue 301 (jetzt 60 Weiterleitungen), Sitemap mit dem echten Datum je Artikel
+* [x] Prüfskripte kennen die neue Adresse
 
-### ⬜ Phase 8c: Version 3 als echte Seite
+**Referenzen:**
+`data/wissen/bereiche.ts`
+`data/wissen/uebersicht.ts`
+`scripts/lib/weiterleitungen.mjs`
+
+### ✅ Phase 8c: Version 3 als echte Seite
 **Ziel:** Übersicht und sieben Artikel sehen aus wie abgenommen und laufen mit den Adressen, der Suche und der Menüleiste der Website.
-* [ ] Bauteile unter `components/wissen/`, Gestaltung unter `styles/wissen/`, eine Seite `pages/WissenPage.tsx` für `/wissen` und `/wissen/<artikel>`
-* [ ] Seitenwechsel mit wachsendem Foto, „Zurück“ des Browsers landet an der alten Stelle, Menü und Suche nutzen denselben Weg
-* [ ] graue Linie der Startseite zentral in `components/PhotoBackdrop.tsx` behoben, Seitenrand an `.site-main-shell`
-* [ ] `alcantara-lenkrad-vorher-leipzig-carcare.webp` als Datei mit Eintrag in `data/bildherkunft.ts`
-* [ ] alte Seiten und Bauteile entfernt, die niemand mehr benutzt
+* [x] Bauteile unter `components/wissen/`, Gestaltung unter `styles/wissen/`, eine Seite `pages/WissenPage.tsx` für `/wissen` und `/wissen/<artikel>`
+* [x] Der Wissensbereich ist ein eigenes Paket (`lib/wissenPaket.ts`), das nur lädt, wer ihn öffnet: 124 kB Skript (gzip 41) und 22 kB Gestaltung (5). Das Hauptskript aller übrigen Seiten ist dadurch kleiner geworden, 433 statt 474 kB. Kommt das Paket nicht an, steht dort ein Satz mit „Noch einmal laden“ statt einer leeren Seite
+* [x] Seitenwechsel mit wachsendem Foto, „Zurück“ des Browsers landet an der alten Stelle, Menü und Suche nutzen denselben Weg (`lib/seitenwechsel.ts`)
+* [x] graue Linie der Startseite zentral in `components/PhotoBackdrop.tsx` behoben: Das Foto endet 2 px vor der Kante, die weißen Ebenen darüber erst an der Kante. 160 Kanten auf sechs Seiten in fünf Fenstern gemessen, keine Linie mehr (vorher bis 28 von 255 Stufen). Seitenrand an `.site-main-shell` ebenso
+* [x] `alcantara-lenkrad-vorher-leipzig-carcare.webp` als Datei mit Eintrag in `data/bildherkunft.ts`, Bildnummern B155 bis B215 vergeben (`npm run bilder`)
+* [x] alte Seiten und Bauteile entfernt, die niemand mehr benutzt (sechs Dateien, stehen weiter in Git)
 
-### ⬜ Phase 8d: Verbesserungen für Google und die KI-Suche
+**Referenzen:**
+`components/wissen/grund/wege.ts`
+`lib/wissenPaket.ts`
+`components/PhotoBackdrop.tsx`
+
+### ✅ Phase 8d: Verbesserungen für Google und die KI-Suche
 **Ziel:** Befunde 1 bis 9 aus Phase 8a sind behoben, ohne das abgenommene Aussehen zu ändern.
 
 **Lösungswege für Text, der erst nach einem Klick erscheint**
@@ -464,23 +479,86 @@ Keine Quelle verspricht einen Platz. Ob es wirkt, zeigt erst die Search Console 
 
 **Gewählt: C.**
 
-* [ ] alle Werkzeugtexte, Fachwörter und Antworten im ausgelieferten HTML
-* [ ] Kundenfrage in jeder Zwischenüberschrift, Kosten beginnen mit der Antwort
-* [ ] Fragen und Betriebsblock auf der Übersicht, Betriebsblock am Ende jedes Artikels
-* [ ] Titel, Beschreibung, Einleitung nennen Karosserie und Lack
-* [ ] Artikelangaben im Schema, Teilen-Bild je Artikel
-* [ ] fehlende Verweise von den Leistungsseiten
-* [ ] Fotos: Maße, spätes Laden, kleinere Fassung fürs Handy
-* [ ] kleiner Wächter, der die Texte im fertigen HTML nachzählt
+* [x] alle Werkzeugtexte, Fachwörter und Antworten im ausgelieferten HTML
+* [x] Kundenfrage in jeder Zwischenüberschrift, Kosten beginnen mit der Antwort
+* [x] vier Fragen und „Unser Betrieb“ auf der Übersicht, „Unser Betrieb“ am Ende jedes Artikels
+* [x] Titel, Beschreibung, Einleitung nennen Karosserie und Lack
+* [x] Artikelangaben im Schema (Foto, Stand, Bereich, Thema, verantwortliche Person), eigenes Bild beim Teilen für Übersicht und jeden Artikel, `WebSite` auf der Startseite
+* [x] „Zum Weiterlesen“ auf sechs Leistungsseiten. **Neu und kurz von OALAB geschrieben:** Dellenentfernung, Hagelschaden, Autolackierung, Fahrzeugaufbereitung. Bitte gegenlesen lassen
+* [x] Fotos: Maße, spätes Laden, kleinere Fassung fürs Handy (Artikelkopf zum Beispiel 163 statt 416 KB)
+* [x] Fragen auf allen Seiten für einfache KI-Leser vollständig, Links auf einen Satz landen beim Satz (Befunde 14 und 15: `components/FaqListe.tsx`, `App.tsx`)
+* [x] Wächter `scripts/check-wissen-html.mjs` läuft bei jedem Bau: 505 Sätze und 297 Verweise. Fehlt ein Satz im HTML oder führt ein Verweis ins Leere, bricht der Bau ab
 
-### ⬜ Phase 8e: Prüfung am fertigen Build
-* [ ] alle Messwerkzeuge aus `CLAUDE.md` gegen den neuen Build, `npx tsc --noEmit`
-* [ ] angesehen am Rechner (1440, 1920, 2560 bei 150 %) und am Handy (393 × 851), Vergleich mit dem Klick-Dummy
-* [ ] Klick-Dummy lässt sich weiterhin bauen
+**Nachtrag, Befund 12: Lösungswege für den ersten Inhalt**
+
+| Weg | Gut | Schlecht |
+|---|---|---|
+| A: nur Dateien verkleinern | einfach | der erste Inhalt wartet weiter auf die App |
+| B: `hydrateRoot`, React übernimmt das vorhandene HTML | kein zweiter Aufbau | Der Prerender hält die Seite NACH dem Aufbau fest, mit Messwerten und Endzuständen. Beim ersten Unterschied verwirft React sie ohnehin, und alle Bauteile müssten ohne Browser zeichnen können |
+| **C: Der ausgelieferte Inhalt bleibt stehen, die App tauscht ihn in einem Bild gegen denselben** | der erste Inhalt hängt nur noch an HTML und Gestaltung; fällt das Skript aus, bleibt der Artikel lesbar | beim Tausch darf nichts neu einblenden, springen oder flackern, das wird eigens geprüft |
+| D: dasselbe gleich für die ganze Website | größter Nutzen | Startseite mit Vorhang und eigene Kopfbauteile, ein eigenes Arbeitspaket |
+
+**Gewählt: C, nur im Wissensbereich.** Probe an einer Kopie des Builds: erster Inhalt nach 1,5 bis 1,8 s statt 3,7 bis 3,9 s. D ist ein Vorschlag für danach.
+
+* [x] `lib/erstaufbau.ts`: Was schon zu sehen war, beginnt im Endzustand; wer schon gescrollt hat, bleibt an seiner Stelle; Tastaturfokus und ein früher Tipp auf einen Knopf gehen nicht verloren
+* [x] Prerender (`scripts/lib/erst-der-inhalt.mjs`): Wissensseiten ohne Flash-Guard, Logo als Standbild, ein kleines Startskript regelt die Reihenfolge: **Text in der richtigen Schrift → großes Foto → App → übrige Fotos**. Auf die Schrift wartet der Text höchstens 0,3 s, auf das Foto die App höchstens 2,5 s
+* [x] `vite preview` liefert jeder Adresse ihr eigenes HTML wie der Server im Netz, damit die Messwerkzeuge den echten ersten Aufruf sehen
+* [x] Wortmarke im Seitenkopf 11 statt 84 KB (`npm run kopf-assets`), Standbild für das Logo-Video. Beides lädt jetzt auf jeder Seite der Website kleiner
+* [x] geprüft: kein Sprung, kein Flackern beim Tausch (jedes gezeichnete Bild auf vier Seiten an Handy und Rechner angesehen), Paket kommt spät oder gar nicht, Schrift oder Foto bleiben aus. Läuft seitdem mit `npm run wissen` mit
+
+**Gemessen am Handy mit schwachem Netz (1,6 MBit/s, 150 ms, CPU 4×):**
+
+| Seite | heute live | neu, vor dem Nachtrag | jetzt |
+|---|---|---|---|
+| Übersicht: erster Inhalt / größtes Element | 3,3 / 4,1 s | 3,7 / 3,7 bis 3,9 s | **1,7 / 1,7 bis 1,8 s** |
+| Artikel: erster Inhalt / größtes Element | 3,3 bis 3,5 / 3,3 bis 4,4 s | 3,7 bis 3,9 / 4,5 bis 4,7 s | **1,7 / 1,7 bis 1,8 s** |
+
+Sprünge beim Laden: 0,000 auf allen gemessenen Seiten. Zum Vergleich: Google empfiehlt höchstens 2,5 s für das größte Element. Die Startseite braucht dort 11,8 s (live 16,2 s), das ist ein eigenes Thema (Weg D).
+
+**Referenzen:**
+`seo/wissenSchemas.ts`
+`components/Weiterlesen.tsx`
+`scripts/check-wissen-html.mjs`
+
+### ✅ Phase 8e: Prüfung am fertigen Build
+**Ziel:** Alles gemessen, von einer zweiten Stelle durchgesehen und behoben, bevor die Seite ins Netz geht.
+* [x] alle Messwerkzeuge aus `CLAUDE.md` gegen den letzten Build (29.12., 11:15 Uhr), keine Befunde: `wissen` 30 Läufe mit 8.933 Messstellen, `kontrast` 6.471 Textstellen, `cls` 30 Seiten × 4 Fenster, `nav` 110 von 110, `mobil`, `faq-mobil`, `leerlauf`, `akkordeon`, `aussparung`, `zielgruppen`, `lektorat` (0 K), `meta`, `bilder`, `weiterleitungen`, `gedankenstriche`, `tote-dateien`, `nummern`, dazu `npx tsc --noEmit`. **Ohne Urteil:** `zeichnen`, siehe D15
+* [x] angesehen am Rechner (1440, 1920, 2560 bei 150 %) und am Handy (393 × 851). Maße gegen den Klick-Dummy: 1.065 Stellen, 50 weichen um höchstens 1 bis 2 px ab
+* [x] jede der 30 Seiten am Rechner und am Handy an zwei Stellen neu geladen und über einen Link auf einen Satz geöffnet: 60 Läufe, keine Funde (vor der Korrektur 192)
+* [x] Klick-Dummy lässt sich weiterhin bauen
+* [x] unabhängige Durchsicht des neuen Codes (Schwerpunkt Safari, langsame Netze, Zurück-Taste), Funde unten behoben
+
+**Funde, alle behoben.** Zu jedem Fehler auf der Seite kam zuerst die Prüfung, sie musste am alten Build anschlagen, dann die Behebung.
+
+| Nr. | Was ein Besucher merkt | Lösung |
+|---|---|---|
+| D1 | Safari: blauer Rahmen um den ganzen Artikelkopf, nachdem man eine Zeile angetippt hat, und um die Zeile nach dem Zurückgehen | Sprungziele tragen `data-sprungziel` (Regel in `index.css`); die Zeile nur, wenn zuletzt nicht die Tastatur benutzt wurde |
+| D2 | iPhone: Artikel, Link auf eine Leistungsseite, zurückwischen, und man steht wieder oben. Alle: Beim Neuladen mitten im Artikel steht erst der Anfang da, dann springt die Seite | Beim Verlassen stellt der Browser die Stelle wieder selbst her (`scrollRestoration`). Beim Neuladen geht das Startskript gleich mit dem Text an die gemerkte Stelle |
+| D3 | Ohne die App oder vor ihr sind auf jeder Seite 5 bis 8 Blöcke unsichtbar: Der Prerender hielt sie mitten in der Einblendung fest | Der Prerender zeichnet Wissensseiten ohne Bewegung im Endzustand. Der Wächter nach dem Bau verbietet unsichtbare Blöcke |
+| D4 | Wer vor der App scrollt: Haken, Fragen, Lackschnitt, Vergleich und Farbfläche verschwinden kurz und zeichnen sich neu | Was schon zu sehen war, beginnt auch dort im Endzustand. Der Lackschnitt kennt seine Höhe ohne Skript |
+| D5 | `/wissen/spot-repair#kosten`: Die Überschrift steht bis zur App unter der Kopfzeile | Abstand der Sprungziele im CSS, die App liest denselben Wert |
+| D6 | Doppelklick auf einen Artikel löst auf der neuen Seite noch etwas aus | Der zweite Klick eines Doppelklicks zählt nicht |
+| D7 | Dellencheck mit Tastatur oder Vorlesehilfe: Der Platz geht am Ende verloren | Die neue Fassung ist sofort erreichbar, nur ihre Einblendung wartet |
+| D8 | Foto vom Auto: Mit der Tabulatortaste erreicht man unsichtbare Punkte | Nicht gewählte Punkte sind dann nicht mehr erreichbar |
+| D9 | Checkliste: Vor der App gesetzte Haken verschwinden | Die App holt sie nach |
+| D10 | Handy, nach einem Ausflug in eine andere App: Das Farbtonbild kann leer bleiben | Es richtet sich neu ein, sobald der Browser die Grafik zurückgibt |
+| D11 | nichts, aber `npm run zeichnen` kann den Wissensbereich nicht prüfen (28 Fehlalarme) | eigener weißer Grund wie auf den übrigen Seiten |
+| D12 | nichts, aber einfache KI-Leser sehen „2 Min. Lesezeit“ doppelt | im HTML nur einmal |
+| D13 | Gleich nach dem Scrollen einen Link angetippt, dann zurück: Man steht zu hoch | Die Stelle wird beim Verlassen noch einmal gemerkt (`wege.ts`) |
+| D14 | nichts, aber der Klick-Dummy baute nach dem Verkleinern der Wortmarke ohne Logo | liest die neue Datei |
+| D15 | nichts, aber `npm run zeichnen` kann auf diesem Windows-Rechner nichts beurteilen: Selbst der eingespielte alte Fehler hinterlässt keine Lücke | steht in der Anleitung, Urteil nur am Mac (R32-b) |
+| D16 | Handy mit schwachem Netz: Das große Foto hinter dem Kopf blendet erst mit der App ein, auf der Übersicht nach 3,4 bis 3,5 s (6 von 6 Messungen). Es ist dort das größte Element, also zählt Google diese Zeit | Verworfen: am Handy weglassen (ändert das Aussehen), so zeichnen, dass Google es nicht zählt (Besucher sähen es weiter spät). **Gewählt:** Im ersten Abschnitt steht es schon im HTML, dieselbe Datei wie das Foto davor, und bleibt stehen, wenn die App übernimmt. Jetzt 1,7 bis 1,8 s (12 von 12). `npm run wissen` und der Wächter nach dem Bau achten darauf |
+
+**Referenzen:**
+`lib/erstaufbau.ts`
+`components/FaqListe.tsx`
+`scripts/lib/wissen/uebernahme.mjs`
 
 ### ⬜ Phase 8f: Blog-Testseite
-* [ ] hochgeladen, für Suchmaschinen gesperrt, `main` und `test` unberührt
-* [ ] dort nachgeprüft
+Die Vercel-CLI auf diesem Rechner ist abgemeldet, die Anmeldung im Browser macht der User (OALAB-Konto). Am Rechner ist dieselbe Fassung samt allen Adressregeln geprüft.
+* [ ] hochgeladen, für Suchmaschinen gesperrt, `main` und `test` unberührt: `npm run blog-testseite`
+* [ ] dort nachgeprüft: `npm run blog-testseite -- --pruefen`, dann `ADRESSE=https://carcare-blog-vorschlag.vercel.app npm run wissen`
+* [ ] von Hand auf einem iPhone und einem Android-Handy angesehen
 
 ### ⬜ Phase 9: Inhalte
 * [ ] erste Welle schreiben, von der Werkstatt prüfen lassen, veröffentlichen, im Hub nachtragen
@@ -590,3 +668,20 @@ Keine Quelle verspricht einen Platz. Ob es wirkt, zeigt erst die Search Console 
 2. 🟡 **Mittel:** Das Foto hinter „Vorher und nachher“ gibt es nur im Klick-Dummy, `bilder.mjs` schneidet es aus der Vergleichsaufnahme. Für die Website als eigene Datei anlegen, mit Eintrag in `data/bildherkunft.ts`.
 3. 🟢 **Gering:** Drei Kleinigkeiten beim Einbau mitnehmen: höherer `z-index` am Verzeichnis (sonst deckt der weiße Auslauf es zu), die Regel für `::view-transition-old(artikelfoto):only-child` in `wechsel.css` (sonst steht das alte Foto beim Rückweg kurz über der neuen Seite) und die dunkleren Texte auf dem Foto (`gray-900` statt `gray-700`, damit ist der Kontrast überall gemessen in Ordnung).
 4. 🟢 **Gering:** Flüssigkeit mit echter Grafikkarte bei 2560 × 1300 und 150 Prozent ohne Unterschied (215 Bilder je Sekunde mit, 214 ohne), am nachgestellten Handy mit viermal langsamerem Prozessor 222 zu 235. Echte Handys und Safari bleiben eine Prüfung von Hand.
+
+### Phase 8
+**Eingehalten:** Planung vor Code ✅, Lösungswege verglichen ✅, abgenommenes Aussehen unverändert (Klick-Dummy und Website in drei Fenstern nebeneinander fotografiert) ✅, abgenommene SEO-Vorgaben des Kunden erfüllt ✅, gemessen statt geschätzt ✅, neue Wächter mit Gegenprobe und der Pflichtfrage im Kopf ✅, Dateien höchstens 700 Zeilen ✅, keine Gedankenstriche ✅, keine Endlos-Animation ✅, `main` und `test` unberührt ✅
+**Behoben während der Arbeit:**
+* **Alle Messwerkzeuge sahen nie den echten ersten Aufruf einer Unterseite:** `vite preview` lieferte jeder Adresse das HTML der Startseite. Jetzt bekommt jede ihr eigenes (`vite.config.ts`).
+* Am Handy mit schwachem Netz blieb der Bildschirm bis 3,9 s weiß (Befund 12). Dabei gefunden und behoben: Die drei Knöpfe oben rechts blendeten beim Übernehmen zweimal ein; der Text stand kurz in der Ersatzschrift und brach um; ein kaputter Anker in der Adresse (`#%E0`) hätte die App angehalten.
+* **Schon auf der Live-Seite, hier mit behoben, für alle 30 Seiten:** Geschlossene Fragen fehlten einfachen KI-Lesern, Links aus KI-Antworten auf einen Satz und das Neuladen landeten oben auf der Seite (Befunde 14 und 15).
+* 56 Verweise auf Abschnitte, die es nicht gab; Zahlen klebten für einfache KI-Leser am Nachbarwort („Dezember 20262 Min. Lesezeit“); vier Leistungsseiten verwiesen auf keinen Artikel.
+* Unter 390 px Breite passte der Artikelname nicht in die Ortszeile (jetzt bis 320 px).
+* Die atmenden Ringe am Auto ließen den Browser auf der Übersicht dauernd zeichnen, auch wenn das Auto gar nicht zu sehen war (30 bis 60 Bilder je Sekunde). Jetzt atmen sie, sobald das Auto ins Bild kommt, viermal, und bei jeder Rückkehr wieder. Im Leerlauf 0 bis 1 Bild. Regel dazu in `CLAUDE.md` genauer gefasst.
+* **Schon auf der Live-Seite, hier mit behoben:** graue Linie an den Fotokanten bei 125, 150 und 275 Prozent; Wortmarke 84 KB groß; auf der Gutscheinseite dauerte das Gleiten zum Formular zu lange.
+**Auffälligkeiten (nach Schwere):**
+1. 🟠 **Hoch, eigenes Thema:** Die Startseite zeigt am Handy mit schwachem Netz ihr größtes Element erst nach 11,8 s (live 16,2 s, empfohlen 2,5). Alle übrigen Seiten leeren ihren fertigen Inhalt weiterhin, bis die App da ist. Weg D aus Phase 8d würde auch sie schneller machen, Vorlage ist der Wissensbereich.
+2. 🟠 **Hoch, braucht die Werkstatt:** Es sind sieben kurze Artikel ohne eigene Fälle, Zahlen und Prüfvermerk (Befund 10). Vor dem Livegang müssen die Fachwörter und die neuen kurzen Texte gegengelesen sein, auch „Zum Weiterlesen“ auf vier Leistungsseiten.
+3. 🟡 **Mittel:** Bildnummern B155 bis B215 gibt es nur auf diesem Branch. Bekommt `main` vorher neue Nummern, muss dieser Branch umnummerieren, nicht `main`.
+4. 🟡 **Mittel:** Safari und echte Handys sind nicht geprüft, das geht erst auf der Blog-Testseite von Hand.
+5. 🟢 **Gering:** `index.css` hat genau 700 Zeilen, die nächste Ergänzung braucht eine eigene Datei. Beim Teilen der übrigen Seiten erscheint weiter ein Archivfoto (R7).

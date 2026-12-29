@@ -1,5 +1,6 @@
 // Inhalte: Artikeltexte kommen wortgleich aus data/knowledgeArticles.ts, Ordnung, Fotos und Werkzeugtexte aus dem Entwurf.
-import { knowledgeArticles, type KnowledgeArticle } from '../../../../../data/knowledgeArticles';
+import type { KnowledgeArticle } from '../../../../../data/knowledgeArticles';
+import { knowledgeArticles as ROH } from '../../../vorschau/inhalt/artikelstand.mjs';
 import { BEREICHE as ORDNUNG } from '../../../aufteilung/inhalt.mjs';
 import { BILDER } from '../../../vorschau/inhalt/bilder.mjs';
 import { KARTEN, FACHWOERTER, H1_VORSCHLAG, PUNKTE } from '../../../vorschau/inhalt/uebersicht.mjs';
@@ -17,7 +18,10 @@ export const foto = (name: string): Foto => {
 };
 const leistung = ([name, href]: string[]): Leistung => ({ name, href });
 
-export interface Artikel extends KnowledgeArticle {
+interface Rohartikel extends KnowledgeArticle { readTime: string }
+const knowledgeArticles = ROH as Rohartikel[];
+
+export interface Artikel extends Rohartikel {
   bereich: string;
   foto: Foto;
   ablaufFoto: Foto;

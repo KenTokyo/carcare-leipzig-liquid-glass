@@ -161,10 +161,11 @@ export const faqsByRoute: Record<string, FAQItem[]> = {
   ],
 
   // Wissensbereich
-  '/autoaufbereitung-wissen': [
-    { id: 'ziel', question: 'Wofür ist der Wissensbereich gedacht?', answer: 'Der Wissensbereich erklärt Autoaufbereitung, Fahrzeugpflege, Werterhalt, Leasingrückgabe und Smart Repair fachlich und verständlich.' },
+  '/wissen': [
+    { id: 'ziel', question: 'Wofür ist der Wissensbereich gedacht?', answer: 'Er erklärt verständlich, wann sich eine Autoaufbereitung lohnt, wie Dellen und Lackschäden repariert werden, wovon der Preis abhängt und was vor einer Leasingrückgabe wichtig ist. Dazu gibt es ein Verzeichnis der Fachwörter aus Karosserie, Lack und Aufbereitung.' },
     { id: 'beratung', question: 'Ersetzt der Ratgeber eine Fahrzeugprüfung?', answer: 'Nein. Die Artikel geben Orientierung. Für konkrete Empfehlungen sollte der Fahrzeugzustand fachlich geprüft werden.' },
-    { id: 'leipzig', question: 'Setzen Sie die beschriebenen Leistungen in Leipzig um?', answer: 'Ja. Wir unterstützen Sie bei Fahrzeugaufbereitung, Lackpflege, Leasingrückgabe-Vorbereitung und ausgewählten Smart-Repair-Themen.' },
+    { id: 'kosten', question: 'Was kostet eine Aufbereitung oder eine Reparatur?', answer: `Für die Aufbereitung gibt es Pakete mit festem Einstiegspreis: Brillant Außenpflege ${paketPreis('p1')}, Intensiv Innenraumreinigung ${paketPreis('p2')}, Premiumpflege innen und außen ${paketPreis('p3')}, jeweils inklusive gesetzlicher Mehrwertsteuer. Reparaturen haben keinen Listenpreis, weil der Aufwand vom Schadenbild abhängt. Sie erhalten dafür einen Kostenvoranschlag.` },
+    { id: 'leipzig', question: 'Setzen Sie die beschriebenen Leistungen in Leipzig um?', answer: 'Ja. Wir übernehmen Fahrzeugaufbereitung, Lackaufbereitung, Dellenentfernung, Smart Repair, Karosserie- und Lackarbeiten sowie die Vorbereitung auf die Leasingrückgabe, alles unter einem Dach in Leipzig.' },
   ],
 
   // Leasingrueckgabe (nachgezogen 2026-09-02; kam mit 0b666d1 als eigene Kopie)

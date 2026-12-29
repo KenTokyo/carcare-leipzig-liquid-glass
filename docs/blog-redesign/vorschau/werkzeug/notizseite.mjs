@@ -7,7 +7,7 @@
 // Neue Artikel gehören nach data/knowledgeArticles.ts; dieses Skript führt sie dann von selbst unter „Aktuelle Inhalte“.
 import { writeFileSync } from 'node:fs';
 import path from 'node:path';
-import { knowledgeArticles, knowledgeCategories } from '../../../../data/knowledgeArticles.ts';
+import { knowledgeArticles, knowledgeCategories } from '../inhalt/artikelstand.mjs';
 import { OEFFNUNG_ANZEIGE } from '../../../../data/oeffnungszeiten.ts';
 import { ARTIKELRAHMEN, BESTAND, KONTAKTBLOCK } from '../inhalt/bestand.mjs';
 import { FACHWOERTER, H1_VORSCHLAG, PUNKTE } from '../inhalt/uebersicht.mjs';

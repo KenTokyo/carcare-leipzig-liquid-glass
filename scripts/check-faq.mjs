@@ -10,10 +10,10 @@
  *
  * Dieses Skript laeuft in `prebuild` und bricht den Build ab, wenn:
  *   1. eine Route in `faqsByRoute` von keiner Seite gerendert wird,
- *   2. `pageSchemas` ein `faqSchema` fuer eine Route ausgibt, die es in
- *      `faqsByRoute` nicht gibt,
- *   3. ein `faqSchema` aus einer anderen Quelle als `faqsByRoute` oder
- *      `article.faqs` gespeist wird (Rueckfall in die Doppelpflege),
+ *   2. ein Schema (seo/pageSchemas.ts, seo/wissenSchemas.ts) ein `faqSchema` fuer eine
+ *      Route ausgibt, die es in `faqsByRoute` nicht gibt,
+ *   3. ein `faqSchema` aus einer anderen Quelle als `faqsByRoute` oder den
+ *      `faqs` eines Artikels gespeist wird (Rueckfall in die Doppelpflege),
  *   4. ein Artikel in `knowledgeArticles.ts` FAQs fuehrt, ohne dass die
  *      Artikelseite sie rendert.
  *
@@ -119,19 +119,19 @@ for (const route of quellRouten) {
 }
 
 // ---------- Schema ----------
-const schemaSrc = lies('seo/pageSchemas.ts');
-const schemaAufrufe = [...schemaSrc.matchAll(/faqSchema\(([^)]*)\)/g)].map((m) => m[1].trim());
-for (const arg of schemaAufrufe) {
+const schemaAufrufe = ['seo/pageSchemas.ts', 'seo/wissenSchemas.ts']
+  .flatMap((datei) => [...lies(datei).matchAll(/faqSchema\(([^)]*)\)/g)].map((m) => ({ datei, arg: m[1].trim() })));
+for (const { datei, arg } of schemaAufrufe) {
   const ausQuelle = /^faqsByRoute\['(\/[^']*)'\]$/.exec(arg);
   if (ausQuelle) {
     if (!quellRouten.includes(ausQuelle[1])) {
-      fehler.push(`seo/pageSchemas.ts: faqSchema fuer '${ausQuelle[1]}', diese Route fehlt in data/faqs.ts.`);
+      fehler.push(`${datei}: faqSchema fuer '${ausQuelle[1]}', diese Route fehlt in data/faqs.ts.`);
     }
     continue;
   }
-  if (arg === 'article.faqs') continue; // Artikel-Variante, unten geprueft
+  if (datei === 'seo/wissenSchemas.ts' && arg === 'a.faqs') continue; // Artikel-Variante, unten geprueft
   fehler.push(
-    `seo/pageSchemas.ts: faqSchema(${arg}) speist sich weder aus faqsByRoute noch aus article.faqs.\n` +
+    `${datei}: faqSchema(${arg}) speist sich weder aus faqsByRoute noch aus den FAQs eines Artikels.\n` +
     `        Das ist der Rueckfall in die Doppelpflege — Inhalte gehoeren nach data/faqs.ts.`
   );
 }
@@ -140,10 +140,10 @@ for (const arg of schemaAufrufe) {
 const artikelSrc = lies('data/knowledgeArticles.ts');
 const artikelPfade = [...artikelSrc.matchAll(/path:\s*'([^']+)'/g)].map((m) => m[1]);
 const artikelMitFaq = (artikelSrc.match(/^\s*faqs:\s*\[/gm) ?? []).length;
-const layoutSrc = lies('components/ArticleLayout.tsx');
-if (artikelMitFaq > 0 && !/faqs=\{article\.faqs\}/.test(layoutSrc)) {
+const ARTIKELSEITE = 'components/wissen/artikel/Artikelseite.tsx';
+if (artikelMitFaq > 0 && !/faqs=\{a\.faqs\}/.test(lies(ARTIKELSEITE))) {
   fehler.push(
-    'components/ArticleLayout.tsx rendert article.faqs nicht, obwohl Artikel FAQs fuehren.\n' +
+    `${ARTIKELSEITE} rendert die FAQs der Artikel nicht, obwohl Artikel FAQs fuehren.\n` +
     '        Die Artikelseiten zeichnen dann FAQPage-Inhalte aus, die niemand sieht.'
   );
 }

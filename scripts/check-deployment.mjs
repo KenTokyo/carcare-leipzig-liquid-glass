@@ -93,13 +93,13 @@ const mindestalter = mindestalterBestimmen(seitRoh, seitIndex >= 0);
 /**
  * Routen, die eine `FAQPage` fuehren muessen:
  *  - alle Schluessel aus `data/faqs.ts` (textuell gelesen wie in check-faq.mjs)
- *  - alle Wissens-Artikel — die speisen ihr `faqSchema` aus `article.faqs`
- *    (siehe seo/pageSchemas.ts) und stehen deshalb nicht in faqsByRoute.
+ *  - alle Wissens-Artikel — die speisen ihr `faqSchema` aus den eigenen `faqs`
+ *    (siehe seo/wissenSchemas.ts) und stehen deshalb nicht in faqsByRoute.
  */
 const faqRouten = new Set([
   ...[...fs.readFileSync(path.join(wurzel, 'data/faqs.ts'), 'utf8').matchAll(/^ {2}'(\/[^']*)':/gm)].map((m) => m[1]),
   ...[...fs.readFileSync(path.join(wurzel, 'data/knowledgeArticles.ts'), 'utf8')
-    .matchAll(/path:\s*'(\/autoaufbereitung-wissen\/[^']+)'/g)].map((m) => m[1]),
+    .matchAll(/path:\s*'(\/wissen\/[^']+)'/g)].map((m) => m[1]),
 ]);
 
 /**

@@ -1,0 +1,12 @@
+/* Sprungziele: Hier steht einmal, wie weit unter den festen Leisten ein Abschnitt zum Stehen kommt. Der Browser hält sich daran
+   (Link von außen, bevor die App da ist), und die App liest denselben Wert (stellen.ts).
+   `--leisten`: so weit reicht der Kopfreiter, am Handy samt Ortszeile, mit etwas Luft. `--oben`: Weißraum über der Überschrift,
+   steht am Abschnitt selbst und ist zugleich sein Innenabstand. Gesprungen wird auf die Überschrift, nicht auf den Weißraum. */
+.wi-ziel { --leisten: 146px; --luft: 1rem; scroll-margin-top: calc(var(--leisten) + var(--luft) - var(--oben, 0px)); }
+@media (min-width: 768px) { .wi-ziel { --leisten: 170px; } }
+@media (min-width: 1024px) { .wi-ziel { --leisten: 132px; --luft: .75rem; } }
+/* Dunkle Flächen und der Schluss stehen mit ihrer Oberkante. Ganz unten gibt es keine Ortszeile mehr, dort geht es näher heran. */
+.wi-dunkel, #schluss { --luft: 0px; }
+@media (max-width: 1023px) { #schluss { --luft: -52px; } }
+/* Der Anfang der Seite ist ganz oben. */
+#start, #kopf { scroll-margin-top: 20rem; }

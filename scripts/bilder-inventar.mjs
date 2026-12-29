@@ -64,7 +64,7 @@ const ANSICHTEN = [
   { name: 'desktop', label: 'Desktop', width: 1440, height: 900 },
   { name: 'mobil', label: 'Smartphone', width: 390, height: 844 },
 ];
-const WISSEN = '/autoaufbereitung-wissen/';
+const WISSEN = '/wissen/';
 const SEITENNAMEN = {
   alle: 'Auf allen Seiten',
   '/': 'Startseite',
@@ -87,7 +87,7 @@ const SEITENNAMEN = {
   '/ueber-uns': 'Über uns',
   '/kontakt': 'Kontakt',
   '/karriere': 'Karriere',
-  '/autoaufbereitung-wissen': 'Wissen (Übersicht)',
+  '/wissen': 'Wissen (Übersicht)',
   '/impressum': 'Impressum',
   '/datenschutz': 'Datenschutz',
 };
@@ -167,12 +167,16 @@ if (probleme.length) {
 /* 2. Funde zu Stellen verdichten                                      */
 /* ------------------------------------------------------------------ */
 const basisHost = new URL(basis).host;
+/** og:image und strukturierte Daten nennen die volle Adresse der Website. Auch das sind Dateien aus public/. */
+const EIGENE_HOSTS = new Set([basisHost, 'www.carcare-center.de']);
+/** Handyfassung eines Wissensfotos (`npm run wissensbilder`): dasselbe Foto in klein, also dieselbe Stelle und Nummer. */
+const HANDYFASSUNG = /-1200\.webp$/;
 /** Lokal unter /assets/ -> Pfad darunter („kacheln/x.webp“); andere lokale Pfade behalten ihr „/“; extern -> URL. */
 const normalisiere = (u) => {
   if (!u || u.startsWith('data:')) return null;
   const x = new URL(u, basis);
-  if (x.host !== basisHost) return u;
-  const p = decodeURIComponent(x.pathname);
+  if (!EIGENE_HOSTS.has(x.host)) return u;
+  const p = decodeURIComponent(x.pathname).replace(HANDYFASSUNG, '.webp');
   return p.startsWith('/assets/') ? p.slice('/assets/'.length) : p;
 };
 const pfadVon = (datei) => (datei.startsWith('/') ? path.join(wurzel, 'public', datei) : path.join(ASSETS, datei));
@@ -258,13 +262,20 @@ for (const route of routen) {
 }
 
 // Kopfdaten: auf allen Routen gleich -> eine Stelle „auf allen Seiten“, sonst je Route.
+// Seit 2026-12-29 hat der Wissensbereich eigene Vorschaubilder. Das allgemeine liegt damit nicht mehr auf ALLEN Routen und
+// zerfiele in eine Nummer je Seite: Das meistgenutzte bleibt deshalb die eine Stelle „auf allen Seiten“.
+const teilenNachNutzung = [...kopfNutzung].filter(([k]) => k.startsWith('teilen|')).sort((x, y) => y[1].size - x[1].size);
+const TEILEN_STANDARD = teilenNachNutzung[0]?.[0];
+/** Zeigt die Seite dieses Bild auch sichtbar? Dann tauscht, wer es tauscht, beides zugleich. */
+const sichtbarAuf = (route, datei) => [...stellen.values()].some((s) => s.teile[0] === route && Object.values(s.ansichten).some((an) => an.has(datei)));
 for (const [schluessel, nutzer] of kopfNutzung) {
   const [art, feld, datei] = schluessel.split('|');
   const ort = art === 'teilen'
-    ? 'Vorschaubild beim Teilen (WhatsApp, Facebook, LinkedIn: og:image / twitter:image)'
+    ? `Vorschaubild beim Teilen (WhatsApp, Facebook, LinkedIn: og:image / twitter:image)${schluessel === TEILEN_STANDARD && teilenNachNutzung.length > 1 ? ', wo eine Seite kein eigenes hat' : ''}`
     : `Strukturierte Daten für Google (${feld}), unsichtbar im Seitenquelltext`;
-  const ziele = nutzer.size === routen.length ? ['alle'] : [...nutzer];
+  const ziele = nutzer.size === routen.length || schluessel === TEILEN_STANDARD ? ['alle'] : [...nutzer];
   for (const route of ziele) {
+    if (art === 'jsonld' && route !== 'alle' && sichtbarAuf(route, datei)) continue;
     const teile = [route, art === 'teilen' ? 'teilen' : `jsonld-${slug(feld)}`, '', '', 'kopf'];
     const beide = new Map([[datei, true]]);
     stellen.set(teile.join('|'), { teile, ort, reihenfolge: art === 'teilen' ? 5e7 : 6e7, ansichten: { desktop: beide, mobil: beide } });
@@ -436,7 +447,8 @@ const bekannt = motive.bekannt ?? {};
 const nichtGesehenAlle = [...imCode].filter(([d]) => !gesehen.has(d));
 const nichtGesehen = nichtGesehenAlle.filter(([d]) => !bekannt[d]);
 const nichtGesehenBekannt = nichtGesehenAlle.filter(([d]) => bekannt[d]);
-const unbenutzt = imOrdner.filter((d) => !gesehen.has(d) && !imCode.has(d));
+const benutzt = (d) => gesehen.has(d) || imCode.has(d);
+const unbenutzt = imOrdner.filter((d) => !benutzt(d) && !(HANDYFASSUNG.test(d) && benutzt(d.replace(HANDYFASSUNG, '.webp'))));
 const fehlend = [...gesehen].filter(istLokal).filter((d) => !fs.existsSync(pfadVon(d)));
 const ohneMotiv = [...new Set(zeilen.map((z) => z.datei).filter(Boolean))].filter((d) => !motive.dateien[d]);
 const verwaisteMotive = Object.keys(motive.dateien).filter((d) => istLokal(d) && !imOrdner.includes(d));

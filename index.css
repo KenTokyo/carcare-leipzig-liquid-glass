@@ -153,7 +153,7 @@ body {
   box-shadow:
     0 34px 90px -70px rgb(var(--cc-carbon-rgb) / 0.48),
     inset 0 0 0 1px rgb(255 255 255 / 0.72);
-  margin: var(--cc-shell-gap);
+  margin: var(--cc-shell-gap) calc(var(--cc-shell-gap) - 2px); padding-inline: 2px; /* 2 px Weiss unter dem Rahmen, sonst scheint bei 125 % die dunkle Fusszeile als Linie durch */
   transform: translateZ(0);
 }
 
@@ -693,7 +693,6 @@ textarea {
   background-color: transparent;
   background-image: none;
 }
-
 
 
 /* Utilities ZULETZT (siehe Hinweis am Dateianfang) — damit Tailwind-Utilities

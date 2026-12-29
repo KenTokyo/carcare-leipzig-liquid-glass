@@ -6,7 +6,7 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { build } from 'esbuild';
-import { knowledgeArticles } from '../../../data/knowledgeArticles.ts';
+import { knowledgeArticles } from '../vorschau/inhalt/artikelstand.mjs';
 import { fusszeile, kontakt, mobilleiste, navigation } from '../vorschau/vorlage/rahmen.mjs';
 import { hauptteil, schild, verzeichnis, waehler, wegweiser } from './vorlage.mjs';
 

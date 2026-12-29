@@ -1,5 +1,9 @@
 # Klick-Dummy „Wegweiser“, Version 3
 
+> **Seit 2026-12-29 nur noch Archiv.** Der User hat Version 3 abgenommen, daraus ist die echte Seite geworden:
+> `components/wissen/`, `data/wissen/`, `styles/wissen/`, `pages/WissenPage.tsx`, geprüft mit `npm run wissen`.
+> Hier nichts mehr weiterentwickeln, sonst laufen beide Fassungen auseinander. Bauen lässt er sich weiterhin.
+
 Zeigt die neue Aufteilung der Wissensseite zum Durchklicken, bevor etwas auf die Website kommt.
 Gewählt hat der User am 2026-12-29 Vorschlag 1 „Wegweiser“ aus `docs/blog-redesign/aufteilung/`, die Darstellung sollte deutlich hochwertiger werden.
 Version 2 hat das Aussehen getroffen („OK das ist hammer“). Version 3 legt hinter jedes Foto dasselbe Foto noch einmal, groß und durchscheinend, wie hinter den Leistungen auf der Startseite.

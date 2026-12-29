@@ -117,7 +117,7 @@ Status je Aufgabe laut Kunde: `offen` · `erledigt` · `Klärung` · `Prinzip` �
 
 | Nr. | Aufgabe | Verantw. | Status | Stand im Projekt |
 |---|---|---|---|---|
-| 3.22 | Wissensdatenbank-Seite bleibt vorerst Platzhalter, wird komplett neu gestaltet | Oalab | offen | *2026-09-25 (Schleife 5): Bestätigt: erst nach dem Livegang (5.2).* *Zusammen mit 3.3 zu lesen: kein Livegang-Blocker. Laut Auftrag zu Paket G erst nach dem offiziellen Deployment.* |
+| 3.22 | Wissensdatenbank-Seite bleibt vorerst Platzhalter, wird komplett neu gestaltet | Oalab | offen | *2026-09-25 (Schleife 5): Bestätigt: erst nach dem Livegang (5.2).* *Zusammen mit 3.3 zu lesen: kein Livegang-Blocker. Laut Auftrag zu Paket G erst nach dem offiziellen Deployment.* *2026-12-29: Gestaltung vom User abgenommen und als `/wissen` auf dem Branch `2026-12-25-blog-redesign` eingebaut, noch nicht live. Stand: `docs/blog-redesign/tasks/2026-12-25-blog-redesign-tasks.md`.* |
 
 ---
 

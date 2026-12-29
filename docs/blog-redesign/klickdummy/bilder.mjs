@@ -40,7 +40,8 @@ const FOTOS = [
 // Bausteine von Kopf und Fußzeile, unverändert übernommen.
 const UNVERAENDERT = [
   '/assets/carcare-center-mark-animated.mp4',
-  '/assets/carcare-center-wordmark.png',
+  '/assets/carcare-center-mark-standbild.webp',
+  '/assets/carcare-center-wordmark-927.webp',
   '/assets/carcare-center-wordmark-weiss.png',
   '/assets/footer-leipzig-carcare.webp',
   '/assets/eu-emblem.svg',

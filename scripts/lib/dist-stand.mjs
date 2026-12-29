@@ -28,7 +28,7 @@ const BUILD_QUELLEN = [
   'App.tsx', 'index.tsx', 'index.html', 'index.css', 'types.ts',
   'vite.config.ts', 'tailwind.config.js', 'postcss.config.mjs', 'tsconfig.json',
   // Build-Skripte, die ausgeliefertes HTML, Suchindex und Sitemap schreiben
-  'scripts/prerender.mjs', 'scripts/routes.mjs', 'scripts/lib/suchindex.mjs', 'scripts/generate-sitemap.mjs',
+  'scripts/prerender.mjs', 'scripts/routes.mjs', 'scripts/lib/suchindex.mjs', 'scripts/lib/erst-der-inhalt.mjs', 'scripts/generate-sitemap.mjs',
 ];
 
 export const SCHALTER_ALTER_STAND = 'CC_ALTEN_STAND_MESSEN';

@@ -57,3 +57,11 @@ RedirectMatch 301 ^/images/carcare-center/fahrzeugdesinfektion/Fahrzeugdesinfekt
 RedirectMatch 301 ^/images/carcare-center/felgenreparatur/Zertifikat-Alufelgenaufbereitung\.pdf$ /felgenreparatur-leipzig
 RedirectMatch 301 ^/images/carcare-center/felgenreparatur/Zertifikat-glanzgedrehte-Felgen\.pdf$ /felgenreparatur-leipzig
 RedirectMatch 301 ^/images/datenschutz/Datenschutzhinweise_Allg_20200908\.pdf$ /datenschutz
+RedirectMatch 301 ^/autoaufbereitung-wissen$ /wissen
+RedirectMatch 301 ^/autoaufbereitung-wissen/was-ist-autoaufbereitung$ /wissen/was-ist-autoaufbereitung
+RedirectMatch 301 ^/autoaufbereitung-wissen/innenaufbereitung$ /wissen/innenaufbereitung
+RedirectMatch 301 ^/autoaufbereitung-wissen/lackaufbereitung$ /wissen/lackaufbereitung
+RedirectMatch 301 ^/autoaufbereitung-wissen/leasingrueckgabe-vorbereiten$ /wissen/leasingrueckgabe-vorbereiten
+RedirectMatch 301 ^/autoaufbereitung-wissen/dellen-ohne-lackieren-entfernen$ /wissen/dellen-ohne-lackieren-entfernen
+RedirectMatch 301 ^/autoaufbereitung-wissen/spot-repair$ /wissen/spot-repair
+RedirectMatch 301 ^/autoaufbereitung-wissen/farbtongenauigkeit$ /wissen/farbtongenauigkeit

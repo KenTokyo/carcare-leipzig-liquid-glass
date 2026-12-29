@@ -32,7 +32,9 @@ const GutscheinSeitenformular: React.FC = () => {
       // Erst abgleichen: Scrollt der Browser selbst, waehrend Lenis noch gleitet (Tippen ins naechste Feld), verpasst Lenis
       // das und rechnet von der alten Stelle. Nachgestellt am 2026-12-25: Das Formular landete 1.100 px zu tief.
       lenis.scrollTo(window.scrollY, { immediate: true, force: true });
-      lenis.scrollTo(karte, { force: true });
+      // Mit fester Dauer: Lenis' Vorgabe kriecht am Ende noch auf den letzten Bildpunkt zu und zieht so lange jedes andere
+      // Scrollen zurueck, am Handy auch das der Tastatur (2026-12-29, 360 × 640: 1,7 s, davon 0,5 s ohne sichtbare Bewegung).
+      lenis.scrollTo(karte, { force: true, duration: Math.min(1.4, 0.7 + Math.abs(karte.getBoundingClientRect().top) / 5000) });
     }
     else karte.scrollIntoView({ behavior: 'smooth', block: 'start' });
     karte.focus({ preventScroll: true });

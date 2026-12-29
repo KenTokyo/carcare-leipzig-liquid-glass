@@ -1,5 +1,6 @@
 import React from 'react';
 import { BackdropLayout, FeatureGrid, PageCTA, PageFAQ, PageHero, PageMeta, PricingGrid, ProcessList, SectionIntro } from '../components/PageBlocks';
+import Weiterlesen from '../components/Weiterlesen';
 import { bereichVon } from '../data/services';
 import { AUFPREIS_SATZ, angeboteAussen, aufbereitungKacheln, paketPreis, zusatzPreis } from '../data/detailing';
 import { regelSaetze } from '../data/zusatzregeln';
@@ -156,23 +157,11 @@ const AussenaufbereitungPage: React.FC = () => (
       </div>
     </section>
 
-    <section className="bg-gray-50/70 px-6 py-16 md:py-20">
-      <div className="container mx-auto">
-        <SectionIntro
-          eyebrow="Zum Weiterlesen"
-          title="Fachlich eingeordnet im Wissensbereich."
-          description="Wie Lackaufbereitung im Detail funktioniert, wo ihre Grenzen liegen und was sie kostet, erklärt der Ratgeber unabhängig von der Beauftragung."
-        />
-        <div className="mt-6 flex flex-wrap gap-4">
-          <a href="/autoaufbereitung-wissen/lackaufbereitung" className="inline-flex font-bold text-blue-600 hover:text-blue-800">
-            Ratgeber Lackaufbereitung
-          </a>
-          <a href="/innenaufbereitung-leipzig" className="inline-flex font-bold text-blue-600 hover:text-blue-800">
-            Innenaufbereitung ansehen
-          </a>
-        </div>
-      </div>
-    </section>
+    <Weiterlesen
+      beschreibung="Wie Lackaufbereitung im Detail funktioniert, wo ihre Grenzen liegen und was sie kostet, erklärt der Ratgeber unabhängig von der Beauftragung."
+      ratgeber={[{ label: 'Ratgeber Lackaufbereitung', artikel: 'lackaufbereitung' }]}
+      dazu={{ label: 'Innenaufbereitung ansehen', href: '/innenaufbereitung-leipzig' }}
+    />
 
     <PageCTA
       title="Lack matt, stumpf oder verschmutzt?"

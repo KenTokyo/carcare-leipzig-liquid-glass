@@ -10,7 +10,7 @@ import LeistungsKarten from '../components/LeistungsKarten';
  * `/fahrzeugaufbereitung-leipzig` (TODO in `data/services.ts`). Damit liefen drei
  * verschiedene Startseiten-Karten auf dasselbe Ziel — vier Anker, ein Ziel.
  *
- * ABGRENZUNG ZUM RATGEBER: `/autoaufbereitung-wissen/leasingrueckgabe-vorbereiten` bedient
+ * ABGRENZUNG ZUM RATGEBER: `/wissen/leasingrueckgabe-vorbereiten` bedient
  * die informationale Suchintention („wie bereite ich vor?"). Diese Seite bedient die
  * kommerzielle („wer macht das in Leipzig?"). Keine Vermischung — SEO-GEO-STANDARDS §4.1.
  * Beide verlinken sich gegenseitig.
@@ -201,7 +201,7 @@ const LeasingrueckgabePage: React.FC = () => (
         />
         <ProcessList steps={steps} />
         <div className="mt-8">
-          <a href="/autoaufbereitung-wissen/leasingrueckgabe-vorbereiten" className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-blue-600">
+          <a href="/wissen/leasingrueckgabe-vorbereiten" className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-blue-600">
             Ausführlicher Ratgeber zur Leasingrückgabe
           </a>
         </div>

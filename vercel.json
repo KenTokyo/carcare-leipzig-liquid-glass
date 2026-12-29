@@ -280,6 +280,46 @@
       "source": "/images/datenschutz/Datenschutzhinweise_Allg_20200908.pdf",
       "destination": "/datenschutz",
       "statusCode": 301
+    },
+    {
+      "source": "/autoaufbereitung-wissen",
+      "destination": "/wissen",
+      "statusCode": 301
+    },
+    {
+      "source": "/autoaufbereitung-wissen/was-ist-autoaufbereitung",
+      "destination": "/wissen/was-ist-autoaufbereitung",
+      "statusCode": 301
+    },
+    {
+      "source": "/autoaufbereitung-wissen/innenaufbereitung",
+      "destination": "/wissen/innenaufbereitung",
+      "statusCode": 301
+    },
+    {
+      "source": "/autoaufbereitung-wissen/lackaufbereitung",
+      "destination": "/wissen/lackaufbereitung",
+      "statusCode": 301
+    },
+    {
+      "source": "/autoaufbereitung-wissen/leasingrueckgabe-vorbereiten",
+      "destination": "/wissen/leasingrueckgabe-vorbereiten",
+      "statusCode": 301
+    },
+    {
+      "source": "/autoaufbereitung-wissen/dellen-ohne-lackieren-entfernen",
+      "destination": "/wissen/dellen-ohne-lackieren-entfernen",
+      "statusCode": 301
+    },
+    {
+      "source": "/autoaufbereitung-wissen/spot-repair",
+      "destination": "/wissen/spot-repair",
+      "statusCode": 301
+    },
+    {
+      "source": "/autoaufbereitung-wissen/farbtongenauigkeit",
+      "destination": "/wissen/farbtongenauigkeit",
+      "statusCode": 301
     }
   ],
   "rewrites": [
@@ -360,7 +400,7 @@
       "destination": "/index.html"
     },
     {
-      "source": "/autoaufbereitung-wissen",
+      "source": "/wissen",
       "destination": "/index.html"
     },
     {
@@ -372,31 +412,31 @@
       "destination": "/index.html"
     },
     {
-      "source": "/autoaufbereitung-wissen/was-ist-autoaufbereitung",
+      "source": "/wissen/was-ist-autoaufbereitung",
       "destination": "/index.html"
     },
     {
-      "source": "/autoaufbereitung-wissen/innenaufbereitung",
+      "source": "/wissen/innenaufbereitung",
       "destination": "/index.html"
     },
     {
-      "source": "/autoaufbereitung-wissen/lackaufbereitung",
+      "source": "/wissen/lackaufbereitung",
       "destination": "/index.html"
     },
     {
-      "source": "/autoaufbereitung-wissen/leasingrueckgabe-vorbereiten",
+      "source": "/wissen/leasingrueckgabe-vorbereiten",
       "destination": "/index.html"
     },
     {
-      "source": "/autoaufbereitung-wissen/dellen-ohne-lackieren-entfernen",
+      "source": "/wissen/dellen-ohne-lackieren-entfernen",
       "destination": "/index.html"
     },
     {
-      "source": "/autoaufbereitung-wissen/spot-repair",
+      "source": "/wissen/spot-repair",
       "destination": "/index.html"
     },
     {
-      "source": "/autoaufbereitung-wissen/farbtongenauigkeit",
+      "source": "/wissen/farbtongenauigkeit",
       "destination": "/index.html"
     }
   ]

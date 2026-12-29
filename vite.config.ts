@@ -1,3 +1,4 @@
+import { existsSync } from 'fs';
 import path from 'path';
 import { defineConfig, loadEnv } from 'vite';
 import react from '@vitejs/plugin-react';
@@ -53,6 +54,26 @@ export default defineConfig(({ mode }) => {
             return html.replace('<head>', '<head>\n  <script>window.__CC_DEV__ = true;</script>');
           },
         },
+        {
+          /**
+           * `vite preview` wie der Server im Netz (2026-12-29): Jede Adresse bekommt IHR vorgerendertes HTML.
+           *
+           * Von sich aus gibt Vite für Adressen ohne Schrägstrich am Ende immer das HTML der Startseite heraus. Die
+           * Messwerkzeuge sahen dadurch nie den echten ersten Aufruf einer Unterseite, und im Wissensbereich, wo der
+           * ausgelieferte Inhalt stehen bleibt (lib/erstaufbau.ts), hätten sie das Neue gar nicht geprüft. Unbekannte
+           * Adressen bekommen weiter die Startseite. Der Prerender schaltet es ab (`CC_PRERENDER`).
+           */
+          name: 'cc-vorschau-wie-im-netz',
+          configurePreviewServer(server) {
+            if (process.env.CC_PRERENDER) return;
+            const dist = path.resolve(server.config.root, server.config.build.outDir);
+            server.middlewares.use((anfrage, _antwort, weiter) => {
+              const [pfad, suche] = (anfrage.url ?? '/').split('?');
+              if (/^(\/[a-z0-9-]+)+$/.test(pfad) && existsSync(path.join(dist, pfad, 'index.html'))) anfrage.url = `${pfad}/index.html${suche ? `?${suche}` : ''}`;
+              weiter();
+            });
+          },
+        },
       ],
       build: {
         rollupOptions: {
@@ -70,7 +91,9 @@ export default defineConfig(({ mode }) => {
              *
              * BEWUSST kein route-level `React.lazy`: Das waere wirkungsvoller, wuerde
              * aber mit scripts/prerender.mjs kollidieren (jede Route muesste ihren
-             * Chunk erst nachladen, bevor der Snapshot steht).
+             * Chunk erst nachladen, bevor der Snapshot steht). Einzige Ausnahme seit
+             * 2026-12-29 ist der Wissensbereich, und auch er ohne `React.lazy`: Sein Paket ist
+             * da, bevor gezeichnet wird (lib/wissenPaket.ts).
              *
              * Funktionsform statt Objektform `{ react: ['react','react-dom'] }`: Die
              * Objektform matcht Einstiegs-Module, und `index.tsx` importiert

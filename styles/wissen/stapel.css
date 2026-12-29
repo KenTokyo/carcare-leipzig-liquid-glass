@@ -1,0 +1,25 @@
+/* Mehrere Fassungen an einer Stelle (Stapel.tsx): Alle liegen übereinander in einem Rasterfeld, die höchste bestimmt den Platz. */
+.wi-stapel { --kx: 0px; --ky: 10px; display: grid; }
+.wi-stapel[data-quer=true] { --kx: 22px; --ky: 0px; }
+.wi-stapel > * { grid-area: 1 / 1; min-width: 0; }
+.wi-stapel > [data-an=false] { opacity: 0; visibility: hidden; transform: translate(var(--kx), var(--ky)); }
+.wi-stapel[data-bewegt=true] > * { transition: opacity .28s .14s ease-out, transform .45s .14s cubic-bezier(.22, 1, .36, 1), visibility 0s; } /* sofort erreichbar, der Fokus kommt im selben Augenblick */
+.wi-stapel[data-bewegt=true] > [data-an=false] { transition: opacity .14s ease-out, transform 0s .14s, visibility 0s .14s; }
+
+/* Antwort am Auto: eine Karte, die auf der Seite steht, auf der die gewählte Stelle nicht liegt. Am Handy steht sie unter den
+   Knöpfen und braucht erst Platz, wenn eine Stelle gewählt ist (ohne Höhenanimation, die ruckelt auf Telefonen). */
+@media (max-width: 1023px) {
+  .wi-antwort[data-da=true] { padding-top: 1.75rem; }
+  .wi-antwort[data-da=false] { height: 0; overflow: hidden; visibility: hidden; }
+}
+@media (min-width: 1024px) {
+  .wi-antwort { position: absolute; bottom: 1.5rem; display: flex; flex-direction: column; width: 22.5rem; min-height: 20.5rem; padding: 1.75rem; border-radius: 1.4rem; background: #fff; }
+  .wi-antwort[data-seite=links] { --her: -44px; left: 1.5rem; }
+  .wi-antwort[data-seite=rechts] { --her: 44px; right: 1.5rem; }
+  .wi-antwort[data-da=true] { animation: wi-karte .6s .05s cubic-bezier(.22, 1, .36, 1) backwards; }
+  .wi-antwort[data-da=false] { opacity: 0; visibility: hidden; transition: opacity .18s ease-out, visibility 0s .18s; }
+}
+@keyframes wi-karte { from { opacity: 0; transform: translateX(var(--her)); } }
+
+/* Zweite Zeile einer Abschnittsüberschrift im Artikel: sagt, wovon der Abschnitt handelt. */
+.wi-unterzeile { display: block; margin-top: .6rem; font-size: 1.02rem; font-weight: 500; line-height: 1.4; letter-spacing: -.005em; color: rgb(var(--cc-graphite-rgb) / .78); }

@@ -5,7 +5,7 @@ import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync,
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
-import { knowledgeArticles, knowledgeCategories } from '../../../data/knowledgeArticles.ts';
+import { knowledgeArticles, knowledgeCategories } from './inhalt/artikelstand.mjs';
 import { BILDER, CLIPS, DATEIEN, VORHER_NACHHER } from './inhalt/bilder.mjs';
 import { CLUSTER, THEMEN } from './inhalt/themen.mjs';
 import { masse } from './vorlage/hilfen.mjs';

@@ -79,7 +79,7 @@ export interface ProcessItem {
   description: string;
 }
 
-export const PageMeta: React.FC<{ canonical?: string; description: string; noindex?: boolean; og?: OpenGraphMeta; title: string }> = (props) => <SEOHead {...props} />;
+export const PageMeta: React.FC<{ canonical?: string; description: string; largePreview?: boolean; noindex?: boolean; og?: OpenGraphMeta; title: string }> = (props) => <SEOHead {...props} />;
 
 export const PageHero: React.FC<PageHeroProps> = ({ eyebrow, title, description, primaryCta, secondaryCta, keywords, bereich }) => {
   // Die Glas-Plakette blendet erst NACH dem Block ein (2026-10-05): Waehrend der Block-Einblendung saehe sie den
@@ -498,7 +498,7 @@ export const PageCTA: React.FC<{ title: string; description: string; primaryLabe
             >
               {primaryLabel}
               {istExtern(primaryHref) ? <ExternMarke href={primaryHref} groesse={16} /> : <ArrowRight size={16} />}
-            </a>
+            </a>{' '}
             <a href="tel:+493412617790" className="cc-gradient-button inline-flex items-center justify-center gap-2 rounded-full border px-7 py-4 text-sm font-bold text-white">
               <Phone size={16} />
               0341 - 261 77 90

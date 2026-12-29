@@ -19,7 +19,7 @@ import { PageMeta } from '../components/PageBlocks';
 // sitzen jetzt als Leiste an der Unterkante des Heros. Nach dem Hero startet die Seite direkt
 // mit der Leistungsuebersicht. Siehe docs/hero-minimalisierung/.
 // Ausgelagert: Geschäftskunden -> /geschaeftskunden, Karriere -> /karriere.
-// Zusammengeführt: Kontaktabschluss (ContactCTA) in ContactSection.
+// Zusammengeführt: Kontaktabschluss in ContactSection.
 // Ersetzt: generische „Vertrauen"-Sektion -> echte Google-Bewertungen. Seit 2026-09-28 (Seitendurchgang mit dem
 // User) derselbe Block wie auf „Über uns", nach dem Aufbereitungsablauf und vor der FAQ; einzelne Bewertungen
 // erscheinen, sobald die Auswahl in data/bewertungen.ts steht (6.22).

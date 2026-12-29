@@ -22,6 +22,7 @@ import { dirname, resolve, join } from 'node:path';
 import { preview } from 'vite';
 import puppeteer from 'puppeteer';
 import { getRoutes } from './routes.mjs';
+import { HERAUSLOESEN, startskript } from './lib/erst-der-inhalt.mjs';
 import { SUCH_AUSZUG, entdopple, pruefeSuchindex } from './lib/suchindex.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -103,6 +104,29 @@ async function autoScroll(page) {
   await new Promise((r) => setTimeout(r, 350));
 }
 
+/** Seiten, deren ausgelieferter Inhalt stehen bleibt, bis die App ihn übernimmt (lib/erst-der-inhalt.mjs). */
+const bleibtStehen = (route) => /^\/wissen(\/|$)/.test(route);
+
+/**
+ * Auf diesen Seiten sieht der Besucher den Snapshot. Nichts darf darin halb eingeblendet sein: Bis 2026-12-29 fehlten auf jeder
+ * Seite 5 bis 8 Blöcke, solange die App nicht da war. Die Seite zeichnet sich deshalb gleich im Endzustand (`__CC_STANDBILD__`,
+ * lib/erstaufbau.ts). Was trotzdem erst einblendet, wenn es im Fenster steht, wird hier noch einmal hineingeholt. Bleibt etwas
+ * übrig, scheitert die Seite.
+ */
+async function allesSichtbar(page) {
+  const rest = await page.evaluate(async () => {
+    const offen = () => [...document.querySelectorAll('main [style*="opacity"]')].filter((e) => parseFloat(e.style.opacity) < 1);
+    for (let i = 0; i < 60 && offen().length; i += 1) {
+      offen()[0].scrollIntoView({ block: 'center', behavior: 'instant' });
+      await new Promise((r) => { setTimeout(r, 50); });
+    }
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    await new Promise((r) => { setTimeout(r, 150); });
+    return offen().map((e) => e.dataset.auftritt ?? e.outerHTML.slice(0, 80));
+  });
+  if (rest.length) throw new Error(`${rest.length} Blöcke bleiben unsichtbar: ${rest.slice(0, 5).join(', ')}`);
+}
+
 async function run() {
   if (!existsSync(join(distDir, 'index.html'))) {
     bail('dist/index.html fehlt – `vite build` hat keinen Output erzeugt.');
@@ -110,6 +134,8 @@ async function run() {
 
   let server;
   try {
+    // Hier zeichnet immer die App selbst, nie ein älterer Snapshot (Vorschau-Plugin in vite.config.ts).
+    process.env.CC_PRERENDER = '1';
     server = await preview({ root, preview: { port: PORT, strictPort: true } });
   } catch (err) {
     bail(`Vorschau-Server konnte nicht starten: ${err.message}`);
@@ -194,9 +220,10 @@ async function run() {
         // `html.cc-preloading` setzen wuerde. Folge waere ein deckendes Overlay im
         // Snapshot und ein `autoScroll()`, das die whileInView-Reveals hinter einer
         // Blende auslaesst.
-        await page.evaluateOnNewDocument(() => {
+        await page.evaluateOnNewDocument((standbild) => {
           window.__CC_NO_PRELOADER__ = true;
-        });
+          window.__CC_STANDBILD__ = standbild;
+        }, bleibtStehen(route));
         await page.goto(`${base}${route}`, { waitUntil: 'domcontentloaded', timeout: 30000 });
         // Warten bis die App gerendert hat: #root hat Inhalt UND JSON-LD ist da.
         // Gegen `seitenfehler` gerennt, damit ein Renderfehler nicht als Zeitueberschreitung
@@ -214,6 +241,7 @@ async function run() {
           seitenfehler,
         ]);
         await autoScroll(page);
+        if (bleibtStehen(route)) await allesSichtbar(page);
 
         // Suchindex: aus derselben, fertig gerenderten und durchgescrollten Seite, die gleich als
         // HTML gespeichert wird. `u` aus der Routenliste, nicht aus `location` — so passt der
@@ -240,8 +268,17 @@ async function run() {
           }
           return weg;
         });
+        // REINER SCHMUCK OHNE INHALT (2026-12-29): Was `data-prerender="ohne"` traegt, bleibt im Snapshot leer. Im Wissensbereich
+        // liegt hinter jedem Abschnitt dasselbe Foto noch einmal gross und durchscheinend. Im statischen HTML liesse es der
+        // Browser alle auf einmal laden, bevor die App uebernimmt; sie laedt jedes erst, wenn sein Abschnitt ins Bild kommt.
+        await page.evaluate(() => document.querySelectorAll('[data-prerender="ohne"]').forEach((el) => el.replaceChildren()));
+        // Geschlossene FAQ-Antworten verbirgt erst der Browser des Besuchers. Mit `hidden` im HTML warfen KI-Leser sie weg (check-faq-html).
+        await page.evaluate(() => document.querySelectorAll('.cc-faq-antwort > [hidden]').forEach((el) => el.removeAttribute('hidden')));
         if (entfernt.length) console.log(`[prerender] ${route}: ausserhalb von #root entfernt (Laufzeit-Reste): ${entfernt.join(', ')}`);
 
+        const amEnde = bleibtStehen(route)
+          ? await startskript(await page.evaluate(HERAUSLOESEN))
+          : '<script data-prerender-guard>var r=document.getElementById("root");if(r)r.replaceChildren();</script>';
         let html = await page.content();
         // Flash-Guard: leert #root synchron VOR dem Client-Mount. Sonst sehen Nutzer
         // (JS an) kurz das prerenderte DOM, das createRoot danach komplett verwirft und
@@ -249,10 +286,8 @@ async function run() {
         // Nach dem Leeren rendert React in ein leeres #root wie bisher (blank -> render),
         // also identisch zum aktuellen Live-Verhalten. Crawler ohne JS führen das Script
         // NICHT aus und behalten den vollständigen Inhalt für die Indexierung.
-        html = html.replace(
-          '</body>',
-          '<script data-prerender-guard>var r=document.getElementById("root");if(r)r.replaceChildren();</script></body>'
-        );
+        // Ausnahme Wissensbereich: Dort bleibt der Inhalt stehen, bis die App ihn übernimmt (lib/erst-der-inhalt.mjs).
+        html = html.replace('</body>', () => `${amEnde}</body>`);
         // Laufzeit-Klassen aus dem <html>-Tag des Snapshots entfernen. Das sind Zustaende
         // aus DIESEM Headless-Lauf, die im ausgelieferten HTML nichts verloren haben:
         //

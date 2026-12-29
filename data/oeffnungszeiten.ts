@@ -4,9 +4,9 @@
  *
  * WARUM EINE QUELLE: Der Status „Jetzt geoeffnet" ist eine Tatsachenbehauptung. Stuende die Zeit
  * hier anders als im JSON-LD oder im Footer, behauptete die Seite an zwei Stellen Verschiedenes —
- * und eine davon waere falsch. Deshalb lesen alle vier Stellen von hier: Live-Status
- * (`AktionsAussparung`), JSON-LD (`seo/structuredData.ts`) und die sichtbaren Angaben in `Footer`,
- * `KontaktDaten` und `ContactCTA` (`OEFFNUNG_ANZEIGE`). Wer die Zeiten aendert, aendert nur diese Datei.
+ * und eine davon waere falsch. Deshalb lesen alle Stellen von hier: Live-Status
+ * (`AktionsAussparung`), JSON-LD (`seo/structuredData.ts`) und die sichtbaren Angaben in `Footer`
+ * und `KontaktDaten` (`OEFFNUNG_ANZEIGE`). Wer die Zeiten aendert, aendert nur diese Datei.
  *
  * FEIERTAGE: die elf landesweiten gesetzlichen Feiertage in Sachsen (SaechsSFG). Fronleichnam gilt
  * nur in Gemeinden um Bautzen, nicht in Leipzig. Heiligabend und Silvester sind keine gesetzlichen
@@ -42,7 +42,7 @@ export const OEFFNUNG_NEUTRAL = `Mo–Fr ${stunde(OEFFNUNG.von)}–${stunde(OEFF
 
 /**
  * Sichtbare Angaben fuer Footer und Kontaktkarten. Halbgeviertstrich mit Leerzeichen wie bisher
- * im Footer; `KontaktDaten` und `ContactCTA` hatten bis 2026-09-24 den Bindestrich („Mo - Fr").
+ * im Footer; `KontaktDaten` hatte bis 2026-09-24 den Bindestrich („Mo - Fr").
  */
 export const OEFFNUNG_ANZEIGE = {
   werktage: 'Mo–Fr',

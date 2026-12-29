@@ -1,6 +1,6 @@
 {
   "_hinweis": "Von `npm run bilder` gepflegt. NICHT von Hand umnummerieren: Die Nummern sind Absprachen mit dem Kunden. Eine Nummer wird nie neu vergeben.",
-  "naechste": 155,
+  "naechste": 216,
   "stellen": {
     "alle|ladebildschirm|||bild|desktop|": {
       "nr": 1,
@@ -22,7 +22,7 @@
     },
     "alle|teilen|||kopf||": {
       "nr": 4,
-      "ort": "Vorschaubild beim Teilen (WhatsApp, Facebook, LinkedIn: og:image / twitter:image)",
+      "ort": "Vorschaubild beim Teilen (WhatsApp, Facebook, LinkedIn: og:image / twitter:image), wo eine Seite kein eigenes hat",
       "datei": "https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?q=80&w=2400&auto=format&fit=crop",
       "rahmen": "alle|teilen|kopf|"
     },
@@ -913,6 +913,372 @@
       "ort": "„Was Kolleginnen und Kollegen über die Arbeit sagen“ › Karte „Porträt Karosserie- und Fahrzeugbaumechaniker“",
       "datei": "team/stimme-karosserie-fahrzeugbaumechaniker-leipzig-carcare.webp",
       "rahmen": "/karriere|stimmen|bild|"
+    },
+    "/wissen|start|||titelbild||": {
+      "nr": 155,
+      "ort": "Titelbild (Hero)",
+      "datei": "galerie/politur-finish-lackglanz-leipzig-carcare.webp",
+      "rahmen": "/wissen|start|titelbild|"
+    },
+    "/wissen|aufbereitung||Was ist Autoaufbereitung?|bild||": {
+      "nr": 156,
+      "ort": "„Aufbereitung“ › Karte „Was ist Autoaufbereitung?“",
+      "datei": "kacheln/fahrzeugaufbereitung-leipzig-carcare.webp",
+      "rahmen": "/wissen|aufbereitung|bild|"
+    },
+    "/wissen|aufbereitung|Was ist Autoaufbereitung?|Innenaufbereitung|bild||": {
+      "nr": 157,
+      "ort": "„Aufbereitung“ › „Was ist Autoaufbereitung?“ › Karte „Innenaufbereitung“",
+      "datei": "kacheln/innenaufbereitung-leipzig-carcare.webp",
+      "rahmen": "/wissen|aufbereitung|bild|"
+    },
+    "/wissen|aufbereitung|Was ist Autoaufbereitung?|Lackaufbereitung|bild||": {
+      "nr": 158,
+      "ort": "„Aufbereitung“ › „Was ist Autoaufbereitung?“ › Karte „Lackaufbereitung“",
+      "datei": "kacheln/lackaufbereitung-leipzig-carcare.webp",
+      "rahmen": "/wissen|aufbereitung|bild|"
+    },
+    "/wissen|aufbereitung|Was ist Autoaufbereitung?|Leasingrückgabe vorbereiten|bild||": {
+      "nr": 159,
+      "ort": "„Aufbereitung“ › „Was ist Autoaufbereitung?“ › Karte „Leasingrückgabe vorbereiten“",
+      "datei": "kacheln/leasingrueckgabe-aufbereitung-leipzig-carcare.webp",
+      "rahmen": "/wissen|aufbereitung|bild|"
+    },
+    "/wissen|karosserie||Dellen ohne Lackieren entfernen|bild||": {
+      "nr": 160,
+      "ort": "„Karosserie“ › Karte „Dellen ohne Lackieren entfernen“",
+      "datei": "kacheln/hagelschadenreparatur-leipzig-carcare.webp",
+      "rahmen": "/wissen|karosserie|bild|"
+    },
+    "/wissen|lack||Was ist Spot-Repair?|bild||": {
+      "nr": 161,
+      "ort": "„Lack“ › Karte „Was ist Spot-Repair?“",
+      "datei": "kacheln/smart-repair-leipzig-carcare.webp",
+      "rahmen": "/wissen|lack|bild|"
+    },
+    "/wissen|lack||Farbtongenauigkeit beim Lackieren|bild||": {
+      "nr": 162,
+      "ort": "„Lack“ › Karte „Farbtongenauigkeit beim Lackieren“",
+      "datei": "kacheln/lackierkabine-leipzig-carcare.webp",
+      "rahmen": "/wissen|lack|bild|"
+    },
+    "/wissen|am-auto|||bild||": {
+      "nr": 163,
+      "ort": "„Wo sitzt das Problem?“ › Bild",
+      "datei": "kacheln/leasingrueckgabe-leipzig-carcare.webp",
+      "rahmen": "/wissen|am-auto|bild|"
+    },
+    "/wissen|teilen|||kopf||": {
+      "nr": 164,
+      "ort": "Vorschaubild beim Teilen (WhatsApp, Facebook, LinkedIn: og:image / twitter:image)",
+      "datei": "teilen/wissen-uebersicht.jpg",
+      "rahmen": "/wissen|teilen|kopf|"
+    },
+    "/wissen/was-ist-autoaufbereitung|kopf|||titelbild||": {
+      "nr": 165,
+      "ort": "Titelbild (Hero)",
+      "datei": "kacheln/fahrzeugaufbereitung-leipzig-carcare.webp",
+      "rahmen": "/wissen/was-ist-autoaufbereitung|kopf|titelbild|"
+    },
+    "/wissen/was-ist-autoaufbereitung|ablauf|||bild||": {
+      "nr": 166,
+      "ort": "„Ablauf: Wie läuft eine Autoaufbereitung ab?“ › Bild",
+      "datei": "kacheln/aussenaufbereitung-fahrzeugwaesche-leipzig-carcare.webp",
+      "rahmen": "/wissen/was-ist-autoaufbereitung|ablauf|bild|"
+    },
+    "/wissen/was-ist-autoaufbereitung|tipps|||bild||": {
+      "nr": 167,
+      "ort": "„Profi-Tipps: Worauf kommt es bei einer Autoaufbereitung an?“ › Bild",
+      "datei": "galerie/keramikversiegelung-auftragen-leipzig-carcare.webp",
+      "rahmen": "/wissen/was-ist-autoaufbereitung|tipps|bild|"
+    },
+    "/wissen/was-ist-autoaufbereitung|weiter||Innenaufbereitung|bild||": {
+      "nr": 168,
+      "ort": "„Weiterlesen“ › Karte „Innenaufbereitung“",
+      "datei": "kacheln/innenaufbereitung-leipzig-carcare.webp",
+      "rahmen": "/wissen/was-ist-autoaufbereitung|weiter|bild|"
+    },
+    "/wissen/was-ist-autoaufbereitung|weiter|Innenaufbereitung|Lackaufbereitung|bild||": {
+      "nr": 169,
+      "ort": "„Weiterlesen“ › „Innenaufbereitung“ › Karte „Lackaufbereitung“",
+      "datei": "kacheln/lackaufbereitung-leipzig-carcare.webp",
+      "rahmen": "/wissen/was-ist-autoaufbereitung|weiter|bild|"
+    },
+    "/wissen/was-ist-autoaufbereitung|weiter|Innenaufbereitung|Leasingrückgabe vorbereiten|bild||": {
+      "nr": 170,
+      "ort": "„Weiterlesen“ › „Innenaufbereitung“ › Karte „Leasingrückgabe vorbereiten“",
+      "datei": "kacheln/leasingrueckgabe-aufbereitung-leipzig-carcare.webp",
+      "rahmen": "/wissen/was-ist-autoaufbereitung|weiter|bild|"
+    },
+    "/wissen/was-ist-autoaufbereitung|teilen|||kopf||": {
+      "nr": 171,
+      "ort": "Vorschaubild beim Teilen (WhatsApp, Facebook, LinkedIn: og:image / twitter:image)",
+      "datei": "teilen/wissen-was-ist-autoaufbereitung.jpg",
+      "rahmen": "/wissen/was-ist-autoaufbereitung|teilen|kopf|"
+    },
+    "/wissen/innenaufbereitung|kopf|||titelbild||": {
+      "nr": 172,
+      "ort": "Titelbild (Hero)",
+      "datei": "kacheln/innenaufbereitung-leipzig-carcare.webp",
+      "rahmen": "/wissen/innenaufbereitung|kopf|titelbild|"
+    },
+    "/wissen/innenaufbereitung|werkzeug|||bild||": {
+      "nr": 173,
+      "ort": "„Speckig oder samtig: derselbe Stoff, einmal gereinigt“ › Bild",
+      "datei": "kacheln/alcantara-lenkrad-vorher-nachher-leipzig-carcare.webp",
+      "rahmen": "/wissen/innenaufbereitung|werkzeug|bild|"
+    },
+    "/wissen/innenaufbereitung|ablauf|||bild||": {
+      "nr": 174,
+      "ort": "„Ablauf: Wie läuft eine Innenaufbereitung ab?“ › Bild",
+      "datei": "galerie/cockpit-detailpinsel-leipzig-carcare.webp",
+      "rahmen": "/wissen/innenaufbereitung|ablauf|bild|"
+    },
+    "/wissen/innenaufbereitung|tipps|||bild||": {
+      "nr": 175,
+      "ort": "„Profi-Tipps: Was sollte ich vor der Innenaufbereitung …“ › Bild",
+      "datei": "galerie/lederpflege-sportsitz-leipzig-carcare.webp",
+      "rahmen": "/wissen/innenaufbereitung|tipps|bild|"
+    },
+    "/wissen/innenaufbereitung|weiter||Lackaufbereitung|bild||": {
+      "nr": 176,
+      "ort": "„Weiterlesen“ › Karte „Lackaufbereitung“",
+      "datei": "kacheln/lackaufbereitung-leipzig-carcare.webp",
+      "rahmen": "/wissen/innenaufbereitung|weiter|bild|"
+    },
+    "/wissen/innenaufbereitung|weiter|Lackaufbereitung|Was ist Autoaufbereitung?|bild||": {
+      "nr": 177,
+      "ort": "„Weiterlesen“ › „Lackaufbereitung“ › Karte „Was ist Autoaufbereitung?“",
+      "datei": "kacheln/fahrzeugaufbereitung-leipzig-carcare.webp",
+      "rahmen": "/wissen/innenaufbereitung|weiter|bild|"
+    },
+    "/wissen/innenaufbereitung|weiter|Lackaufbereitung|Leasingrückgabe vorbereiten|bild||": {
+      "nr": 178,
+      "ort": "„Weiterlesen“ › „Lackaufbereitung“ › Karte „Leasingrückgabe vorbereiten“",
+      "datei": "kacheln/leasingrueckgabe-aufbereitung-leipzig-carcare.webp",
+      "rahmen": "/wissen/innenaufbereitung|weiter|bild|"
+    },
+    "/wissen/innenaufbereitung|teilen|||kopf||": {
+      "nr": 179,
+      "ort": "Vorschaubild beim Teilen (WhatsApp, Facebook, LinkedIn: og:image / twitter:image)",
+      "datei": "teilen/wissen-innenaufbereitung.jpg",
+      "rahmen": "/wissen/innenaufbereitung|teilen|kopf|"
+    },
+    "/wissen/lackaufbereitung|kopf|||titelbild||": {
+      "nr": 180,
+      "ort": "Titelbild (Hero)",
+      "datei": "kacheln/lackaufbereitung-leipzig-carcare.webp",
+      "rahmen": "/wissen/lackaufbereitung|kopf|titelbild|"
+    },
+    "/wissen/lackaufbereitung|ablauf|||bild||": {
+      "nr": 181,
+      "ort": "„Ablauf: Wie läuft eine Lackaufbereitung ab?“ › Bild",
+      "datei": "galerie/lackpolitur-poliermaschine-leipzig-carcare.webp",
+      "rahmen": "/wissen/lackaufbereitung|ablauf|bild|"
+    },
+    "/wissen/lackaufbereitung|tipps|||bild||": {
+      "nr": 182,
+      "ort": "„Profi-Tipps: Worauf kommt es beim Polieren und Versiegeln …“ › Bild",
+      "datei": "galerie/endkontrolle-lackpruefung-leipzig-carcare.webp",
+      "rahmen": "/wissen/lackaufbereitung|tipps|bild|"
+    },
+    "/wissen/lackaufbereitung|weiter||Leasingrückgabe vorbereiten|bild||": {
+      "nr": 183,
+      "ort": "„Weiterlesen“ › Karte „Leasingrückgabe vorbereiten“",
+      "datei": "kacheln/leasingrueckgabe-aufbereitung-leipzig-carcare.webp",
+      "rahmen": "/wissen/lackaufbereitung|weiter|bild|"
+    },
+    "/wissen/lackaufbereitung|weiter|Leasingrückgabe vorbereiten|Was ist Autoaufbereitung?|bild||": {
+      "nr": 184,
+      "ort": "„Weiterlesen“ › „Leasingrückgabe vorbereiten“ › Karte „Was ist Autoaufbereitung?“",
+      "datei": "kacheln/fahrzeugaufbereitung-leipzig-carcare.webp",
+      "rahmen": "/wissen/lackaufbereitung|weiter|bild|"
+    },
+    "/wissen/lackaufbereitung|weiter|Leasingrückgabe vorbereiten|Dellen ohne Lackieren entfernen|bild||": {
+      "nr": 185,
+      "ort": "„Weiterlesen“ › „Leasingrückgabe vorbereiten“ › Karte „Dellen ohne Lackieren entfernen“",
+      "datei": "kacheln/hagelschadenreparatur-leipzig-carcare.webp",
+      "rahmen": "/wissen/lackaufbereitung|weiter|bild|"
+    },
+    "/wissen/lackaufbereitung|teilen|||kopf||": {
+      "nr": 186,
+      "ort": "Vorschaubild beim Teilen (WhatsApp, Facebook, LinkedIn: og:image / twitter:image)",
+      "datei": "teilen/wissen-lackaufbereitung.jpg",
+      "rahmen": "/wissen/lackaufbereitung|teilen|kopf|"
+    },
+    "/wissen/leasingrueckgabe-vorbereiten|kopf|||titelbild||": {
+      "nr": 187,
+      "ort": "Titelbild (Hero)",
+      "datei": "kacheln/leasingrueckgabe-aufbereitung-leipzig-carcare.webp",
+      "rahmen": "/wissen/leasingrueckgabe-vorbereiten|kopf|titelbild|"
+    },
+    "/wissen/leasingrueckgabe-vorbereiten|ablauf|||bild||": {
+      "nr": 188,
+      "ort": "„Ablauf: Wie läuft die Vorbereitung auf die Leasingrückgabe …“ › Bild",
+      "datei": "galerie/felgenreinigung-buerste-leipzig-carcare.webp",
+      "rahmen": "/wissen/leasingrueckgabe-vorbereiten|ablauf|bild|"
+    },
+    "/wissen/leasingrueckgabe-vorbereiten|tipps|||bild||": {
+      "nr": 189,
+      "ort": "„Profi-Tipps: Was sollte ich vor der Leasingrückgabe …“ › Bild",
+      "datei": "kacheln/leasingrueckgabe-leipzig-carcare.webp",
+      "rahmen": "/wissen/leasingrueckgabe-vorbereiten|tipps|bild|"
+    },
+    "/wissen/leasingrueckgabe-vorbereiten|weiter||Dellen ohne Lackieren entfernen|bild||": {
+      "nr": 190,
+      "ort": "„Weiterlesen“ › Karte „Dellen ohne Lackieren entfernen“",
+      "datei": "kacheln/hagelschadenreparatur-leipzig-carcare.webp",
+      "rahmen": "/wissen/leasingrueckgabe-vorbereiten|weiter|bild|"
+    },
+    "/wissen/leasingrueckgabe-vorbereiten|weiter|Dellen ohne Lackieren entfernen|Innenaufbereitung|bild||": {
+      "nr": 191,
+      "ort": "„Weiterlesen“ › „Dellen ohne Lackieren entfernen“ › Karte „Innenaufbereitung“",
+      "datei": "kacheln/innenaufbereitung-leipzig-carcare.webp",
+      "rahmen": "/wissen/leasingrueckgabe-vorbereiten|weiter|bild|"
+    },
+    "/wissen/leasingrueckgabe-vorbereiten|weiter|Dellen ohne Lackieren entfernen|Lackaufbereitung|bild||": {
+      "nr": 192,
+      "ort": "„Weiterlesen“ › „Dellen ohne Lackieren entfernen“ › Karte „Lackaufbereitung“",
+      "datei": "kacheln/lackaufbereitung-leipzig-carcare.webp",
+      "rahmen": "/wissen/leasingrueckgabe-vorbereiten|weiter|bild|"
+    },
+    "/wissen/leasingrueckgabe-vorbereiten|teilen|||kopf||": {
+      "nr": 193,
+      "ort": "Vorschaubild beim Teilen (WhatsApp, Facebook, LinkedIn: og:image / twitter:image)",
+      "datei": "teilen/wissen-leasingrueckgabe-vorbereiten.jpg",
+      "rahmen": "/wissen/leasingrueckgabe-vorbereiten|teilen|kopf|"
+    },
+    "/wissen/dellen-ohne-lackieren-entfernen|kopf|||titelbild||": {
+      "nr": 194,
+      "ort": "Titelbild (Hero)",
+      "datei": "kacheln/hagelschadenreparatur-leipzig-carcare.webp",
+      "rahmen": "/wissen/dellen-ohne-lackieren-entfernen|kopf|titelbild|"
+    },
+    "/wissen/dellen-ohne-lackieren-entfernen|ablauf|||bild||": {
+      "nr": 195,
+      "ort": "„Ablauf: Wie läuft die Dellenentfernung ohne Lackieren ab?“ › Bild",
+      "datei": "kacheln/dellenentfernung-leipzig-carcare.webp",
+      "rahmen": "/wissen/dellen-ohne-lackieren-entfernen|ablauf|bild|"
+    },
+    "/wissen/dellen-ohne-lackieren-entfernen|tipps|||bild||": {
+      "nr": 196,
+      "ort": "„Profi-Tipps: Was hilft bei der Einschätzung einer Delle?“ › Bild",
+      "datei": "galerie/endkontrolle-lackpruefung-leipzig-carcare.webp",
+      "rahmen": "/wissen/dellen-ohne-lackieren-entfernen|tipps|bild|"
+    },
+    "/wissen/dellen-ohne-lackieren-entfernen|weiter||Was ist Spot-Repair?|bild||": {
+      "nr": 197,
+      "ort": "„Weiterlesen“ › Karte „Was ist Spot-Repair?“",
+      "datei": "kacheln/smart-repair-leipzig-carcare.webp",
+      "rahmen": "/wissen/dellen-ohne-lackieren-entfernen|weiter|bild|"
+    },
+    "/wissen/dellen-ohne-lackieren-entfernen|weiter|Was ist Spot-Repair?|Farbtongenauigkeit beim Lackieren|bild||": {
+      "nr": 198,
+      "ort": "„Weiterlesen“ › „Was ist Spot-Repair?“ › Karte „Farbtongenauigkeit beim Lackieren“",
+      "datei": "kacheln/lackierkabine-leipzig-carcare.webp",
+      "rahmen": "/wissen/dellen-ohne-lackieren-entfernen|weiter|bild|"
+    },
+    "/wissen/dellen-ohne-lackieren-entfernen|weiter|Was ist Spot-Repair?|Lackaufbereitung|bild||": {
+      "nr": 199,
+      "ort": "„Weiterlesen“ › „Was ist Spot-Repair?“ › Karte „Lackaufbereitung“",
+      "datei": "kacheln/lackaufbereitung-leipzig-carcare.webp",
+      "rahmen": "/wissen/dellen-ohne-lackieren-entfernen|weiter|bild|"
+    },
+    "/wissen/dellen-ohne-lackieren-entfernen|teilen|||kopf||": {
+      "nr": 200,
+      "ort": "Vorschaubild beim Teilen (WhatsApp, Facebook, LinkedIn: og:image / twitter:image)",
+      "datei": "teilen/wissen-dellen-ohne-lackieren-entfernen.jpg",
+      "rahmen": "/wissen/dellen-ohne-lackieren-entfernen|teilen|kopf|"
+    },
+    "/wissen/spot-repair|kopf|||titelbild||": {
+      "nr": 201,
+      "ort": "Titelbild (Hero)",
+      "datei": "kacheln/smart-repair-leipzig-carcare.webp",
+      "rahmen": "/wissen/spot-repair|kopf|titelbild|"
+    },
+    "/wissen/spot-repair|werkzeug|||bild||": {
+      "nr": 202,
+      "ort": "„Der Unterschied liegt in der Fläche“ › Bild",
+      "datei": "kacheln/aufbereitung-aktiv-leipzig-carcare.webp",
+      "rahmen": "/wissen/spot-repair|werkzeug|bild|"
+    },
+    "/wissen/spot-repair|ablauf|||bild||": {
+      "nr": 203,
+      "ort": "„Ablauf: Wie läuft Spot-Repair ab?“ › Bild",
+      "datei": "galerie/lackpolitur-poliermaschine-leipzig-carcare.webp",
+      "rahmen": "/wissen/spot-repair|ablauf|bild|"
+    },
+    "/wissen/spot-repair|tipps|||bild||": {
+      "nr": 204,
+      "ort": "„Profi-Tipps: Worauf kommt es bei Spot-Repair an?“ › Bild",
+      "datei": "kacheln/unfallinstandsetzung-leipzig-carcare.webp",
+      "rahmen": "/wissen/spot-repair|tipps|bild|"
+    },
+    "/wissen/spot-repair|weiter||Farbtongenauigkeit beim Lackieren|bild||": {
+      "nr": 205,
+      "ort": "„Weiterlesen“ › Karte „Farbtongenauigkeit beim Lackieren“",
+      "datei": "kacheln/lackierkabine-leipzig-carcare.webp",
+      "rahmen": "/wissen/spot-repair|weiter|bild|"
+    },
+    "/wissen/spot-repair|weiter|Farbtongenauigkeit beim Lackieren|Dellen ohne Lackieren entfernen|bild||": {
+      "nr": 206,
+      "ort": "„Weiterlesen“ › „Farbtongenauigkeit beim Lackieren“ › Karte „Dellen ohne Lackieren entfernen“",
+      "datei": "kacheln/hagelschadenreparatur-leipzig-carcare.webp",
+      "rahmen": "/wissen/spot-repair|weiter|bild|"
+    },
+    "/wissen/spot-repair|weiter|Farbtongenauigkeit beim Lackieren|Lackaufbereitung|bild||": {
+      "nr": 207,
+      "ort": "„Weiterlesen“ › „Farbtongenauigkeit beim Lackieren“ › Karte „Lackaufbereitung“",
+      "datei": "kacheln/lackaufbereitung-leipzig-carcare.webp",
+      "rahmen": "/wissen/spot-repair|weiter|bild|"
+    },
+    "/wissen/spot-repair|teilen|||kopf||": {
+      "nr": 208,
+      "ort": "Vorschaubild beim Teilen (WhatsApp, Facebook, LinkedIn: og:image / twitter:image)",
+      "datei": "teilen/wissen-spot-repair.jpg",
+      "rahmen": "/wissen/spot-repair|teilen|kopf|"
+    },
+    "/wissen/farbtongenauigkeit|kopf|||titelbild||": {
+      "nr": 209,
+      "ort": "Titelbild (Hero)",
+      "datei": "kacheln/lackierkabine-leipzig-carcare.webp",
+      "rahmen": "/wissen/farbtongenauigkeit|kopf|titelbild|"
+    },
+    "/wissen/farbtongenauigkeit|ablauf|||bild||": {
+      "nr": 210,
+      "ort": "„Ablauf: Wie wird der richtige Farbton ermittelt?“ › Bild",
+      "datei": "galerie/politur-finish-lackglanz-leipzig-carcare.webp",
+      "rahmen": "/wissen/farbtongenauigkeit|ablauf|bild|"
+    },
+    "/wissen/farbtongenauigkeit|tipps|||bild||": {
+      "nr": 211,
+      "ort": "„Profi-Tipps: Worauf kommt es beim Farbtonvergleich an?“ › Bild",
+      "datei": "galerie/aussenreinigung-sportwagen-leipzig-carcare.webp",
+      "rahmen": "/wissen/farbtongenauigkeit|tipps|bild|"
+    },
+    "/wissen/farbtongenauigkeit|weiter||Was ist Autoaufbereitung?|bild||": {
+      "nr": 212,
+      "ort": "„Weiterlesen“ › Karte „Was ist Autoaufbereitung?“",
+      "datei": "kacheln/fahrzeugaufbereitung-leipzig-carcare.webp",
+      "rahmen": "/wissen/farbtongenauigkeit|weiter|bild|"
+    },
+    "/wissen/farbtongenauigkeit|weiter|Was ist Autoaufbereitung?|Was ist Spot-Repair?|bild||": {
+      "nr": 213,
+      "ort": "„Weiterlesen“ › „Was ist Autoaufbereitung?“ › Karte „Was ist Spot-Repair?“",
+      "datei": "kacheln/smart-repair-leipzig-carcare.webp",
+      "rahmen": "/wissen/farbtongenauigkeit|weiter|bild|"
+    },
+    "/wissen/farbtongenauigkeit|weiter|Was ist Autoaufbereitung?|Lackaufbereitung|bild||": {
+      "nr": 214,
+      "ort": "„Weiterlesen“ › „Was ist Autoaufbereitung?“ › Karte „Lackaufbereitung“",
+      "datei": "kacheln/lackaufbereitung-leipzig-carcare.webp",
+      "rahmen": "/wissen/farbtongenauigkeit|weiter|bild|"
+    },
+    "/wissen/farbtongenauigkeit|teilen|||kopf||": {
+      "nr": 215,
+      "ort": "Vorschaubild beim Teilen (WhatsApp, Facebook, LinkedIn: og:image / twitter:image)",
+      "datei": "teilen/wissen-farbtongenauigkeit.jpg",
+      "rahmen": "/wissen/farbtongenauigkeit|teilen|kopf|"
     }
   },
   "entfallen": {

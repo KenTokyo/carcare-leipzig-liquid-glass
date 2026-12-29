@@ -1,5 +1,6 @@
 import React from 'react';
 import ServiceLayout from '../components/ServiceLayout';
+import Weiterlesen from '../components/Weiterlesen';
 import Mitgliedssiegel from '../components/Mitgliedssiegel';
 import { bvat } from '../data/mitgliedschaften';
 import { SCHADEN_ZIEL } from '../data/schadenmeldung';
@@ -67,7 +68,13 @@ const HagelschadenreparaturPage: React.FC = () => (
       primaryLabel: 'Hagelschaden jetzt melden',
       primaryHref: SCHADEN_ZIEL,
     }}
-  />
+  >
+    <Weiterlesen
+      beschreibung="Ob sich Hageldellen ohne Lackieren entfernen lassen, hängt vor allem vom Lack ab. Wann die Methode infrage kommt und wann lackiert werden muss, erklärt der Ratgeber unabhängig von der Beauftragung."
+      ratgeber={[{ label: 'Ratgeber Dellen ohne Lackieren entfernen', artikel: 'dellen-ohne-lackieren-entfernen' }]}
+      dazu={{ label: 'Dellenentfernung ansehen', href: '/dellenentfernung-leipzig' }}
+    />
+  </ServiceLayout>
 );
 
 export default HagelschadenreparaturPage;

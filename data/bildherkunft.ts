@@ -132,6 +132,8 @@ const AUSNAHMEN: Record<string, Bildherkunft> = {
   // (Vorher 14:55, Schaum 16:46, Nachher 17:06). Aufbereitet mit `npm run fotos`: nur zugeschnitten, keine Retusche.
   // Ein Vorher/Nachher ist nur als echte Aufnahme ehrlich — deshalb „echt“; Bestätigung beim User erbeten (6.2).
   '/assets/kacheln/alcantara-lenkrad-vorher-nachher-leipzig-carcare.webp': 'echt',
+  // Nur die linke Hälfte derselben Datei, liegt im Wissensbereich durchscheinend hinter dem Vergleich (`npm run wissensbilder`).
+  '/assets/kacheln/alcantara-lenkrad-vorher-leipzig-carcare.webp': 'echt',
   '/assets/kacheln/alcantara-schaumreinigung-leipzig-carcare.webp': 'echt',
 
   // Bildtausch vom 2026-10-03, vom User als echt bestaetigt („Alle Bilder sind echt“). Aufbereitet mit `npm run fotos`:
@@ -227,11 +229,19 @@ const STANDARD: Bildherkunft = 'generiert';
 /** Marken- und Verbandsgrafiken tragen nie eine Plakette. */
 const GRAFIK = /\/assets\/(carcare-center-|partner\/|eu-emblem)/;
 
+/**
+ * Abgeleitete Dateien des Wissensbereichs (`npm run wissensbilder`, 2026-12-29). `…-1200.webp` ist dasselbe Foto in klein
+ * und hat dessen Herkunft. Die Vorschaubilder zum Teilen sind Ausschnitte der Fotos aus `data/wissen/bilder.ts`; das Skript
+ * bricht ab, sobald eines davon nicht „echt“ ist.
+ */
+const urdatei = (quelle: string): string => quelle.replace(/-1200\.webp$/, '.webp');
+const TEILEN_WISSEN = /^\/assets\/teilen\/wissen-[\w-]+\.jpg$/;
+
 export const herkunftVon = (quelle?: string | null): Bildherkunft => {
   if (!quelle) return 'echt';
   if (!quelle.startsWith('/assets/')) return 'echt'; // externe Bilder (Stockfoto der Teilen-Vorschau)
-  if (GRAFIK.test(quelle)) return 'echt';
-  return AUSNAHMEN[quelle] ?? STANDARD;
+  if (GRAFIK.test(quelle) || TEILEN_WISSEN.test(quelle)) return 'echt';
+  return AUSNAHMEN[urdatei(quelle)] ?? STANDARD;
 };
 
 /**
@@ -240,7 +250,7 @@ export const herkunftVon = (quelle?: string | null): Bildherkunft => {
  * Gelesen vom Bildinventar (`scripts/bilder-inventar.mjs`), nicht von der Seite.
  */
 export const istGeklaert = (quelle?: string | null): boolean =>
-  !quelle || !quelle.startsWith('/assets/') || GRAFIK.test(quelle) || quelle in AUSNAHMEN;
+  !quelle || !quelle.startsWith('/assets/') || GRAFIK.test(quelle) || TEILEN_WISSEN.test(quelle) || urdatei(quelle) in AUSNAHMEN;
 
 /** Text für die Plakette an genau diesem Bild; leer heißt: keine Plakette. */
 export const hinweisFuer = (quelle?: string | null): string => HERKUNFT_TEXT[herkunftVon(quelle)];

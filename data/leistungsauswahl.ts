@@ -63,7 +63,7 @@ export const terminLeistungen: Leistungsoption[] = [
   {
     id: 'innen',
     label: 'Intensiv Innenraumreinigung',
-    routen: ['/innenaufbereitung-leipzig', '/autoaufbereitung-wissen/innenaufbereitung'],
+    routen: ['/innenaufbereitung-leipzig', '/wissen/innenaufbereitung'],
   },
   {
     id: 'aussen',
@@ -85,12 +85,12 @@ export const terminLeistungen: Leistungsoption[] = [
     id: 'lack',
     // Wie die Karte bei den Paketen (Backlog 4.9) — vorher „Lackpflege / Politur".
     label: 'Lackaufbereitung',
-    routen: ['/autoaufbereitung-wissen/lackaufbereitung'],
+    routen: ['/wissen/lackaufbereitung'],
   },
   {
     id: 'leasing',
     label: 'Leasingrückgabe',
-    routen: ['/leasingrueckgabe-leipzig', '/autoaufbereitung-wissen/leasingrueckgabe-vorbereiten'],
+    routen: ['/leasingrueckgabe-leipzig', '/wissen/leasingrueckgabe-vorbereiten'],
   },
   // „Verkaufsaufbereitung“ am 2026-09-28 gestrichen (Backlog 5.19, Andre: „gibt es so als solches eigentlich
   // nicht“). Wer vor dem Verkauf aufbereiten laesst, waehlt ein Paket — die Leasingrueckgabe bleibt (Andre: „lass es so“).

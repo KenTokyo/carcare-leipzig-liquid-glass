@@ -15,7 +15,8 @@
 //
 // GEMESSEN (393 × 851, Touch, echter Tipp per `touchscreen.tap`), je Route mit FAQ (HART, Exit 1):
 //   - AKKORDEON: jede Frage ein Knopf mit `aria-expanded` in einer `h3`, der eine Antwort steuert (`aria-controls`), und
-//     jede Antwort steht mit Text im DOM, auch geschlossen (dann `inert` und `aria-hidden`).
+//     jede Antwort steht mit Text im DOM, auch geschlossen. Dann erreicht sie weder Fokus noch Vorlesehilfe, aber die Suche des
+//     Browsers (`hidden="until-found"`, sonst `inert`): Links aus KI-Antworten zeigen oft auf einen Satz darin.
 //   - START: genau die erste Frage offen.
 //   - NACHBARN: Ein Tipp aendert nur die getippte Frage. Das alte Auto-Schliessen faellt hier auf.
 //   - SPRUNG: Die getippte Frage bewegt sich nie schneller als MAX_TEMPO px/ms zwischen zwei Bildern. Das Nachgleiten
@@ -143,13 +144,12 @@ try {
       return {
         offen: b.getAttribute('aria-expanded') === 'true',
         text: antwort.textContent.trim().length,
-        inert: antwort.inert,
-        verborgen: antwort.getAttribute('aria-hidden') === 'true',
+        zu: antwort.firstElementChild.getAttribute('hidden') === 'until-found' && !antwort.inert,
       };
     }));
     aufbau.forEach((f, i) => {
       if (!f.text) befunde.push(`${route}: Antwort ${i + 1} ohne Text im DOM`);
-      if (!f.offen && !(f.inert && f.verborgen)) befunde.push(`${route}: Antwort ${i + 1} geschlossen, aber nicht inert/aria-hidden`);
+      if (f.offen === f.zu) befunde.push(`${route}: Antwort ${i + 1} ${f.offen ? 'offen, aber noch als verborgen gekennzeichnet' : 'geschlossen, aber nicht mit until-found verborgen'}`);
     });
     const offenAmStart = aufbau.map((f, i) => (f.offen ? i + 1 : 0)).filter(Boolean);
     if (offenAmStart.join() !== '1') befunde.push(`${route}: am Start offen ${offenAmStart.join(', ') || 'keine'}, erwartet nur Frage 1`);

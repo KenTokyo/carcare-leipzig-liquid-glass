@@ -10,6 +10,8 @@ export interface OpenGraphMeta {
 export interface SEOHeadProps {
   canonical?: string;
   description: string;
+  /** Erlaubt Google ein grosses Vorschaubild. Voraussetzung fuer Google Discover, gedacht fuer Artikel (Wissensbereich). */
+  largePreview?: boolean;
   noindex?: boolean;
   og?: OpenGraphMeta;
   title: string;
@@ -32,7 +34,7 @@ const ensureCanonical = (href: string) => {
   canonical.href = href;
 };
 
-const SEOHead: React.FC<SEOHeadProps> = ({ canonical, description, noindex, og, title }) => {
+const SEOHead: React.FC<SEOHeadProps> = ({ canonical, description, largePreview, noindex, og, title }) => {
   useEffect(() => {
     const origin = 'https://www.carcare-center.de';
     const absoluteCanonical = canonical?.startsWith('http') ? canonical : `${origin}${canonical ?? window.location.pathname}`;
@@ -47,7 +49,7 @@ const SEOHead: React.FC<SEOHeadProps> = ({ canonical, description, noindex, og, 
     if (noindex) document.querySelector('link[rel="canonical"]')?.remove();
     else ensureCanonical(absoluteCanonical);
     setMeta('meta[name="description"]', 'content', description);
-    setMeta('meta[name="robots"]', 'content', noindex ? 'noindex, nofollow' : 'index, follow');
+    setMeta('meta[name="robots"]', 'content', noindex ? 'noindex, nofollow' : largePreview ? 'index, follow, max-image-preview:large' : 'index, follow');
     setMeta('meta[property="og:title"]', 'content', ogTitle);
     setMeta('meta[property="og:description"]', 'content', ogDescription);
     if (!noindex) setMeta('meta[property="og:url"]', 'content', absoluteCanonical);
@@ -56,7 +58,7 @@ const SEOHead: React.FC<SEOHeadProps> = ({ canonical, description, noindex, og, 
     setMeta('meta[name="twitter:title"]', 'content', ogTitle);
     setMeta('meta[name="twitter:description"]', 'content', ogDescription);
     setMeta('meta[name="twitter:image"]', 'content', ogImage);
-  }, [canonical, description, noindex, og, title]);
+  }, [canonical, description, largePreview, noindex, og, title]);
 
   return null;
 };

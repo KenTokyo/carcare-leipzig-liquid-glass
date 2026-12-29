@@ -133,6 +133,11 @@ export interface PhotoBackdropProps {
    *    der ersten Karte (`FOTO_UEBER_KARTEN`), der Kopf steht auf reinem Weiss und braucht keinen Schutz.
    */
   mobil?: 'stehend' | 'flaeche';
+  /**
+   * Das erste Foto steht schon im ausgelieferten HTML (Kopf der Wissensseiten, `Kulisse`). Es ist dann ohne Warten und ohne
+   * Einblenden da, sonst verschwaende es kurz, wenn die App uebernimmt. Spaetere Fotos blenden ueber wie immer.
+   */
+  steht?: boolean;
 }
 
 /**
@@ -161,8 +166,8 @@ export const FOTO_UEBER_KARTEN = 'rounded-[var(--cc-nav-radius)] max-lg:row-star
  * hell auf, auf dem Telefon laenger als am Rechner. Jetzt bleibt das alte Foto stehen, bis das neue bereit ist.
  * Schlaegt das Dekodieren fehl, wird trotzdem gewechselt (Verhalten wie vorher).
  */
-const useDekodiert = (bild: string | null): string | null => {
-  const [bereit, setBereit] = useState<string | null>(null);
+const useDekodiert = (bild: string | null, steht: boolean): string | null => {
+  const [bereit, setBereit] = useState<string | null>(steht ? bild : null);
   useEffect(() => {
     if (!bild) {
       setBereit(null);
@@ -182,14 +187,33 @@ const useDekodiert = (bild: string | null): string | null => {
   return bereit;
 };
 
-const PhotoBackdrop: React.FC<PhotoBackdropProps> = ({ image: angefragt, className = 'rounded-[var(--cc-nav-radius)]', textGuard = 'default', zoom, video, mobil }) => {
-  const image = useDekodiert(angefragt);
+/**
+ * Das Foto endet 2 px VOR der Kante, die Ebenen darueber erst an der Kante (2026-12-29).
+ *
+ * WARUM: Bei 125, 150 oder 275 Prozent Bildschirmgroesse liegt die Kante mitten in einer Bildzeile. Der Browser beschneidet
+ * Foto und weisse Ebene dort jede fuer sich nur anteilig, und der Rest des Fotos stand als graue Linie im Weiss (bis zu 20 von
+ * 255 Stufen dunkler, 1440 px bei 125 Prozent). Groessere Ebenen helfen nicht, sie werden an derselben Kante beschnitten.
+ * Endet das Foto vorher, liegt es ganz unter dem Weiss, das am Rand ohnehin deckt.
+ * Unter 1024 px reicht das Foto seitlich bis an den Rand und braucht nur oben und unten Abstand. Bei `stehend` beschneidet
+ * dort eine eigene Huelle (`STAND_HUELLE`), die 2 px vor der Sektion endet: Das Foto ist fensterhoch und kann hoeher sein als
+ * die Sektion, sein eigener Rand liegt dann gar nicht an der Kante. Die Auslaeufe ins Weiss liegen ausserhalb dieser Huelle.
+ */
+const FOTO_RAND: Record<'ohne' | 'stehend' | 'flaeche', string> = {
+  ohne: 'inset-0.5',
+  stehend: 'inset-0 lg:inset-0.5',
+  flaeche: 'inset-x-0 inset-y-0.5 lg:inset-x-0.5',
+};
+const STAND_HUELLE = 'absolute inset-x-0 inset-y-0.5 overflow-clip lg:inset-y-0 lg:overflow-visible';
+
+const PhotoBackdrop: React.FC<PhotoBackdropProps> = ({ image: angefragt, className = 'rounded-[var(--cc-nav-radius)]', textGuard = 'default', zoom, video, mobil, steht = false }) => {
+  const image = useDekodiert(angefragt, steht);
   return (
     // `overflow-clip` statt `-hidden` bei `stehend`: Ein Behaelter mit `overflow: hidden` ist ein Scroll-Container, und
     // `sticky` haftete dann an ihm statt am Fenster (dieselbe Lehre wie beim `main`, siehe Memory site-shell-breaks-sticky).
     <div aria-hidden="true" className={`pointer-events-none absolute inset-0 -z-10 ${mobil === 'stehend' ? 'overflow-clip' : 'overflow-hidden'} ${className}`}>
+      <div className={mobil === 'stehend' ? STAND_HUELLE : 'contents'}>
       <div className={mobil === 'stehend' ? 'sticky top-0 h-[100svh] w-full lg:static lg:h-full' : 'absolute inset-0'}>
-      <AnimatePresence>
+      <AnimatePresence initial={!steht}>
         {image && (
           <motion.div
             key={image}
@@ -199,6 +223,7 @@ const PhotoBackdrop: React.FC<PhotoBackdropProps> = ({ image: angefragt, classNa
             transition={{ duration: 0.6, ease: 'easeOut' }}
             className="absolute inset-0"
           >
+            <div className={`absolute overflow-hidden ${FOTO_RAND[mobil ?? 'ohne']}`}>
             {zoom === undefined && video ? (
               /*
                * KEIN `motion-reduce:hidden` (entfernt 2026-09-07).
@@ -230,7 +255,7 @@ const PhotoBackdrop: React.FC<PhotoBackdropProps> = ({ image: angefragt, classNa
                 preload="metadata"
               />
             ) : zoom === undefined ? (
-              <img src={image} alt="" decoding="async" className="h-full w-full object-cover" />
+              <img src={image} alt="" decoding={steht ? 'sync' : 'async'} className="h-full w-full object-cover" />
             ) : (
               <img
                 src={image}
@@ -250,6 +275,7 @@ const PhotoBackdrop: React.FC<PhotoBackdropProps> = ({ image: angefragt, classNa
                 }}
               />
             )}
+            </div>
             {/* Mit `mobil` gelten die drei Desktop-Ebenen erst ab 1024 px, darunter der mobile Schleier (siehe `mobil`). */}
             <div className={`absolute inset-0 bg-gradient-to-b from-white/75 via-white/[0.18] to-white/45 ${mobil ? 'max-lg:hidden' : ''}`} />
             <div className={`absolute inset-0 ${GUARD[textGuard].klasse} ${mobil ? 'max-lg:hidden' : ''}`} />
@@ -261,6 +287,7 @@ const PhotoBackdrop: React.FC<PhotoBackdropProps> = ({ image: angefragt, classNa
           </motion.div>
         )}
       </AnimatePresence>
+      </div>
       </div>
       {/* `stehend`, unter 1024 px: Auslauf ins Weiss an Ober- und Unterkante. Ausserhalb der stehenden Flaeche, damit er
           mit der Sektion scrollt und beim Durchscrollen nicht als Band hinter den Karten steht. `white/0` statt

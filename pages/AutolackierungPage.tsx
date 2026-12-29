@@ -1,5 +1,6 @@
 import React from 'react';
 import ServiceLayout from '../components/ServiceLayout';
+import Weiterlesen from '../components/Weiterlesen';
 import { videoPlatz } from '../data/videos';
 
 /**
@@ -86,7 +87,13 @@ const AutolackierungPage: React.FC = () => (
       primaryLabel: 'Lackierung anfragen',
       primaryHref: '/kontakt#contact-termin',
     }}
-  />
+  >
+    <Weiterlesen
+      beschreibung="Warum der Farbcode allein nicht reicht und wann Spot-Repair statt einer Komplettlackierung genügt, erklären die Ratgeber unabhängig von der Beauftragung."
+      ratgeber={[{ label: 'Ratgeber Farbtongenauigkeit beim Lackieren', artikel: 'farbtongenauigkeit' }, { label: 'Ratgeber Spot-Repair', artikel: 'spot-repair' }]}
+      dazu={{ label: 'Smart Repair ansehen', href: '/smart-repair-leipzig' }}
+    />
+  </ServiceLayout>
 );
 
 export default AutolackierungPage;

@@ -8,6 +8,7 @@ import { ExternMarke, externAttribute } from './ExternerLink';
 import KiMarke from './KiMarke';
 
 const logoMarkVideoSrc = '/assets/carcare-center-mark-animated.mp4';
+const logoMarkStandbildSrc = '/assets/carcare-center-mark-standbild.webp';
 /**
  * WEISSE Wortmarke fuer den dunklen Footer (2026-07-23). Bewusst PNG statt WebP: Die Datei hat
  * einen Alphakanal und harte Kanten — unsere WebP-Konvertierung laeuft verlustbehaftet (q82) und
@@ -211,6 +212,7 @@ const Footer: React.FC = () => {
                 <span className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-white p-1.5 ring-1 ring-white/20">
                   <video
                     src={logoMarkVideoSrc}
+                    poster={logoMarkStandbildSrc}
                     className="h-full w-full object-contain object-center"
                     autoPlay
                     loop

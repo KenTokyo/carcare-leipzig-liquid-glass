@@ -7,7 +7,7 @@
 //  2. Texte, die im Vorschlag dazugekommen sind, bemerkt sie nicht.
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
-import { knowledgeArticles } from '../../../../data/knowledgeArticles.ts';
+import { knowledgeArticles } from '../inhalt/artikelstand.mjs';
 import { mitBrowser, oeffne, WURZEL } from './dienst.mjs';
 
 const LIVE = 'https://www.carcare-center.de';

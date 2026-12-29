@@ -93,6 +93,17 @@ export const WEITERLEITUNGEN = [
   { von: '/images/carcare-center/felgenreparatur/Zertifikat-Alufelgenaufbereitung.pdf', nach: '/felgenreparatur-leipzig', alt: 'Zertifikat Alufelgenaufbereitung (PDF)' },
   { von: '/images/carcare-center/felgenreparatur/Zertifikat-glanzgedrehte-Felgen.pdf', nach: '/felgenreparatur-leipzig', alt: 'Zertifikat glanzgedrehte Felgen (PDF)' },
   { von: '/images/datenschutz/Datenschutzhinweise_Allg_20200908.pdf', nach: '/datenschutz', alt: 'Datenschutzhinweise 2020 (PDF)' },
+
+  // Umzug des Wissensbereichs (Backlog 3.22, 2026-12-29): Karosserie und Lack kamen dazu, die alte Adresse nannte nur die
+  // Aufbereitung. Das waren Adressen DIESER Website, keine der Altseite. Sie standen seit dem Livegang in der Sitemap.
+  { von: '/autoaufbereitung-wissen', nach: '/wissen', alt: 'Autoaufbereitung Wissen (Übersicht)' },
+  { von: '/autoaufbereitung-wissen/was-ist-autoaufbereitung', nach: '/wissen/was-ist-autoaufbereitung', alt: 'Was ist Autoaufbereitung?' },
+  { von: '/autoaufbereitung-wissen/innenaufbereitung', nach: '/wissen/innenaufbereitung', alt: 'Innenaufbereitung' },
+  { von: '/autoaufbereitung-wissen/lackaufbereitung', nach: '/wissen/lackaufbereitung', alt: 'Lackaufbereitung' },
+  { von: '/autoaufbereitung-wissen/leasingrueckgabe-vorbereiten', nach: '/wissen/leasingrueckgabe-vorbereiten', alt: 'Leasingrückgabe vorbereiten' },
+  { von: '/autoaufbereitung-wissen/dellen-ohne-lackieren-entfernen', nach: '/wissen/dellen-ohne-lackieren-entfernen', alt: 'Dellen ohne Lackieren entfernen' },
+  { von: '/autoaufbereitung-wissen/spot-repair', nach: '/wissen/spot-repair', alt: 'Was ist Spot-Repair?' },
+  { von: '/autoaufbereitung-wissen/farbtongenauigkeit', nach: '/wissen/farbtongenauigkeit', alt: 'Farbtongenauigkeit beim Lackieren' },
 ];
 
 /** Adressen der Altseite, die die neue Seite unter DEMSELBEN Pfad weiter ausliefert (Datei liegt in `public/`). */

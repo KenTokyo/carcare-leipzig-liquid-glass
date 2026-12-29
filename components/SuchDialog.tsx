@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowRight, CircleHelp, CornerDownLeft, FileText, Hash, LoaderCircle, Search, X } from 'lucide-react';
 import { getLenis } from '../hooks/useSmoothScroll';
+import { wirdUebernommen } from '../lib/seitenwechsel';
 import {
   SUCHE_EREIGNIS,
   ausschnitt,
@@ -65,7 +66,8 @@ const kurztitel = (t: string) => t.split(' | ')[0];
 /** Zur Stelle eines Treffers — siehe Kopfkommentar. */
 const geheZu = (url: string) => {
   const [pfad, anker] = url.split('#');
-  if (pfad === aktuellerPfad()) {
+  // Im Wissensbereich bestimmt die Seite ihre Sprungziele selbst (lib/seitenwechsel.ts): Dort haelt die Ortszeile mehr Abstand.
+  if (pfad === aktuellerPfad() && !wirdUebernommen()) {
     window.history.pushState(null, '', url);
     // Nach dem Schliessen: Erst dann laeuft Lenis wieder und nimmt `scrollTo` an.
     window.setTimeout(() => {
@@ -80,7 +82,8 @@ const geheZu = (url: string) => {
     return;
   }
   window.history.pushState(null, '', url);
-  window.dispatchEvent(new Event('carcare:navigate'));
+  // `ohneUebergang`: Der Dialog blendet gerade aus. Ein Fotowechsel der Seite naehme ihn halb durchsichtig mit auf.
+  window.dispatchEvent(new CustomEvent('carcare:navigate', { detail: { ohneUebergang: true } }));
 };
 
 const Markiert: React.FC<{ stuecke: Stueck[] }> = ({ stuecke }) => (

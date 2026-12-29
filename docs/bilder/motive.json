@@ -81,9 +81,19 @@
       "herkunft": "Markendatei",
       "offen": ""
     },
+    "carcare-center-mark-standbild.webp": {
+      "motiv": "Erstes Bild des animierten Siegels, steht im Seitenkopf bis das Video läuft",
+      "herkunft": "aus dem animierten Siegel erzeugt (scripts/build-kopf-assets.mjs)",
+      "offen": ""
+    },
     "carcare-center-mark.webp": {
       "motiv": "Siegel „C“, rund freigestellt",
       "herkunft": "aus dem Logo erzeugt (scripts/build-preloader-assets.mjs)",
+      "offen": ""
+    },
+    "carcare-center-wordmark-927.webp": {
+      "motiv": "Schriftzug „CarCare Center“, dunkel, verkleinert für den Seitenkopf",
+      "herkunft": "aus dem Schriftzug erzeugt (scripts/build-kopf-assets.mjs)",
       "offen": ""
     },
     "carcare-center-wordmark-dark.webp": {
@@ -97,7 +107,7 @@
       "offen": ""
     },
     "carcare-center-wordmark.png": {
-      "motiv": "Schriftzug „CarCare Center“, dunkel",
+      "motiv": "Schriftzug „CarCare Center“, dunkel, Vorlage der beiden kleineren Fassungen",
       "herkunft": "Markendatei",
       "offen": ""
     },
@@ -430,6 +440,51 @@
       "motiv": "Hand sprüht Cabriodach-Versiegelung aus der Dose auf das schwarze Stoffverdeck, Sprühnebel sichtbar, Karosserie mit Folie abgedeckt",
       "herkunft": "echt: Angabe des Users 14.10.2026; Original „Neue Fotos Schleife September/Cabriodachversiegelung.jpeg“, iPhone 17 Pro, 20.08.2026, ohne Bearbeitungssoftware",
       "offen": ""
+    },
+    "teilen/wissen-uebersicht.jpg": {
+      "motiv": "Vorschaubild der Wissensübersicht beim Teilen (1200 × 630): Grauer Audi Q8 e-tron mit allen Türen und Heckklappe offen in der Halle",
+      "herkunft": "Ausschnitt aus kacheln/leasingrueckgabe-leipzig-carcare.webp (npm run wissensbilder), Herkunft wie dort",
+      "offen": ""
+    },
+    "teilen/wissen-was-ist-autoaufbereitung.jpg": {
+      "motiv": "Vorschaubild des Artikels „Was ist Autoaufbereitung?“ beim Teilen (1200 × 630): Poliermaschine an der abgeklebten Tür eines silbergrauen Fahrzeugs (Nahaufnahme)",
+      "herkunft": "Ausschnitt aus kacheln/fahrzeugaufbereitung-leipzig-carcare.webp (npm run wissensbilder), Herkunft wie dort",
+      "offen": ""
+    },
+    "teilen/wissen-innenaufbereitung.jpg": {
+      "motiv": "Vorschaubild des Artikels „Innenaufbereitung“ beim Teilen (1200 × 630): Mitarbeiter reinigt mit Pinsel die Mittelkonsole eines Porsche Taycan (Pepita-Sitze)",
+      "herkunft": "Ausschnitt aus kacheln/innenaufbereitung-leipzig-carcare.webp (npm run wissensbilder), Herkunft wie dort",
+      "offen": ""
+    },
+    "teilen/wissen-lackaufbereitung.jpg": {
+      "motiv": "Vorschaubild des Artikels „Lackaufbereitung“ beim Teilen (1200 × 630): Mitarbeiterin poliert mit der Poliermaschine den Kotflügel eines dunkelblauen SUV, Radlauf abgeklebt",
+      "herkunft": "Ausschnitt aus kacheln/lackaufbereitung-leipzig-carcare.webp (npm run wissensbilder), Herkunft wie dort",
+      "offen": ""
+    },
+    "teilen/wissen-leasingrueckgabe-vorbereiten.jpg": {
+      "motiv": "Vorschaubild des Artikels „Leasingrückgabe vorbereiten“ beim Teilen (1200 × 630): Außenspiegel und Fahrertür eines dunkelgrauen Porsche in Nahaufnahme, frisch aufbereitet",
+      "herkunft": "Ausschnitt aus kacheln/leasingrueckgabe-aufbereitung-leipzig-carcare.webp (npm run wissensbilder), Herkunft wie dort",
+      "offen": ""
+    },
+    "teilen/wissen-dellen-ohne-lackieren-entfernen.jpg": {
+      "motiv": "Vorschaubild des Artikels „Dellen ohne Lackieren entfernen“ beim Teilen (1200 × 630): Ausbeultechniker zieht unter dem Leuchtschirm mit Gleithammer und Klebepad eine Delle an der Dachsäule eines dunklen Fahrzeugs heraus (4:3 aus Hochformat)",
+      "herkunft": "Ausschnitt aus kacheln/hagelschadenreparatur-leipzig-carcare.webp (npm run wissensbilder), Herkunft wie dort",
+      "offen": ""
+    },
+    "teilen/wissen-spot-repair.jpg": {
+      "motiv": "Vorschaubild des Artikels „Was ist Spot-Repair?“ beim Teilen (1200 × 630): Lackierer mit Lackierpistole an einem abgeklebten Stoßfänger, Fahrzeug mit Folie und Papier abgedeckt (dasselbe Foto wie die Neu- und Reparaturlackierung, 4:3 aus Hochformat)",
+      "herkunft": "Ausschnitt aus kacheln/smart-repair-leipzig-carcare.webp (npm run wissensbilder), Herkunft wie dort",
+      "offen": ""
+    },
+    "teilen/wissen-farbtongenauigkeit.jpg": {
+      "motiv": "Vorschaubild des Artikels „Farbtongenauigkeit beim Lackieren“ beim Teilen (1200 × 630): Lackierer mit Atemschutz lackiert in der Kabine ein mit Folie abgedecktes Fahrzeug",
+      "herkunft": "Ausschnitt aus kacheln/lackierkabine-leipzig-carcare.webp (npm run wissensbilder), Herkunft wie dort",
+      "offen": ""
+    },
+    "kacheln/alcantara-lenkrad-vorher-leipzig-carcare.webp": {
+      "motiv": "Linke Hälfte „vorher“ des Alcantara-Vergleichs: speckig glänzender Flor am Lenkrad. Liegt durchscheinend hinter dem Vergleich im Artikel „Innenaufbereitung“",
+      "herkunft": "Ausschnitt aus kacheln/alcantara-lenkrad-vorher-nachher-leipzig-carcare.webp (npm run wissensbilder), Herkunft wie dort",
+      "offen": ""
     }
   },
   "platzhalter": {
@@ -437,7 +492,8 @@
     "stimmen": "5.28 erledigt am 03.10.2026: alle fünf Porträts geliefert und eingebaut (B142 bis B146), mit Vornamen auf Wunsch des Users; Einwilligung laut User erteilt. Widerruf: in data/stimmen.ts `foto: null` und `vorname: null`, der Platz zeigt dann wieder das Symbol des Gewerks"
   },
   "bekannt": {
-    "carcare-hero-workshop.webp": "Ersatzbild: DEFAULT_CARD_BG in ExpandingCardAccordion und TargetGroupCards, Rückfall in UeberUnsPage. Greift nur, wenn einer Karte das Motiv fehlt, und ist deshalb derzeit nirgends sichtbar."
+    "carcare-hero-workshop.webp": "Ersatzbild: DEFAULT_CARD_BG in ExpandingCardAccordion und TargetGroupCards, Rückfall in UeberUnsPage. Greift nur, wenn einer Karte das Motiv fehlt, und ist deshalb derzeit nirgends sichtbar.",
+    "kacheln/alcantara-lenkrad-vorher-leipzig-carcare.webp": "Keine eigene Bildstelle: liegt durchscheinend hinter dem Vergleich „Speckig oder samtig“ (/wissen/innenaufbereitung) und lädt erst in Sichtweite. Wer B-Nummern tauscht, tauscht den Vergleich selbst; dieser Ausschnitt entsteht daraus mit npm run wissensbilder."
   },
   "stellen": {
     "B4": {

@@ -74,6 +74,11 @@
 //     Fenster, das spaeter als RUHE_NACH_LADEN ms, erst beim Scrollen oder auf einer anderen Seite aufgeht, die GPU-Last
 //     bei offenem Fenster (Weichzeichner ueber Video, rechnerabhaengig, kein Urteil; R35 haelt die Videos an), andere
 //     Unterseiten als /karriere als Besucher, und Schleifen, die erst nach mehr als BESUCHER_DAUER ms einsetzen.
+//  8. WAS VON SELBST AUFHOERT (seit 2026-12-29): Jede Messung wartet bis zu 20 s, bis endliche CSS- und Web-Animationen
+//     fertig sind (`bisRuhe`). Eine Animation, die immer wieder neu gestartet wird, faellt nur auf, wenn sie im Messfenster
+//     laeuft. BEFUND DAZU: Auch eine reine CSS-Animation auf `transform` laesst Chrome jedes Bild im Hauptthread rechnen,
+//     sobald irgendwo auf der Seite ein IntersectionObserver oder ein von selbst laufendes Video haengt (hier immer: Logo);
+//     nur `opacity` nicht (gemessen an einer Seite mit einem Ring: 47 gegen 0 Bilder je Sekunde). Endlos also nur `opacity`.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -181,6 +186,17 @@ async function neueSeite(basis, route, fenster, fehler) {
   return { browser, seite };
 }
 
+/**
+ * Wartet, bis nur noch Endloses laeuft (2026-12-29). Was von selbst aufhoert, ist kein Leerlauf: der gruene Punkt an „Anrufen“
+ * (dreimal nach dem Laden, nur waehrend der Oeffnungszeit, deshalb meldete der Besucherdurchgang werktags 80 Bilder und nachts
+ * keines) und die Ringe am Auto auf /wissen (viermal, sobald das Auto zu sehen ist). Endloses haelt das Warten nicht auf und
+ * wird danach gemessen, ebenso alles, was nach 20 s noch laeuft.
+ */
+const bisRuhe = (seite) => seite.waitForFunction(
+  () => document.getAnimations().every((a) => a.playState !== 'running' || a.effect?.getComputedTiming().endTime === Infinity),
+  { timeout: 20000, polling: 200 },
+).catch(() => { /* dann misst der Durchgang das Laufende mit */ });
+
 /** Hauptthread-Bilder und rAF-Rueckrufe in `dauer` ms ohne Eingabe; Thread und Anfang aus der eigenen Marke. */
 async function leerlauf(seite, dauer = MESSDAUER) {
   const marke = `cc-leerlauf-${++markenNr}`;
@@ -228,9 +244,11 @@ async function leerlaufRoute(basis, route, fenster, fehler) {
   const { browser, seite } = await neueSeite(basis, route, fenster, fehler);
   let gemeldet = 0;
   try {
+    await bisRuhe(seite);
     gemeldet += leerlaufUrteil(`${route} ${fenster} oben`, await leerlauf(seite));
     await seite.evaluate(() => window.scrollTo(0, (document.documentElement.scrollHeight - window.innerHeight) / 2));
     await warte(2500);
+    await bisRuhe(seite);
     gemeldet += leerlaufUrteil(`${route} ${fenster} Mitte`, await leerlauf(seite));
   } finally {
     await browser.close();
@@ -416,6 +434,7 @@ async function besucherBereit(seite, name) {
   await warte(2200);
   await seite.evaluate(() => document.querySelector('[role="dialog"]:not([aria-modal="true"]) button[aria-label*="schließen"]')?.click());
   await warte(1200);
+  await bisRuhe(seite);
   return true;
 }
 

@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence } from 'framer-motion';
 import Layout from './components/Layout';
 import Preloader from './components/Preloader';
@@ -26,13 +26,14 @@ import CareerPage from './pages/CareerPage';
 import ContactPage from './pages/ContactPage';
 import ImpressumPage from './pages/ImpressumPage';
 import DatenschutzPage from './pages/DatenschutzPage';
-import KnowledgeArticlePage from './pages/KnowledgeArticlePage';
-import KnowledgeHubPage from './pages/KnowledgeHubPage';
+import NichtGeladenPage from './pages/NichtGeladenPage';
 import NotFoundPage from './pages/NotFoundPage';
-import { getKnowledgeArticleByPath } from './data/knowledgeArticles';
 import { pageSchemas } from './seo/pageSchemas';
 import { useSmoothScroll, getLenis } from './hooks/useSmoothScroll';
 import { usePreloader } from './hooks/usePreloader';
+import { uebernommen } from './lib/erstaufbau';
+import { positionBeansprucht, wechsle } from './lib/seitenwechsel';
+import { istWissen, ladeWissen, wissenSeite } from './lib/wissenPaket';
 
 const normalizePath = (path: string) => {
   if (path.length > 1 && path.endsWith('/')) return path.slice(0, -1);
@@ -50,18 +51,43 @@ const App: React.FC = () => {
   // der Preloader sperrt Lenis ueber `getLenis()`. Weiter oben waere die Instanz noch null.
   const { showPreloader, handleHoldComplete, handleExitComplete } = usePreloader();
 
+  // Der ausgelieferte Inhalt ist getauscht (Wissensbereich, lib/erstaufbau.ts).
+  useEffect(uebernommen, []);
+
   useEffect(() => {
-    const syncPath = () => setPath(normalizePath(window.location.pathname));
+    const syncPath = (ereignis: Event) => {
+      const neu = normalizePath(window.location.pathname);
+      // Ueber `wechsle`: Der Wissensbereich zeigt seine Wechsel selbst (Foto waechst in den Artikel, lib/seitenwechsel.ts).
+      const weiter = () => wechsle(neu, () => setPath(neu), ereignis);
+      if (!istWissen(neu) || wissenSeite()) { weiter(); return; }
+      // Eigenes Paket (lib/wissenPaket.ts). Bis es da ist, bleibt die alte Seite stehen; in der Zeit kann schon die naechste
+      // Adresse gewaehlt sein. Fehlt es (kein Netz, neue Fassung online), holt der Browser die Seite selbst.
+      ladeWissen().then(() => { if (normalizePath(window.location.pathname) === neu) weiter(); }, () => window.location.reload());
+    };
+    const vorladen = (e: Event) => {
+      if ((e.target as Element | null)?.closest?.('a[href^="/wissen"]')) ladeWissen().catch(() => { /* der Klick versucht es noch einmal */ });
+    };
     window.addEventListener('popstate', syncPath);
     window.addEventListener('carcare:navigate', syncPath);
+    window.addEventListener('pointerover', vorladen, { passive: true });
+    window.addEventListener('focusin', vorladen);
     return () => {
       window.removeEventListener('popstate', syncPath);
       window.removeEventListener('carcare:navigate', syncPath);
+      window.removeEventListener('pointerover', vorladen);
+      window.removeEventListener('focusin', vorladen);
     };
   }, []);
 
+  const gezeigt = useRef<string | null>(null);
   useEffect(() => {
+    const ersterAufruf = gezeigt.current === null || gezeigt.current === path; // gleicher Pfad: StrictMode ruft beim Entwickeln doppelt
+    gezeigt.current = path;
+    if (positionBeansprucht()) return; // die Seite bestimmt selbst, wo sie steht (lib/seitenwechsel.ts)
     const hash = window.location.hash.replace('#', '');
+    // Beim ersten Aufruf weiss der Browser, wohin: an den Anfang, nach dem Neuladen an die alte Stelle, bei einem Link aus einer
+    // Google- oder KI-Antwort zum Satz (`#:~:text=`). Bis 2026-12-29 holte die App ihn nach 50 ms an den Anfang zurueck.
+    if (ersterAufruf && !hash) return;
     window.setTimeout(() => {
       // Ueber Lenis scrollen, solange es laeuft: ein nativer window.scrollTo wuerde gegen
       // dessen Interpolation arbeiten (sichtbares Zurueckspringen). Fallback bleibt nativ.
@@ -94,8 +120,10 @@ const App: React.FC = () => {
   }, [path]);
 
   const page = useMemo(() => {
-    const knowledgeArticle = getKnowledgeArticleByPath(path);
-    if (knowledgeArticle) return <KnowledgeArticlePage article={knowledgeArticle} />;
+    if (istWissen(path)) {
+      const WissenPage = wissenSeite();
+      return WissenPage ? <WissenPage path={path} /> : <NichtGeladenPage path={path} />;
+    }
 
     switch (path) {
       case '/':
@@ -142,8 +170,6 @@ const App: React.FC = () => {
         return <ImpressumPage />;
       case '/datenschutz':
         return <DatenschutzPage />;
-      case '/autoaufbereitung-wissen':
-        return <KnowledgeHubPage />;
       default:
         return <NotFoundPage />;
     }

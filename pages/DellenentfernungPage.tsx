@@ -1,5 +1,6 @@
 import React from 'react';
 import ServiceLayout from '../components/ServiceLayout';
+import Weiterlesen from '../components/Weiterlesen';
 
 /**
  * Leistungsseite Dellenentfernung.
@@ -69,7 +70,13 @@ const DellenentfernungPage: React.FC = () => (
       primaryLabel: 'Dellenentfernung anfragen',
       primaryHref: '/kontakt#contact-termin',
     }}
-  />
+  >
+    <Weiterlesen
+      beschreibung="Wann sich eine Delle ohne Lackieren entfernen lässt, wo die Methode endet und wovon der Preis abhängt, erklärt der Ratgeber unabhängig von der Beauftragung. Vier kurze Fragen helfen bei der ersten Einordnung Ihrer Delle."
+      ratgeber={[{ label: 'Ratgeber Dellen ohne Lackieren entfernen', artikel: 'dellen-ohne-lackieren-entfernen' }]}
+      dazu={{ label: 'Hagelschadenreparatur ansehen', href: '/hagelschadenreparatur-leipzig' }}
+    />
+  </ServiceLayout>
 );
 
 export default DellenentfernungPage;

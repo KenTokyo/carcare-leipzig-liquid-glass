@@ -1,5 +1,6 @@
 import React from 'react';
 import { BackdropLayout, FeatureGrid, PageCTA, PageFAQ, PageHero, PageMeta, PricingGrid, ProcessList, SectionIntro } from '../components/PageBlocks';
+import Weiterlesen from '../components/Weiterlesen';
 import { bereichVon } from '../data/services';
 import KiMarke from '../components/KiMarke';
 import GanzwortTitel from '../components/GanzwortTitel';
@@ -19,7 +20,7 @@ const EXKLUSIV_BILDER = {
  * dazu nur noch ein eigenstaendig formulierter Teaser — nicht derselbe Text
  * (Dublettenvermeidung, SEO-GEO-STANDARDS.md §4.5).
  *
- * Abgrenzung zum Ratgeber `/autoaufbereitung-wissen/innenaufbereitung`: der
+ * Abgrenzung zum Ratgeber `/wissen/innenaufbereitung`: der
  * erklaert das Thema (informational), diese Seite verkauft die Leistung
  * (kommerziell). Beide verlinken wechselseitig, SEO-GEO §4.1.
  *
@@ -213,23 +214,11 @@ const InnenaufbereitungPage: React.FC = () => (
       </div>
     </section>
 
-    <section className="bg-white px-6 py-16 md:py-20">
-      <div className="container mx-auto">
-        <SectionIntro
-          eyebrow="Zum Weiterlesen"
-          title="Fachlich eingeordnet im Wissensbereich."
-          description="Wie eine Innenaufbereitung abläuft, welche Kostenfaktoren es gibt und worauf bei Polstern und Leder zu achten ist, erklärt der Ratgeber unabhängig von der Beauftragung."
-        />
-        <div className="mt-6 flex flex-wrap gap-4">
-          <a href="/autoaufbereitung-wissen/innenaufbereitung" className="inline-flex font-bold text-blue-600 hover:text-blue-800">
-            Ratgeber Innenaufbereitung
-          </a>
-          <a href="/aussenaufbereitung-leipzig" className="inline-flex font-bold text-blue-600 hover:text-blue-800">
-            Außenaufbereitung ansehen
-          </a>
-        </div>
-      </div>
-    </section>
+    <Weiterlesen
+      beschreibung="Wie eine Innenaufbereitung abläuft, welche Kostenfaktoren es gibt und worauf bei Polstern und Leder zu achten ist, erklärt der Ratgeber unabhängig von der Beauftragung."
+      ratgeber={[{ label: 'Ratgeber Innenaufbereitung', artikel: 'innenaufbereitung' }]}
+      dazu={{ label: 'Außenaufbereitung ansehen', href: '/aussenaufbereitung-leipzig' }}
+    />
 
     <PageCTA
       title="Innenraum stark genutzt, verschmutzt oder geruchsbelastet?"

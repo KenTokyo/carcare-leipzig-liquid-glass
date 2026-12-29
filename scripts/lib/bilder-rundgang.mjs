@@ -114,32 +114,37 @@ export function sammleImBrowser() {
 /**
  * Besucht jede Route in jeder Ansicht. `--force-prefers-no-reduced-motion`, weil Headless
  * sonst reduzierte Bewegung meldet (Projektgedaechtnis) und die Seite anders rendert, als die
- * meisten Besucher sie sehen.
+ * meisten Besucher sie sehen. Vier Browser zugleich (seit 2026-12-29), jeder mit einer Seite auf einmal.
  */
 export async function rundgang({ basis, routen, ansichten, fortschritt = () => {} }) {
-  const browser = await puppeteer.launch({ headless: 'new', args: ['--force-prefers-no-reduced-motion'] });
-  const ergebnisse = {};
+  // Reihenfolge der Routen vorab festlegen: Die Browser werden verschieden schnell fertig.
+  const ergebnisse = Object.fromEntries(routen.map((route) => [route, {}]));
   const probleme = [];
-  try {
-    for (const route of routen) {
-      ergebnisse[route] = {};
-      for (const a of ansichten) {
-        const seite = await browser.newPage();
-        // Preloader ueberspringen: Er deckt die Seite ab. Sein Boot-Layer bleibt im DOM und wird mitgemessen.
-        await seite.evaluateOnNewDocument(() => { try { sessionStorage.setItem('cc-preloader-v1', '1'); } catch { /* egal */ } });
-        const klein = a.width < 768;
-        await seite.setViewport({ width: a.width, height: a.height, deviceScaleFactor: 1, isMobile: klein, hasTouch: klein });
-        await seite.goto(basis + route, { waitUntil: 'networkidle0', timeout: 60000 });
-        await new Promise((r) => setTimeout(r, 800));
-        const erg = await seite.evaluate(sammleImBrowser);
-        if (!erg.h1) probleme.push(`${route} @${a.name}: keine h1 — Seite hat nicht gerendert (React-Absturz?)`);
-        ergebnisse[route][a.name] = erg;
-        await seite.close();
-      }
-      fortschritt(route);
+  const offen = [...routen];
+  const besuche = async () => {
+    const browser = await puppeteer.launch({ headless: 'new', args: ['--force-prefers-no-reduced-motion'] });
+    try {
+      while (offen.length) await besucheRoute(browser, offen.shift());
+    } finally {
+      await browser.close();
     }
-  } finally {
-    await browser.close();
-  }
+  };
+  const besucheRoute = async (browser, route) => {
+    for (const a of ansichten) {
+      const seite = await browser.newPage();
+      // Preloader ueberspringen: Er deckt die Seite ab. Sein Boot-Layer bleibt im DOM und wird mitgemessen.
+      await seite.evaluateOnNewDocument(() => { try { sessionStorage.setItem('cc-preloader-v1', '1'); } catch { /* egal */ } });
+      const klein = a.width < 768;
+      await seite.setViewport({ width: a.width, height: a.height, deviceScaleFactor: 1, isMobile: klein, hasTouch: klein });
+      await seite.goto(basis + route, { waitUntil: 'networkidle0', timeout: 60000 });
+      await new Promise((r) => setTimeout(r, 800));
+      const erg = await seite.evaluate(sammleImBrowser);
+      if (!erg.h1) probleme.push(`${route} @${a.name}: keine h1 — Seite hat nicht gerendert (React-Absturz?)`);
+      ergebnisse[route][a.name] = erg;
+      await seite.close();
+    }
+    fortschritt(route);
+  };
+  await Promise.all(Array.from({ length: 4 }, besuche));
   return { ergebnisse, probleme };
 }
