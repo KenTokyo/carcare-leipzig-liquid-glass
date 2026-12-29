@@ -5,6 +5,7 @@
 
 | Erzeugt | Branches | Neu auf GitHub | npm install | Hinweise |
 |---|---|---|---|---|
+| 29.12.2026, 16:45 | `2026-12-25-blog-redesign` | `5e0d414` `a3d7aaa` (2) | nein | Konfiguration: vercel.json |
 | 29.12.2026, 15:18 | `2026-12-25-blog-redesign` | `f456a85` `1a124b5` `7b1ea6d` `b349125` `5886a93` `b8ba861` `f8ebd88` `a328fe3` `a651045` `ac2f5a1` `7ad6966` `c2c8cc2` `a683f58` `d71a169` `9a23dcb` `d400929` (16) | nein | Konfiguration: vercel.json, vite.config.ts, .gitignore, tsconfig.json; neue Skripte: wissensbilder, wissen, wissen-entwuerfe, blog-testseite, kopf-assets |
 | 29.12.2026, 13:53 | `main` | `0a9281a` `7d21980` (2) | nein | — |
 | 27.12.2026, 03:18 | `main` | `ac9efb2` `c8ff251` (2) | nein | — |
