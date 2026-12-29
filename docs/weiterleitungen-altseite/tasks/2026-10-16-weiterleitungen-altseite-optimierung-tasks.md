@@ -31,3 +31,8 @@ erledigt.
 ### ⬜ O5 — Belege der Altseite nutzen (Fund 4) · Vorschlag, nur auf Zuruf des Users
 * [ ] Felgenzertifikate (Alufelgenaufbereitung, glanzgedrehte Felgen) auf `/felgenreparatur-leipzig` verlinken
 * [ ] Presseclips (MDR um 4, LexiTV) auf `/ueber-uns`, Rechte vorher klären (Sendermaterial)
+
+### ⬜ O6 — Alte Zweitdomains beim Domainanbieter (Phase 6, Fund 1) · KUPPER IT
+* [ ] Zertifikat für `carcare-center.info`, `carcare-center.net`, `carcare-leipzig.de`, `carcare-nuernberg.de` erneuern
+  (abgelaufen am 17.12.2026, jeweils auch für `www`)
+* [ ] Ziel auf `https://www.carcare-center.de` ohne `/relaunch_static_v1` ändern, Pfad weiter anhängen: spart zwei Schritte
