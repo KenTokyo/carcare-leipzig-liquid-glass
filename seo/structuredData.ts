@@ -34,10 +34,12 @@ const localBusiness = {
     addressRegion: 'Sachsen',
     addressCountry: 'DE',
   },
+  // Pin des Google-Unternehmensprofils (CID 685208164420957348), abgelesen 2026-10-22. Bis dahin 51.3303 / 12.4087,
+  // rund 1,8 km neben der Adresse; OpenStreetMap hat den Adresspunkt rund 25 m vom Pin entfernt.
   geo: {
     '@type': 'GeoCoordinates',
-    latitude: 51.3303,
-    longitude: 12.4087,
+    latitude: 51.318703,
+    longitude: 12.391022,
   },
   // Aus `data/oeffnungszeiten.ts` — dieselbe Quelle wie der Live-Status oben rechts.
   openingHoursSpecification: [

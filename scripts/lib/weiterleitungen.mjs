@@ -115,6 +115,26 @@ export const AUSNAHMEN = [
   },
 ];
 
+/**
+ * ALTE ZWEITDOMAINS (2026-12-29). Ihr Server (KUPPER IT) leitet sie auf `www.carcare-center.de/relaunch_static_v1` und
+ * haengt den Pfad an: carcare-leipzig.de/kontakt.html → /relaunch_static_v1/kontakt.html. Dort lag frueher die Altseite.
+ */
+export const ALTDOMAINS = ['carcare-center.info', 'carcare-center.net', 'carcare-leipzig.de', 'carcare-nuernberg.de'];
+export const ALTDOMAIN_PFAD = '/relaunch_static_v1';
+
+/**
+ * Exakte Regeln statt eines Platzhalters (`/relaunch_static_v1/(.*)`): jede alte Seite in EINEM Schritt am Ziel, und
+ * kein `//fremd.de` im Pfad kann daraus eine Weiterleitung auf eine fremde Seite machen. Die Startadresse steht mit
+ * und ohne Schraegstrich, weil Vercel die Quelle exakt vergleicht.
+ */
+export const ALTDOMAIN_REGELN = [
+  ...['', '/', '/index.html'].map((ende) => ({ von: ALTDOMAIN_PFAD + ende, nach: '/', alt: 'Startseite über eine alte Zweitdomain' })),
+  ...WEITERLEITUNGEN.map(({ von, nach, alt }) => ({ von: ALTDOMAIN_PFAD + von, nach, alt })),
+];
+
+/** Alles, was ausgeliefert und geprueft wird: Adressen der Altseite und dieselben unter dem Pfad der Zweitdomains. */
+export const ALLE_REGELN = [...WEITERLEITUNGEN, ...ALTDOMAIN_REGELN];
+
 /** Ablage der Uebergabe-Dateien fuer KUPPER IT, relativ zum Projektwurzelverzeichnis. */
 export const UEBERGABE = {
   apache: 'docs/weiterleitungen-altseite/uebergabe/weiterleitungen.htaccess',
@@ -123,7 +143,7 @@ export const UEBERGABE = {
 
 /** `redirects` fuer vercel.json. `statusCode` statt `permanent`: Vercel setzt sonst 308, Google wertet beide gleich,
  *  301 versteht aber jeder Crawler und jede Bibliothek. Beide Felder zugleich lehnt Vercel ab. */
-export const fuerVercel = () => WEITERLEITUNGEN.map(({ von, nach }) => ({ source: von, destination: nach, statusCode: STATUS }));
+export const fuerVercel = () => ALLE_REGELN.map(({ von, nach }) => ({ source: von, destination: nach, statusCode: STATUS }));
 
 const KOPF = [
   'Weiterleitungen der alten Website auf die neuen Seiten (Backlog R22).',
@@ -148,7 +168,7 @@ export const fuerApache = () =>
     `# Eigene 404-Seite fuer unbekannte Adressen (Backlog R24), Status bleibt 404.`,
     `ErrorDocument 404 ${FEHLERSEITE_404}`,
     '',
-    ...WEITERLEITUNGEN.map(({ von, nach }) => `RedirectMatch ${STATUS} ${alsRegex(von)} ${nach}`),
+    ...ALLE_REGELN.map(({ von, nach }) => `RedirectMatch ${STATUS} ${alsRegex(von)} ${nach}`),
     '',
   ].join('\n');
 
@@ -161,6 +181,6 @@ export const fuerNginx = () =>
     `# Eigene 404-Seite fuer unbekannte Adressen (Backlog R24), Status bleibt 404.`,
     `error_page 404 ${FEHLERSEITE_404};`,
     '',
-    ...WEITERLEITUNGEN.map(({ von, nach }) => `location = ${von} { return ${STATUS} ${nach}; }`),
+    ...ALLE_REGELN.map(({ von, nach }) => `location = ${von} { return ${STATUS} ${nach}; }`),
     '',
   ].join('\n');
