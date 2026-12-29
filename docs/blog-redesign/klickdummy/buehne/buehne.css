@@ -1,7 +1,7 @@
 *{box-sizing:border-box;margin:0}
 [hidden]{display:none!important}
 html,body{height:100%}
-body{display:grid;grid-template-rows:minmax(0,1fr) auto;background:#0a0d12;color:#fff;font:500 14px/1.35 "Space Grotesk",system-ui,sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased}
+body{display:grid;grid-template:minmax(0,1fr) auto/minmax(0,1fr);background:#0a0d12;color:#fff;font:500 14px/1.35 "Space Grotesk",system-ui,sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
 button:focus-visible{outline:2px solid #2f80ed;outline-offset:2px}
 

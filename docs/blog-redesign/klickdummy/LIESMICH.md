@@ -13,6 +13,7 @@ npx tsx docs/blog-redesign/klickdummy/pruefen.mjs   # alles, 2 Minuten
 - Braucht ein `dist/` (`npm run build`), daraus kommt der Suchindex.
 - Das Ergebnis ist **eine** Datei (3,7 MB) ohne Netzabruf. Sie geht per Doppelklick auf und liegt nicht im Git.
 - Direkt zu einer Ansicht: `blog-klickdummy.html#lackaufbereitung`, am Handy `#handy/lackaufbereitung`.
+- Auf einem echten Handy geöffnet entfällt das Handybild, die Seite füllt das Fenster.
 - Teile der Prüfung laufen einzeln: `pruefen.mjs rundgang 390,1440`, `pruefen.mjs bedienung`, `pruefen.mjs rahmen`, `pruefen.mjs text`. Was sie nicht sieht, steht im Kopf von `pruefen.mjs`.
 - Gegenprobe: Mit `GEGENPROBE=1` davor baut die Prüfung absichtlich Fehler ein, `rundgang` und `rahmen` müssen dann Funde melden.
 

@@ -45,7 +45,7 @@ export const wege = lauf(async ({ seite, breit, melde, erwarte, tippe }) => {
   await seite.evaluate(() => {
     const echt = document.startViewTransition.bind(document);
     window.fotoWechsel = 0;
-    document.startViewTransition = (f) => { const u = echt(f); u.ready.then(() => { if (document.getAnimations().some((a) => a.effect?.pseudoElement === '::view-transition-group(artikelfoto)')) window.fotoWechsel += 1; }); return u; };
+    document.startViewTransition = (f) => { const u = echt(f); u.ready.then(() => { if (document.getAnimations().some((a) => a.effect?.pseudoElement === '::view-transition-group(artikelfoto)')) window.fotoWechsel += 1; }, () => {}); return u; };
   });
 
   // Verzeichnis: Artikel öffnen, zum Abschnitt springen, zurück an die alte Stelle
@@ -87,6 +87,18 @@ export const wege = lauf(async ({ seite, breit, melde, erwarte, tippe }) => {
   }
   if (gesehen.size !== 7) melde(`Weiterlesen zeigt ${gesehen.size} statt 7 Artikel`);
   await erwarte('Foto wächst beim Weiterlesen nicht jedes Mal', () => window.fotoWechsel >= 8);
+
+  // Zwei Klicks kurz hintereinander: Der zweite löst den ersten Wechsel ab, läuft selbst sauber durch und räumt am Ende auf.
+  await warte(900);
+  const mitten = await seite.evaluate(async () => {
+    const ruhe = (ms) => new Promise((r) => { setTimeout(r, ms); });
+    const klick = (s) => document.querySelector(`.wi-weg a[href$="${s}"]`).click();
+    klick('/innenaufbereitung'); await ruhe(200); klick('/spot-repair'); await ruhe(200);
+    return document.documentElement.dataset.wechsel;
+  });
+  if (mitten !== 'vor') melde(`schneller zweiter Klick: Wechsel läuft ohne Richtung (${mitten})`);
+  await erwarte('schneller zweiter Klick endet nicht beim zweiten Artikel', h1, 'Spot-Repair');
+  await erwarte('Wechsel räumt nicht auf', () => !document.documentElement.dataset.wechsel && ![...document.querySelectorAll('[style*=artikelfoto]')].length);
 });
 
 export const werkzeuge = lauf(async ({ seite, erwarte, tippe }) => {
@@ -212,6 +224,16 @@ export const rahmenPruefen = async ({ funde, ab, bis }) => {
     await warte(900);
     const platz = await innen.evaluate(() => document.documentElement.clientWidth);
     if (platz !== 390) melde(`Scrollbalken im Handybild, ${platz} statt 390 px`);
+  });
+  // Die Datei auf einem echten Handy geöffnet: kein Handybild, die Seite füllt das Fenster. Lange Namen dürfen nichts über den Rand schieben.
+  if (ab === 1) await mitSeite({ breite: 393, hoehe: 780, rahmen: true, fehler: funde.Browser }, async (seite) => {
+    for (const id of await seite.evaluate(() => [...document.querySelectorAll('#gruppen button')].map((k) => k.dataset.id))) {
+      await seite.evaluate((z) => document.querySelector(`#gruppen [data-id="${z}"]`).click(), id);
+      const da = await seite.waitForFunction((z) => document.querySelector('#gruppen [aria-current=true]')?.dataset.id === z, { timeout: 4500, polling: 60 }, id).then(() => true, () => false);
+      const rand = await seite.evaluate(() => Math.round(Math.max(...['#leiste', '#geraet', '#wahl'].map((w) => document.querySelector(w).getBoundingClientRect().right))));
+      if (!da) melde(`auf dem Handy geöffnet springt „${id}“ nicht`);
+      if (rand > 393) melde(`auf dem Handy geöffnet ragt „${id}“ ${rand - 393} px über den Rand`);
+    }
   });
   return 1;
 };

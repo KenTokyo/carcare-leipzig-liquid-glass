@@ -53,7 +53,15 @@ const imBild = (el: Element | null) => {
   const r = el.getBoundingClientRect();
   return r.bottom > 40 && r.top < window.innerHeight - 20;
 };
-const benenne = (el: HTMLElement | null, name: string) => { if (el) el.style.viewTransitionName = name; };
+/** Den Fotonamen trägt immer nur ein Element, auch wenn ein schneller zweiter Klick den ersten Wechsel ablöst. */
+let traeger: HTMLElement | null = null;
+const benenne = (el: HTMLElement | null) => {
+  if (traeger) traeger.style.viewTransitionName = 'none';
+  traeger = el && imBild(el) ? el : null;
+  if (traeger) traeger.style.viewTransitionName = FOTO;
+};
+interface Uebergang { ready: Promise<void>; finished: Promise<void>; skipTransition: () => void }
+let laufend: Uebergang | null = null;
 
 interface Ziel { slug: string | null; anker?: string; foto?: HTMLElement | null; sofort?: boolean }
 
@@ -71,21 +79,20 @@ export const gehe = ({ slug, anker, foto = null, sofort = false }: Ziel) => {
     flushSync(() => setzen({ slug }));
     springe(anker ? stelleVon(anker) : zurueck ? stelleUebersicht : 0);
   };
-  const dok = document as Document & { startViewTransition?: (f: () => void) => { finished: Promise<void>; skipTransition: () => void } };
+  const dok = document as Document & { startViewTransition?: (f: () => void) => Uebergang };
   if (sofort || !dok.startViewTransition) { aendern(); return; }
 
   const kopf = () => document.querySelector<HTMLElement>('[data-kopffoto]');
   const wurzel = document.documentElement;
   wurzel.dataset.wechsel = zurueck ? 'zurueck' : 'vor';
-  let benannt: HTMLElement | null = null;
-  if (zurueck) { if (imBild(kopf())) benenne(kopf(), FOTO); }
-  else if (foto && imBild(foto)) { benenne(kopf(), 'none'); benenne(foto, FOTO); benannt = foto; }
+  benenne(zurueck ? kopf() : foto);
   const uebergang = dok.startViewTransition(() => {
-    benenne(benannt, 'none');
+    benenne(null);
     aendern();
-    benannt = zurueck ? document.querySelector<HTMLElement>(`[data-foto="${von}"]`) : kopf();
-    if (imBild(benannt)) benenne(benannt, FOTO); else benannt = null;
+    benenne(zurueck ? document.querySelector<HTMLElement>(`[data-foto="${von}"]`) : kopf());
   });
+  laufend = uebergang;
+  uebergang.ready.catch(() => { /* abgelöst oder vorgezogen: Die Seite steht trotzdem richtig */ });
   // Solange die Bilder laufen, landet jeder Klick beim Browser statt auf dem Knopf darunter. Dann steht die Seite sofort und der Klick zählt.
   const vorziehen = (e: MouseEvent) => {
     if (e.target !== wurzel) return;
@@ -93,5 +100,10 @@ export const gehe = ({ slug, anker, foto = null, sofort = false }: Ziel) => {
     uebergang.finished.then(() => document.elementFromPoint(e.clientX, e.clientY)?.closest<HTMLElement>('a, button, label')?.click());
   };
   window.addEventListener('click', vorziehen);
-  uebergang.finished.finally(() => { window.removeEventListener('click', vorziehen); benenne(benannt, 'none'); delete wurzel.dataset.wechsel; });
+  uebergang.finished.finally(() => {
+    window.removeEventListener('click', vorziehen);
+    if (laufend !== uebergang) return; // der nächste Wechsel läuft schon und räumt selbst auf
+    benenne(null);
+    delete wurzel.dataset.wechsel;
+  });
 };
