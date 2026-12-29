@@ -4,18 +4,16 @@
 > wird komplett neu gestaltet“), verwandt 3.2 (jeder Fachbegriff bekommt einen Beitrag) und 5.2 (Ausbau Schritt für Schritt).
 > Betrifft `/autoaufbereitung-wissen` und die sieben Artikelseiten darunter.
 >
-> **Stopp-Punkt:** Bis zur Freigabe entsteht nur eine Vorschau. An `components/`, `pages/`, `data/`, `seo/`, `test` und
-> `main` ändert sich nichts.
+> **Stopp-Punkt seit 2026-12-29:** Der Einbau in die Website läuft, aber nur auf diesem Branch. An `test` und `main`
+> (= Livegang) ändert sich nichts, bevor der User es sagt.
 
 ## Hier weitermachen
 
-**Stand 2026-12-29 (nachts):** Der User hat **Vorschlag 1 „Wegweiser“** gewählt, dafür gibt es einen **Klick-Dummy** mit den echten Bauteilen der Website. Version 2 hat das Aussehen getroffen („OK das ist hammer“, Phase 7c), dazu kam ein Wunsch: hinter jedem Foto dasselbe Foto groß und durchscheinend, wie auf der Startseite.
-Das zeigt **Version 3** (Phase 7d). **Jetzt entscheidet der User**, ob sie in die Wissensseite eingebaut wird (Phase 8, zuerst nur auf diesem Branch). Entwurf und Website sind unverändert.
-Klick-Dummy bauen und prüfen (landet in `output/blog-klickdummy/`, nicht im Git): `npx tsx docs/blog-redesign/klickdummy/bauen.mjs`, danach `…/pruefen.mjs`. Aufbau und Regeln: `docs/blog-redesign/klickdummy/LIESMICH.md`.
-Ansehen am Rechner: `http://localhost:4401` = Klick-Dummy Version 3, `http://localhost:4400` = älterer Entwurf (nicht verwechseln, Startbefehl im LIESMICH).
+**Stand 2026-12-29 (abends):** Der User hat Version 3 des Klick-Dummys abgenommen und zwei Aufträge gegeben (wörtlich): „OK hammer, das gefällt mir jetzt extrem gut. Jetzt überprüfe, inwiefern wir mit dieser Seite unser SEO Ranking und KI Suchmaschinenranking verbessern können. Ansonsten deploy das auf die Blog-Testseite bitte“.
+Daraus wird **Phase 8**: Version 3 wird die echte Wissensseite unter `/wissen`, dabei werden die Verbesserungen für Google und die KI-Suche gleich eingebaut, danach geht sie auf die Blog-Testseite. Wo es gerade steht, zeigen die Haken in Phase 8a bis 8f.
 Entschieden sind die Adresse (`/wissen`, die acht alten Adressen mit 301) und die Hauptüberschrift („Autoaufbereitung, Karosserie und Lack verständlich erklärt.“).
 Alles liegt auf dem Branch `2026-12-25-blog-redesign` (`main` vom 27.12. ist eingemischt), `main` und `test` enthalten davon nichts.
-Die Vorschau online zeigt noch die Fassung vom 25.12., hochgeladen wird nur auf Wunsch des Users.
+Klick-Dummy als Vorlage: `npx tsx docs/blog-redesign/klickdummy/bauen.mjs`, danach `…/pruefen.mjs`, Aufbau und Regeln in `docs/blog-redesign/klickdummy/LIESMICH.md`. Am Rechner: `http://localhost:4401` = Klick-Dummy Version 3, `http://localhost:4400` = älterer Entwurf.
 
 **An einem anderen Rechner:**
 1. Projekt schon da: `git fetch`, dann `git switch 2026-12-25-blog-redesign`. Neuer Rechner: `git clone --branch 2026-12-25-blog-redesign https://github.com/KenTokyo/carcare-leipzig-liquid-glass.git`
@@ -24,11 +22,7 @@ Die Vorschau online zeigt noch die Fassung vom 25.12., hochgeladen wird nur auf 
 
 **In einer neuen Claude-Sitzung** genügt: „Lies `docs/blog-redesign/tasks/2026-12-25-blog-redesign-tasks.md` und mach dort weiter.“
 
-**Sobald die Entscheidung steht:**
-1. Offene Entscheidungen (unten) hier festhalten
-2. Prüfen, ob sich die Artikel seitdem geändert haben: `git diff HEAD origin/main -- data/knowledgeArticles.ts`
-3. `git merge origin/main` (bei Konflikten in `docs/push-stand/` die Fassung von `main` nehmen, sie entsteht vor dem nächsten Push neu)
-4. Bei geänderten Artikeln Vorschau und Notizseite neu erzeugen, dann Phase 8
+**Wenn `main` inzwischen weiter ist:** `git merge origin/main` (bei Konflikten in `docs/push-stand/` die Fassung von `main` nehmen, sie entsteht vor dem nächsten Push neu). Haben sich Artikel geändert (`git diff HEAD origin/main -- data/knowledgeArticles.ts`), den Wortlaut von `main` übernehmen.
 
 ⚠️ **Dieses Repo ist öffentlich.** Interne Fragen zum Kunden gehören nur in die Notizseite im Hub, nie hierher und nie in die Vorschau. Auch Hub-Adressen stehen hier nicht.
 
@@ -221,12 +215,12 @@ Adressen zu allen Beispielen stehen in `docs/blog-redesign/vorschau/inhalt/konze
 `docs/blog-redesign/tasks/2026-12-25-blog-redesign-tasks.md`
 `docs/blog-redesign/vorschau/LIESMICH.md`
 
-### ⏸️ Phase 7: Abnahme (Stopp-Punkt, der User nimmt sich Zeit für die Entscheidung)
+### ✅ Phase 7: Abnahme
 * [x] Planung gefällt dem User (2026-12-25)
 * [x] Entscheidungen des Users (2026-12-29): zuerst den Entwurf weiter ausarbeiten, Adresse `/wissen` mit Weiterleitung, neue Hauptüberschrift
 * [x] User nennt seine Änderung am Entwurf (2026-12-29): aufgeräumteres Design, Bereich und Artikel jederzeit erkennbar; zwei Vorschläge zuerst als Bild (Phase 7b)
 * [x] User wählt eine der beiden Aufteilungen: Vorschlag 1 „Wegweiser“ (2026-12-29), Darstellung wird neu gemacht (Phase 7c)
-* [ ] User gibt den Einbau in die Website frei
+* [x] User nimmt das Aussehen ab und gibt den nächsten Schritt frei (2026-12-29, Wortlaut unter „Hier weitermachen“): SEO und KI-Suche prüfen, auf die Blog-Testseite stellen
 
 ### ✅ Phase 7a: Entwurf nachgezogen, Prüfung unter Windows
 **Ziel:** Der Entwurf passt zur heutigen Website, und seine Prüfung läuft auch an einem Windows-Rechner.
@@ -393,7 +387,7 @@ Recherche: [Lokale Navigation](https://www.nngroup.com/articles/local-navigation
 * [x] Neue Prüfung `kulisse`: Liegt hinter jedem Foto dasselbe Foto, ist es zu sehen, endet es ohne Kante, folgt es dem Artikel? Fünf Fenster, auch bei 125, 150 und 275 Prozent
 * [x] „Neu in Version 3“, LIESMICH und Prüfung nachgezogen; alles am fertigen Stand geprüft: 25 Läufe, 8952 Messstellen, keine Funde; keine graue Naht am Seitenrand in sechs Fenstern; `npx tsc --noEmit` ohne Fehler
 * [x] Dem User gezeigt (2026-12-29)
-* [ ] Entscheidung des Users: Version 3 in die Wissensseite einbauen?
+* [x] Entscheidung des Users (2026-12-29): Version 3 gefällt, weiter mit Phase 8
 
 **Stopp-Punkt:** wie in Phase 7c.
 
@@ -402,11 +396,91 @@ Recherche: [Lokale Navigation](https://www.nngroup.com/articles/local-navigation
 `docs/blog-redesign/klickdummy/ansicht/stil/kulisse.css`
 `components/PhotoBackdrop.tsx` (nur gelesen)
 
-### ⬜ Phase 8: Umsetzung in der Website (nach Freigabe)
-* [ ] eigener Branch, Blöcke als Komponenten unter 700 Zeilen, Daten aus `data/`
-* [ ] Datum und verantwortliche Person sichtbar und als `dateModified`/`author` im Schema (L20-07)
-* [ ] Auffälligkeiten aus den Kommentaren zu Phase 7c und 7d mitnehmen
-* [ ] alle Messwerkzeuge gegen den neuen Build
+### ✅ Phase 8a: Was bringt die Seite für Google und die KI-Suche?
+**Ziel:** Vor dem Einbau wissen, was die neue Seite besser macht, was ihr noch fehlt und was nur mit neuen Inhalten geht. Geprüft am Klick-Dummy Version 3, an der heutigen Wissensseite und an den Quellen unten.
+
+**Befund (nach Wirkung)**
+
+| Nr. | Befund | gemessen | Lösung |
+|---|---|---|---|
+| 1 | Viel Fachtext entsteht im Klick-Dummy erst nach einem Klick: Fachwörter, Antworten am Auto, Stufen im Lackschnitt, Dellencheck, Farbton, Spot-Repair gegen Komplettlackierung. Google wertet verlässlich nur, was im ausgelieferten HTML steht, viele KI-Leser führen gar kein JavaScript aus | 24 Fachwörter = 428 Wörter, 7 Antworten = 143 Wörter, dazu alle Werkzeugtexte | alle Fassungen stehen im HTML, sichtbar ist wie bisher nur die gewählte |
+| 2 | Die Übersicht hat keine Fragen und keinen Betriebsblock, beides sind abgenommene Vorgaben des Kunden je Unterseite (`CLAUDE.md`) | 0 von 2 | ruhig ergänzen, im selben Stil |
+| 3 | Zwischenüberschriften sind allgemein („Ablauf“, „Kosten“) und passen zu keiner Frage | 7 je Artikel | Kurztitel bleibt groß, die Kundenfrage steht als zweite Zeile in derselben Überschrift |
+| 4 | Maschinenlesbare Angaben zum Artikel ohne Bild, Datum und Seite; beim Teilen erscheint auf allen Seiten dasselbe Archivfoto | 7 von 7 | Bild, `dateModified`, `mainEntityOfPage`, verantwortliche Person; Teilen-Bild je Artikel aus echten Fotos |
+| 5 | Die Sitemap meldet für jede Seite den Tag des Baus als Änderungsdatum, das entwertet die Angabe | alle Adressen | echtes Datum je Artikel |
+| 6 | Titel und Beschreibung der Übersicht nennen Karosserie und Lack nicht | | neu, 50 bis 60 und 140 bis 160 Zeichen |
+| 7 | Vier Leistungsseiten verweisen nicht auf den passenden Artikel (Dellen, Hagel, Lackierung, Aufbereitung) | 4 fehlen | „Zum Weiterlesen“ wie auf den übrigen |
+| 8 | Lesezeiten sind drei- bis fünfmal zu hoch | 296 bis 518 Wörter je Artikel, angezeigt 6 bis 8 Min., echt 2 bis 3 | aus dem Text berechnen |
+| 9 | Fotos ohne Maße, ohne Nachladen, am Handy in voller Größe | Artikelköpfe bis 416 KB | Maße, spätes Laden, kleinere Fassung fürs Handy |
+| 10 | **Größter Hebel, nicht durch Technik zu lösen:** Die Artikel sind kurz, und es sind nur sieben. Eigene Fälle, eigene Fotos und Zahlen aus der Werkstatt fehlen | 23 Themenvorschläge liegen vor | Phase 9, braucht die Werkstatt |
+| 11 | `robots.txt` erlaubt alle Suchmaschinen und die KI-Leser ausdrücklich | in Ordnung | nichts zu tun |
+
+**Was die Quellen sagen (gelesen am 2026-12-29)**
+* Google, Leitfaden für KI-Funktionen: <https://developers.google.com/search/docs/fundamentals/ai-optimization-guide>. Für die KI-Antworten zählt dasselbe wie für die normale Suche: auffindbar, mit Textauszug erlaubt, eigene Erfahrung statt Allerweltstext, klare Abschnitte und Überschriften, gute Bilder. Besondere Dateien für KI (`llms.txt` und Ähnliches) wertet Google nicht aus. In der Search Console gibt es dafür einen eigenen Schalter und einen Bericht.
+* Google, Artikelangaben: <https://developers.google.com/search/docs/appearance/structured-data/article>. Bild, Datum und Verfasser empfohlen, nichts davon Pflicht.
+* Google, Änderungen 2026: <https://developers.google.com/search/updates>. Ausklappbare Fragen im Suchergebnis zeigt Google seit dem 7. Mai 2026 nicht mehr. Der Fragenblock bleibt als sichtbarer Text sinnvoll.
+* Studie zu nicht zitierten Seiten: <https://arxiv.org/abs/2603.09296>. Häufigster Grund: Inhalt oder Überschrift passt nicht zur Frage (65,5 %), danach Technik (23,6 %), etwa Text erst per JavaScript.
+* Studie zu ChatGPT: <https://arxiv.org/abs/2610.15382>. Mit Zitaten gehen Suchposition und passender Titel einher, das Alter der Seite kaum.
+* Studie zu Quellen, Zitaten und Zahlen im Text: <https://arxiv.org/abs/2311.09735>.
+
+Keine Quelle verspricht einen Platz. Ob es wirkt, zeigt erst die Search Console nach dem Livegang.
+
+### ⬜ Phase 8b: Adresse und Daten
+**Ziel:** Die Website kennt `/wissen`, alle alten Adressen leiten weiter, die Texte des Klick-Dummys liegen in `data/`.
+
+**Lösungswege für den Einbau**
+
+| Weg | Gut | Schlecht |
+|---|---|---|
+| A: mit vorhandenen Bausteinen der Website nachbauen | wenig neuer Code | sieht nicht mehr so aus wie abgenommen |
+| **B: die abgenommenen Teile übernehmen und nur Navigation, Daten und Suchmaschinentechnik ändern** | sieht genauso aus und bewegt sich genauso | Seitenwechsel müssen sauber in `App.tsx` eingehängt werden |
+| C: die fertige Datei des Klick-Dummys einbetten | schnell | für Google unbrauchbar, keine Suche, keine Pflege |
+
+**Gewählt: B.**
+
+* [ ] `data/wissen/`: Fotos, Übersicht, Artikelzusätze, Bereiche, Lackschnitt (die Vorlagen unter `docs/` bleiben, damit der Klick-Dummy baubar bleibt)
+* [ ] `stand` je Artikel in `data/knowledgeArticles.ts`, Lesezeit aus dem Text berechnet
+* [ ] alle Stellen mit der alten Adresse umgestellt, acht neue 301, Sitemap mit echtem Datum
+* [ ] Prüfskripte kennen die neue Adresse
+
+### ⬜ Phase 8c: Version 3 als echte Seite
+**Ziel:** Übersicht und sieben Artikel sehen aus wie abgenommen und laufen mit den Adressen, der Suche und der Menüleiste der Website.
+* [ ] Bauteile unter `components/wissen/`, Gestaltung unter `styles/wissen/`, eine Seite `pages/WissenPage.tsx` für `/wissen` und `/wissen/<artikel>`
+* [ ] Seitenwechsel mit wachsendem Foto, „Zurück“ des Browsers landet an der alten Stelle, Menü und Suche nutzen denselben Weg
+* [ ] graue Linie der Startseite zentral in `components/PhotoBackdrop.tsx` behoben, Seitenrand an `.site-main-shell`
+* [ ] `alcantara-lenkrad-vorher-leipzig-carcare.webp` als Datei mit Eintrag in `data/bildherkunft.ts`
+* [ ] alte Seiten und Bauteile entfernt, die niemand mehr benutzt
+
+### ⬜ Phase 8d: Verbesserungen für Google und die KI-Suche
+**Ziel:** Befunde 1 bis 9 aus Phase 8a sind behoben, ohne das abgenommene Aussehen zu ändern.
+
+**Lösungswege für Text, der erst nach einem Klick erscheint**
+
+| Weg | Gut | Schlecht |
+|---|---|---|
+| A: zusätzlicher Textblock unter dem Werkzeug | einfach | doppelter Text, Seite wird länger |
+| B: Aufklapper (`<details>`) | einfach | ändert das abgenommene Aussehen |
+| **C: alle Fassungen liegen übereinander, sichtbar ist die gewählte** | sieht aus wie abgenommen, alles steht im HTML, nichts springt | unsichtbare Fassungen müssen für Tastatur und Vorleser gesperrt sein (`inert`) |
+
+**Gewählt: C.**
+
+* [ ] alle Werkzeugtexte, Fachwörter und Antworten im ausgelieferten HTML
+* [ ] Kundenfrage in jeder Zwischenüberschrift, Kosten beginnen mit der Antwort
+* [ ] Fragen und Betriebsblock auf der Übersicht, Betriebsblock am Ende jedes Artikels
+* [ ] Titel, Beschreibung, Einleitung nennen Karosserie und Lack
+* [ ] Artikelangaben im Schema, Teilen-Bild je Artikel
+* [ ] fehlende Verweise von den Leistungsseiten
+* [ ] Fotos: Maße, spätes Laden, kleinere Fassung fürs Handy
+* [ ] kleiner Wächter, der die Texte im fertigen HTML nachzählt
+
+### ⬜ Phase 8e: Prüfung am fertigen Build
+* [ ] alle Messwerkzeuge aus `CLAUDE.md` gegen den neuen Build, `npx tsc --noEmit`
+* [ ] angesehen am Rechner (1440, 1920, 2560 bei 150 %) und am Handy (393 × 851), Vergleich mit dem Klick-Dummy
+* [ ] Klick-Dummy lässt sich weiterhin bauen
+
+### ⬜ Phase 8f: Blog-Testseite
+* [ ] hochgeladen, für Suchmaschinen gesperrt, `main` und `test` unberührt
+* [ ] dort nachgeprüft
 
 ### ⬜ Phase 9: Inhalte
 * [ ] erste Welle schreiben, von der Werkstatt prüfen lassen, veröffentlichen, im Hub nachtragen
