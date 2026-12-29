@@ -14,10 +14,13 @@
 //  - Weiter ausgelieferte Dateien liegen wirklich in `public/`.
 //  - `vercel.json` und die Uebergabe-Dateien fuer Apache und nginx sind synchron mit der Liste. Vercel liest
 //    vercel.json aus dem Repository, bevor der Build startet: Eine vergessene Neuerzeugung waere sonst unsichtbar.
+//  - Alte Zweitdomains (2026-12-29): Startadresse mit und ohne Schraegstrich und jede alte Seite stehen auch unter
+//    `/relaunch_static_v1` in vercel.json, mit demselben Ziel.
 //
 // WAS `--live` PRUEFT (nach einem Deploy)
 //  Jede alte Adresse antwortet mit 301 und zeigt auf das richtige Ziel, jedes Ziel antwortet mit 200, die behaltenen
-//  Dateien mit 200 und ihrem Dateityp, die Ausnahmen mit 200.
+//  Dateien mit 200 und ihrem Dateityp, die Ausnahmen mit 200. Gegen www.carcare-center.de zusaetzlich die vier alten
+//  Zweitdomains selbst: Aufruf ueber http, allen Weiterleitungen folgen, am Ende die richtige Seite mit 200.
 //
 // ⚠️ WAS DIESE PRUEFUNG BESTEHT, OHNE DASS DIE SACHE IN ORDNUNG IST
 // (Pflichtfrage aus CLAUDE.md, siehe docs/waechter/2026-09-03-notwendig-aber-nicht-hinreichend.md)
@@ -31,12 +34,17 @@
 //     IT, gilt vercel.json dort gar nicht; dann muessen die Uebergabe-Dateien eingespielt sein, und erst
 //     `--live https://www.carcare-center.de` beweist es.
 //  5. Gross-/Kleinschreibvarianten (/Kontakt.html) sind nicht abgedeckt; Vercel vergleicht die Quelle exakt.
+//  6. Die Zweitdomains leitet der Server von KUPPER IT um. Aendert er den Pfad `/relaunch_static_v1`, greifen unsere
+//     Regeln ins Leere, und ohne Netz bleibt alles gruen. Ihr https prueft auch `--live` nicht (Zertifikat dort).
 
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { getRoutes } from './routes.mjs';
-import { AUSNAHMEN, BEHALTEN, STATUS, UEBERGABE, WEITERLEITUNGEN, fuerApache, fuerNginx, fuerVercel } from './lib/weiterleitungen.mjs';
+import {
+  ALLE_REGELN, ALTDOMAINS, ALTDOMAIN_PFAD, ALTDOMAIN_REGELN, AUSNAHMEN, BEHALTEN, STATUS, UEBERGABE, WEITERLEITUNGEN,
+  fuerApache, fuerNginx, fuerVercel,
+} from './lib/weiterleitungen.mjs';
 
 const wurzel = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const INVENTAR = path.join(wurzel, 'docs/weiterleitungen-altseite/altseite-inventar.json');
@@ -73,6 +81,12 @@ export function pruefe({ liste, behalten, ausnahmen, routen, inventar, vercelRed
   if (JSON.stringify(vercelRedirects) !== JSON.stringify(erwartet.vercel)) {
     melde('vercel-veraltet', `vercel.json: ${vercelRedirects.length} Weiterleitungen statt ${erwartet.vercel.length} bzw. abweichend von der Liste`);
   }
+  // An der ausgelieferten Datei geprueft, nicht an der Liste: Die Regeln sind abgeleitet, die Liste gaebe sich selbst recht.
+  const ausgeliefert = new Map(vercelRedirects.map((r) => [r.source, r.destination]));
+  for (const [von, nach] of [['', '/'], ['/', '/'], ...WEITERLEITUNGEN.map((w) => [w.von, w.nach])]) {
+    const quelle = ALTDOMAIN_PFAD + von;
+    if (ausgeliefert.get(quelle) !== nach) melde('altdomain-fehlt', `${quelle}: fuehrt in vercel.json nicht auf ${nach} (Besucher der alten Zweitdomains sehen 404)`);
+  }
   for (const [art, inhalt] of Object.entries(uebergabe)) {
     if (inhalt !== erwartet[art]) melde('uebergabe-veraltet', `${UEBERGABE[art]}: weicht von der Liste ab oder fehlt`);
   }
@@ -86,7 +100,7 @@ const lies = (datei) => (fs.existsSync(datei) ? fs.readFileSync(datei, 'utf8').r
 function eingabenAusDateien() {
   const vercel = JSON.parse(lies(path.join(wurzel, 'vercel.json')) ?? '{}');
   return {
-    liste: WEITERLEITUNGEN,
+    liste: ALLE_REGELN,
     behalten: BEHALTEN,
     ausnahmen: AUSNAHMEN,
     routen: getRoutes().map((r) => r.path),
@@ -111,6 +125,7 @@ function gegenprobe() {
     ['behalten-fehlt', { dateiDa: () => false }],
     ['ausnahme-ohne-grund', { ausnahmen: basis.ausnahmen.map((a) => ({ ...a, grund: ' ' })) }],
     ['vercel-veraltet', { vercelRedirects: basis.vercelRedirects.slice(1) }],
+    ['altdomain-fehlt', { vercelRedirects: basis.vercelRedirects.filter((r) => r.source !== `${ALTDOMAIN_PFAD}/`) }],
     ['uebergabe-veraltet', { uebergabe: { ...basis.uebergabe, nginx: `${basis.uebergabe.nginx}# von Hand geaendert\n` } }],
   ];
   // Die Liste aendert sich in einigen Faellen; die erwarteten Dateien bleiben die des echten Stands, damit die
@@ -135,9 +150,9 @@ async function live(basisUrl) {
   const basis = basisUrl.replace(/\/$/, '');
   const fehler = [];
   const holen = (pfad, art = 'GET') => fetch(basis + encodeURI(pfad), { method: art, redirect: 'manual', headers: { 'User-Agent': 'OALAB-Weiterleitungspruefung/1.0' } });
-  console.log(`[weiterleitungen] live gegen ${basis}: ${WEITERLEITUNGEN.length} Weiterleitungen, ${BEHALTEN.length} Datei(en), ${AUSNAHMEN.length} Ausnahme(n)\n`);
+  console.log(`[weiterleitungen] live gegen ${basis}: ${ALLE_REGELN.length} Weiterleitungen, ${BEHALTEN.length} Datei(en), ${AUSNAHMEN.length} Ausnahme(n)\n`);
 
-  for (const { von, nach } of WEITERLEITUNGEN) {
+  for (const { von, nach } of ALLE_REGELN) {
     try {
       const res = await holen(von, 'HEAD');
       const ort = res.headers.get('location');
@@ -161,13 +176,21 @@ async function live(basisUrl) {
     if (res.status !== 200) fehler.push(`${pfad}: HTTP ${res.status} statt 200`);
   }
 
+  const echteDomain = new URL(basis).hostname === 'www.carcare-center.de';
+  for (const domain of echteDomain ? ALTDOMAINS : []) {
+    for (const [von, nach] of [['/', '/'], ['/kontakt.html', '/kontakt']]) {
+      const res = await fetch(`http://${domain}${von}`, { headers: { 'User-Agent': 'OALAB-Weiterleitungspruefung/1.0' } }).catch((err) => ({ status: err.message, url: '' }));
+      if (res.status !== 200 || res.url !== basis + nach) fehler.push(`http://${domain}${von}: endet mit ${res.status} auf ${res.url || 'keiner Seite'} (erwartet 200 auf ${basis + nach})`);
+    }
+  }
+
   if (fehler.length) {
     console.error(`[weiterleitungen] LIVE FEHLGESCHLAGEN — ${fehler.length} Befund(e):\n`);
     for (const f of fehler) console.error(`  - ${f}`);
     console.error('');
     process.exit(1);
   }
-  console.log(`[weiterleitungen] live ok: alle ${WEITERLEITUNGEN.length} alten Adressen → ${STATUS} aufs richtige Ziel, Ziele 200, Dateien und Ausnahmen 200.`);
+  console.log(`[weiterleitungen] live ok: alle ${ALLE_REGELN.length} alten Adressen → ${STATUS} aufs richtige Ziel, Ziele 200, Dateien und Ausnahmen 200${echteDomain ? `, ${ALTDOMAINS.length} Zweitdomains kommen an` : ''}.`);
 }
 
 const argv = process.argv.slice(2);
@@ -187,7 +210,7 @@ if (argv.includes('--gegenprobe')) {
   const imInventar = new Set([...eingaben.inventar.seiten, ...eingaben.inventar.dokumente].map((e) => e.pfad));
   const zusaetzlich = WEITERLEITUNGEN.filter((w) => !imInventar.has(w.von));
   console.log(
-    `[check-weiterleitungen] ok: ${WEITERLEITUNGEN.length} Weiterleitungen (${STATUS}), ${BEHALTEN.length} behaltene Datei(en), ` +
+    `[check-weiterleitungen] ok: ${WEITERLEITUNGEN.length} Weiterleitungen (${STATUS}) und ${ALTDOMAIN_REGELN.length} fuer die alten Zweitdomains, ${BEHALTEN.length} behaltene Datei(en), ` +
       `${AUSNAHMEN.length} Ausnahme(n); alle ${imInventar.size} Adressen des Altseiten-Inventars abgedeckt, vercel.json und Uebergabe synchron.` +
       (zusaetzlich.length ? ` Hinweis: ${zusaetzlich.length} Regel(n) ohne Inventareintrag.` : ''),
   );

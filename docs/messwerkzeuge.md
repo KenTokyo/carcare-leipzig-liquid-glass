@@ -128,7 +128,8 @@
 ## `npm run weiterleitungen`
 
 - 301-Weiterleitungen der **alten** Website: jedes Ziel eine Route, keine Quelle eine Route, keine Ketten; jede Adresse des Altseiten-Inventars (`docs/weiterleitungen-altseite/altseite-inventar.json`) hat Regel, Datei oder begründete Ausnahme; `vercel.json` und Übergabe für Apache/nginx synchron
-- `-- --gegenprobe` (10 Fehler); `-- --live [url]` prüft am Deployment jede alte Adresse auf 301 + Ziel
+- `-- --gegenprobe` (11 Fehler); `-- --live [url]` prüft am Deployment jede alte Adresse auf 301 + Ziel
+- Seit 2026-12-29 auch die vier alten Zweitdomains (`/relaunch_static_v1/…`); `--live https://www.carcare-center.de` ruft sie selbst auf (nur `http`)
 - Liste `scripts/lib/weiterleitungen.mjs`, danach `npm run vercel-config`; Inventar neu: `npm run altseite` (nur solange die Altseite läuft)
 - Wann: im `prebuild`; `--live` nach Deploy und nach DNS-Umstellung (gegen `https://www.carcare-center.de`)
 

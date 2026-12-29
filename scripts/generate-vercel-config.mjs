@@ -76,8 +76,15 @@ const headers = [
 // Datei sein, sie wuerde sie verdecken (prueft `scripts/check-weiterleitungen.mjs`).
 const redirects = fuerVercel();
 
+// REGION DER FORMULARFUNKTION (2026-12-29, Entscheidung des Users): `api/anfrage.ts` laeuft in Frankfurt. Ohne Eintrag
+// nimmt Vercel Washington (`iad1`), dort wurden bis dahin alle Formulare verarbeitet. Der Eintrag hat Vorrang vor der
+// Projekteinstellung; eine einzelne Region geht in jedem Tarif. Nachweis nach dem Deploy: `x-vercel-id` von
+// /api/anfrage beginnt mit `fra1::fra1::`.
+const regions = ['fra1'];
+
 const config = {
   $schema: 'https://openapi.vercel.sh/vercel.json',
+  regions,
   headers,
   redirects,
   rewrites,
