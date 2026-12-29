@@ -10,7 +10,7 @@
 ## Hier weitermachen
 
 **Stand 2026-12-29 (12 Uhr):** Version 3 ist als echte Wissensseite unter `/wissen` eingebaut und geprüft, zusammen mit allen Verbesserungen für Google und die KI-Suche, die ohne neue Angaben vom Kunden gehen (Phase 8a bis 8e). Auftrag dazu, wörtlich: „OK hammer, das gefällt mir jetzt extrem gut. Jetzt überprüfe, inwiefern wir mit dieser Seite unser SEO Ranking und KI Suchmaschinenranking verbessern können. Ansonsten deploy das auf die Blog-Testseite bitte“.
-**Als Nächstes, Phase 8f:** hochladen auf die Blog-Testseite. Die Vercel-CLI auf diesem Rechner ist abgemeldet, anmelden kann sich nur der User: `npm run blog-testseite` im Terminal starten und im Browser mit dem OALAB-Konto bestätigen, Hochladen und Vergleich laufen dann von allein. Danach dort nachprüfen (Befehle in Phase 8f).
+**Online seit 2026-12-29, 15:12 Uhr (Phase 8f):** https://carcare-blog-vorschlag.vercel.app/wissen, für Suchmaschinen gesperrt, dort nachgeprüft. Als Nächstes: Blick auf echten Handys, dann Phase 9 (Entwürfe, Gegenlesen).
 **Danach:** Der User sieht sich die Testseite an. Größter Hebel für die Suche ist Phase 9 (Inhalte). Auf `test` oder `main` kommt der Branch erst, wenn der User es sagt, und vorher lesen die Fachleute der Werkstatt Fachwörter und neue Texte gegen.
 Alles liegt auf dem Branch `2026-12-25-blog-redesign` (`main` vom 27.12. ist eingemischt), `main` und `test` enthalten davon nichts.
 Am Rechner ansehen: `npm run build`, dann `npm run blog-testseite -- --ansehen` → `http://localhost:4402/wissen`. Der abgenommene Klick-Dummy bleibt als Vorlage (`docs/blog-redesign/klickdummy/LIESMICH.md`, `http://localhost:4401`), der ältere Entwurf ebenso (`http://localhost:4400`).
@@ -554,10 +554,11 @@ Sprünge beim Laden: 0,000 auf allen gemessenen Seiten. Zum Vergleich: Google em
 `components/FaqListe.tsx`
 `scripts/lib/wissen/uebernahme.mjs`
 
-### ⬜ Phase 8f: Blog-Testseite
-Die Vercel-CLI auf diesem Rechner ist abgemeldet, die Anmeldung im Browser macht der User (OALAB-Konto). Am Rechner ist dieselbe Fassung samt allen Adressregeln geprüft.
-* [ ] hochgeladen, für Suchmaschinen gesperrt, `main` und `test` unberührt: `npm run blog-testseite`
-* [ ] dort nachgeprüft: `npm run blog-testseite -- --pruefen`, dann `ADRESSE=https://carcare-blog-vorschlag.vercel.app npm run wissen`
+### 🔁 Phase 8f: Blog-Testseite
+Angemeldet hat sich der User selbst (OALAB-Konto), hochgeladen ist der Build von 14:44 Uhr, ohne die acht Entwürfe.
+* [x] hochgeladen, für Suchmaschinen gesperrt, `main` und `test` unberührt: `npm run blog-testseite`
+* [x] dort nachgeprüft: `--pruefen` 234 Dateien Byte für Byte gleich und 11 Adressregeln, `ADRESSE=… npm run wissen` 30 Läufe mit 8.939 Messstellen. Einziger Fund war die Versandabfrage `/api/anfrage` (404), die es dort mit Absicht nicht gibt; die Prüfung duldet sie jetzt nur auf dieser Adresse, `kopf` danach ohne Funde
+* [x] zwei Stolperstellen in `bereitstellen.mjs` behoben: Rückfrage der CLI nach einem Update (Hochladen blieb stehen) und Abbruch vor der Prüfung, weil Windows den Zwischenordner noch festhielt. Beides greift erst beim nächsten Hochladen, dort darauf achten
 * [ ] von Hand auf einem iPhone und einem Android-Handy angesehen
 
 ### ⬜ Phase 9: Inhalte

@@ -25,7 +25,9 @@ export async function mitSeite({ breite, hoehe, schaerfe = 1, fehler, geduldet, 
     const wo = `${breite} px`;
     const eigen = (url) => !/^https?:/.test(url) || url.startsWith(basis);
     // Den Artikel „gibt-es-nicht“ ruft `adressen` absichtlich auf. Ein echter Server antwortet dort mit 404, `vite preview` mit 200.
-    const gewollt = (url) => url.endsWith('/gibt-es-nicht') || Boolean(geduldet?.test(url));
+    // Auf der Blog-Testseite fehlt der Versand der Formulare mit Absicht (bereitstellen.mjs), nur dort ist die 404 dafür kein Fund.
+    const ohneVersand = /\/\/carcare-blog-vorschlag\./.test(basis);
+    const gewollt = (url) => url.endsWith('/gibt-es-nicht') || (ohneVersand && url === `${basis}/api/anfrage`) || Boolean(geduldet?.test(url));
     seite.on('pageerror', (e) => fehler.push(`${wo}: Skriptfehler ${String(e.message ?? e).slice(0, 200)}`));
     seite.on('console', (m) => { if (['error', 'warn'].includes(m.type()) && !/GPU stall|swiftshader|WebGL/i.test(m.text()) && !gewollt(m.location().url ?? '')) fehler.push(`${wo}, ${seite.url().replace(basis, '')}: Konsole ${m.text().slice(0, 200)}`); });
     seite.on('request', (a) => { if (!eigen(a.url())) fehler.push(`${wo}: Abruf bei einem fremden Anbieter ${a.url().slice(0, 120)}`); });

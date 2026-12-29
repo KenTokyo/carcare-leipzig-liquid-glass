@@ -59,6 +59,8 @@ function packe(ordner) {
 }
 
 /* ---------- Vercel-CLI ---------- */
+// Ohne diese Angabe fragt die CLI nach der Anmeldung, ob sie sich aktualisieren soll, und das Hochladen bleibt daran stehen.
+process.env.NO_UPDATE_NOTIFIER = '1';
 // Unter Windows ist `vercel` eine .cmd-Datei, die startet nur über die Shell.
 const vercel = (argumente, optionen = {}) => spawnSync('vercel', argumente.map((a) => (/[\s&]/.test(a) ? `"${a}"` : a)), { shell: process.platform === 'win32', encoding: 'utf8', ...optionen });
 const angemeldet = () => { const a = vercel(['whoami'], { stdio: ['ignore', 'pipe', 'pipe'], timeout: 60_000 }); return a.status === 0 && !/logged out/i.test(`${a.stdout}${a.stderr}`); };
@@ -78,7 +80,10 @@ function ladeHoch() {
     packe(ordner);
     const a = vercel(['deploy', '--prebuilt', '--prod', '--yes', '--cwd', ordner, '--project', PROJEKT, '--scope', KONTO], { stdio: ['ignore', 'pipe', 'pipe'], timeout: 600_000 });
     if (a.status !== 0) throw new Error(`Hochladen fehlgeschlagen: ${(a.stderr || a.error?.message || '').trim().slice(-700)}`);
-  } finally { rmSync(ordner, { recursive: true, force: true }); }
+  } finally {
+    // Windows hält den Ordner nach dem Hochladen manchmal noch fest (EPERM). Das darf die Prüfung danach nicht verhindern.
+    try { rmSync(ordner, { recursive: true, force: true, maxRetries: 10, retryDelay: 300 }); } catch { console.log(`Der Zwischenordner ließ sich nicht löschen, er kann weg: ${ordner}`); }
+  }
 }
 
 /* ---------- Prüfung, online und am Rechner dieselbe ---------- */
