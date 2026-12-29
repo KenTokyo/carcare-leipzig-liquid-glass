@@ -358,7 +358,8 @@ Recherche: [Lokale Navigation](https://www.nngroup.com/articles/local-navigation
 * [x] Unterer Teil ohne Kacheln: ein Satz, „Anfrage starten“, Telefonnummer, dann die echte Fußzeile
 * [x] Handyfassung: Zeile unter dem Logo mit Bereich und Artikel, das Verzeichnis öffnet als Blatt an der Stelle, an der man ist
 * [x] Prüfung `pruefen.mjs`: 19 Läufe, rund 8.000 Messstellen, sechs Breiten von 360 bis 1920 px, ohne Fund, mit Gegenprobe. Geprüft unter „weniger Bewegung“, wie Windows es beim User meldet
-* [ ] Dem User zeigen und auf seine Entscheidung warten
+* [x] Dem User gezeigt (2026-12-29)
+* [ ] Entscheidung des Users zum Aussehen
 
 **Stopp-Punkt:** Nichts davon geht in den Entwurf, in die Website oder ins Netz, bevor der User es sagt.
 

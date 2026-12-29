@@ -52,6 +52,8 @@
 
 /* Lackschnitt: Der Regler zeigt die Schichten in ihrer echten Dicke. */
 .wi-schnitt { overflow: visible; font-family: inherit; }
+/* Haarlinien zwischen den Schichten: liegen zwischen zwei Bildpunkten und erscheinen dann gestückelt. Die Farben trennen genug. */
+.wi-schnitt > path:first-of-type { stroke: none; }
 .wi-schnitt .lage text { fill: rgb(255 255 255 / .78); font-size: 14.5px; font-weight: 700; transition: fill .3s; }
 .wi-schnitt .lage .wert { font-size: 13.5px; font-weight: 400; }
 .wi-schnitt .lage path { stroke: rgb(255 255 255 / .35); }
