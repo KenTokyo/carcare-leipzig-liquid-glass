@@ -71,8 +71,15 @@ Stand 2026-12-30 · Branch `hauptseite-ladezeit`, abgezweigt vom Live-Stand `e3e
 `components/PhotoBackdrop.tsx`
 
 ### Phase 4 — Hochladen und nachsehen
-* [ ] Übersicht `docs/push-stand/`, dann auf `main`
-* [ ] Live nachgesehen: Dateien, Adressen, Fehlerseite, Verhalten im Browser
+* [x] Übersicht `docs/push-stand/`, dann auf `main` (`739222e`, seit 30.12.2026, 02:25 Uhr live)
+* [x] Jede Seite und jede neue Datei live mit dem geprüften Build verglichen: 28 Unterseiten gleich, `/karriere` ohne sichtbaren Unterschied, **die Startseite nicht**
+* [x] **Startseite war im HTML so festgehalten, wie sie ganz unten aussieht:** Knopfleiste am Handy weg und Abläufe beim letzten Schritt, bis die App da ist. Ursache: Die Baumaschine zeichnet so langsam, dass der Prerender ihre Pause nach dem Zurückscrollen für Ruhe hielt. Mit verlangsamten Bildern hier nachgestellt, `stehtStill` wartet jetzt auf gezeichnete Bilder, und `check-erster-inhalt.mjs` hält den Bau an, falls es wieder passiert
+* [x] **`npm run smoke` fand auf der Startseite keine strukturierten Daten.** Sie waren da, trugen aber ein zusätzliches Merkmal am `<script>`. Google liest das, einfache Leser nicht unbedingt. Das Merkmal ist weg, die Prüfung achtet darauf
+* [x] Neu gebaut: Unterseiten Byte für Byte wie vorher, nur `/` und `404.html` anders. `startseite` (Gegenprobe 14 von 14), `check-erster-inhalt` (Gegenprobe jetzt 16 von 16), `cls -- /`, `meta` und `tsc` noch einmal ok
+* [ ] Zweite Fassung live nachgesehen
+**Referenzen:**
+`scripts/prerender.mjs`
+`scripts/check-erster-inhalt.mjs`
 
 ---
 
@@ -82,4 +89,5 @@ Stand 2026-12-30 · Branch `hauptseite-ladezeit`, abgezweigt vom Live-Stand `e3e
 **Auffälligkeiten (nach Schwere):**
 1. 🟡 **Mittel:** Ein eingebauter Fehler der neuen Prüfung blieb zuerst stumm (Startskript mit falscher App), weil die Probe nach der falschen Schreibweise suchte. Berichtigt, jetzt 14 von 14.
 2. 🟢 **Niedrig, für später:** `scripts/check-erster-inhalt.mjs` und `scripts/lib/tausch-beobachten.mjs` haben auf dem Blog-Branch ein Gegenstück (`check-wissen-html.mjs`, `scripts/lib/wissen/uebernahme.mjs`). Beim Zusammenführen bleibt je eines.
-3. 🟢 **Niedrig:** Alle Sekunden sind nachgestellt. Was Besucher erleben, zeigt PageSpeed Insights gegen die Live-Adresse.
+3. 🟠 **Hoch, behoben:** Der Bau bei Vercel kann ein anderes HTML ergeben als der Bau am eigenen Rechner. Beide Funde aus Phase 4 fielen erst durch den Vergleich nach dem Hochladen auf. Nach jedem Hochladen deshalb `npm run smoke -- --seit HEAD`.
+4. 🟢 **Niedrig:** Alle Sekunden sind nachgestellt. Was Besucher erleben, zeigt PageSpeed Insights gegen die Live-Adresse.

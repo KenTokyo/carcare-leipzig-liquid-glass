@@ -11,7 +11,11 @@
  *  2. Der Text wartet auf das Startskript, und zwar vor der Gestaltung. Sonst laden alle Fotos neben dem großen.
  *  3. Die App steht nicht im <head>, und das Startskript nennt dieselbe Datei wie die 404.html.
  *  4. Kein Video lädt, und außer dem Kopffoto der Startseite kein Bild sofort.
- *  5. Hinter jeder Seite mit Foto steht genau eines, und sein Ausschnitt fürs Handy ist da (data/seitenfotos.ts).
+ *  5. Die Seite steht im HTML so, wie sie am Anfang aussieht, nicht wie ganz unten. Am 2026-12-30 war es live andersherum: Die
+ *     Baumaschine hatte zu langsam gezeichnet (`stehtStill`, scripts/prerender.mjs). Erkannt wird es an der Knopfleiste am Handy.
+ *  6. Strukturierte Daten stehen ohne Zusatz da. Mit einem weiteren Merkmal am <script> fand `npm run smoke` sie nicht, und andere
+ *     einfache Leser hätten sie ebenso übersehen.
+ *  7. Hinter jeder Seite mit Foto steht genau eines, und sein Ausschnitt fürs Handy ist da (data/seitenfotos.ts).
  *
  * ⚠️ WAS DIESE PRÜFUNG BESTEHT, OHNE DASS DIE SACHE IN ORDNUNG IST (Pflichtfrage aus CLAUDE.md):
  *  - Wie schnell der Inhalt da ist und ob man den Wechsel zur App sieht. Das messen `npm run startseite` und `npm run seiten`.
@@ -48,6 +52,9 @@ const pruefe = (stand) => {
     if (/<script type="module"|<link rel="modulepreload"/.test(html)) melde('Die App lädt vor dem Foto');
     if (!app || !(/<script data-inhalt-steht[^>]*>([\s\S]*?)<\/script>/.exec(html)?.[1] ?? '').includes(app)) melde(`Das Startskript lädt die App ${app ?? '?'} nicht`);
     if (/<video\b/.test(html)) melde('Ein Video lädt vor der App');
+    if (!/<div data-feste-leiste="unten"[^>]*style="transform: none;"/.test(html)) melde('Die Seite steht nicht da wie an ihrem Anfang, die Knopfleiste fürs Handy fehlt');
+    const daten = zaehle(html, /<script[^>]*application\/ld\+json/g);
+    if (!daten || zaehle(html, /<script type="application\/ld\+json">/g) !== daten) melde('Strukturierte Daten fehlen oder tragen einen Zusatz am <script>');
     const bilder = [...html.slice(html.indexOf('id="root"')).matchAll(/<img\b[^>]*>/g)].map(([b]) => b);
     const eilig = bilder.filter((b) => !(route === '/' && b.includes('fetchpriority="high"')) && !b.includes('loading="lazy"'));
     if (eilig.length) melde(`${eilig.length} Bilder laden, bevor sie dran sind, zum Beispiel ${/\bsrc="([^"]+)"/.exec(eilig[0])?.[1]}`);
@@ -82,6 +89,8 @@ if (process.argv.includes('--gegenprobe')) {
     'App lädt vor dem Foto': mit(LEISTUNG, '</head>', '<script type="module" src="/assets/index.js"></script></head>'),
     'Startskript mit falscher App': mit(LEISTUNG, /\/assets\/index-[\w-]+\.js/.exec(seiten.get(LEISTUNG))?.[0] ?? '?', '/assets/alt.js'),
     'Video vor der App': mit('/kontakt', '<main', '<video></video><main'),
+    'Unten statt oben festgehalten': mit('/', /<div data-feste-leiste="unten"[^>]*>/.exec(seiten.get('/'))?.[0] ?? '?', '<div data-feste-leiste="unten" style="transform: translateY(120px);">'),
+    'Zusatz an den strukturierten Daten': mit('/', '<script type="application/ld+json">', '<script type="application/ld+json" data-zusatz="">'),
     'Bild neben dem Kopffoto': mit('/', 'loading="lazy"', 'loading="eager"'),
     'Bild lädt sofort auf einer Leistungsseite': mit(LEISTUNG, 'loading="lazy"', 'loading="eager"'),
     'Kopffoto ohne Vorrang': mit('/', 'fetchpriority="high"', 'fetchpriority="low"'),

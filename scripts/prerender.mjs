@@ -134,15 +134,24 @@ async function allesSichtbar(page) {
  * Abläufe), deshalb gilt: Nichts bewegt sich mehr, nichts steht halb eingeblendet da, und was einen Auftritt hat, hatte ihn. Die
  * Karten der Abläufe federn dem Scrollen nach, auch wenn Animationen abgeschaltet sind; bis 2026-12-29 standen sie im HTML mit 67
  * und 33 Prozent Deckkraft übereinander.
+ *
+ * GEWARTET WIRD AUF GEZEICHNETE BILDER, nicht nur auf die Uhr (2026-12-30): Die Baumaschine bei Vercel zeichnet die Startseite so
+ * langsam, dass sie nach dem Zurückscrollen 550 ms lang nichts tat. Das galt als Ruhe, und live stand die Seite so im HTML, wie sie
+ * ganz unten aussieht: Knopfleiste am Handy weg, Abläufe beim letzten Schritt. Hier am Rechner fiel es nie auf.
  */
 async function stehtStill(page) {
   const halb = await page.evaluate(async () => {
+    const bild = () => Promise.race([new Promise((r) => { requestAnimationFrame(r); }), new Promise((r) => { setTimeout(r, 5000); })]);
+    window.scrollTo({ top: 0, behavior: 'instant' });
     const stand = () => [...document.querySelectorAll('#root [style]')].map((e) => e.getAttribute('style')).join('|');
     let vorher = '';
     for (let i = 0; i < 40 && vorher !== stand(); i += 1) {
       vorher = stand();
+      // Vom Scrollen bis zum neuen Schritt eines Ablaufs vergehen drei Bilder: Ereignis, Messung, Zeichnen.
+      for (let k = 0; k < 4; k += 1) await bild();
       await new Promise((r) => { setTimeout(r, 200); });
     }
+    if (window.scrollY > 0) return ['die Seite steht nicht am Anfang'];
     if (vorher !== stand()) return ['die Seite kommt in 8 s nicht zur Ruhe'];
     const deckt = (e) => parseFloat(e.style.opacity);
     return [...document.querySelectorAll('#root [style*="opacity"]')].filter((e) => deckt(e) < 1 && (deckt(e) > 0 || e.closest('[data-auftritt]') === e)).map((e) => e.outerHTML.slice(0, 120));
