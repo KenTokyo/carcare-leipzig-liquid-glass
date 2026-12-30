@@ -1,23 +1,23 @@
 # Push-Stand
 
-> **Automatisch erzeugt** mit `npm run push-stand` am 30.12.2026, 02:22, vor dem Push — nicht von Hand bearbeiten.
+> **Automatisch erzeugt** mit `npm run push-stand` am 30.12.2026, 02:32, vor dem Push — nicht von Hand bearbeiten.
 > Wird bei jedem Push neu erzeugt und mitcommittet (Regel: `CLAUDE.md`, Abschnitt „Push-Stand").
 > Der oberste Commit eines Pushs ist diese Übersicht selbst („Docs: Push-Stand …"). Frühere Pushes: [verlauf.md](verlauf.md).
 
-Repository `KenTokyo/carcare-leipzig-liquid-glass` · Hauptbranch `main` · Remote-Stand: 30.12.2026, 02:22 (`git fetch`)
+Repository `KenTokyo/carcare-leipzig-liquid-glass` · Hauptbranch `main` · Remote-Stand: 30.12.2026, 02:32 (`git fetch`)
 
 ## 1. Branches: lokal und GitHub
 
 | Branch | Lokal | GitHub | Stand |
 |---|---|---|---|
-| `main` | `80be075` | `e3eb802` | 2 vor GitHub (kommt mit dem Push) |
+| `main` | `fe10140` | `739222e` | 1 vor GitHub (kommt mit dem Push) |
 | `2026-12-25-blog-redesign` | `7cc7d91` | `a62976b` | 1 vor GitHub (Branch wird nicht gepusht) |
 | `claude/frosty-chaum-e06c4d` | `318aaee` | — | neu, 1 Commit(s) noch nicht auf GitHub, Branch wird nicht gepusht |
 | `claude/gracious-nightingale-5061fb` | `a04f938` | — | neu, 1 Commit(s) noch nicht auf GitHub, Branch wird nicht gepusht |
-| `hauptseite-ladezeit` | `80be075` | — | neu, 2 Commit(s) noch nicht auf GitHub, Branch wird nicht gepusht |
+| `hauptseite-ladezeit` | `fe10140` | — | neu, 1 Commit(s) noch nicht auf GitHub, Branch wird nicht gepusht |
 | `leistungsseiten-ladezeit` | `11bc195` | — | neu, 11 Commit(s) noch nicht auf GitHub, Branch wird nicht gepusht |
 | `startseite-ladezeit` | `82923a7` | — | neu, 6 Commit(s) noch nicht auf GitHub, Branch wird nicht gepusht |
-| `test` | `443fb7c` | `be77fcd` | 33 hinter GitHub (erst pullen) |
+| `test` | `443fb7c` | `8887ed4` | 37 hinter GitHub (erst pullen) |
 | 16 weitere lokale Branches | – | – | gleich mit GitHub |
 | 1 weitere Branches nur auf GitHub | – | – | alle in `main` enthalten |
 
@@ -25,8 +25,7 @@ Repository `KenTokyo/carcare-leipzig-liquid-glass` · Hauptbranch `main` · Remo
 
 | Commit | Datum | Autor | Inhalt | Dateien | Abhängigkeiten | Auf GitHub |
 |---|---|---|---|---|---|---|
-| `abc1129` | 30.12.2026, 01:04 | oalabhypercode | Schneller Seitenaufbau am Handy, ohne den neuen Wissensbereich | 102 (47 neu) | package.json | **kommt mit diesem Push** |
-| `80be075` | 30.12.2026, 02:21 | oalabhypercode | Docs: Prüfungen und Messung zum schnelleren Seitenaufbau, Bildübersicht | 2 | — | **kommt mit diesem Push** |
+| `fe10140` | 30.12.2026, 02:32 | oalabhypercode | Startseite im HTML wieder am Anfang festhalten, strukturierte Daten ohne Zusatz | 5 | — | **kommt mit diesem Push** |
 
 Dazu als oberster Commit: diese Übersicht.
 
@@ -36,9 +35,7 @@ Dazu als oberster Commit: diese Übersicht.
 |---|---|
 | `git fetch --prune`, `git checkout main`, `git pull` | holt den Stand; ohne eigene lokale Änderungen reines Vorspulen |
 | kein `npm install` nötig | Abhängigkeiten und Lockfile ändern sich mit diesem Push nicht |
-| npm-Skripte | neu: `npm run handyfotos`, neu: `npm run kopf-assets`, neu: `npm run startseite`, neu: `npm run seiten` |
-| Konfiguration geändert | `.gitignore`, `tsconfig.json`, `vite.config.ts` |
-| Kontrolle | `git log --oneline -3 main`: oben „Docs: Push-Stand …", darunter `80be075`, `abc1129` |
+| Kontrolle | `git log --oneline -2 main`: oben „Docs: Push-Stand …", darunter `fe10140` |
 
 ## 4. Nur auf dem Rechner, von dem gepusht wurde
 
