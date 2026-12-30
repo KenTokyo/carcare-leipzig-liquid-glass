@@ -1,6 +1,6 @@
 # Bilder der Website: jede Stelle mit fester Nummer
 
-> **Erzeugt** von `npm run bilder` am 25.12.2026, 21:02 Uhr, gemessen an `dist/` vom 25.12.2026, 20:49 Uhr (Branch `2026-12-25-gutscheinseite`). 30 Seiten, je Desktop (1440 px) und Smartphone (390 px).
+> **Erzeugt** von `npm run bilder` am 30.12.2026, 01:15 Uhr, gemessen an `dist/` vom 30.12.2026, 01:02 Uhr (Branch `hauptseite-ladezeit`). 30 Seiten, je Desktop (1440 px) und Smartphone (390 px).
 > **Nicht von Hand bearbeiten**, der nächste Lauf überschreibt die Datei. Motiv, Herkunft und offene Punkte stehen in [`motive.json`](motive.json), die Nummern in [`nummern.json`](nummern.json).
 
 ## So benutzt du die Liste
@@ -156,7 +156,7 @@
 
 | Nr. | Vermerk | Ort des Bildes | Dateiname | Tag | Datum der Anpassung |
 |---|---|---|---|---|---|
-| **B154** |  | Titelbild und Seitenhintergrund (bleibt beim Scrollen stehen) | `kacheln/aufbereitung-aktiv-hintergrund-leipzig-carcare.webp` | echt | nicht committet, Datei geändert am 25.12.2026 |
+| **B154** |  | Titelbild und Seitenhintergrund (bleibt beim Scrollen stehen) | `kacheln/aufbereitung-aktiv-hintergrund-leipzig-carcare.webp` | echt | 25.12.2026 |
 
 ### Smart Repair · `/smart-repair-leipzig`
 
@@ -357,7 +357,7 @@ Wer eine Datei ersetzt, ändert alle ihre Stellen. Herkunft nur mit Beleg: **Fü
 | <img src="../../public/assets/team/stimme-kfz-aufbereiter-leipzig-carcare.webp" width="96" alt=""> | `team/stimme-kfz-aufbereiter-leipzig-carcare.webp`<br>900 × 1200 · 73 KB | Kfz-Aufbereiter im Firmenshirt in der Halle, hinter ihm Fahrzeuge mit geöffneten Türen | **1×** B145 ✅ | echt | 03.10.2026 | echtes Foto aus dem Betrieb (WeTransfer-Lieferung vom 02.10.2026, Original „Eshan-Aufbereiter-carcare-leipzig.jpeg“, laut EXIF iPhone-Aufnahme vom 02.10.2026 ohne Bearbeitungssoftware), eingebaut 03.10.2026; laut User echte Mitarbeitende mit Einverständnis zur Nutzung der Bilder; nur Zuschnitt (npm run fotos) |  |
 | <img src="../../public/assets/team/stimme-karosserie-fahrzeugbaumechaniker-leipzig-carcare.webp" width="96" alt=""> | `team/stimme-karosserie-fahrzeugbaumechaniker-leipzig-carcare.webp`<br>900 × 1200 · 92 KB | Karosserie- und Fahrzeugbaumechaniker mit langem Bart im Firmenshirt in der Werkstatthalle, neben ihm eine geöffnete Motorhaube, hinten ein roter Kleinwagen auf der Bühne | **1×** B146 ✅ | echt | 03.10.2026 | echtes Foto aus dem Betrieb (WeTransfer-Lieferung vom 02.10.2026, Original „Karol-Karosseriebauer-carcare-leipzig.jpeg“, laut EXIF iPhone-Aufnahme vom 02.10.2026 ohne Bearbeitungssoftware), eingebaut 03.10.2026; laut User echte Mitarbeitende mit Einverständnis zur Nutzung der Bilder; nur Zuschnitt (npm run fotos) |  |
 | <img src="../../public/assets/kacheln/karriere-buerokauffrau-leipzig-carcare.webp" width="96" alt=""> | `kacheln/karriere-buerokauffrau-leipzig-carcare.webp`<br>1448 × 1086 · 46 KB | Auszubildende zur Bürokauffrau am Schreibtisch mit Computer und Tastatur in unserem Büro, dahinter Zimmerpflanze und Wandbild | **1×** B153 ✅ | echt | 05.10.2026 | echtes Foto aus dem Betrieb, vom User am 05.10.2026 als Chat-Anhang geliefert (Original abgelegt als „buerokauffrau-ausbildung-carcare-leipzig.jpeg“, ohne Aufnahmedatum im EXIF); laut User eine echte Auszubildende zur Bürokauffrau; eingebaut 05.10.2026 für Backlog 6.16, ohne Zuschnitt (npm run fotos) |  |
-| <img src="../../public/assets/kacheln/aufbereitung-aktiv-hintergrund-leipzig-carcare.webp" width="96" alt=""> | `kacheln/aufbereitung-aktiv-hintergrund-leipzig-carcare.webp`<br>2000 × 1250 · 167 KB | Ausschnitt desselben Fotos für den Seitenhintergrund der Gutscheinseite: Mitarbeiter reinigt kniend die Scheibe der geöffneten Fahrertür (16:10) | **1×** B154 | echt | nicht committet, Datei geändert am 25.12.2026 | echtes Foto aus dem Betrieb, nur zugeschnitten (Original „Aufbereitung-aktiv-leipzig-carcare.webp.jpeg“, aufgenommen 25.07.2026, eingebaut 25.12.2026); laut User weder KI-generiert noch -bearbeitet |  |
+| <img src="../../public/assets/kacheln/aufbereitung-aktiv-hintergrund-leipzig-carcare.webp" width="96" alt=""> | `kacheln/aufbereitung-aktiv-hintergrund-leipzig-carcare.webp`<br>2000 × 1250 · 167 KB | Ausschnitt desselben Fotos für den Seitenhintergrund der Gutscheinseite: Mitarbeiter reinigt kniend die Scheibe der geöffneten Fahrertür (16:10) | **1×** B154 | echt | 25.12.2026 | echtes Foto aus dem Betrieb, nur zugeschnitten (Original „Aufbereitung-aktiv-leipzig-carcare.webp.jpeg“, aufgenommen 25.07.2026, eingebaut 25.12.2026); laut User weder KI-generiert noch -bearbeitet |  |
 
 ## Grafiken und Logos (keine Fotos)
 
@@ -368,10 +368,11 @@ Wer eine Datei ersetzt, ändert alle ihre Stellen. Herkunft nur mit Beleg: **Fü
 | `carcare-center-favicon-48.png`<br>48 × 48 · 3 KB | Favicon (Browser-Tab) (alle Seiten) | 20.09.2026 |
 | `carcare-center-logo.webp`<br>842 × 596 · 73 KB | Logo-Plakette in Karten (Startseite, Karriere); „Was Kolleginnen und Kollegen über die Arbeit sagen“ (Karriere) | 03.06.2026 |
 | `carcare-center-mark-animated.mp4`<br>32 KB | Kopfzeile (alle Seiten); Logo-Plakette in Karten (Startseite); Fußzeile (alle Seiten) | 05.10.2026 |
+| `carcare-center-mark-standbild.webp`<br>160 × 160 · 4 KB | Kopfzeile (alle Seiten); Logo-Plakette in Karten (Startseite); Fußzeile (alle Seiten) | 30.12.2026 |
 | `carcare-center-mark.webp`<br>264 × 264 · 9 KB | Ladebildschirm beim ersten Aufruf der Startseite | 24.07.2026 |
+| `carcare-center-wordmark-927.webp`<br>927 × 301 · 11 KB | Kopfzeile (alle Seiten) | 30.12.2026 |
 | `carcare-center-wordmark-dark.webp`<br>840 × 273 · 26 KB | Ladebildschirm beim ersten Aufruf der Startseite | 24.07.2026 |
 | `carcare-center-wordmark-weiss.png`<br>2118 × 687 · 31 KB | Fußzeile (alle Seiten) | 23.07.2026 |
-| `carcare-center-wordmark.png`<br>3711 × 1205 · 84 KB | Kopfzeile (alle Seiten) | 17.06.2026 |
 | `eu-emblem.svg`<br>3 KB | Fußzeile (alle Seiten) | 24.07.2026 |
 | `partner/bvat.webp`<br>800 × 212 · 27 KB | „Von der Kalkulation bis zur …“ (Hagelschadenreparatur); „Woran sich die Arbeitsqualität festmachen lässt“ (Über uns) | 17.09.2026 |
 | `partner/riparo.webp`<br>208 × 50 · 1 KB | „Der richtige Ansprechpartner für Ihr Fahrzeug“ › Karte „Versicherungen & Agenturen•“ (Startseite); „Für diese Unternehmen arbeiten wir bereits“ › Karte „Versicherer & Schadensteuerer“ (Geschäftskunden) | 17.09.2026 |
@@ -379,15 +380,14 @@ Wer eine Datei ersetzt, ändert alle ihre Stellen. Herkunft nur mit Beleg: **Fü
 ## Gegenprobe
 
 - **Routen besucht:** 30 von 30 (Quelle `scripts/routes.mjs`), jede mit gerenderter h1.
-- **Dateien unter `public/assets/`** (ohne Schriften): 88. Davon im Rundgang gesehen: 83, nur im Code: 3, unbenutzt: 2.
+- **Dateien unter `public/assets/`** (ohne Schriften): 108. Davon im Rundgang gesehen: 84, nur im Code: 3, unbenutzt: 3.
 - 🟠 **Im Code, beim Rundgang nicht gesehen, bitte prüfen** (Interaktion, Tablet-Breite oder toter Code):
   - `kacheln/autolackierung-leipzig-carcare.webp` in `data/bildherkunft.ts`, `data/services.ts`
   - `kacheln/autolackierung-hintergrund-leipzig-carcare.webp` in `data/bildherkunft.ts`, `data/services.ts`
 - **Bekannt und begründet** (`motive.json` → `bekannt`), deshalb nicht angezeigt:
   - `carcare-hero-workshop.webp` in `components/ExpandingCardAccordion.tsx`, `components/TargetGroupCards.tsx`, `pages/UeberUnsPage.tsx`: Ersatzbild: DEFAULT_CARD_BG in ExpandingCardAccordion und TargetGroupCards, Rückfall in UeberUnsPage. Greift nur, wenn einer Karte das Motiv fehlt, und ist deshalb derzeit nirgends sichtbar.
-- **Unbenutzt** (weder angezeigt noch im Code, wird trotzdem mit ausgeliefert): `kacheln/schadenaufnahme-leipzig-carcare.webp`, `kacheln/wissensdatenbank-leipzig-carcare.webp`
+- **Unbenutzt** (weder angezeigt noch im Code, wird trotzdem mit ausgeliefert): `carcare-center-wordmark.png`, `kacheln/schadenaufnahme-leipzig-carcare.webp`, `kacheln/wissensdatenbank-leipzig-carcare.webp`
 - **Entfallene Nummern:** B30 („Autoaufbereitung ist mehr als Reinigung. Es ist Werterhalt“ › Karte „Mehr über Aufbereitung erfahren“, seit 27.09.2026); B109 („Vier Gewerke unter einem Dach“ › „Ausbildung im Betrieb“ › Karte „Industriekaufmann/-frau•“, seit 14.10.2026)
-- **In diesem Lauf umbenannt, Nummer behalten:** B24: „Der richtige Ansprechpartner für Ihr Fahrzeug“ › Karte „Privatkunden“ → „Der richtige Ansprechpartner für Ihr Fahrzeug“ › Karte „Privatkunden•“; B25: „Der richtige Ansprechpartner für Ihr Fahrzeug“ › Karte „Versicherungen & Agenturen“ → „Der richtige Ansprechpartner für Ihr Fahrzeug“ › Karte „Versicherungen & Agenturen•“; B26: „Der richtige Ansprechpartner für Ihr Fahrzeug“ › Karte „Autohäuser & Fuhrparks“ → „Der richtige Ansprechpartner für Ihr Fahrzeug“ › Karte „Autohäuser & Fuhrparks•“
 
 ## Was diese Liste nicht sieht
 
