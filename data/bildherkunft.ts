@@ -227,11 +227,18 @@ const STANDARD: Bildherkunft = 'generiert';
 /** Marken- und Verbandsgrafiken tragen nie eine Plakette. */
 const GRAFIK = /\/assets\/(carcare-center-|partner\/|eu-emblem)/;
 
+/**
+ * Abgeleitete Dateien (2026-12-29). `….avif` ist dasselbe Foto in anderer Kodierung (Kopffoto der Startseite, `npm run images`),
+ * `…-hochkant.avif` der Ausschnitt, den ein Handy davon zeigt (Fotos hinter ganzen Seiten, `npm run handyfotos`). Beide haben die
+ * Herkunft des `.webp`.
+ */
+const urdatei = (quelle: string): string => quelle.replace(/(-hochkant)?\.avif$/, '.webp');
+
 export const herkunftVon = (quelle?: string | null): Bildherkunft => {
   if (!quelle) return 'echt';
   if (!quelle.startsWith('/assets/')) return 'echt'; // externe Bilder (Stockfoto der Teilen-Vorschau)
   if (GRAFIK.test(quelle)) return 'echt';
-  return AUSNAHMEN[quelle] ?? STANDARD;
+  return AUSNAHMEN[urdatei(quelle)] ?? STANDARD;
 };
 
 /**
@@ -240,7 +247,7 @@ export const herkunftVon = (quelle?: string | null): Bildherkunft => {
  * Gelesen vom Bildinventar (`scripts/bilder-inventar.mjs`), nicht von der Seite.
  */
 export const istGeklaert = (quelle?: string | null): boolean =>
-  !quelle || !quelle.startsWith('/assets/') || GRAFIK.test(quelle) || quelle in AUSNAHMEN;
+  !quelle || !quelle.startsWith('/assets/') || GRAFIK.test(quelle) || urdatei(quelle) in AUSNAHMEN;
 
 /** Text für die Plakette an genau diesem Bild; leer heißt: keine Plakette. */
 export const hinweisFuer = (quelle?: string | null): string => HERKUNFT_TEXT[herkunftVon(quelle)];

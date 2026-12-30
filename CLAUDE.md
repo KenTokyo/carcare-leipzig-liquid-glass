@@ -98,7 +98,9 @@ Abgenommen, nicht wegoptimieren:
 | `npm run aussparung` | Aktions-Aussparung oben rechts, Navbar-Geometrie | nach Änderung an Sticky-Flächen, `AktionsAussparung`, Navbar |
 | `npm run mobil` | Überlauf, Anschnitt, Trefferflächen, Fußzeile, Einblendungen, erster Bildschirm | nach Layout-/Schrift-/Fußzeilenänderung; vor Mobile-Review |
 | `npm run cls` | Layout-Sprünge beim Laden (CPU 4×) | nach Änderung an nachmessenden Komponenten, `scripts/prerender.mjs`; vor Livegang |
-| `npm run zeichnen` | Zeichenlücken + Masken in Seitengröße | nach Änderung an Glas, `will-change`, Videos, Rundungen mit `overflow`; vor Livegang |
+| `npm run startseite` | Startseite bis zur App: größtes Element am Handy ≤ 2,5 s, Vorhang, Wechsel ohne Sprung, frühe Tipps | nach Änderung an `HeroSection`, `Footer`, Kopffoto, Vorhang, `index.html`, `scripts/prerender.mjs`, `scripts/lib/erst-der-inhalt.mjs`, `lib/erstaufbau.ts`; vor Livegang |
+| `npm run seiten` | alle übrigen Seiten bis zur App: größtes Element am Handy ≤ 2,5 s, Wechsel nicht zu sehen, frühe Tipps, Formulare | nach Änderung an `PageBlocks`, `PhotoBackdrop`, `Footer`, `RequestForm`, `ContactSection`, `data/seitenfotos.ts`, `scripts/prerender.mjs`, `scripts/lib/erst-der-inhalt.mjs`, `lib/erstaufbau.ts`; nach neuem Foto hinter einer Seite zuerst `npm run handyfotos`; vor Livegang |
+| `npm run zeichnen` | Zeichenlücken + Masken in Seitengröße (Urteil nur am Mac, Windows zeigt den Fehler nicht) | nach Änderung an Glas, `will-change`, Videos, Rundungen mit `overflow`; vor Livegang |
 | `npm run nummern` | Backlog-Nummern gegen Kundenräume | im `prebuild` |
 | `npm run weiterleitungen` | 301 der alten Website | im `prebuild`; `--live` nach Deploy und DNS-Umstellung |
 | `npm run tote-dateien` | unerreichbare Quelldateien | vor dem Löschen „ungenutzter“ Komponenten |

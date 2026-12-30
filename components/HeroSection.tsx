@@ -3,6 +3,7 @@ import { motion, useTransform } from 'framer-motion';
 import { AlertTriangle, Award, CalendarClock, MapPin, PaintBucket, Users } from 'lucide-react';
 import { useScrollProgress } from '../hooks/useScrollProgress';
 import { useMediaQuery } from '../hooks/useMediaQuery';
+import { STANDBILD, standSchon } from '../lib/erstaufbau';
 import { SCHADEN_ZIEL } from '../data/schadenmeldung';
 import { ExternMarke, externAttribute } from './ExternerLink';
 import KiMarke from './KiMarke';
@@ -31,6 +32,8 @@ const PARALLAX_REISE_PROZENT = 6.67;
  */
 const HERO_ZEIT = { duration: 0.65, ease: 'easeOut' } as const;
 const EINBLENDEN = { initial: { opacity: 0 }, animate: { opacity: 1 }, transition: HERO_ZEIT } as const;
+/** Ohne Vorhang (zweiter Besuch, Neuladen, Link auf einen Abschnitt) steht der Kopf schon da, bevor die App kommt (lib/erstaufbau.ts). */
+const STEHT = { ...EINBLENDEN, initial: false } as const;
 
 /**
  * Vertrauensmerkmale an der Hero-Unterkante. Uebernommen aus der frueher eigenstaendigen
@@ -52,6 +55,8 @@ const trustFacts = [
 
 const HeroSection: React.FC = () => {
   const sectionRef = useRef<HTMLElement>(null);
+  const steht = standSchon();
+  const einblenden = steht ? STEHT : EINBLENDEN;
 
   // Vertikaler Bild-Parallax (skiper29 / „Siena"): das ueberformatige Bild zieht
   // langsamer als die Seite durch den overflow-hidden-Rahmen. Fortschritt robust
@@ -94,10 +99,13 @@ const HeroSection: React.FC = () => {
             Ueberhang, maximale Bildbreite und Schaerfe. AB `md`: 120 % Hoehe, vertikal
             zentriert (-10 %), sodass die Reise (±6.67 % der Ebene = ±8 % der Rahmenhoehe)
             an beiden Extremen den Rahmen voll deckt (~2 % Reserve je Seite).
-            Die Verlaufs-Ebene darunter bleibt statisch. */}
+            Die Verlaufs-Ebene darunter bleibt statisch.
+            `md:-translate-y-[6.67%]` ist die Ausgangslage der Reise (`PARALLAX_REISE_PROZENT`) fuer die Zeit VOR der App: Das
+            Foto im ausgelieferten HTML sitzt damit auf jedem Fenster sofort richtig. Sobald die App da ist, gewinnt ihr
+            Inline-Transform. Der Prerender laesst den Inline-Transform deshalb weg, er kennt nur seine eigene Breite. */}
         <motion.div
-          style={{ y: parallaxY }}
-          className="absolute inset-x-0 top-0 h-full will-change-transform md:-top-[10%] md:h-[120%]"
+          style={STANDBILD ? undefined : { y: parallaxY }}
+          className="absolute inset-x-0 top-0 h-full will-change-transform md:-top-[10%] md:h-[120%] md:-translate-y-[6.67%]"
         >
           {/* Art Direction statt einem Bild fuer alles: Beide Quellen zeigen dasselbe Motiv
               (blauer Taycan nach der Aufbereitung + roter Unfallwagen), aber in eigenem Zuschnitt —
@@ -105,8 +113,18 @@ const HeroSection: React.FC = () => {
               Ohne den Hochkant-Zuschnitt wuerde `object-cover` das Panorama im hochkanten
               Hero-Rahmen auf einen schmalen, stark gezoomten Streifen reduzieren.
               Weil beide dasselbe Motiv zeigen, gilt der `alt` unten fuer beide Quellen.
-              Breakpoint 767px = Tailwinds `md`, passend zu den `md:`-Klassen der Sektion. */}
+              Breakpoint 767px = Tailwinds `md`, passend zu den `md:`-Klassen der Sektion.
+              AVIF ZUERST (2026-12-29): dasselbe Hochkant-Foto mit 178 statt 382 KB. Es ist am Handy das groesste Element, und
+              dort zaehlt auf schwacher Leitung jedes Kilobyte (docs/startseite-ladezeit/). Beide erzeugt `npm run images`.
+              ⚠️ Beim Tausch beide Dateien ersetzen; der Vorhang nimmt von selbst die, die der Browser hier waehlt (index.html). */}
           <picture>
+            <source
+              type="image/avif"
+              media="(max-width: 767px)"
+              srcSet="/assets/hero-leipzig-carcare-mobile.avif"
+              width={1744}
+              height={2336}
+            />
             <source
               media="(max-width: 767px)"
               srcSet="/assets/hero-leipzig-carcare-mobile.webp"
@@ -159,7 +177,7 @@ const HeroSection: React.FC = () => {
       <div className="cc-hero-rahmen container relative z-10 mx-auto flex min-h-[92svh] flex-col px-5 pb-28 pt-28 md:min-h-[calc(100svh-2rem)] md:px-8 md:pt-32 lg:pb-10 xl:px-10">
         {/* Nur Bewegung, keine Deckkraft: siehe EINBLENDEN oben. */}
         <motion.div
-          initial={{ y: 24 }}
+          initial={steht ? false : { y: 24 }}
           animate={{ y: 0 }}
           transition={HERO_ZEIT}
           className="cc-hero-kopf flex flex-1 flex-col justify-center py-6 md:items-center md:justify-start md:py-0 md:text-center"
@@ -210,7 +228,7 @@ const HeroSection: React.FC = () => {
               `lang="en"`: Vorlesegeraete sprechen den Satz sonst deutsch aus.
               Kein <h1>: Die Ueberschrift muss das Seitenthema nennen (SEO-GEO §3.2), das tut die Zeile darunter. */}
           <motion.p
-            {...EINBLENDEN}
+            {...einblenden}
             lang="en"
             // `md:text-5xl`: Bei 56 px stiess der Slogan auf 768 px an die KI-Plakette oben rechts (Bildschirmfoto
             // 2026-09-28); bei 48 px bleibt Abstand. Ab `lg` ist die Zeile breit genug fuer 72/96 px.
@@ -223,7 +241,7 @@ const HeroSection: React.FC = () => {
               5.5 („Karosserie" nicht trennen): `hyphens-manual` statt `hyphens-auto`. In dieser Groesse passt
               „Unfallinstandsetzung," auch auf 320 px in eine Zeile; die Trennung war nur bei 36 px Schrift noetig. */}
           <motion.h1
-            {...EINBLENDEN}
+            {...einblenden}
             id="home-heading"
             className="mt-6 max-w-3xl break-words text-xl font-bold leading-snug tracking-tight text-white [hyphens:manual] drop-shadow-[0_2px_18px_rgb(0_0_0/0.6)] sm:text-2xl md:mt-7 md:text-3xl"
           >
@@ -231,7 +249,7 @@ const HeroSection: React.FC = () => {
           </motion.h1>
 
           <motion.p
-            {...EINBLENDEN}
+            {...einblenden}
             className="mt-4 max-w-2xl text-base leading-relaxed text-gray-200 drop-shadow-[0_1px_12px_rgb(0_0_0/0.5)] md:mt-5 md:text-xl"
           >
             Meisterbetrieb seit 1998. Auf über 3.500 m² übernehmen wir Reparatur, Lackierung und Fahrzeugaufbereitung, alles aus einer Hand.
@@ -250,7 +268,7 @@ const HeroSection: React.FC = () => {
           <div className="mt-9 hidden flex-col gap-3 sm:flex-row sm:flex-wrap lg:flex lg:justify-center">
             {/* Die Buttons blenden sich SELBST ein (EINBLENDEN): Ihre eigene Deckkraft laesst den Weichzeichner aktiv. */}
             <motion.a
-              {...EINBLENDEN}
+              {...einblenden}
               href={SCHADEN_ZIEL}
               {...externAttribute(SCHADEN_ZIEL)}
               className="cc-glass-button inline-flex items-center justify-center gap-2 rounded-full border px-7 py-4 text-sm font-bold text-white"
@@ -260,7 +278,7 @@ const HeroSection: React.FC = () => {
               <ExternMarke href={SCHADEN_ZIEL} groesse={16} />
             </motion.a>
             <motion.a
-              {...EINBLENDEN}
+              {...einblenden}
               href="/kontakt#contact-termin"
               className="cc-glass-button inline-flex items-center justify-center gap-2 rounded-full border px-7 py-4 text-sm font-bold text-white"
             >
@@ -277,7 +295,7 @@ const HeroSection: React.FC = () => {
             beginnen (unter 640 px Hoehe, R29), nie angeschnitten; `npm run mobil` prueft das, auch in den niedrigen
             Fenstern eines iPhone in Safari (2026-10-16) und kleiner Android-Telefone (2026-10-17). */}
         <motion.div
-          initial={{ opacity: 0, y: 16 }}
+          initial={steht ? false : { opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.25, ease: 'easeOut' }}
           data-erster-bildschirm=""

@@ -43,6 +43,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { DIST_ORDNER } from './lib/dist-ordner.mjs';
 import { transform } from 'esbuild';
 import { getRoutes } from './routes.mjs';
 
@@ -164,7 +165,7 @@ const ANERKANNT = [
 const anerkanntFuer = (text) => ANERKANNT.find((a) => a.text === text);
 
 const HART = Boolean(process.env.VERCEL || process.env.CI);
-const AUSGABE = 'dist';
+const AUSGABE = DIST_ORDNER;
 
 // ------------------------------------------------- Netz 1: ueber das Feld ----
 
@@ -240,7 +241,8 @@ if (fs.existsSync(path.join(wurzel, AUSGABE))) {
 
 const textTreffer = new Map();
 for (const seite of seiten) {
-  const html = fs.readFileSync(seite, 'utf8');
+  // Zusammengesetzte Texte trennt der Prerender mit leeren Kommentaren (`Zusatzleistung <!---->1`, lib/erst-der-inhalt.mjs).
+  const html = fs.readFileSync(seite, 'utf8').replaceAll('<!---->', '');
   for (const wendung of VERDAECHTIGE_TEXTE) {
     if (!html.includes(wendung)) continue;
     const route = '/' + path.relative(path.join(wurzel, AUSGABE), path.dirname(seite)).split(path.sep).join('/');

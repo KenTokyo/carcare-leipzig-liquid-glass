@@ -483,6 +483,12 @@ html:not(.cc-preloading) .cc-aktion--gutschein {
   animation-delay: 180ms;
 }
 
+/* Die Pillen treten schon im ausgelieferten Inhalt ein. Uebernimmt die App ihn, duerfen sie nicht noch
+   einmal verschwinden und neu eintreten (lib/erstaufbau.ts). */
+html[data-uebernommen] .cc-aktion {
+  animation: none;
+}
+
 @keyframes cc-aktion-rein {
   from {
     opacity: 0;

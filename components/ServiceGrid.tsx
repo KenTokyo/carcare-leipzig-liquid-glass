@@ -4,6 +4,7 @@ import { bereichDesEintrags, overviewServices } from '../data/services';
 import { videoPlatz } from '../data/videos';
 import ExpandingCardAccordion, { type ExpandingCardItem } from './ExpandingCardAccordion';
 import PhotoBackdrop, { FOTO_UEBER_KARTEN } from './PhotoBackdrop';
+import { standSchon } from '../lib/erstaufbau';
 
 /**
  * Die Kacheldaten liegen zentral in `data/services.ts` — dieselbe Quelle speist die
@@ -35,11 +36,14 @@ const ServiceGrid: React.FC = () => {
   // Full-Bleed-Section-Hintergrund: das ExpandingCardAccordion reicht via onActiveImageChange
   // das Bild der AKTUELL AUFGEKLAPPTEN Karte hoch. Der Hintergrund bleibt also stehen, solange
   // eine Karte offen ist (immer genau eine) — nicht nur beim Hovern. Seit 2026-10-16 auch mobil.
-  const [activeImage, setActiveImage] = useState<string | null>(null);
+  // War die Sektion schon vor der App zu sehen (Neuladen, Link auf `/#leistungen`), steht ihr Foto sofort da (lib/erstaufbau.ts).
+  const [stand] = useState(() => standSchon('leistungen'));
+  const [activeImage, setActiveImage] = useState<string | null>(stand ? karten[0].backgroundImage ?? null : null);
 
   return (
     <section
       id="leistungen"
+      data-auftritt="leistungen"
       aria-labelledby="services-heading"
       // `relative isolate` = eigener Stacking-Context, damit die -z-10-Ebene sauber hinter
       // dem Content und ueber der Section-Bg bleibt (der App-Shell `main` spannt per
@@ -54,7 +58,7 @@ const ServiceGrid: React.FC = () => {
       {/* Hintergrund hinter dem Grid: Bild der aufgeklappten Karte, Crossfade beim Wechsel.
           Die Behandlung (Veils + Vignette) liegt seit 2026-08-03 in `PhotoBackdrop` — die
           Hero-Bereiche der Hub-Seiten nutzen dieselbe Komponente. Mobil steht das Foto in Fensterhoehe. */}
-      <PhotoBackdrop image={activeImage} mobil="stehend" className={FOTO_UEBER_KARTEN} />
+      <PhotoBackdrop image={activeImage} steht={stand} mobil="stehend" className={FOTO_UEBER_KARTEN} />
 
       <div className="container relative mx-auto">
         {/* Ohne Textschutz (`.cc-kopfschutz` bis 2026-10-17): Hinter dem Kopf liegt mobil kein Foto mehr, siehe oben. */}

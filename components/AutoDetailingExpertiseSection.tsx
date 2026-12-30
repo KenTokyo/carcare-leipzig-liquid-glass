@@ -7,6 +7,7 @@ import PhotoBackdrop, { FOTO_UEBER_KARTEN } from './PhotoBackdrop';
 import { aufbereitungKacheln } from '../data/detailing';
 import { bereichVon } from '../data/services';
 import { getKnowledgeArticleBySlug } from '../data/knowledgeArticles';
+import { standSchon } from '../lib/erstaufbau';
 
 /** Kachel-Foto je Karte — gleiche Quelle/Benennung wie Leistungsuebersicht (ServiceGrid). */
 
@@ -77,8 +78,10 @@ const AutoDetailingExpertiseSection: React.FC = () => {
   // Full-Bleed-Section-Hintergrund: das Akkordeon meldet via onActiveImageChange das Bild der
   // AKTUELL AUFGEKLAPPTEN Karte hoch (immer genau eine offen, seit 2026-10-16 auch mobil).
   // Identische Mechanik wie in ServiceGrid.
-  const [activeImage, setActiveImage] = useState<string | null>(null);
-  const [kopfEingeblendet, setKopfEingeblendet] = useState(false);
+  // Was schon vor der App zu sehen war, steht sofort da (Neuladen, Link auf `/#autoaufbereitung`; lib/erstaufbau.ts).
+  const [stand] = useState(() => standSchon('autoaufbereitung'));
+  const [activeImage, setActiveImage] = useState<string | null>(stand ? expertiseCards[0].backgroundImage ?? null : null);
+  const [kopfEingeblendet, setKopfEingeblendet] = useState(() => standSchon('autoaufbereitung-titel'));
 
   return (
     // `relative isolate` = eigener Stacking-Context, damit die -z-10-Ebene sauber hinter dem
@@ -86,6 +89,7 @@ const AutoDetailingExpertiseSection: React.FC = () => {
     // 2026-10-16 (User: „durchgehend einen Farbton“), wie alle Sektionen der Startseite.
     <section
       id="autoaufbereitung"
+      data-auftritt="autoaufbereitung"
       aria-labelledby="detailing-heading"
       // `max-lg:grid` + Kopf und Karten als zwei Kinder (seit 2026-10-17, wie `ServiceGrid`): Mobil beginnt das Foto erst
       // ueber den Karten, der Kopf braucht keinen Textschutz mehr. Der Abstand zu den Karten steht deshalb am Kopf
@@ -95,13 +99,14 @@ const AutoDetailingExpertiseSection: React.FC = () => {
       {/* Hintergrund hinter dem Grid: Bild der aufgeklappten Karte, Crossfade beim Wechsel.
           Bis 2026-10-16 stand hier eine Kopie der drei Ebenen aus `PhotoBackdrop` (gleiche Werte, inline);
           jetzt die Komponente selbst, damit die mobile Fassung nicht ein zweites Mal gepflegt werden muss. */}
-      <PhotoBackdrop image={activeImage} mobil="stehend" className={FOTO_UEBER_KARTEN} />
+      <PhotoBackdrop image={activeImage} steht={stand} mobil="stehend" className={FOTO_UEBER_KARTEN} />
 
       <div className="container relative mx-auto">
         {/* Ohne Textschutz (`.cc-kopfschutz` bis 2026-10-17): Hinter dem Kopf liegt mobil kein Foto mehr. */}
         <div className="mb-12 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-end">
           <motion.div
-            initial={{ opacity: 0, y: 18 }}
+            data-auftritt="autoaufbereitung-titel"
+            initial={standSchon('autoaufbereitung-titel') ? false : { opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             onAnimationComplete={() => setKopfEingeblendet(true)}
@@ -118,7 +123,8 @@ const AutoDetailingExpertiseSection: React.FC = () => {
             </h2>
           </motion.div>
           <motion.div
-            initial={{ opacity: 0, y: 18 }}
+            data-auftritt="autoaufbereitung-text"
+            initial={standSchon('autoaufbereitung-text') ? false : { opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.08 }}

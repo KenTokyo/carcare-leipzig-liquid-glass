@@ -58,8 +58,8 @@
        Warum das hier INLINE steht und nicht in index.css:
        index.css kommt ueber den JS-Bundle (`import './index.css'` in index.tsx) und ist
        damit erst nach dem React-Boot da. Der Preloader soll aber ab dem ERSTEN Frame
-       stehen — sonst sieht man genau die weisse Luecke, die er kaschieren soll
-       (der Prerender-Flash-Guard leert `#root` synchron, siehe scripts/prerender.mjs).
+       stehen, sonst saehe man kurz die ausgelieferte Seite und erst danach ihn
+       (scripts/lib/erst-der-inhalt.mjs).
 
        Die Lockup-Klassen (.cc-lockup*) werden von components/Preloader.tsx WIEDER-
        VERWENDET. Dadurch ist die Uebergabe vom statischen Boot-Layer an die React-
@@ -97,11 +97,12 @@
        Spalten. Dadurch ist die Behandlung nur EINMAL definiert und der Uebergang vom
        Boot-Layer zur React-Fassung pixelgleich.
 
-       Art Direction wie im Hero (components/HeroSection.tsx): identische Dateien und
-       identischer Breakpoint (767px). Weil es dieselben URLs sind, ist der Download
-       nicht doppelt — der Preloader WAERMT das Hero-Bild fuer die Sektion darunter. */
+       Art Direction wie im Hero (components/HeroSection.tsx): dasselbe Foto und
+       identischer Breakpoint (767px).
+       `--cc-kopffoto`: genau die Datei, die der Browser im Hero gewaehlt hat (AVIF oder WebP),
+       gesetzt in scripts/lib/erst-der-inhalt.mjs. Sonst luede das Handy beide Fassungen. */
     .cc-photo-veil {
-      --cc-veil-photo: url(/assets/hero-leipzig-carcare-desktop.webp);
+      --cc-veil-photo: var(--cc-kopffoto, url(/assets/hero-leipzig-carcare-desktop.webp));
       background:
         radial-gradient(ellipse closest-side at 50% 50%, rgb(255 255 255 / 0) 32%, rgb(255 255 255 / 1) 92%),
         radial-gradient(ellipse 48% 32% at 50% 50%, rgb(255 255 255 / 0.94) 0%, rgb(255 255 255 / 0.6) 52%, rgb(255 255 255 / 0) 100%),
@@ -114,7 +115,7 @@
       /* Hochkant-Zuschnitt statt 21:9-Panorama — gleiche Begruendung wie im Hero:
          `cover` wuerde das Panorama im hochkanten Viewport auf einen schmalen,
          stark gezoomten Streifen reduzieren. */
-      .cc-photo-veil { --cc-veil-photo: url(/assets/hero-leipzig-carcare-mobile.webp); }
+      .cc-photo-veil { --cc-veil-photo: var(--cc-kopffoto, url(/assets/hero-leipzig-carcare-mobile.webp)); }
     }
 
     html.cc-preloading #cc-boot { display: flex; }

@@ -2,6 +2,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { ArrowRight, BookOpen, Car, Wrench } from 'lucide-react';
 import { KnowledgeArticle, KnowledgeCategory } from '../data/knowledgeArticles';
+import { standSchon } from '../lib/erstaufbau';
 
 interface KnowledgeCategoryGridProps {
   articles: KnowledgeArticle[];
@@ -24,7 +25,8 @@ const KnowledgeCategoryGrid: React.FC<KnowledgeCategoryGridProps> = ({ articles,
       return (
         <motion.article
           key={category.id}
-          initial={{ opacity: 0, y: 18 }}
+          data-auftritt={`thema-${category.id}`}
+          initial={standSchon(`thema-${category.id}`) ? false : { opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-40px' }}
           transition={{ duration: 0.45, delay: idx * 0.05 }}

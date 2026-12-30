@@ -45,6 +45,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { DIST_ORDNER } from './lib/dist-ordner.mjs';
 import puppeteer from 'puppeteer';
 import { getRoutes } from './routes.mjs';
 import { startePreview, HALTE_SCROLL } from './lib/preview-server.mjs';
@@ -82,7 +83,7 @@ const GRENZEN = `(() => {
   return [...ys].filter((y) => y <= max).sort((a, b) => a - b);
 })()`;
 
-if (!fs.existsSync(path.join(wurzel, 'dist', 'index.html'))) {
+if (!fs.existsSync(path.join(wurzel, DIST_ORDNER, 'index.html'))) {
   console.error('[shots] dist/ fehlt — bitte zuerst `npm run build`.');
   process.exit(1);
 }

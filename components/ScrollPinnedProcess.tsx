@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { motion, useSpring, useTransform, type MotionValue } from 'framer-motion';
 import { ArrowDown, ArrowRight } from 'lucide-react';
 import { useScrollProgress } from '../hooks/useScrollProgress';
@@ -8,6 +8,7 @@ import KiMarke from './KiMarke';
 import BereichsPlakette from './BereichsPlakette';
 import PhotoBackdrop from './PhotoBackdrop';
 import type { Bereich } from '../data/services';
+import { standSchon } from '../lib/erstaufbau';
 
 /**
  * Gemeinsame Mechanik der scroll-gepinnten Prozess-Sektionen.
@@ -205,6 +206,8 @@ const ScrollPinnedProcess: React.FC<ScrollPinnedProcessProps> = ({
 }) => {
   const trackRef = useRef<HTMLElement>(null);
   const stepSize = 1 / steps.length;
+  // War der Ablauf schon vor der App zu sehen (Startseite ohne Vorhang), steht sein Foto sofort da (lib/erstaufbau.ts).
+  const [stand] = useState(() => standSchon(id));
 
   // Fortschritt (0..1) window-basiert ueber den Track messen — treibt AUSSCHLIESSLICH die
   // Karten-Sequenz + Fortschritts-Dots. Der Pin selbst laeuft ueber natives `position: sticky`:
@@ -231,9 +234,10 @@ const ScrollPinnedProcess: React.FC<ScrollPinnedProcessProps> = ({
    * aller Schritte als `--kachel-hoehe` an die Buehne. Gemessen wird der Inhalt (`data-kachel-inhalt`), nicht die
    * Kachel, sonst hielte die Mindesthoehe sich selbst fest und schrumpfte nach einer Drehung ins Querformat nie wieder.
    * ResizeObserver statt einmaligem Messen: Schrift laedt nach, Fensterbreite aendert sich.
+   * `useLayoutEffect`: So misst er noch vor dem ersten Bild. Bis 2026-12-29 stand die Kachel ein Bild lang 25 px zu niedrig da.
    */
   const buehneRef = useRef<HTMLDivElement>(null);
-  useEffect(() => {
+  useLayoutEffect(() => {
     const buehne = buehneRef.current;
     if (!buehne || typeof ResizeObserver === 'undefined') return;
     const inhalte = [...buehne.querySelectorAll<HTMLElement>('[data-kachel-inhalt]')];
@@ -245,14 +249,17 @@ const ScrollPinnedProcess: React.FC<ScrollPinnedProcessProps> = ({
     return () => beobachter.disconnect();
   }, [steps]);
 
-  // Aktiver Karten-Index nur fuer die Fortschrittsanzeige (re-rendert nur bei Wechsel).
+  // Aktiver Karten-Index fuer Fortschrittsanzeige, Hintergrundfoto und Bedienbarkeit (re-rendert nur bei Wechsel).
   const [active, setActive] = useState(0);
   useEffect(() => {
-    const unsub = progress.on('change', (v) => {
+    const zeige = (v: number) => {
       const i = Math.min(steps.length - 1, Math.max(0, Math.floor(v / stepSize)));
       setActive((prev) => (prev === i ? prev : i));
-    });
-    return unsub;
+    };
+    // Neu geladen mitten im Ablauf: Der Browser hat schon vor der App an die alte Stelle gescrollt (seit 2026-12-29 steht der
+    // Inhalt da, lib/erstaufbau.ts). Ein weiteres Scroll-Ereignis kommt dann nicht.
+    zeige(progress.get());
+    return progress.on('change', zeige);
   }, [progress, steps.length, stepSize]);
 
   /**
@@ -297,6 +304,7 @@ const ScrollPinnedProcess: React.FC<ScrollPinnedProcessProps> = ({
     <section
       ref={trackRef}
       id={id}
+      data-auftritt={id}
       aria-labelledby={headingId}
       className="relative bg-white"
       // Backlog 3.1: `svh` statt `vh`. Auf dem Telefon rechnet `vh` die ein- und
@@ -321,7 +329,7 @@ const ScrollPinnedProcess: React.FC<ScrollPinnedProcessProps> = ({
             fensterhoch). SEIT 2026-10-18 OHNE SCHLEIER UEBER DEM KOPF (User: „so wie bei den Karten“, R30): Das Foto traegt
             nur den leichten Schleier der Karten, der Kopf steht auf deckendem Weiss (`.cc-ablauf-kopf` unten).
             Keine Rundung: Die Buehne laeuft randlos. */}
-        <PhotoBackdrop image={steps[active].image} className="" mobil="flaeche" />
+        <PhotoBackdrop image={steps[active].image} steht={stand} className="" mobil="flaeche" />
 
         <div className="container relative mx-auto flex h-full flex-col justify-center gap-8 lg:flex-row lg:items-center lg:gap-14">
           {/* Links/oben: statischer Header + CTAs + Fortschritt. `cc-ablauf-kopf`: mobil deckend weiss dahinter, bis zur

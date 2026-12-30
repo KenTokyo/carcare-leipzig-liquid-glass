@@ -23,9 +23,10 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { DIST_ORDNER } from './lib/dist-ordner.mjs';
 
 const wurzel = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const DIST = path.join(wurzel, 'dist');
+const DIST = path.join(wurzel, DIST_ORDNER);
 const LISTE = process.argv.includes('--liste');
 
 const STRICH = '[\\u2012\\u2013\\u2014\\u2015]';

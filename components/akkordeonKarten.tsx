@@ -78,15 +78,18 @@ export const KartenFenster: React.FC<{ lage: MobilLage | null; hoehe: number; sc
 
 /**
  * Gerät: Desktop (ab 1024 px waagerecht, sonst senkrecht) und Hover-fähig (Maus) oder Touch.
- * Lazy-Init aus `matchMedia` → richtige Kartenhöhe schon beim ersten Paint. Sicher, weil der Prerender `#root` vor dem
- * Client-Mount leert (`scripts/prerender.mjs`): reines CSR, keine Hydration-Abweichung.
- * `hoverCapable` startet mit `true` und wird nach dem Mount gemessen.
+ * Lazy-Init aus `matchMedia` → richtige Kartenhöhe schon beim ersten Paint. Sicher, weil React immer frisch zeichnet
+ * (`createRoot`): keine Hydration, also keine Abweichung vom vorgerenderten HTML.
+ * Auch `hoverCapable` (seit 2026-12-29): Es startete mit `true`. Einen Tipp auf eine Karte, den die App nach dem Laden nachholt
+ * (lib/erstaufbau.ts), hielt sie auf Tablets im Querformat deshalb für einen Mausklick und öffnete gleich die Unterseite.
  */
 export const useAkkordeonGeraet = () => {
   const [isDesktop, setIsDesktop] = useState(() =>
     typeof window !== 'undefined' ? window.matchMedia('(min-width: 1024px)').matches : true
   );
-  const [hoverCapable, setHoverCapable] = useState(true);
+  const [hoverCapable, setHoverCapable] = useState(() =>
+    typeof window !== 'undefined' ? window.matchMedia('(hover: hover)').matches : true
+  );
   useEffect(() => {
     const hoverMq = window.matchMedia('(hover: hover)');
     const desktopMq = window.matchMedia('(min-width: 1024px)');

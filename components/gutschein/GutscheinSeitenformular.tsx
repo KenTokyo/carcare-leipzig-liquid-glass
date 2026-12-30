@@ -1,7 +1,7 @@
 import React, { Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import { getLenis } from '../../hooks/useSmoothScroll';
 import type { GutscheinVorauswahl } from '../../data/gutscheinAngebot';
-import { FormularGrenze, GutscheinFormular, useGutschein } from './GutscheinDialog';
+import { FormularGrenze, geladenesFormular, useGutschein } from './GutscheinDialog';
 
 /**
  * Gutscheinformular im Seitenfluss der Gutscheinseite (2026-12-25).
@@ -22,6 +22,8 @@ const GutscheinSeitenformular: React.FC = () => {
   const kartenRef = useRef<HTMLDivElement>(null);
   // `nr` zaehlt die Klicks auf Karten: Dieselbe Karte zweimal soll zweimal wirken.
   const [start, setStart] = useState<{ nr: number; vorauswahl?: GutscheinVorauswahl }>({ nr: 0 });
+  // Beim Aufruf dieser Adresse ist es schon da (index.tsx) und steht mit dem ersten Bild, wie vorher im ausgelieferten HTML.
+  const [Formular] = useState(geladenesFormular);
 
   const hinfuehren = useCallback(() => {
     const karte = kartenRef.current;
@@ -63,7 +65,7 @@ const GutscheinSeitenformular: React.FC = () => {
     >
       <FormularGrenze>
         <Suspense fallback={<div className={PLATZ} aria-busy="true" />}>
-          <GutscheinFormular vorauswahl={start.vorauswahl} vorauswahlNr={start.nr} imSeitenfluss onSchritt={beiSchritt} />
+          <Formular vorauswahl={start.vorauswahl} vorauswahlNr={start.nr} imSeitenfluss onSchritt={beiSchritt} />
         </Suspense>
       </FormularGrenze>
     </div>

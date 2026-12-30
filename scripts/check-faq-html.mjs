@@ -19,15 +19,23 @@
  * ein Fehler, kein "ok". Dasselbe gilt, wenn kein einziger FAQPage-Block gefunden wird,
  * obwohl `data/faqs.ts` welche vorsieht.
  *
+ * KI-LESER (ergaenzt 2026-12-29): Verbreitete Textleser werfen alles mit `aria-hidden="true"` oder `hidden` weg (Mozilla
+ * Readability `_isProbablyVisible`, Trafilatura `_discard_hidden`). Alle geschlossenen Antworten trugen `aria-hidden`: Auf jeder
+ * Seite blieb nur die erste uebrig, zusammen 13 Prozent aller Woerter der Website. Deshalb darf an einer Antwort keines stehen.
+ *
+ * ⚠️ WAS DIESE PRUEFUNG BESTEHT, OHNE DASS DIE SACHE IN ORDNUNG IST: Text, den erst die Gestaltung (CSS) verbirgt; ein
+ * Merkmal an einem Element WEIT um die FAQ herum (geprueft werden nur die Antwort und ihre Huelle); ob ein KI-Dienst wirklich so liest.
+ *
  * Laeuft in `postbuild` NACH dem Prerender — vorher existiert `dist/` nicht.
  */
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { DIST_ORDNER } from './lib/dist-ordner.mjs';
 import { getRoutes } from './routes.mjs';
 
 const wurzel = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const WURZEL = 'dist';
+const WURZEL = DIST_ORDNER;
 
 if (!fs.existsSync(WURZEL)) {
   console.error('[check-faq-html] dist/ fehlt — laeuft dieses Skript vor dem Prerender?');
@@ -95,6 +103,9 @@ for (const datei of seiten) {
   const html = fs.readFileSync(datei, 'utf8');
   const text = sichtbarerText(html);
   const route = '/' + path.relative(WURZEL, path.dirname(datei)).split(path.sep).join('/');
+
+  const verborgen = [...html.matchAll(/<div\b[^>]*\bclass="cc-faq-antwort(?:__innen)?"[^>]*>/g)].filter(([tag]) => /\s(aria-hidden="true"|hidden(?=[=\s>]))/.test(tag)).length;
+  if (verborgen) fehler.push(`${route}: ${verborgen} ANTWORT(EN) mit aria-hidden oder hidden, einfache KI-Leser werfen sie weg`);
 
   for (const m of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
     let daten;

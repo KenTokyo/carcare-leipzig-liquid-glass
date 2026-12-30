@@ -1,5 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { HOCHKANT_FENSTER, hochkantVon } from '../data/seitenfotos';
+import { blendeWeiter, fotoStand, STANDBILD } from '../lib/erstaufbau';
 
 /**
  * Foto als Sektions-Hintergrund, das randlos ins Weiss auslaeuft.
@@ -133,6 +135,20 @@ export interface PhotoBackdropProps {
    *    der ersten Karte (`FOTO_UEBER_KARTEN`), der Kopf steht auf reinem Weiss und braucht keinen Schutz.
    */
   mobil?: 'stehend' | 'flaeche';
+  /**
+   * Das erste Foto steht schon im ausgelieferten HTML (Wissensseiten, `Kulisse`; Startseite ohne Vorhang). Es ist dann ohne
+   * Warten und ohne Einblenden da, sonst verschwaende es kurz, wenn die App uebernimmt. Spaetere Fotos blenden ueber wie immer.
+   */
+  steht?: boolean;
+  /**
+   * Das Foto steht hinter einer ganzen Seite (`BackdropLayout`, seit 2026-12-29):
+   *  - Ein hochkant gehaltenes Handy laedt nur den Ausschnitt, den es davon zeigt (data/seitenfotos.ts). Beim Video gilt das fuer
+   *    sein Standbild.
+   *  - War das Foto schon vor der App zu sehen, steht es sofort wieder da, so weit eingeblendet wie zuvor, und blendet im selben
+   *    Takt weiter (`fotoStand`, `blendeWeiter`, lib/erstaufbau.ts).
+   *  - Im ausgelieferten HTML steht es fertig da, beim Video das Standbild.
+   */
+  seite?: boolean;
 }
 
 /**
@@ -160,9 +176,11 @@ export const FOTO_UEBER_KARTEN = 'rounded-[var(--cc-nav-radius)] max-lg:row-star
  * das Foto noch dekodierte: Sichtbar waren fuer einige Bilder nur ihre weissen Schleier, und der Hintergrund blitzte
  * hell auf, auf dem Telefon laenger als am Rechner. Jetzt bleibt das alte Foto stehen, bis das neue bereit ist.
  * Schlaegt das Dekodieren fehl, wird trotzdem gewechselt (Verhalten wie vorher).
+ *
+ * Mit `hochkant` waehlt der Browser wie unten am <picture>; ein einfaches `new Image()` holte am Handy zusaetzlich das grosse Foto.
  */
-const useDekodiert = (bild: string | null): string | null => {
-  const [bereit, setBereit] = useState<string | null>(null);
+const useDekodiert = (bild: string | null, steht: boolean, hochkant?: string): string | null => {
+  const [bereit, setBereit] = useState(steht ? bild : null);
   useEffect(() => {
     if (!bild) {
       setBereit(null);
@@ -170,6 +188,7 @@ const useDekodiert = (bild: string | null): string | null => {
     }
     let gueltig = true;
     const vorlauf = new Image();
+    if (hochkant) document.createElement('picture').append(Object.assign(document.createElement('source'), { type: 'image/avif', media: HOCHKANT_FENSTER, srcset: hochkant }), vorlauf);
     vorlauf.src = bild;
     const zeigen = () => {
       if (gueltig) setBereit(bild);
@@ -178,29 +197,70 @@ const useDekodiert = (bild: string | null): string | null => {
     return () => {
       gueltig = false;
     };
-  }, [bild]);
+  }, [bild, hochkant]);
   return bereit;
 };
 
-const PhotoBackdrop: React.FC<PhotoBackdropProps> = ({ image: angefragt, className = 'rounded-[var(--cc-nav-radius)]', textGuard = 'default', zoom, video, mobil }) => {
-  const image = useDekodiert(angefragt);
+/**
+ * Das Foto endet 2 px VOR der Kante, die Ebenen darueber erst an der Kante (2026-12-29).
+ *
+ * WARUM: Bei 125, 150 oder 275 Prozent Bildschirmgroesse liegt die Kante mitten in einer Bildzeile. Der Browser beschneidet
+ * Foto und weisse Ebene dort jede fuer sich nur anteilig, und der Rest des Fotos stand als graue Linie im Weiss (bis zu 20 von
+ * 255 Stufen dunkler, 1440 px bei 125 Prozent). Groessere Ebenen helfen nicht, sie werden an derselben Kante beschnitten.
+ * Endet das Foto vorher, liegt es ganz unter dem Weiss, das am Rand ohnehin deckt.
+ * Unter 1024 px reicht das Foto seitlich bis an den Rand und braucht nur oben und unten Abstand. Bei `stehend` beschneidet
+ * dort eine eigene Huelle (`STAND_HUELLE`), die 2 px vor der Sektion endet: Das Foto ist fensterhoch und kann hoeher sein als
+ * die Sektion, sein eigener Rand liegt dann gar nicht an der Kante. Die Auslaeufe ins Weiss liegen ausserhalb dieser Huelle.
+ */
+const FOTO_RAND: Record<'ohne' | 'stehend' | 'flaeche', string> = {
+  ohne: 'inset-0.5',
+  stehend: 'inset-0 lg:inset-0.5',
+  flaeche: 'inset-x-0 inset-y-0.5 lg:inset-x-0.5',
+};
+const STAND_HUELLE = 'absolute inset-x-0 inset-y-0.5 overflow-clip lg:inset-y-0 lg:overflow-visible';
+
+/** Hinter ganzen Seiten nimmt ein hochkant gehaltenes Handy die leichte Fassung (`seite`), sonst steht das Bild allein. */
+const MitHochkant: React.FC<{ hochkant?: string; children: React.ReactElement }> = ({ hochkant, children }) =>
+  hochkant ? (
+    <picture className="contents">
+      <source type="image/avif" media={HOCHKANT_FENSTER} srcSet={hochkant} />
+      {children}
+    </picture>
+  ) : children;
+
+const PhotoBackdrop: React.FC<PhotoBackdropProps> = ({ image: angefragt, className = 'rounded-[var(--cc-nav-radius)]', textGuard = 'default', zoom, video, mobil, steht = false, seite = false }) => {
+  const hochkant = seite && angefragt ? hochkantVon(angefragt, zoom !== undefined) : undefined;
+  const [stand] = useState(() => (steht || (seite && STANDBILD) ? 1 : seite ? fotoStand() : 0));
+  const image = useDekodiert(angefragt, stand > 0, hochkant);
+  // Woran der Prerender das Foto der Seite erkennt (scripts/lib/erst-der-inhalt.mjs), samt Adresse der leichten Fassung.
+  const merkmal = seite ? { 'data-seitenfoto': hochkant ?? '' } : {};
   return (
     // `overflow-clip` statt `-hidden` bei `stehend`: Ein Behaelter mit `overflow: hidden` ist ein Scroll-Container, und
     // `sticky` haftete dann an ihm statt am Fenster (dieselbe Lehre wie beim `main`, siehe Memory site-shell-breaks-sticky).
     <div aria-hidden="true" className={`pointer-events-none absolute inset-0 -z-10 ${mobil === 'stehend' ? 'overflow-clip' : 'overflow-hidden'} ${className}`}>
+      <div className={mobil === 'stehend' ? STAND_HUELLE : 'contents'}>
       <div className={mobil === 'stehend' ? 'sticky top-0 h-[100svh] w-full lg:static lg:h-full' : 'absolute inset-0'}>
-      <AnimatePresence>
+      <AnimatePresence initial={stand < 1}>
         {image && (
           <motion.div
             key={image}
-            initial={{ opacity: 0 }}
+            ref={seite ? blendeWeiter : undefined}
+            initial={{ opacity: stand < 1 ? stand : 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.6, ease: 'easeOut' }}
             className="absolute inset-0"
           >
-            {zoom === undefined && video ? (
-              /*
+            <div className={`absolute overflow-hidden ${FOTO_RAND[mobil ?? 'ohne']}`}>
+            {zoom === undefined ? (
+              <>
+              <MitHochkant hochkant={hochkant}>
+                <img src={image} alt="" decoding={stand ? 'sync' : 'async'} {...merkmal} className="h-full w-full object-cover" />
+              </MitHochkant>
+              {/*
+               * DAS VIDEO LIEGT UEBER SEINEM STANDBILD (seit 2026-12-29, vorher trug es das als `poster`): Nur am <picture> waehlt
+               * der Browser die leichte Fassung fuers Handy. Bis zu seinem ersten Bild ist das Video durchsichtig.
+               *
                * KEIN `motion-reduce:hidden` (entfernt 2026-09-07).
                *
                * Es stand hier und hat genau das bewirkt, was niemand wollte: Windows meldet
@@ -218,24 +278,18 @@ const PhotoBackdrop: React.FC<PhotoBackdropProps> = ({ image: angefragt, classNa
                * Moeglichkeit. Ersatz muss ein sichtbares Bedienelement sein — hier
                * schwierig, weil diese Ebene `pointer-events: none` und `-z-10` traegt.
                * Notiert in `docs/betriebsvideo/tasks/2026-09-07-betriebsvideo-tasks.md`.
-               */
-              <video
-                className="h-full w-full object-cover"
-                src={video}
-                poster={image}
-                autoPlay
-                muted
-                loop
-                playsInline
-                preload="metadata"
-              />
-            ) : zoom === undefined ? (
-              <img src={image} alt="" decoding="async" className="h-full w-full object-cover" />
+               */}
+              {video && !STANDBILD && (
+                <video className="absolute inset-0 h-full w-full object-cover" src={video} autoPlay muted loop playsInline preload="metadata" />
+              )}
+              </>
             ) : (
+              <MitHochkant hochkant={hochkant}>
               <img
                 src={image}
                 alt=""
-                decoding="async"
+                decoding={stand ? 'sync' : 'async'}
+                {...merkmal}
                 className="absolute right-0 top-1/2 max-w-none -translate-y-1/2"
                 style={{
                   // Ueber die Hoehe bemessen, Breite folgt dem Seitenverhaeltnis. Nach unten
@@ -249,7 +303,9 @@ const PhotoBackdrop: React.FC<PhotoBackdropProps> = ({ image: angefragt, classNa
                   WebkitMaskImage: EDGE_FADE,
                 }}
               />
+              </MitHochkant>
             )}
+            </div>
             {/* Mit `mobil` gelten die drei Desktop-Ebenen erst ab 1024 px, darunter der mobile Schleier (siehe `mobil`). */}
             <div className={`absolute inset-0 bg-gradient-to-b from-white/75 via-white/[0.18] to-white/45 ${mobil ? 'max-lg:hidden' : ''}`} />
             <div className={`absolute inset-0 ${GUARD[textGuard].klasse} ${mobil ? 'max-lg:hidden' : ''}`} />
@@ -261,6 +317,7 @@ const PhotoBackdrop: React.FC<PhotoBackdropProps> = ({ image: angefragt, classNa
           </motion.div>
         )}
       </AnimatePresence>
+      </div>
       </div>
       {/* `stehend`, unter 1024 px: Auslauf ins Weiss an Ober- und Unterkante. Ausserhalb der stehenden Flaeche, damit er
           mit der Sektion scrollt und beim Durchscrollen nicht als Band hinter den Karten steht. `white/0` statt

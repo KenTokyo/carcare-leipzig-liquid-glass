@@ -18,6 +18,8 @@ const DEFAULT_CARD_BG = '/assets/carcare-hero-workshop.webp';
 
 /** Animierte CarCare-Marke fuer das Logo-Badge. */
 const logoMarkVideoSrc = '/assets/carcare-center-mark-animated.mp4';
+/** Erstes Bild des Videos wie in Navbar und Fusszeile. Ohne es bliebe das Badge leer, bis das Video geladen ist (seit 2026-12-29). */
+const logoMarkStandbildSrc = '/assets/carcare-center-mark-standbild.webp';
 
 /** Reihenfolge im Array = Stapel-Reihenfolge (Index 0 liegt zuunterst). */
 const groups: TargetGroup[] = [
@@ -446,6 +448,7 @@ const TargetGroupCards: React.FC = () => {
                     <span className="mt-auto flex h-11 w-11 shrink-0 items-center justify-center self-end overflow-hidden rounded-xl bg-white p-1.5 shadow-sm ring-1 ring-gray-200 [@media(min-width:1024px)_and_(max-height:1000px)]:hidden lg:h-14 lg:w-14">
                       <video
                         src={logoMarkVideoSrc}
+                        poster={logoMarkStandbildSrc}
                         className="h-full w-full object-contain"
                         autoPlay
                         loop

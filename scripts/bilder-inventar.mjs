@@ -167,12 +167,17 @@ if (probleme.length) {
 /* 2. Funde zu Stellen verdichten                                      */
 /* ------------------------------------------------------------------ */
 const basisHost = new URL(basis).host;
+/**
+ * Zweite Fassung eines Fotos: als AVIF (Kopffoto der Startseite) oder als Ausschnitt fuers Handy (`…-hochkant.avif`,
+ * data/seitenfotos.ts). Es ist dasselbe Foto, also dieselbe Stelle und Nummer.
+ */
+const ZWEITFASSUNG = /(-hochkant)?\.avif$/;
 /** Lokal unter /assets/ -> Pfad darunter („kacheln/x.webp“); andere lokale Pfade behalten ihr „/“; extern -> URL. */
 const normalisiere = (u) => {
   if (!u || u.startsWith('data:')) return null;
   const x = new URL(u, basis);
   if (x.host !== basisHost) return u;
-  const p = decodeURIComponent(x.pathname);
+  const p = decodeURIComponent(x.pathname).replace(ZWEITFASSUNG, '.webp');
   return p.startsWith('/assets/') ? p.slice('/assets/'.length) : p;
 };
 const pfadVon = (datei) => (datei.startsWith('/') ? path.join(wurzel, 'public', datei) : path.join(ASSETS, datei));
@@ -424,7 +429,7 @@ for (const q of quellDateien) {
     ...[...inhalt.matchAll(/\/assets\/([\w\-./]+\.(?:webp|png|jpe?g|svg|gif|avif|mp4|webm))/g)].map((m) => m[1]),
     ...[...inhalt.matchAll(/kachel\('([^']+)'\)/g)].map((m) => `kacheln/${m[1]}.webp`),
     ...[...inhalt.matchAll(/https:\/\/images\.unsplash\.com\/[^'"\s)`]+/g)].map((m) => m[0]),
-  ];
+  ].map((t) => t.replace(ZWEITFASSUNG, '.webp'));
   for (const t of treffer) {
     if (!imCode.has(t)) imCode.set(t, new Set());
     imCode.get(t).add(rel);
@@ -436,7 +441,8 @@ const bekannt = motive.bekannt ?? {};
 const nichtGesehenAlle = [...imCode].filter(([d]) => !gesehen.has(d));
 const nichtGesehen = nichtGesehenAlle.filter(([d]) => !bekannt[d]);
 const nichtGesehenBekannt = nichtGesehenAlle.filter(([d]) => bekannt[d]);
-const unbenutzt = imOrdner.filter((d) => !gesehen.has(d) && !imCode.has(d));
+const benutzt = (d) => gesehen.has(d) || imCode.has(d);
+const unbenutzt = imOrdner.filter((d) => !benutzt(d) && !(ZWEITFASSUNG.test(d) && benutzt(d.replace(ZWEITFASSUNG, '.webp'))));
 const fehlend = [...gesehen].filter(istLokal).filter((d) => !fs.existsSync(pfadVon(d)));
 const ohneMotiv = [...new Set(zeilen.map((z) => z.datei).filter(Boolean))].filter((d) => !motive.dateien[d]);
 const verwaisteMotive = Object.keys(motive.dateien).filter((d) => istLokal(d) && !imOrdner.includes(d));

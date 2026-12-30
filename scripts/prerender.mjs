@@ -4,8 +4,8 @@
 // speichert das fertig gerenderte HTML pro Route als statische Datei.
 // So sehen JS-lose KI-/Suchmaschinen-Crawler Inhalt + Meta + JSON-LD im initialen HTML.
 //
-// Kein Eingriff in den App-Code: Der Client-Boot (createRoot) bleibt unverändert;
-// die vorgerenderte HTML ist nur der statische Fallback für Crawler.
+// Seit 2026-12-29 sieht auch der Besucher dieses HTML, bis die App es übernimmt (scripts/lib/erst-der-inhalt.mjs,
+// lib/erstaufbau.ts). Nur die 404.html ist weiter allein für Leser ohne JavaScript da.
 //
 // Fehlerverhalten: Der Prerender darf einen (Vercel-)Deploy NICHT blockieren. Schlägt
 // er fehl (z. B. Chromium startet nicht), läuft der Deploy mit der normalen Client-SPA
@@ -16,16 +16,18 @@
 // im Vercel-Build). Lokal kann via PUPPETEER_EXECUTABLE_PATH ein System-Chrome
 // verwendet werden, um den Download zu sparen.
 
-import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, resolve, join } from 'node:path';
 import { preview } from 'vite';
 import puppeteer from 'puppeteer';
 import { getRoutes } from './routes.mjs';
+import { DIST_ORDNER, MIT_ENTWUERFEN } from './lib/dist-ordner.mjs';
+import { HERAUSLOESEN, startskript } from './lib/erst-der-inhalt.mjs';
 import { SUCH_AUSZUG, entdopple, pruefeSuchindex } from './lib/suchindex.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const distDir = resolve(root, 'dist');
+const distDir = resolve(root, DIST_ORDNER);
 const PORT = 4319;
 /**
  * Harter Abbruch statt Warnung.
@@ -103,13 +105,65 @@ async function autoScroll(page) {
   await new Promise((r) => setTimeout(r, 350));
 }
 
+const START = '/';
+/** Was vor der App in welcher Reihenfolge lädt, je Art der Seite (lib/erst-der-inhalt.mjs). `null`: Der Inhalt bleibt nicht stehen. */
+const artVon = (route) => (route === SEITE_404 ? null : route === START ? 'start' : /^\/wissen(\/|$)/.test(route) ? 'wissen' : 'seite');
+
+/**
+ * Der Besucher sieht den Snapshot. Nichts darf darin halb eingeblendet sein: Bis 2026-12-29 fehlten auf jeder Wissensseite 5 bis 8
+ * Blöcke, solange die App nicht da war. Die Seite zeichnet sich deshalb gleich im Endzustand (`__CC_STANDBILD__`,
+ * lib/erstaufbau.ts). Was trotzdem erst einblendet, wenn es im Fenster steht, wird hier noch einmal hineingeholt. Bleibt etwas
+ * übrig, scheitert die Seite.
+ */
+async function allesSichtbar(page) {
+  const rest = await page.evaluate(async () => {
+    const offen = () => [...document.querySelectorAll('main [style*="opacity"]')].filter((e) => parseFloat(e.style.opacity) < 1);
+    for (let i = 0; i < 60 && offen().length; i += 1) {
+      offen()[0].scrollIntoView({ block: 'center', behavior: 'instant' });
+      await new Promise((r) => { setTimeout(r, 50); });
+    }
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    await new Promise((r) => { setTimeout(r, 150); });
+    return offen().map((e) => e.dataset.auftritt ?? e.outerHTML.slice(0, 80));
+  });
+  if (rest.length) throw new Error(`${rest.length} Blöcke bleiben unsichtbar: ${rest.slice(0, 5).join(', ')}`);
+}
+
+/**
+ * Dasselbe außerhalb des Wissensbereichs. Dort ist manches mit Absicht unsichtbar (zugeklappte Karten, spätere Schritte der
+ * Abläufe), deshalb gilt: Nichts bewegt sich mehr, nichts steht halb eingeblendet da, und was einen Auftritt hat, hatte ihn. Die
+ * Karten der Abläufe federn dem Scrollen nach, auch wenn Animationen abgeschaltet sind; bis 2026-12-29 standen sie im HTML mit 67
+ * und 33 Prozent Deckkraft übereinander.
+ */
+async function stehtStill(page) {
+  const halb = await page.evaluate(async () => {
+    const stand = () => [...document.querySelectorAll('#root [style]')].map((e) => e.getAttribute('style')).join('|');
+    let vorher = '';
+    for (let i = 0; i < 40 && vorher !== stand(); i += 1) {
+      vorher = stand();
+      await new Promise((r) => { setTimeout(r, 200); });
+    }
+    if (vorher !== stand()) return ['die Seite kommt in 8 s nicht zur Ruhe'];
+    const deckt = (e) => parseFloat(e.style.opacity);
+    return [...document.querySelectorAll('#root [style*="opacity"]')].filter((e) => deckt(e) < 1 && (deckt(e) > 0 || e.closest('[data-auftritt]') === e)).map((e) => e.outerHTML.slice(0, 120));
+  });
+  if (halb.length) throw new Error(`${halb.length} Blöcke nicht im Endzustand: ${halb.slice(0, 5).join(', ')}`);
+}
+
 async function run() {
   if (!existsSync(join(distDir, 'index.html'))) {
     bail('dist/index.html fehlt – `vite build` hat keinen Output erzeugt.');
   }
+  // Ein zweiter Lauf ueber dasselbe dist/ faende dort die fertige Startseite statt der leeren Vorlage (siehe `startseite` unten).
+  if (readFileSync(join(distDir, 'index.html'), 'utf8').includes('<script data-inhalt-steht')) {
+    console.error('[prerender] dist/ ist schon vorgerendert. Neu bauen: npm run build');
+    process.exit(1);
+  }
 
   let server;
   try {
+    // Hier zeichnet immer die App selbst, nie ein älterer Snapshot (Vorschau-Plugin in vite.config.ts).
+    process.env.CC_PRERENDER = '1';
     server = await preview({ root, preview: { port: PORT, strictPort: true } });
   } catch (err) {
     bail(`Vorschau-Server konnte nicht starten: ${err.message}`);
@@ -168,6 +222,12 @@ async function run() {
   const failed = [];
   /** Auszuege fuer die globale Suche, je Route einer (scripts/lib/suchindex.mjs). */
   const suchSeiten = [];
+  /**
+   * DIE STARTSEITE WIRD ZULETZT GESCHRIEBEN (2026-12-29). Der Vorschau-Server gibt jeder Route `dist/index.html` als
+   * Ausgangsseite. Bis dahin muss das die leere Vorlage aus dem Bau bleiben: In der fertigen Startseite steht der Inhalt,
+   * bevor die App laeuft, und der Prerender hielte sie fuer die fertig gezeichnete Unterseite.
+   */
+  let startseite = null;
   try {
     for (const route of [...routes, SEITE_404]) {
       const page = await browser.newPage();
@@ -188,15 +248,17 @@ async function run() {
       // den Prozess bei unbehandelten Rejections. Dieser Griff haelt sie behandelt,
       // ohne dem Rennen etwas zu nehmen.
       seitenfehler.catch(() => {});
+      const art = artVon(route);
       try {
         // Preloader im Prerender hart aus. `evaluateOnNewDocument` laeuft VOR allen
         // Seitenskripten — also auch vor dem Inline-Script in index.html, das sonst
         // `html.cc-preloading` setzen wuerde. Folge waere ein deckendes Overlay im
         // Snapshot und ein `autoScroll()`, das die whileInView-Reveals hinter einer
         // Blende auslaesst.
-        await page.evaluateOnNewDocument(() => {
+        await page.evaluateOnNewDocument((standbild) => {
           window.__CC_NO_PRELOADER__ = true;
-        });
+          window.__CC_STANDBILD__ = standbild;
+        }, art !== null);
         await page.goto(`${base}${route}`, { waitUntil: 'domcontentloaded', timeout: 30000 });
         // Warten bis die App gerendert hat: #root hat Inhalt UND JSON-LD ist da.
         // Gegen `seitenfehler` gerennt, damit ein Renderfehler nicht als Zeitueberschreitung
@@ -214,6 +276,8 @@ async function run() {
           seitenfehler,
         ]);
         await autoScroll(page);
+        if (art === 'wissen') await allesSichtbar(page);
+        else if (art) await stehtStill(page);
 
         // Suchindex: aus derselben, fertig gerenderten und durchgescrollten Seite, die gleich als
         // HTML gespeichert wird. `u` aus der Routenliste, nicht aus `location` — so passt der
@@ -224,35 +288,34 @@ async function run() {
         // (Stellen-Pop-up auf /karriere). Der Snapshot hielt das Pop-up mitten in seiner Einblend-Animation fest
         // (Deckkraft 0,22), und weil der Flash-Guard unten nur #root leert, blieb die Kopie beim Besucher fuer immer
         // stehen: nicht schliessbar, fing Taps ab, Layout-Sprung 0,14 bei 1024 × 700 (`npm run cls`). Deshalb uebernimmt
-        // der Snapshot aus <body> nur, was die Vorlage `index.html` dort hat (`#cc-boot`, `#root`), dazu Skripte ohne
-        // Guard-Kennung. Alte Guards fliegen mit raus: Ab der zweiten Route laedt der Prerender den Startseiten-Snapshot
-        // als SPA-Ersatz und serialisierte dessen Guard mit (bis 2026-10-16 auf 28 Seiten doppelt). Wer der Vorlage ein
-        // weiteres Element direkt in <body> gibt, traegt seine id hier ein, sonst fehlt es im ausgelieferten HTML.
+        // der Snapshot aus <body> nur, was die Vorlage `index.html` dort hat (`#cc-boot`, `#root`), dazu Skripte. Wer der
+        // Vorlage ein weiteres Element direkt in <body> gibt, traegt seine id hier ein, sonst fehlt es im ausgelieferten HTML.
         const entfernt = await page.evaluate(() => {
           const VORLAGE = new Set(['root', 'cc-boot']);
           const weg = [];
           for (const el of [...document.body.children]) {
-            if (VORLAGE.has(el.id)) continue;
-            const istGuard = el.hasAttribute('data-prerender-guard');
-            if (el.tagName === 'SCRIPT' && !istGuard) continue;
-            if (!istGuard) weg.push(`${el.tagName.toLowerCase()}${el.getAttribute('aria-label') ? `[${el.getAttribute('aria-label')}]` : el.id ? `#${el.id}` : ''}`);
+            if (VORLAGE.has(el.id) || el.tagName === 'SCRIPT') continue;
+            weg.push(`${el.tagName.toLowerCase()}${el.getAttribute('aria-label') ? `[${el.getAttribute('aria-label')}]` : el.id ? `#${el.id}` : ''}`);
             el.remove();
           }
           return weg;
         });
+        // REINER SCHMUCK OHNE INHALT (2026-12-29): Was `data-prerender="ohne"` traegt, bleibt im Snapshot leer. Im Wissensbereich
+        // liegt hinter jedem Abschnitt dasselbe Foto noch einmal gross und durchscheinend. Im statischen HTML liesse es der
+        // Browser alle auf einmal laden, bevor die App uebernimmt; sie laedt jedes erst, wenn sein Abschnitt ins Bild kommt.
+        await page.evaluate(() => document.querySelectorAll('[data-prerender="ohne"]').forEach((el) => el.replaceChildren()));
+        // Geschlossene FAQ-Antworten verbirgt erst der Browser des Besuchers. Mit `hidden` im HTML warfen KI-Leser sie weg (check-faq-html).
+        await page.evaluate(() => document.querySelectorAll('.cc-faq-antwort > [hidden]').forEach((el) => el.removeAttribute('hidden')));
         if (entfernt.length) console.log(`[prerender] ${route}: ausserhalb von #root entfernt (Laufzeit-Reste): ${entfernt.join(', ')}`);
 
+        // Der Inhalt bleibt stehen, bis die App ihn übernimmt (lib/erst-der-inhalt.mjs).
+        // Nur die 404.html leert ihr `#root` sofort (Flash-Guard, bis 2026-12-29 auf fast jeder Seite): Für sie lohnt der Aufwand nicht,
+        // und ohne ihn sähe man kurz den Snapshot, der dann verschwindet und neu einblendet. Leser ohne JavaScript behalten den Inhalt.
+        const skripte = art
+          ? await startskript(await page.evaluate(HERAUSLOESEN, art), art)
+          : { kopf: '', ende: '<script data-prerender-guard>var r=document.getElementById("root");if(r)r.replaceChildren();</script>' };
         let html = await page.content();
-        // Flash-Guard: leert #root synchron VOR dem Client-Mount. Sonst sehen Nutzer
-        // (JS an) kurz das prerenderte DOM, das createRoot danach komplett verwirft und
-        // neu aufbaut -> sichtbarer Doppel-Flash + erneute Einblend-Animationen.
-        // Nach dem Leeren rendert React in ein leeres #root wie bisher (blank -> render),
-        // also identisch zum aktuellen Live-Verhalten. Crawler ohne JS führen das Script
-        // NICHT aus und behalten den vollständigen Inhalt für die Indexierung.
-        html = html.replace(
-          '</body>',
-          '<script data-prerender-guard>var r=document.getElementById("root");if(r)r.replaceChildren();</script></body>'
-        );
+        html = html.replace('</body>', () => `${skripte.ende}</body>`).replace('<link rel="stylesheet"', (link) => `${skripte.kopf}${link}`);
         // Laufzeit-Klassen aus dem <html>-Tag des Snapshots entfernen. Das sind Zustaende
         // aus DIESEM Headless-Lauf, die im ausgelieferten HTML nichts verloren haben:
         //
@@ -284,8 +347,10 @@ async function run() {
           }
         }
         const outPath = outPathFor(route);
+        const fertig = `<!DOCTYPE html>\n${html.replace(/^<!DOCTYPE html>/i, '').trimStart()}`;
         mkdirSync(dirname(outPath), { recursive: true });
-        writeFileSync(outPath, `<!DOCTYPE html>\n${html.replace(/^<!DOCTYPE html>/i, '').trimStart()}`);
+        if (route === START) startseite = fertig;
+        else writeFileSync(outPath, fertig);
         ok += 1;
         console.log(`[prerender] ok  ${route}`);
       } catch (err) {
@@ -299,6 +364,7 @@ async function run() {
     await browser.close();
     await closeServer();
   }
+  if (startseite) writeFileSync(outPathFor(START), startseite);
 
   console.log(`[prerender] Fertig: ${ok}/${routes.length + 1} Seiten als statisches HTML (${routes.length} Routen und 404.html).`);
   if (failed.length) {
@@ -314,7 +380,8 @@ async function run() {
   writeFileSync(join(distDir, 'suchindex.json'), index);
   // Kopie fuer den Dev-Server (der liefert `public/` aus, nicht `dist/`). In .gitignore wie
   // `public/sitemap.xml` — dort ist sie so aktuell wie der letzte Build.
-  writeFileSync(join(root, 'public', 'suchindex.json'), index);
+  // Mit Artikelentwürfen nicht: `public/` wandert in jeden Build, auch in den ohne Entwürfe.
+  if (!MIT_ENTWUERFEN) writeFileSync(join(root, 'public', 'suchindex.json'), index);
   const abschnitte = indexSeiten.reduce((n, x) => n + x.a.length, 0);
   const fragen = indexSeiten.reduce((n, x) => n + x.f.length, 0);
   console.log(`[prerender] Suchindex: ${indexSeiten.length} Seiten, ${abschnitte} Abschnitte, ${fragen} FAQ (${doppelt} Doppelte entfernt), ${(index.length / 1024).toFixed(0)} KB.`);

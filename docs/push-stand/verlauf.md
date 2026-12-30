@@ -5,6 +5,7 @@
 
 | Erzeugt | Branches | Neu auf GitHub | npm install | Hinweise |
 |---|---|---|---|---|
+| 30.12.2026, 02:22 | `main` | `abc1129` `80be075` (2) | nein | Konfiguration: .gitignore, tsconfig.json, vite.config.ts; neue Skripte: handyfotos, kopf-assets, startseite, seiten |
 | 29.12.2026, 13:53 | `main` | `0a9281a` `7d21980` (2) | nein | — |
 | 27.12.2026, 03:18 | `main` | `ac9efb2` `c8ff251` (2) | nein | — |
 | 25.12.2026, 21:14 | `main` | `a21efe4` (1) | nein | Konfiguration: .gitignore, vercel.json |

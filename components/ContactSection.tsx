@@ -29,7 +29,8 @@ const kindFromHash = (): RequestFormKind | null => {
 };
 
 const ContactSection: React.FC = () => {
-  const [active, setActive] = useState<RequestFormKind>('schaden');
+  // Gleich der Reiter aus der Adresse, nicht erst einer und dann der andere.
+  const [active, setActive] = useState<RequestFormKind>(() => kindFromHash() ?? 'schaden');
 
   useEffect(() => {
     const sync = () => {
@@ -58,7 +59,9 @@ const ContactSection: React.FC = () => {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-12">
+        {/* `data-reiter`: Im ausgelieferten HTML steht immer der erste Reiter. Nennt die Adresse einen anderen, bleibt die Stelle leer, bis
+            die App den richtigen zeigt (scripts/lib/erst-der-inhalt.mjs). */}
+        <div data-reiter className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-4">
             {/* Scroll-Anker mit Offset via scroll-mt (kein Layout-verzerrender -mt/pt-Hack mehr) */}
             <span id="contact-schaden" className="block h-0 scroll-mt-32" aria-hidden />

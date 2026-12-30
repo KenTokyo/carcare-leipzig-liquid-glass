@@ -1,4 +1,4 @@
-import React, { useLayoutEffect, useRef, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { motion, useScroll, useTransform, useSpring, useReducedMotion, MotionValue } from 'framer-motion';
 import { MapPin, Phone, Mail, Clock } from 'lucide-react';
 import { OEFFNUNG_ANZEIGE } from '../data/oeffnungszeiten';
@@ -6,8 +6,10 @@ import { GOOGLE_MAPS_ROUTE } from '../data/anfahrt';
 import { GUTSCHEIN_SEITE } from '../data/gutscheinAngebot';
 import { ExternMarke, externAttribute } from './ExternerLink';
 import KiMarke from './KiMarke';
+import { standSchon } from '../lib/erstaufbau';
 
 const logoMarkVideoSrc = '/assets/carcare-center-mark-animated.mp4';
+const logoMarkStandbildSrc = '/assets/carcare-center-mark-standbild.webp';
 /**
  * WEISSE Wortmarke fuer den dunklen Footer (2026-07-23). Bewusst PNG statt WebP: Die Datei hat
  * einen Alphakanal und harte Kanten — unsere WebP-Konvertierung laeuft verlustbehaftet (q82) und
@@ -61,6 +63,49 @@ const BEREICHE = [
  * den 3 : 1 fuer Grafiken, und eine Stufe leiser als der Text daneben.
  */
 const SYMBOL = 'shrink-0 text-blue-300/60';
+
+/**
+ * DAS FOTO WIRD ERST GEZEICHNET, WENN DAS SEITENENDE NAHT (2026-12-29). Passt die Fusszeile ins Fenster, also am Rechner und an hohen
+ * Handys (ab etwa 900 px, zum Beispiel 412 × 915), liegt sie von Anfang an fixiert im Fenster, ganz hinter dem Inhalt. Chrome
+ * zaehlte ihr Foto trotzdem als groesstes Element der Seite (LCP): auf der Startseite am hohen Handy nach 5,6 s statt des
+ * Kopffotos nach 2,2 s, auf allen Seiten ohne grosses Kopffoto auch am Rechner. Google rechnete mit dem spaeteren. Unsichtbar
+ * laedt es wie bisher mit. Drei Fensterhoehen vor dem Freilegen wird es entpackt und gezeigt, so ist es fertig, bevor man es
+ * sieht. Auf kurzen Seiten (Kontakt, Impressum am Rechner) ist das Ende schon beim Laden so nah, dort beginnt es mit dem ersten
+ * Scrollen. Wer schon vor der App gescrollt hat, sieht das Foto vielleicht gerade: Dann steht es sofort wieder da.
+ * Eigener Baustein, sonst zeichnete React die ganze Fusszeile neu. `npm run startseite` und `npm run seiten` pruefen das.
+ */
+const FussFoto: React.FC<{ fixiert: boolean; ende: React.RefObject<HTMLDivElement | null> }> = ({ fixiert, ende }) => {
+  const bildRef = useRef<HTMLImageElement>(null);
+  const [sofort] = useState(() => standSchon() && window.scrollY > 0);
+  const [endeNaht, setEndeNaht] = useState(sofort);
+  useEffect(() => {
+    const platz = ende.current;
+    if (!platz || sofort) return;
+    const auge = new IntersectionObserver((liste) => {
+      if (!liste.some((e) => e.isIntersecting)) return;
+      auge.disconnect();
+      const zeige = () => setEndeNaht(true);
+      bildRef.current?.decode().then(zeige, zeige);
+    }, { rootMargin: '0px 0px 300% 0px' });
+    const los = () => auge.observe(platz);
+    if (window.scrollY > 0 || platz.getBoundingClientRect().top < window.innerHeight) los();
+    else window.addEventListener('scroll', los, { once: true, passive: true });
+    return () => {
+      window.removeEventListener('scroll', los);
+      auge.disconnect();
+    };
+  }, [ende, sofort]);
+  return (
+    <img
+      ref={bildRef}
+      src={footerBgSrc}
+      alt=""
+      loading={sofort ? undefined : 'lazy'}
+      decoding={sofort ? 'sync' : 'async'}
+      className={`h-full w-full object-cover object-center${fixiert && !endeNaht ? ' invisible' : ''}`}
+    />
+  );
+};
 
 const Footer: React.FC = () => {
   const footerRef = useRef<HTMLElement>(null);
@@ -165,13 +210,7 @@ const Footer: React.FC = () => {
             Der dunkle Schleier haelt den Textkontrast auf dem bisherigen Niveau — ohne ihn
             waeren die hellen Bildpartien rechts zu hell fuer die kleine graue Schrift. */}
         <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-          <img
-            src={footerBgSrc}
-            alt=""
-            loading="lazy"
-            decoding="async"
-            className="h-full w-full object-cover object-center"
-          />
+          <FussFoto fixiert={fixiert} ende={spacerRef} />
           {/* 80 % und nicht weniger: gemessen. Bei 70 % hellte das helle Fahrzeug im rechten
               Bildteil den Grund auf rgb(62,67,74) auf — der graue Navigationstext landete damit
               bei Kontrast 3.93 und damit UNTER WCAG-AA (4.5). Mit 80 % liegt er wieder bei ~4.9.
@@ -211,6 +250,7 @@ const Footer: React.FC = () => {
                 <span className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-white p-1.5 ring-1 ring-white/20">
                   <video
                     src={logoMarkVideoSrc}
+                    poster={logoMarkStandbildSrc}
                     className="h-full w-full object-contain object-center"
                     autoPlay
                     loop

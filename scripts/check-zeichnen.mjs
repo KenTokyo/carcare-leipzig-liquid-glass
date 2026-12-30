@@ -7,6 +7,8 @@
 //   npm run zeichnen -- --url https://carcare-center.vercel.app   misst ein Deployment statt `dist/`
 //   npm run zeichnen -- --sichtbar            sichtbares Chrome-Fenster mit echter Grafikkarte (langsamer, nur ein Tab)
 //   npm run zeichnen -- --protokoll           Aufnahme jeder Position nach `output/zeichnen/`, nicht nur der Befunde
+//   npm run zeichnen -- --teil 1/3            jede dritte Route, eigener Port und Ordner (`output/zeichnen/teil-1/`): drei Teile
+//                                             nebeneinander brauchen rund 15 statt 25 bis 40 Minuten
 //
 // BRAUCHT ohne `--url` ein aktuelles `dist/` (`npm run build`), startet `vite preview` selbst. Bericht:
 // `output/zeichnen/bericht.md` (Gegenprobe: `gegenprobe.md`), Aufnahmen der Befunde daneben.
@@ -31,6 +33,8 @@
 //    Beschnitt auf Glas-, Video- oder `will-change`-Ebenen an, je Ebene eine in voller Groesse des Beschnitts. Gezaehlt
 //    wird die groesste Gruppe gleicher Groesse. Das ist die URSACHE, und sie ist auf jedem Rechner gleich, auch dort, wo
 //    das Budget (noch) reicht. Gemessen am 19.10.: vor dem Fix 16 bis 36 (Luecken auf dem Mac), danach 0.
+//    EINSCHRAENKUNG (2026-12-29, Windows 11, Chrome 150): Derselbe eingespielte Fehler bringt dort 14 Glasebenen mehr, aber
+//    keine einzige Maske. Zeigt die Eichung weder Luecke noch Masken, gibt es deshalb gar kein Urteil, nur am Mac.
 //    WARUM GLEICH GROSS: Die erste Fassung zaehlte jede grundlose seitengrosse Ebene und meldete auf 22 einfachen Seiten
 //    (Impressum, Kontakt, Wissen) „1 Maske“. Das war die Inhaltsebene des Seiten-Scrollers, die Chrome dort ohne Grund
 //    meldet. Eine einzelne echte Maske sieht genauso aus und bleibt damit ungezaehlt; sie allein sprengt kein Budget.
@@ -58,6 +62,8 @@
 //     Messflaeche, also „0 Befunde“. Jetzt bricht jede Messung ohne `main.site-main-shell` als MESSFEHLER ab, und ein
 //     Lauf mit Messfehlern endet mit Exit 2 statt mit einem Urteil. Die Pruefung wird nicht umgangen; gegen das
 //     Deployment dann spaeter erneut messen oder im eigenen Browser ansehen.
+//  UMGEKEHRT, ein Fehlalarm: Hat eine Seite in `main` keinen eigenen Grund (`bg-white` am ersten Kind), scheint das
+//     Tuerkis ueberall durch und zaehlt als Luecke. So am 2026-12-29 auf allen acht Seiten des Wissensbereichs.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -67,7 +73,10 @@ import { getRoutes } from './routes.mjs';
 import { startePreview } from './lib/preview-server.mjs';
 
 const wurzel = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const AUSGABE = path.join(wurzel, 'output', 'zeichnen');
+/** `--teil 2/3`: Bis 2026-12-29 leerten gleichzeitige Läufe einander den Ordner, einer brach deshalb ab. */
+const teil = /^([1-9])\/([1-9])$/.exec(process.argv[process.argv.indexOf('--teil') + 1] ?? '')?.slice(1).map(Number);
+if (process.argv.includes('--teil') && !(teil && teil[0] <= teil[1])) throw new Error('--teil erwartet eine Angabe wie 1/3');
+const AUSGABE = path.join(wurzel, 'output', 'zeichnen', teil ? `teil-${teil[0]}` : '');
 const FENSTER = [
   { name: '1440r', width: 1440, height: 790, dpr: 2, mobil: false, text: '1440 × 790 Retina (MacBook)' },
   { name: '1920', width: 1920, height: 945, dpr: 1, mobil: false, text: '1920 × 945 (Full HD maximiert)' },
@@ -87,7 +96,7 @@ const sichtbar = args.includes('--sichtbar');
 const protokoll = args.includes('--protokoll');
 const urlArg = args.includes('--url') ? args[args.indexOf('--url') + 1] : null;
 const nurRouten = args.filter((a) => a.startsWith('/'));
-const routen = gegenprobe ? ['/'] : nurRouten.length ? nurRouten : getRoutes().map((r) => r.path ?? r);
+const routen = (gegenprobe ? ['/'] : nurRouten.length ? nurRouten : getRoutes().map((r) => r.path ?? r)).filter((_, i) => !teil || i % teil[1] === teil[0] - 1);
 const warte = (ms) => new Promise((r) => setTimeout(r, ms));
 
 /**
@@ -298,7 +307,7 @@ const prozent = (x) => `${(x * 100).toFixed(1).replace('.', ',')} %`;
 const ebenenText = (e) => (e ? `${e.alle} Ebenen, ${e.seitengross} seitengroß, davon ${e.masken} Masken, ${e.weich} mit Weichzeichner` : 'Ebenenbaum fehlt');
 
 async function main() {
-  const vorschau = urlArg ? { basis: urlArg.replace(/\/$/, ''), stopp: () => {} } : await startePreview(4211);
+  const vorschau = urlArg ? { basis: urlArg.replace(/\/$/, ''), stopp: () => {} } : await startePreview(teil ? 4220 + teil[0] : 4211);
   // JE MESSSTRANG EIN EIGENER BROWSER mit genau einem Tab (2026-10-19): Drei Tabs in einem Browser lieferten fuer den
   // gerade nicht vorderen Tab ein Bild in falscher Groesse (756 × 469 statt 390 × 844) und damit eine Scheinluecke von
   // 48 %. Ein Hintergrund-Tab rastert ausserdem gedrosselt, genau das, was hier gemessen wird.
@@ -408,7 +417,7 @@ if (gegenprobe) {
   process.exit(0);
 }
 
-console.log(`[zeichnen] ${routen.length} Routen × ${fenster.length} Fenster. ${harte.length} harte Befunde, ${unbestaetigt.length} unbestätigte Lücken, ${hinweise.length} Hinweise. Bericht: output/zeichnen/bericht.md`);
+console.log(`[zeichnen] ${routen.length} Routen × ${fenster.length} Fenster. ${harte.length} harte Befunde, ${unbestaetigt.length} unbestätigte Lücken, ${hinweise.length} Hinweise. Bericht: ${path.relative(wurzel, AUSGABE)}${path.sep}bericht.md`);
 for (const b of befunde) console.log(`  ${b.bestaetigt ? 'HART' : 'unbestätigt'} ${b.art} ${b.route} @${b.fenster} y ${b.y}: ${b.art === 'Luecke' ? `${prozent(b.wert)} (nachgemessen ${prozent(b.wieder)})` : `${b.wert} Masken in Seitengröße`} · ${ebenenText(b.ebenen)}`);
 for (const h of hinweise) console.log(`  Hinweis ${h.route} @${h.fenster}: ${h.text}`);
 if (harte.length) process.exit(1);
@@ -417,7 +426,9 @@ if (messfehler.length) {
   process.exit(2);
 }
 if (!eichung.zeigt) {
-  console.log('[zeichnen] Ebenen in Ordnung. Für Lücken KEIN Urteil: Dieser Rechner zeigt den eingespielten Fehler nicht (Exit 2).');
+  console.log(eichung.masken < MASKEN_HART
+    ? '[zeichnen] KEIN Urteil, weder für Lücken noch für Masken: Der eingespielte Fehler hinterlässt auf diesem Rechner keine Spur. Am Mac wiederholen (Exit 2).'
+    : '[zeichnen] Ebenen in Ordnung. Für Lücken KEIN Urteil: Dieser Rechner zeigt den eingespielten Fehler nicht (Exit 2).');
   process.exit(2);
 }
 process.exit(0);

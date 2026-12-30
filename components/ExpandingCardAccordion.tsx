@@ -7,6 +7,7 @@ import GanzwortTitel from './GanzwortTitel';
 import { KARTEN_RAHMEN, KARTEN_UEBERGANG, KartenFenster, KartenLogo, KartenSchleier, useAkkordeonGeraet } from './akkordeonKarten';
 import { MOBIL_BEWEGUNG, STREIFEN, fokusSichtbar, mobilLage, mobilSchatten, useMobilAkkordeon, useZeigerAbsicht } from './akkordeonMobil';
 import type { BereichsAngabe } from '../data/services';
+import { standSchon } from '../lib/erstaufbau';
 
 /**
  * Ein Item des ExpandOnHover-Akkordeons. Bewusst minimal, damit sowohl
@@ -418,8 +419,10 @@ const ExpandingCardAccordion: React.FC<ExpandingCardAccordionProps> = ({ items, 
   // Aktiv (aufgeklappt): Desktop = horizontales Akkordeon (skiper52),
   // Mobile = vertikales Akkordeon (skiper53).
   const [active, setActive] = useState(0);
+  // Auf der Startseite steht das Akkordeon ohne Vorhang schon vor der App da und blendet dann nicht noch einmal ein (lib/erstaufbau.ts).
+  const auftritt = `karten-${items[0]?.id}`;
   // Glas-Plaketten erst nach der Einblendung des Akkordeons (2026-10-05, `sichtbar` in BereichsPlakette).
-  const [eingeblendet, setEingeblendet] = useState(false);
+  const [eingeblendet, setEingeblendet] = useState(() => standSchon(auftritt));
 
   // Geraet, Uebergang, Rahmen, Schleier und Logo teilen sich seit 2026-10-03 beide Akkordeons
   // (`akkordeonKarten.tsx`, dort die Begruendungen fuer Framer statt CSS und gegen reduced-motion).
@@ -468,7 +471,8 @@ const ExpandingCardAccordion: React.FC<ExpandingCardAccordionProps> = ({ items, 
     // Akkordeon: Mobile vertikal (skiper53, Hoehe springt, Bewegung per Transform), Desktop horizontal
     // (flex-grow animiert, skiper52). Kein horizontales Scrollen.
     <motion.div
-      initial={{ opacity: 0, y: 20 }}
+      data-auftritt={auftritt}
+      initial={standSchon(auftritt) ? false : { opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-60px' }}
       transition={{ duration: 0.5, ease: 'easeOut' }}

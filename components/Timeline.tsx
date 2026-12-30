@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { ACHSE, ACHSE_DAUER, ACHSE_KURVE, KARTE, PUNKT, SICHTFELD, SPALTEN, punktVerzoegerung } from './ablaufAnimation';
+import { standSchon } from '../lib/erstaufbau';
 
 /**
  * Zeitstrahl fuer Unternehmensstationen (Backlog R1).
@@ -100,7 +101,8 @@ const Timeline: React.FC<{ stations: TimelineStation[] }> = ({ stations }) => {
           Der beobachtete Traeger behaelt seine Flaeche; nur die Kinder skalieren. */}
       <motion.div
         aria-hidden="true"
-        initial="ruhe"
+        data-auftritt="zeitachse"
+        initial={standSchon('zeitachse') ? 'an' : 'ruhe'}
         whileInView="an"
         viewport={SICHTFELD}
         className="pointer-events-none absolute left-[1.375rem] top-0 h-full w-px xl:left-0 xl:top-1/2 xl:h-px xl:w-full"
@@ -129,7 +131,8 @@ const Timeline: React.FC<{ stations: TimelineStation[] }> = ({ stations }) => {
             <motion.li
               key={station.title}
               // Beobachtet wird DIESES Element — es hat immer eine Flaeche.
-              initial="ruhe"
+              data-auftritt={`station-${idx}`}
+              initial={standSchon(`station-${idx}`) ? 'an' : 'ruhe'}
               whileInView="an"
               viewport={SICHTFELD}
               className="relative flex items-start gap-4 xl:grid xl:min-h-[26rem] xl:grid-rows-[1fr_0_1fr] xl:gap-0"
