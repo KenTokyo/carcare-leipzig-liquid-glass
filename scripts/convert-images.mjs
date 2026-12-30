@@ -31,6 +31,14 @@ const QUELL_FORMATE = new Set(['.png', '.jpg', '.jpeg']);
 const args = process.argv.slice(2);
 const force = args.includes('--force');
 const replace = args.includes('--replace');
+/**
+ * ZWEITE FASSUNG ALS AVIF (2026-12-29): nur das Kopffoto der Startseite fuers Handy. Es ist dort das groesste Element, und auf
+ * einer schwachen Leitung zaehlt jedes Kilobyte: 178 statt 382 KB, am Telefon nicht zu unterscheiden (Vergleich und Messung:
+ * docs/startseite-ladezeit/tasks/2026-12-29-startseite-ladezeit-tasks.md, Phase 2). Browser ohne AVIF nehmen weiter das WebP.
+ * ⚠️ Wer das Foto tauscht, tauscht beide Dateien, sonst sehen Handys das alte. `npm run startseite` vergleicht sie.
+ */
+const AUCH_AVIF = new Set(['hero-leipzig-carcare-mobile.webp']);
+const AVIF = { quality: 50, effort: 6, chromaSubsampling: '4:2:0' };
 const maxArg = args.find((a) => a.startsWith('--max='));
 const MAX_BREITE = maxArg ? Number(maxArg.split('=')[1]) : 2400;
 const zielOrdner = args.find((a) => !a.startsWith('--')) ?? 'public/assets';
@@ -111,6 +119,7 @@ for (const quelle of dateien) {
     const breite = (meta.orientation ?? 1) >= 5 ? meta.height : meta.width;
     // Nur verkleinern, nie hochskalieren.
     if (breite && breite > MAX_BREITE) bild.resize({ width: MAX_BREITE, withoutEnlargement: true });
+    if (AUCH_AVIF.has(basename(ziel))) await bild.clone().avif(AVIF).toFile(ziel.replace(/\.webp$/, '.avif'));
     await bild.webp({ quality: 82, effort: 6 }).toFile(ziel);
     const nachher = (await stat(ziel)).size;
 

@@ -8,8 +8,11 @@ import { GUTSCHEIN_ZIEL, alsVorauswahl, type GutscheinVorauswahl } from '../../d
 
 // Formular erst bei Bedarf (R35): 26 KB min / 9,4 KB gzip lagen im Haupt-Bundle jeder Seite. Vorgeladen wird, sobald
 // jemand auf einen Gutschein-Knopf zeigt, ihn beruehrt oder fokussiert, damit das Fenster ohne Wartezeit aufgeht.
-const formularLaden = () => import('./GutscheinFormular');
-export const GutscheinFormular = lazy(formularLaden);
+let geladen: typeof import('./GutscheinFormular').default | null = null;
+export const formularLaden = () => import('./GutscheinFormular').then((paket) => { geladen = paket.default; return paket; });
+const GutscheinFormular = lazy(formularLaden);
+/** Das Formular ohne den Umweg ueber `lazy`, wenn es schon da ist: `lazy` zeigte auch dann fuer einen Augenblick den Platzhalter. */
+export const geladenesFormular = () => geladen ?? GutscheinFormular;
 /** Vorladen ohne Konsolenfehler: Scheitert es, laedt `lazy` beim Oeffnen erneut, und `FormularGrenze` faengt es ab. */
 export const gutscheinVorladen = () => { formularLaden().catch(() => { /* siehe FormularGrenze */ }); };
 

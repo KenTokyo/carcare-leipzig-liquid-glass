@@ -14,6 +14,7 @@ import GeschaeftskundenFelder from './formulare/GeschaeftskundenFelder';
 import BewerbungFelder from './formulare/BewerbungFelder';
 import type { FormFieldsByKind } from './formulare/felder';
 import { RequestFormKind } from '../types';
+import { standSchon } from '../lib/erstaufbau';
 
 interface RequestFormProps {
   kind: RequestFormKind;
@@ -235,7 +236,8 @@ const RequestFormInhalt: React.FC<RequestFormProps> = ({ kind, vorauswahl }) => 
   return (
     <motion.div
       key={kind}
-      initial={{ opacity: 0, y: 12 }}
+      data-auftritt={`formular-${kind}`}
+      initial={standSchon(`formular-${kind}`) ? false : { opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.35 }}
       className="rounded-3xl border border-gray-100 bg-gray-50/70 p-6 md:p-10"
@@ -392,7 +394,9 @@ Mit freundlichen Grüßen
                   : 'Anfrage absenden'}
             </button>
             {!versandMoeglich ? (
-              <p className="text-[11px] leading-relaxed text-gray-700">
+              // `data-ohne-versand`: Vor der App weiss niemand, ob der Versand bereit ist. Bis sie da ist, bleibt der Satz unsichtbar
+              // (scripts/lib/erst-der-inhalt.mjs), sonst laese man ihn sekundenlang, obwohl er meist nicht stimmt.
+              <p data-ohne-versand className="text-[11px] leading-relaxed text-gray-700">
                 <span className="font-semibold text-gray-950">
                   {kind === 'bewerbung' ? 'Bewerbungen' : 'Anfragen'} nehmen wir derzeit telefonisch oder per E-Mail entgegen.
                 </span>{' '}

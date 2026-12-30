@@ -127,6 +127,7 @@
 //     laeuft in einem eigenen Browser: Im gemeinsamen fehlte die Marke danach noch in 2 von 4 Laeufen ganz.
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { DIST_ORDNER } from './lib/dist-ordner.mjs';
 import fs from 'node:fs';
 import puppeteer from 'puppeteer';
 import { transform } from 'esbuild';
@@ -174,7 +175,7 @@ const FEHLER_CSS = '[data-akk-offen]{transition:height 600ms ease !important;-we
   + '#stimmen [data-akk-offen="false"]:nth-child(even) [data-akk="bild"] img{left:0 !important;top:0 !important;width:100% !important;height:100% !important}';
 const KATEGORIEN = { UpdateLayoutTree: 'Stil', Layout: 'Layout', Paint: 'Malen', PrePaint: 'Malen', Layerize: 'Ebenen', Commit: 'Ebenen', FireAnimationFrame: 'Skript', EventDispatch: 'Skript' };
 
-if (!fs.existsSync(path.join(wurzel, 'dist', 'index.html'))) {
+if (!fs.existsSync(path.join(wurzel, DIST_ORDNER, 'index.html'))) {
   console.error('[akkordeon] dist/ fehlt, bitte zuerst `npm run build`.');
   process.exit(1);
 }

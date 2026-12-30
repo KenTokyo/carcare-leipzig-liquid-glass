@@ -107,6 +107,33 @@
 - `-- --gegenprobe`; Bericht `output/cls/bericht.md`
 - Wann: nach Änderungen an Komponenten, die nach dem ersten Bild messen oder umschalten (Fußzeile, Pop-ups, Portale), an `scripts/prerender.mjs`; vor jedem Livegang
 
+## `npm run startseite`
+
+- Die Startseite, bis die App sie übernimmt (`scripts/lib/erst-der-inhalt.mjs`, `lib/erstaufbau.ts`), eigener kleiner Server mit Brotli, `Content-Length` und Haltbarkeit wie im Netz (`scripts/lib/messserver.mjs`); rund 30 s, einzelne Teile: `-- ladezeit,foto,vorhang,tausch,bedienung`
+- **Ladezeit:** Handy 393 × 780, dpr 2,75, 1,6 MBit/s, 150 ms, CPU 4×, leerer Zwischenspeicher, drei Läufe zugleich (über der Grenze sechs), es zählt der mittlere. Hart: größtes Element ≤ 2,5 s und das Kopffoto, eine Fassung, einmal geladen; die App und alles andere erst danach. „Vorhang offen“ steht nur in der Ausgabe
+- **Vorhang:** deckt neun Punkte im Fenster, zeigt dieselbe Datei wie die Seite dahinter, dahinter zeichnet der Browser nichts sonst; mit der App dieselbe Dauer wie früher; danach Kopf voll zu sehen, Videos laufen, Seite rollt; zweiter Aufruf ohne Vorhang; **ohne App geht er auf**, und der Inhalt ist lesbar
+- **Tausch ohne Vorhang** (`?preloader=0`, Handy und Rechner, oben und an sieben Abschnitten): alles im Fenster bleibt Bild für Bild, wie und wo es war (`scripts/lib/tausch-beobachten.mjs`), Abschnitte stehen vor und mit der App 88 px unter dem Rand, die App liefert kein größeres Element nach
+- **Bedienung vor der App:** „Termin anfragen“, Menü oder Suche, geschlossene Karte; neu geladen mitten im Ablauf (gleiche Stelle, richtiger Schritt); Schrift oder Kopffoto kommt nie an; Schrift 0,7 s später (der Text wartet auf sie, sonst springt er um); Ende der Seite 0,8 s nach der Gestaltung (der Browser zeichnet nicht schon vorher, sonst lüden alle Fotos neben dem großen)
+- Die App bleibt auf dem Server liegen, bis die Prüfung sie freigibt (`starteBuehne`), keine feste Verspätung
+- **Zwei weitere Fenster:** hohes Handy (412 × 915), dort liegt die Fußzeile von Anfang an verdeckt hinter dem Inhalt, und ihr Foto zählte bis 2026-12-29 als größtes Element; Tablet quer (1180 × 820), dort öffnete ein früher Tipp auf eine Karte gleich die Unterseite
+- `-- --gegenprobe` baut 14 Fehler ins HTML ein; `ORDNER=<alter Build> npm run startseite` misst einen anderen Stand (der vor dem 2026-12-29 fällt mit über 40 Funden durch, größtes Element 11,9 s)
+- Im `postbuild` prüft `scripts/check-erster-inhalt.mjs` dazu das HTML jeder Seite: Sie behält ihren Inhalt, nur die `404.html` leert ihn (Flash-Guard); die App lädt nicht schon im `<head>`; ein Skript vor der Gestaltung verbirgt den Text, bis das Startskript läuft; kein Bild und kein Video lädt, bevor es dran ist; jedes Foto hinter einer Seite hat seinen Ausschnitt fürs Handy. Gegenprobe: `node scripts/check-erster-inhalt.mjs --gegenprobe`, 14 eingebaute Fehler
+- Misst nur in Chrome und nur nachgestellt: Nach dem Hochladen zählt PageSpeed Insights gegen die Live-Adresse
+- Der Vorhang im Einzelnen (Bilder je Zeitpunkt, Schalter `?preloader=1`): `npm run verify-preloader -- <Adresse>`, braucht eine laufende Vorschau
+- **Kopffoto tauschen:** `npm run images` erzeugt AVIF und WebP, beide ersetzen; der Vorhang nimmt von selbst die Datei, die der Browser im Kopf wählt
+
+## `npm run seiten`
+
+- Alle übrigen Seiten (29), bis die App sie übernimmt, mit demselben kleinen Server wie `npm run startseite`; welche, steht in `dist/sitemap.xml`, eine neue Seite ist also von selbst dabei. Knapp zwei Minuten, einzelne Teile: `-- ladezeit,fotos,tausch,bildpunkte,bedienung`, einzelne Seiten: `-- tausch /kontakt`
+- **Ladezeit:** Handy und Netz wie bei `npm run startseite`, je Seite ein Lauf, über der Grenze drei weitere, mindestens die Hälfte muss darunter liegen. Hart: größtes Element ≤ 2,5 s und vor der App; es ist das Foto hinter der Seite, in der leichten Fassung, einmal geladen, nicht vor der Schrift; die App erst danach. Kontakt, Karriere, Impressum, Datenschutz und der Wissensbereich haben kein Foto dahinter, dort ist es der Text. „Foto ganz eingeblendet“ steht nur in der Ausgabe
+- **Fotos:** der Hochkant-Ausschnitt fürs Handy zeigt dasselbe wie das ganze Foto, ist breit genug und wirklich leichter
+- **Tausch:** Handy und Rechner, ganz oben auf jeder Seite, bei jeder Art von Baustein (`data-auftritt`), am Seitenende und bei Links auf einen Abschnitt: Alles im Fenster bleibt Bild für Bild, wie und wo es war, die Seite rollt nicht und wird nicht höher, das Foto blendet weiter ein und fällt nicht zurück. `-- tausch --alles` prüft jede Fensterhöhe jeder Seite (rund fünf Minuten, nach größeren Umbauten)
+- **Bildpunkte:** an sieben Stellen dasselbe Punkt für Punkt, ohne Videos
+- **Bedienung vor der App:** frühe Tipps, Bewerbung und Gutschein ausfüllen (mehrere Felder, Auswahl, Anhang, Eingabetaste), Reiter auf `/kontakt`, Abschnitte, Neuladen; Schrift, Foto oder App kommt spät oder nie; auf der zweiten Seite des Besuchs wartet die App nicht auf das Foto; wer wiederkommt, sieht den Inhalt vor dem Startskript, und Chrome zählt dabei keinen Layout-Sprung (Rechner, auch Startseite und Wissensbereich)
+- `-- --gegenprobe` baut 17 Fehler ins HTML ein; `ORDNER=<alter Build> npm run seiten` misst einen anderen Stand
+- **Foto hinter einer Seite tauschen:** danach `npm run handyfotos`, sonst sehen Handys das alte. Ein neues Foto gehört in `data/seitenfotos.ts`, sonst bricht der Build ab
+- Fallen beim Vergleich von Bildpunkten (2026-12-29): Chromes laufende Aufzeichnung lässt Bilder aus, auch das letzte vor der App, deshalb eine eigene Aufnahme als Grundlage. Animationen, die am Scrollen hängen, gelten immer als laufend
+
 ## `npm run zeichnen`
 
 - **Zeichenlücken:** Stellen, an denen der Browser Seiteninhalt nicht zeichnet (sieht kein anderes Werkzeug)

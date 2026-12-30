@@ -5,6 +5,7 @@ import { stimmen, type Stimme, type StimmenBereich, type StimmenFoto } from '../
 import { HERKUNFT_TEXT, herkunftVon, istGeklaert } from '../data/bildherkunft';
 import { KARTEN_RAHMEN, KARTEN_UEBERGANG, KartenFenster, KartenLogo, KartenSchleier, useAkkordeonGeraet } from './akkordeonKarten';
 import { STREIFEN, fokusSichtbar, mobilLage, mobilSchatten, useMobilAkkordeon, useZeigerAbsicht, type BildZu } from './akkordeonMobil';
+import { STANDBILD, standSchon } from '../lib/erstaufbau';
 
 /**
  * Mitarbeiterstimmen auf `/karriere` — Backlog 5.28. Aussagen aus Andres Mail (2026-10-02), Fotos und Vornamen seit
@@ -151,7 +152,7 @@ const Stimmen: React.FC = () => {
     return () => beobachter.disconnect();
   }, [isDesktop]);
   // Mobil gemessen: Bildgeometrie je Stimme (`bildGeometrie`); ohne Foto oder vor der ersten Messung `null`.
-  const geometrie = stimmen.map((st) => (!isDesktop && st.foto && breite > 0 ? bildGeometrie(st.foto, breite) : null));
+  const geometrie = stimmen.map((st) => (!isDesktop && !STANDBILD && st.foto && breite > 0 ? bildGeometrie(st.foto, breite) : null));
   const bildZu = (idx: number): BildZu => geometrie[idx]?.zu ?? OHNE_ABBILDUNG;
   // Mobil: Höhe springt, sichtbar bewegt sich nur `transform`, die Stimme gleitet mittig (akkordeonMobil.ts). Am Desktop
   // tut der Hook nichts.
@@ -168,7 +169,8 @@ const Stimmen: React.FC = () => {
     <motion.ul
       ref={liste}
       role="list"
-      initial={{ opacity: 0, y: 20 }}
+      data-auftritt="stimmen"
+      initial={standSchon('stimmen') ? false : { opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-60px' }}
       transition={{ duration: 0.5, ease: 'easeOut' }}
@@ -186,6 +188,9 @@ const Stimmen: React.FC = () => {
         const mobilZu = !offen && !isDesktop;
         // Mobile Ruhelage von Schatten, Fenster, Inhalt und Bildebene (akkordeonMobil.ts); am Desktop keine Inline-Transforms.
         const lage = isDesktop ? null : mobilLage(offen ? MOBIL_OFFEN : STREIFEN, MOBIL_OFFEN, bildZu(idx));
+        // Im ausgelieferten HTML steht die Kartenbreite des Besuchers noch nicht fest. Eingeklappt dort derselbe Ausschnitt ohne
+        // Rechnung: das Bild in Streifenhöhe (siehe `bildGeometrie`). `--lage-rechner`: erst-der-inhalt.mjs, ab 1024 px.
+        const standStreifen = STANDBILD && !offen;
         const Symbol = SYMBOL[s.bereich];
         const unterschrift = `stimme-${s.id}`;
         return (
@@ -218,7 +223,7 @@ const Stimmen: React.FC = () => {
           >
             <KartenFenster lage={lage} hoehe={MOBIL_OFFEN} schatten={mobilSchatten(offen ? MOBIL_OFFEN : STREIFEN, MOBIL_OFFEN)}>
               {s.foto ? (
-                <span data-bild-ort={ortNamen[idx]} data-akk="bild" style={lage ? { transform: lage.bild } : undefined} className="absolute inset-0 origin-top-left">
+                <span data-bild-ort={ortNamen[idx]} data-akk="bild" style={standStreifen ? { height: STREIFEN } : lage ? { transform: lage.bild } : undefined} className="absolute inset-0 origin-top-left">
                   <img
                     src={s.foto.src}
                     alt={s.foto.alt}
@@ -226,7 +231,9 @@ const Stimmen: React.FC = () => {
                     height={s.foto.hoehe}
                     loading="lazy"
                     decoding="async"
-                    style={geometrie[idx]?.masse ?? { objectPosition: bildLage }}
+                    style={standStreifen
+                      ? { objectPosition: `${fokus.x}% ${Math.max(0, fokus.y - 6)}%`, transform: `scale(${ZOOM_ZU})`, ['--lage-rechner' as string]: bildLage }
+                      : geometrie[idx]?.masse ?? { objectPosition: bildLage }}
                     className={`absolute inset-0 h-full w-full object-cover lg:transition-transform lg:duration-700 lg:ease-out ${offen ? 'lg:scale-100' : 'lg:scale-105'}`}
                   />
                 </span>

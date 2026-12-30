@@ -9,6 +9,7 @@ import { useOeffnungsStatus } from '../hooks/useOeffnungsStatus';
 import { OEFFNUNG_NEUTRAL } from '../data/oeffnungszeiten';
 import { glasLicht } from '../lib/glasLicht';
 import { ADRESSE, KARTEN_ZIELE } from '../data/anfahrt';
+import { standSchon } from '../lib/erstaufbau';
 
 // Adresse und Routenziele: `data/anfahrt.ts` (seit 2026-09-28 dieselbe Quelle wie die Links an der Adresse, 6.23).
 
@@ -66,16 +67,17 @@ const MobileStickyCTA: React.FC = () => {
    * (gemessen auf allen Seiten, mobil, Vorfahren-Deckkraft 0,39–0,62). Jetzt traegt jeder Knopf seine eigene Deckkraft,
    * der Container nur die Bewegung; beim Footer gleitet er wie bisher 120 px nach unten aus dem Bild.
    * Plan: docs/performance/tasks/2026-10-05-ruckeln-und-cta-glas-tasks.md.
+   * Die Leiste steht schon vor der App da (lib/erstaufbau.ts), dann beginnt sie im Endzustand.
    */
   const glasEinblenden = {
-    initial: { opacity: 0 },
+    initial: standSchon() ? false : { opacity: 0 },
     animate: { opacity: nearBottom ? 0 : 1 },
     transition: { duration: 0.3, ease: 'easeOut' },
   } as const;
 
   return (
     <motion.div
-      initial={{ y: 100 }}
+      initial={standSchon() ? false : { y: 100 }}
       animate={{ y: nearBottom ? 120 : 0 }}
       transition={{ type: 'spring', stiffness: 220, damping: 24 }}
       // Untere Grenze des freien Bereichs (`lib/freierBereich.ts`, seit 2026-10-17): Karten und FAQ-Antworten sollen mobil

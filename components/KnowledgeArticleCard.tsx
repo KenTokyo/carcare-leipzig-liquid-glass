@@ -2,6 +2,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { ArrowRight, Clock3 } from 'lucide-react';
 import { KnowledgeArticle } from '../data/knowledgeArticles';
+import { standSchon } from '../lib/erstaufbau';
 
 interface KnowledgeArticleCardProps {
   article: KnowledgeArticle;
@@ -11,7 +12,8 @@ interface KnowledgeArticleCardProps {
 const KnowledgeArticleCard: React.FC<KnowledgeArticleCardProps> = ({ article, featured = false }) => (
   <motion.a
     href={article.path}
-    initial={{ opacity: 0, y: 18 }}
+    data-auftritt={`artikel-${article.slug}`}
+    initial={standSchon(`artikel-${article.slug}`) ? false : { opacity: 0, y: 18 }}
     whileInView={{ opacity: 1, y: 0 }}
     viewport={{ once: true, margin: '-40px' }}
     transition={{ duration: 0.45 }}

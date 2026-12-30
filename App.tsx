@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence } from 'framer-motion';
 import Layout from './components/Layout';
 import Preloader from './components/Preloader';
@@ -33,6 +33,7 @@ import { getKnowledgeArticleByPath } from './data/knowledgeArticles';
 import { pageSchemas } from './seo/pageSchemas';
 import { useSmoothScroll, getLenis } from './hooks/useSmoothScroll';
 import { usePreloader } from './hooks/usePreloader';
+import { schonGescrollt, uebernommen } from './lib/erstaufbau';
 
 const normalizePath = (path: string) => {
   if (path.length > 1 && path.endsWith('/')) return path.slice(0, -1);
@@ -50,6 +51,10 @@ const App: React.FC = () => {
   // der Preloader sperrt Lenis ueber `getLenis()`. Weiter oben waere die Instanz noch null.
   const { showPreloader, handleHoldComplete, handleExitComplete } = usePreloader();
 
+  // Der ausgelieferte Inhalt ist getauscht (lib/erstaufbau.ts). Vorher merken, ob schon jemand gescrollt hat.
+  const [bleibt] = useState(schonGescrollt);
+  useEffect(uebernommen, []);
+
   useEffect(() => {
     const syncPath = () => setPath(normalizePath(window.location.pathname));
     window.addEventListener('popstate', syncPath);
@@ -60,8 +65,15 @@ const App: React.FC = () => {
     };
   }, []);
 
+  const gezeigt = useRef<string | null>(null);
   useEffect(() => {
+    const ersterAufruf = gezeigt.current === null || gezeigt.current === path; // gleicher Pfad: StrictMode ruft beim Entwickeln doppelt
+    gezeigt.current = path;
     const hash = window.location.hash.replace('#', '');
+    // Beim ersten Aufruf weiss der Browser, wohin: an den Anfang, nach dem Neuladen an die alte Stelle, bei einem Link aus einer
+    // Google- oder KI-Antwort zum Satz (`#:~:text=`). Bis 2026-12-29 holte die App ihn nach 50 ms an den Anfang zurueck.
+    // Auf einen Abschnitt stellt sie ihn, es sei denn, er hat inzwischen selbst weitergescrollt.
+    if (ersterAufruf && (!hash || bleibt)) return;
     window.setTimeout(() => {
       // Ueber Lenis scrollen, solange es laeuft: ein nativer window.scrollTo wuerde gegen
       // dessen Interpolation arbeiten (sichtbares Zurueckspringen). Fallback bleibt nativ.
@@ -91,7 +103,7 @@ const App: React.FC = () => {
       if (lenis) lenis.scrollTo(0, { immediate: true });
       else window.scrollTo({ top: 0, behavior: 'auto' });
     }, 50);
-  }, [path]);
+  }, [path, bleibt]);
 
   const page = useMemo(() => {
     const knowledgeArticle = getKnowledgeArticleByPath(path);

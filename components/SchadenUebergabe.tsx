@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { AlertTriangle, CalendarClock, Camera } from 'lucide-react';
 import { SCHADENMELDUNG_PORTAL, SCHADENMELDUNG_URL } from '../data/schadenmeldung';
 import { ExternMarke, externAttribute } from './ExternerLink';
+import { standSchon } from '../lib/erstaufbau';
 
 /**
  * Uebergabe an die Schadenseite auf reparatur.info — steht dort, wo bis 2026-09-16 das
@@ -20,7 +21,8 @@ import { ExternMarke, externAttribute } from './ExternerLink';
  */
 const SchadenUebergabe: React.FC<{ imDialog?: boolean }> = ({ imDialog = false }) => (
   <motion.div
-    initial={{ opacity: 0, y: 12 }}
+    data-auftritt="schadenuebergabe"
+    initial={standSchon('schadenuebergabe') ? false : { opacity: 0, y: 12 }}
     animate={{ opacity: 1, y: 0 }}
     transition={{ duration: 0.35 }}
     className={`rounded-3xl border border-gray-100 p-6 md:p-10 ${imDialog ? 'bg-white shadow-xl' : 'bg-gray-50/70'}`}

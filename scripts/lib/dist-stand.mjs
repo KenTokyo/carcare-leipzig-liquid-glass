@@ -2,6 +2,7 @@ import { execFileSync } from 'node:child_process';
 import { statSync, writeSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { DIST_ORDNER } from './dist-ordner.mjs';
 
 const wurzel = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 
@@ -28,7 +29,7 @@ const BUILD_QUELLEN = [
   'App.tsx', 'index.tsx', 'index.html', 'index.css', 'types.ts',
   'vite.config.ts', 'tailwind.config.js', 'postcss.config.mjs', 'tsconfig.json',
   // Build-Skripte, die ausgeliefertes HTML, Suchindex und Sitemap schreiben
-  'scripts/prerender.mjs', 'scripts/routes.mjs', 'scripts/lib/suchindex.mjs', 'scripts/generate-sitemap.mjs',
+  'scripts/prerender.mjs', 'scripts/routes.mjs', 'scripts/lib/suchindex.mjs', 'scripts/lib/erst-der-inhalt.mjs', 'scripts/generate-sitemap.mjs',
 ];
 
 export const SCHALTER_ALTER_STAND = 'CC_ALTEN_STAND_MESSEN';
@@ -44,9 +45,9 @@ const abbrechen = (text) => {
 export function pruefeDistStand() {
   let gebaut;
   try {
-    gebaut = statSync(path.join(wurzel, 'dist', 'index.html')).mtimeMs;
+    gebaut = statSync(path.join(wurzel, DIST_ORDNER, 'index.html')).mtimeMs;
   } catch {
-    abbrechen('[dist] dist/index.html fehlt. Erst `npm run build`, dann messen.');
+    abbrechen(`[dist] ${DIST_ORDNER}/index.html fehlt. Erst \`npm run build\`, dann messen.`);
   }
   const zeit = new Date(gebaut).toLocaleString('de-DE');
   let dateien;
@@ -62,7 +63,7 @@ export function pruefeDistStand() {
     try { return statSync(path.join(wurzel, datei)).mtimeMs > gebaut; } catch { return false; }
   });
   if (!neuer.length) {
-    console.log(`[dist] Build vom ${zeit}, keine Quelldatei neuer`);
+    console.log(`[${DIST_ORDNER}] Build vom ${zeit}, keine Quelldatei neuer`);
     return;
   }
   const liste = neuer.slice(0, 5).join(', ') + (neuer.length > 5 ? ` und ${neuer.length - 5} weitere` : '');

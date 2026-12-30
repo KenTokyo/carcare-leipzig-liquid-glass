@@ -1,8 +1,9 @@
-import React, { useState } from 'react';
+import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { Plus } from 'lucide-react';
 import type { FAQItem } from '../types';
 import GanzwortTitel from './GanzwortTitel';
+import { standSchon } from '../lib/erstaufbau';
 import { RAND, freierBereich, gleitenUm } from '../lib/freierBereich';
 
 /**
@@ -25,10 +26,18 @@ import { RAND, freierBereich, gleitenUm } from '../lib/freierBereich';
  *
  * ⚠️ DIE ANTWORT BLEIBT IMMER IM DOM (seit 2026-09-01, `check-faq-html` prüft es nach jedem Build). Google und viele
  * KI-Crawler lesen nur das ausgelieferte HTML; FAQ-Inhalte hinter Aufklapp-Elementen sind erlaubt, solange sie dort
- * stehen. Geschlossen ist die Antwort `inert` und `aria-hidden`: kein Fokus, nicht im Accessibility-Tree, und nur offene
- * Antworten tragen ihre `role="region"` bei (keine Landmark-Flut, ARIA-APG). Die Frage sitzt als Knopf in einer echten
- * `h3` (Überschriften-Navigation, ARIA-APG-Muster für Akkordeons).
+ * stehen. Dort trägt sie weder `aria-hidden` noch `hidden` (seit 2026-12-29): Verbreitete Textleser werfen beides weg, bis
+ * dahin blieb ihnen auf jeder Seite nur die erste Antwort. Die Frage sitzt als Knopf in einer echten `h3`
+ * (Überschriften-Navigation, ARIA-APG-Muster für Akkordeons).
+ *
+ * GESCHLOSSEN UND TROTZDEM AUFFINDBAR (seit 2026-12-29): Links aus Google- und KI-Antworten zeigen oft auf einen Satz
+ * (`#:~:text=`), und der steht gern in einer FAQ. In `inert` sucht der Browser nicht, der Besucher landete oben auf der Seite.
+ * Mit `hidden="until-found"` findet er den Satz, die Antwort geht auf (`beforematch`), ebenso bei Strg + F. Fokus und
+ * Vorlesehilfe bleiben draußen wie bei `inert`; das bekommen weiter Browser, die es nicht kennen (vor Dezember 2025).
+ * Gesetzt wird es erst im Browser, der Prerender nimmt es aus dem HTML. Nur offene Antworten sind eine `region` (keine
+ * Landmark-Flut, ARIA-APG).
  */
+const AUFFINDBAR = 'onbeforematch' in document.documentElement;
 
 /**
  * Dauer (s) und Kurve des Aufklappens; das gleichzeitige Nachscrollen nutzt dieselbe Kurve, bei langen Wegen länger.
@@ -59,6 +68,7 @@ const insBild = (artikel: HTMLElement) => {
   if (!window.matchMedia('(max-width: 1023px)').matches) return;
   const innen = artikel.querySelector<HTMLElement>('.cc-faq-antwort__innen');
   if (!innen) return;
+  innen.removeAttribute('hidden'); // sonst hat sie noch keine Höhe
   const frei = freierBereich();
   const r = artikel.getBoundingClientRect();
   // Endlage der Unterkante: jetzige Unterkante, ohne die schon offene Höhe (Tipp während des Zuklappens), plus volle Antwort.
@@ -67,6 +77,39 @@ const insBild = (artikel: HTMLElement) => {
   if (fehlt <= 0) return;
   const dy = Math.min(fehlt, r.top - (frei.oben + RAND));
   gleitenUm(dy, gleitDauer(dy), KURVE);
+};
+
+const Antwort: React.FC<{ id: string; knopfId: string; offen: boolean; text: string }> = ({ id, knopfId, offen, text }) => {
+  const innen = useRef<HTMLDivElement>(null);
+  const neu = useRef(true);
+  useLayoutEffect(() => {
+    const el = innen.current;
+    const verzug = neu.current ? 0 : DAUER * 1000; // beim Zuklappen erst am Ende, sonst verschwände der Text auf einen Schlag
+    neu.current = false;
+    if (!el || offen || !AUFFINDBAR) return;
+    const verbirg = () => el.setAttribute('hidden', 'until-found');
+    if (!verzug) verbirg();
+    const uhr = verzug ? window.setTimeout(verbirg, verzug) : 0;
+    return () => {
+      window.clearTimeout(uhr);
+      el.removeAttribute('hidden');
+    };
+  }, [offen]);
+  return (
+    <div
+      id={id}
+      role={offen ? 'region' : undefined}
+      aria-labelledby={offen ? knopfId : undefined}
+      inert={!offen && !AUFFINDBAR}
+      data-offen={offen}
+      className="cc-faq-antwort"
+      style={UEBERGANG}
+    >
+      <div ref={innen} className="cc-faq-antwort__innen">
+        <p className="px-5 pb-6 text-sm leading-relaxed text-gray-600 md:px-6 md:text-base">{text}</p>
+      </div>
+    </div>
+  );
 };
 
 interface FaqListeProps {
@@ -95,8 +138,20 @@ const FaqListe: React.FC<FaqListeProps> = ({ faqs, idPraefix }) => {
     if (aufmachen && artikel) insBild(artikel);
   };
 
+  // Der Browser hat in einer geschlossenen Antwort etwas gefunden (Link auf einen Satz, Strg + F): öffnen, bevor er hinrollt.
+  const liste = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = liste.current;
+    const beimFund = (e: Event) => {
+      const id = (e.target as Element).closest<HTMLElement>('[data-frage]')?.dataset.frage;
+      if (id) setStand((alt) => ({ ...alt, offen: new Set(alt.offen).add(id) }));
+    };
+    el?.addEventListener('beforematch', beimFund);
+    return () => el?.removeEventListener('beforematch', beimFund);
+  }, []);
+
   return (
-    <div className="space-y-3">
+    <div ref={liste} className="space-y-3">
       {faqs.map((faq, idx) => {
         const istOffen = offen.has(faq.id);
         const knopfId = `${idPraefix}-trigger-${faq.id}`;
@@ -104,7 +159,10 @@ const FaqListe: React.FC<FaqListeProps> = ({ faqs, idPraefix }) => {
         return (
           <motion.article
             key={faq.id}
-            initial={{ opacity: 0, y: 16 }}
+            // Die Frage steht oft schon vor der App da und blendet dann nicht noch einmal ein (lib/erstaufbau.ts).
+            data-auftritt={`faq-${faq.id}`}
+            data-frage={faq.id}
+            initial={standSchon(`faq-${faq.id}`) ? false : { opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-40px' }}
             transition={{ duration: 0.4, delay: idx * 0.04 }}
@@ -137,20 +195,7 @@ const FaqListe: React.FC<FaqListeProps> = ({ faqs, idPraefix }) => {
                 </span>
               </button>
             </h3>
-            <div
-              id={antwortId}
-              role="region"
-              aria-labelledby={knopfId}
-              aria-hidden={!istOffen}
-              inert={!istOffen}
-              data-offen={istOffen}
-              className="cc-faq-antwort"
-              style={UEBERGANG}
-            >
-              <div className="cc-faq-antwort__innen">
-                <p className="px-5 pb-6 text-sm leading-relaxed text-gray-600 md:px-6 md:text-base">{faq.answer}</p>
-              </div>
-            </div>
+            <Antwort id={antwortId} knopfId={knopfId} offen={istOffen} text={faq.answer} />
           </motion.article>
         );
       })}

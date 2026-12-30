@@ -12,6 +12,7 @@ import type { BereichsAngabe } from '../data/services';
 import { GUTSCHEIN_ZIEL, type GutscheinVorauswahl } from '../data/gutscheinAngebot';
 import { ExternMarke, externAttribute, istExtern } from './ExternerLink';
 import { ACHSE, ACHSE_DAUER, ACHSE_KURVE, KARTE, PUNKT, SICHTFELD, SPALTEN, punktVerzoegerung } from './ablaufAnimation';
+import { standSchon } from '../lib/erstaufbau';
 
 export interface PageHeroProps {
   eyebrow: string;
@@ -54,7 +55,7 @@ export const BackdropLayout: React.FC<{ children: React.ReactNode; image: string
       {/* `video` (Backlog 3.20) ist optional: ohne Quelle bleibt es beim Foto. Weil die
           Flaeche `sticky` steht, laeuft ein Video hier beim Scrollen weiter — genau das
           war die Vorgabe. */}
-      <PhotoBackdrop image={image} className="rounded-none" textGuard="wide" zoom={zoom} video={video} />
+      <PhotoBackdrop seite image={image} className="rounded-none" textGuard="wide" zoom={zoom} video={video} />
       {/* Kennzeichnung des Seitenmotivs. Nicht IN `PhotoBackdrop`: Dessen Ebene ist
           `aria-hidden`, die Plakette soll aber vorgelesen werden. Oben rechts, unterhalb der
           Navigation — dort steht beim Seitenaufruf das Foto frei.
@@ -84,7 +85,8 @@ export const PageMeta: React.FC<{ canonical?: string; description: string; noind
 export const PageHero: React.FC<PageHeroProps> = ({ eyebrow, title, description, primaryCta, secondaryCta, keywords, bereich }) => {
   // Die Glas-Plakette blendet erst NACH dem Block ein (2026-10-05): Waehrend der Block-Einblendung saehe sie den
   // Hintergrund scharf und spraenge am Ende auf Glas (siehe `sichtbar` in BereichsPlakette).
-  const [eingeblendet, setEingeblendet] = useState(false);
+  // Stand der Kopf schon vor der App da, blendet er nicht noch einmal ein (`standSchon`, lib/erstaufbau.ts). So bei allen Bausteinen hier.
+  const [eingeblendet, setEingeblendet] = useState(() => standSchon('seitenkopf'));
   return (
     // Kein `overflow-hidden` mehr: Innerhalb von `BackdropLayout` wuerde es den Sticky-
     // Kontext beschneiden. Der Farbverlauf bleibt fuer Seiten OHNE Foto-Hintergrund
@@ -92,7 +94,8 @@ export const PageHero: React.FC<PageHeroProps> = ({ eyebrow, title, description,
     <section className="relative bg-gradient-to-br from-blue-50 via-white to-white px-6 pb-16 pt-32 md:pb-24 md:pt-40">
       <div className="container relative mx-auto">
         <motion.div
-          initial={{ opacity: 0, y: 18 }}
+          data-auftritt="seitenkopf"
+          initial={standSchon('seitenkopf') ? false : { opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
           onAnimationComplete={() => setEingeblendet(true)}
@@ -213,16 +216,17 @@ export const FeatureGrid: React.FC<{ items: FeatureItem[]; columns?: 'three' | '
             )}
           </>
         );
-        const className = `group rounded-2xl border border-gray-100 ${kartenTon} p-6 transition-all hover:-translate-y-1 hover:border-blue-200 hover:shadow-xl hover:shadow-gray-200/60`;
-        return item.href ? (
-          <motion.a key={item.title} href={item.href} {...externAttribute(item.href)} initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-40px' }} transition={{ duration: 0.4, delay: idx * 0.04 }} className={className}>
-            {content}
-          </motion.a>
-        ) : (
-          <motion.article key={item.title} initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-40px' }} transition={{ duration: 0.4, delay: idx * 0.04 }} className={className}>
-            {content}
-          </motion.article>
-        );
+        const auftritt = {
+          'data-auftritt': `karte-${item.title}`,
+          initial: standSchon(`karte-${item.title}`) ? (false as const) : { opacity: 0, y: 16 },
+          whileInView: { opacity: 1, y: 0 },
+          viewport: { once: true, margin: '-40px' },
+          transition: { duration: 0.4, delay: idx * 0.04 },
+          className: `group rounded-2xl border border-gray-100 ${kartenTon} p-6 transition-all hover:-translate-y-1 hover:border-blue-200 hover:shadow-xl hover:shadow-gray-200/60`,
+        };
+        return item.href
+          ? <motion.a key={item.title} href={item.href} {...externAttribute(item.href)} {...auftritt}>{content}</motion.a>
+          : <motion.article key={item.title} {...auftritt}>{content}</motion.article>;
       })}
     </div>
   );
@@ -261,6 +265,7 @@ export const FeatureGrid: React.FC<{ items: FeatureItem[]; columns?: 'three' | '
  */
 export const ProcessList: React.FC<{ steps: ProcessItem[] }> = ({ steps }) => {
   const anzahl = steps.length;
+  const achse = `achse-${steps[0]?.title}`;
 
   return (
     <div className="relative max-w-3xl xl:max-w-none">
@@ -270,7 +275,8 @@ export const ProcessList: React.FC<{ steps: ProcessItem[] }> = ({ steps }) => {
           steckt in der <ol>. */}
       <motion.div
         aria-hidden="true"
-        initial="ruhe"
+        data-auftritt={achse}
+        initial={standSchon(achse) ? 'an' : 'ruhe'}
         whileInView="an"
         viewport={SICHTFELD}
         className="pointer-events-none absolute left-[1.375rem] top-0 h-full w-px xl:left-0 xl:top-[1.375rem] xl:h-px xl:w-full"
@@ -296,7 +302,8 @@ export const ProcessList: React.FC<{ steps: ProcessItem[] }> = ({ steps }) => {
             <motion.li
               key={step.title}
               // Beobachtet wird DIESES Element — es hat immer eine Flaeche.
-              initial="ruhe"
+              data-auftritt={`schritt-${step.title}`}
+              initial={standSchon(`schritt-${step.title}`) ? 'an' : 'ruhe'}
               whileInView="an"
               viewport={SICHTFELD}
               className="relative flex items-start gap-4 xl:block"
@@ -399,7 +406,8 @@ export const PricingGrid: React.FC<{
       {items.map((item, idx) => (
         <motion.article
           key={item.id}
-          initial={{ opacity: 0, y: 16 }}
+          data-auftritt={`preis-${item.id}`}
+          initial={standSchon(`preis-${item.id}`) ? false : { opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-40px' }}
           transition={{ duration: 0.4, delay: idx * 0.05 }}

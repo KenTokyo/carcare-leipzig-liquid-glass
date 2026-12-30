@@ -6,14 +6,15 @@ import { useEffect, useState } from 'react';
  * Framer-Motion-Transform-Range, die sich nicht per Tailwind-Praefix umschalten laesst).
  *
  * Fuer alles rein Visuelle bitte weiterhin Tailwind-Breakpoints nutzen (`md:` etc.) —
- * die brauchen kein JS und greifen schon vor der Hydration.
+ * die brauchen kein JS und greifen schon vor der App.
  *
- * SSR/Prerender: startet mit `false` und korrigiert sich im ersten Effect. Der Prerender
- * (scripts/prerender.mjs) backt damit den Mobile-Zweig ins HTML; das ist unkritisch, weil
- * der Wert nur Animations-Amplituden steuert, keine Inhalte.
+ * SCHON BEIM ERSTEN ZEICHNEN RICHTIG (seit 2026-12-29). Bis dahin startete der Hook mit `false` und korrigierte sich im
+ * ersten Effect. Auf der Startseite sass das Kopffoto am Rechner dadurch ein Bild lang 6,67 % zu tief und sprang. Solange der
+ * Bildschirm davor weiss war, fiel das nicht auf; seit der Inhalt vor der App dasteht (lib/erstaufbau.ts), saehe man es.
+ * Sicher, weil React immer frisch zeichnet (`createRoot`, keine Hydration): Es gibt nichts, wozu der Wert passen muesste.
  */
 export const useMediaQuery = (query: string): boolean => {
-  const [matches, setMatches] = useState(false);
+  const [matches, setMatches] = useState(() => window.matchMedia(query).matches);
 
   useEffect(() => {
     const mql = window.matchMedia(query);

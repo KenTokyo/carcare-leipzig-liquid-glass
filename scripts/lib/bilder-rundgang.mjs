@@ -46,6 +46,17 @@ export function sammleImBrowser() {
     }
     return img.getAttribute('src');
   };
+  // Hinter einer ganzen Seite liegt ein Video ueber seinem Standbild, einem <img> davor, statt es als `poster` zu tragen
+  // (components/PhotoBackdrop.tsx, seit 2026-12-29). Es bleibt das Standbild dieses Videos und behaelt so seine Nummer.
+  const videoUeber = (img) => {
+    const danach = (img.closest('picture') ?? img).nextElementSibling;
+    return danach?.tagName === 'VIDEO' && !danach.hasAttribute('poster');
+  };
+  const standbildUnter = (video) => {
+    const davor = video.previousElementSibling;
+    const img = davor?.tagName === 'PICTURE' ? davor.querySelector('img') : davor;
+    return img?.tagName === 'IMG' ? quelle(img) : '';
+  };
   const funde = [];
   const melde = (el, art, url, extra = {}) => {
     const r = el.getBoundingClientRect();
@@ -60,7 +71,8 @@ export function sammleImBrowser() {
     const gruppe = ort ? '' : karte ? gruppeVon(karte, sektion) : '';
     funde.push({
       art, url, zone: zone(el), position: position.get(el),
-      sichtbar: r.width > 1 && r.height > 1 && cs.display !== 'none' && cs.visibility !== 'hidden',
+      // Das Foto der Fusszeile zeigt sich erst, wenn das Seitenende naht (components/Footer.tsx). Der Rundgang scrollt nicht.
+      sichtbar: r.width > 1 && r.height > 1 && cs.display !== 'none' && (cs.visibility !== 'hidden' || zone(el) === 'fuss'),
       sektion: sektion ? { id: sektion.id || '', titel, hero: !!sektion.querySelector('h1') } : null,
       karte: karte && karte.titel !== titel ? karte.titel : '',
       gruppe: gruppe !== titel ? gruppe : '',
@@ -68,14 +80,14 @@ export function sammleImBrowser() {
     });
   };
   for (const el of alle) {
-    if (el.tagName === 'IMG') { const u = quelle(el); if (u) melde(el, 'bild', u); }
+    if (el.tagName === 'IMG') { const u = quelle(el); if (u) melde(el, videoUeber(el) ? 'standbild' : 'bild', u); }
     if (el.tagName === 'VIDEO') {
       const poster = el.getAttribute('poster');
       // `data-video-quelle`: BetriebsVideo setzt `src` erst in Sichtweite (seit 2026-10-05), der Rundgang scrollt nicht.
       const src = el.currentSrc || el.getAttribute('src') || el.querySelector('source[src]')?.getAttribute('src')
         || el.getAttribute('data-video-quelle');
       if (poster) melde(el, 'standbild', poster);
-      if (src) melde(el, 'video', src, { standbild: poster || '' });
+      if (src) melde(el, 'video', src, { standbild: poster || standbildUnter(el) });
     }
     for (const pseudo of [null, '::before', '::after']) {
       const bg = getComputedStyle(el, pseudo).backgroundImage;
@@ -114,32 +126,37 @@ export function sammleImBrowser() {
 /**
  * Besucht jede Route in jeder Ansicht. `--force-prefers-no-reduced-motion`, weil Headless
  * sonst reduzierte Bewegung meldet (Projektgedaechtnis) und die Seite anders rendert, als die
- * meisten Besucher sie sehen.
+ * meisten Besucher sie sehen. Vier Browser zugleich (seit 2026-12-29), jeder mit einer Seite auf einmal.
  */
 export async function rundgang({ basis, routen, ansichten, fortschritt = () => {} }) {
-  const browser = await puppeteer.launch({ headless: 'new', args: ['--force-prefers-no-reduced-motion'] });
-  const ergebnisse = {};
+  // Reihenfolge der Routen vorab festlegen: Die Browser werden verschieden schnell fertig.
+  const ergebnisse = Object.fromEntries(routen.map((route) => [route, {}]));
   const probleme = [];
-  try {
-    for (const route of routen) {
-      ergebnisse[route] = {};
-      for (const a of ansichten) {
-        const seite = await browser.newPage();
-        // Preloader ueberspringen: Er deckt die Seite ab. Sein Boot-Layer bleibt im DOM und wird mitgemessen.
-        await seite.evaluateOnNewDocument(() => { try { sessionStorage.setItem('cc-preloader-v1', '1'); } catch { /* egal */ } });
-        const klein = a.width < 768;
-        await seite.setViewport({ width: a.width, height: a.height, deviceScaleFactor: 1, isMobile: klein, hasTouch: klein });
-        await seite.goto(basis + route, { waitUntil: 'networkidle0', timeout: 60000 });
-        await new Promise((r) => setTimeout(r, 800));
-        const erg = await seite.evaluate(sammleImBrowser);
-        if (!erg.h1) probleme.push(`${route} @${a.name}: keine h1 — Seite hat nicht gerendert (React-Absturz?)`);
-        ergebnisse[route][a.name] = erg;
-        await seite.close();
-      }
-      fortschritt(route);
+  const offen = [...routen];
+  const besuche = async () => {
+    const browser = await puppeteer.launch({ headless: 'new', args: ['--force-prefers-no-reduced-motion'] });
+    try {
+      while (offen.length) await besucheRoute(browser, offen.shift());
+    } finally {
+      await browser.close();
     }
-  } finally {
-    await browser.close();
-  }
+  };
+  const besucheRoute = async (browser, route) => {
+    for (const a of ansichten) {
+      const seite = await browser.newPage();
+      // Preloader ueberspringen: Er deckt die Seite ab. Sein Boot-Layer bleibt im DOM und wird mitgemessen.
+      await seite.evaluateOnNewDocument(() => { try { sessionStorage.setItem('cc-preloader-v1', '1'); } catch { /* egal */ } });
+      const klein = a.width < 768;
+      await seite.setViewport({ width: a.width, height: a.height, deviceScaleFactor: 1, isMobile: klein, hasTouch: klein });
+      await seite.goto(basis + route, { waitUntil: 'networkidle0', timeout: 60000 });
+      await new Promise((r) => setTimeout(r, 800));
+      const erg = await seite.evaluate(sammleImBrowser);
+      if (!erg.h1) probleme.push(`${route} @${a.name}: keine h1 — Seite hat nicht gerendert (React-Absturz?)`);
+      ergebnisse[route][a.name] = erg;
+      await seite.close();
+    }
+    fortschritt(route);
+  };
+  await Promise.all(Array.from({ length: 4 }, besuche));
   return { ergebnisse, probleme };
 }

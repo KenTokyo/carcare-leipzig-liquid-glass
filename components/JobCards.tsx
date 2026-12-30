@@ -3,6 +3,7 @@ import { ArrowUpRight } from 'lucide-react';
 import { BEWERBUNGS_ZIEL, ausbildungsberufe, berufsbilder, offeneBerufe, stellenTitel, type JobPosition } from '../data/jobs';
 import ExpandingCardAccordion, { type ExpandingCardItem } from './ExpandingCardAccordion';
 import PhotoBackdrop from './PhotoBackdrop';
+import { STANDBILD, standSchon } from '../lib/erstaufbau';
 
 /**
  * Positionskarten auf `/karriere` (Backlog 1.21).
@@ -71,20 +72,24 @@ const alsKarte = (job: JobPosition): ExpandingCardItem => {
 };
 
 const JobCards: React.FC = () => {
-  const [activeImage, setActiveImage] = useState<string | null>(null);
+  // Das Foto hinter der Sektion gibt es nur am Rechner. Im ausgelieferten HTML steht es deshalb immer da, am Handy verborgen
+  // (`max-lg:hidden`, dort laedt es auch nicht). Sonst blendete es am Rechner erst mit der App ein (lib/erstaufbau.ts).
+  const [stand] = useState(() => STANDBILD || (standSchon('jobbereiche') && window.matchMedia('(min-width: 1024px)').matches));
+  const [activeImage, setActiveImage] = useState<string | null>(stand ? berufsbilder[0].backgroundImage : null);
   // Nur die Berufe: Die Ausbildungsplaetze haben ihre eigene Reihe und Einleitung darunter.
   const anzahl = offeneBerufe.length;
 
   return (
     <section
       id="jobbereiche"
+      data-auftritt="jobbereiche"
       aria-labelledby="jobs-heading"
       className="relative isolate bg-gray-50/70 px-6 py-20 md:py-28"
     >
       {/* Nur die erste Reihe speist den Sektionshintergrund. Zwei Akkordeons, die
           beide daran ziehen, wuerden sich gegenseitig ueberschreiben — und ein
           entsaettigtes Ausbildungsmotiv hinter der ganzen Sektion waere ohnehin falsch. */}
-      <PhotoBackdrop image={activeImage} />
+      <PhotoBackdrop image={activeImage} steht={stand} className="rounded-[var(--cc-nav-radius)] max-lg:hidden" />
 
       <div className="container relative mx-auto">
         <div className="mb-12 flex flex-col gap-6 md:mb-16 lg:flex-row lg:items-end lg:justify-between">
@@ -114,7 +119,7 @@ const JobCards: React.FC = () => {
             sonst steht ihre Ueberschrift allein ueber dem CTA. */}
         <ExpandingCardAccordion
           items={berufsbilder.map(alsKarte)}
-          onActiveImageChange={setActiveImage}
+          onActiveImageChange={STANDBILD ? undefined : setActiveImage}
           mobileActiveHeight={470}
         />
 

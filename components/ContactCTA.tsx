@@ -4,6 +4,7 @@ import { AlertTriangle, Building2, CalendarClock, Clock, MapPin, Phone } from 'l
 import { SCHADEN_ZIEL } from '../data/schadenmeldung';
 import { OEFFNUNG_ANZEIGE } from '../data/oeffnungszeiten';
 import { ExternMarke, externAttribute } from './ExternerLink';
+import { standSchon } from '../lib/erstaufbau';
 
 const ContactCTA: React.FC = () => {
   return (
@@ -12,7 +13,8 @@ const ContactCTA: React.FC = () => {
         <div className="cc-karte overflow-hidden rounded-[2rem] border border-gray-100 p-6 md:p-10 lg:p-12">
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">
             <motion.div
-              initial={{ opacity: 0, y: 18 }}
+              data-auftritt="abschluss-text"
+              initial={standSchon('abschluss-text') ? false : { opacity: 0, y: 18 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               className="lg:col-span-5"
@@ -42,7 +44,8 @@ const ContactCTA: React.FC = () => {
             </motion.div>
 
             <motion.div
-              initial={{ opacity: 0, y: 18 }}
+              data-auftritt="abschluss-daten"
+              initial={standSchon('abschluss-daten') ? false : { opacity: 0, y: 18 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: 0.08 }}

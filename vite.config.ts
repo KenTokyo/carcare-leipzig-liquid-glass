@@ -1,6 +1,8 @@
+import { existsSync } from 'fs';
 import path from 'path';
 import { defineConfig, loadEnv } from 'vite';
 import react from '@vitejs/plugin-react';
+import { DIST_ORDNER } from './scripts/lib/dist-ordner.mjs';
 
 /** Worktrees anderer Claude-Code-Sessions in DIESEM Projekt, mit `/` getrennt (Pruefung siehe `server.watch`). */
 const WORKTREES = path.resolve(__dirname, '.claude', 'worktrees').split(path.sep).join('/');
@@ -53,8 +55,29 @@ export default defineConfig(({ mode }) => {
             return html.replace('<head>', '<head>\n  <script>window.__CC_DEV__ = true;</script>');
           },
         },
+        {
+          /**
+           * `vite preview` wie der Server im Netz (2026-12-29): Jede Adresse bekommt IHR vorgerendertes HTML.
+           *
+           * Von sich aus gibt Vite für Adressen ohne Schrägstrich am Ende immer das HTML der Startseite heraus. Die
+           * Messwerkzeuge sahen dadurch nie den echten ersten Aufruf einer Unterseite, und seit der
+           * ausgelieferte Inhalt stehen bleibt (lib/erstaufbau.ts), hätten sie das Neue gar nicht geprüft. Unbekannte
+           * Adressen bekommen weiter die Startseite. Der Prerender schaltet es ab (`CC_PRERENDER`).
+           */
+          name: 'cc-vorschau-wie-im-netz',
+          configurePreviewServer(server) {
+            if (process.env.CC_PRERENDER) return;
+            const dist = path.resolve(server.config.root, server.config.build.outDir);
+            server.middlewares.use((anfrage, _antwort, weiter) => {
+              const [pfad, suche] = (anfrage.url ?? '/').split('?');
+              if (/^(\/[a-z0-9-]+)+$/.test(pfad) && existsSync(path.join(dist, pfad, 'index.html'))) anfrage.url = `${pfad}/index.html${suche ? `?${suche}` : ''}`;
+              weiter();
+            });
+          },
+        },
       ],
       build: {
+        outDir: DIST_ORDNER,
         rollupOptions: {
           output: {
             /**

@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useLayoutEffect } from 'react';
 import { useMotionValue, type MotionValue } from 'framer-motion';
 import type { RefObject } from 'react';
 
@@ -34,7 +34,9 @@ export const useScrollProgress = (
 ): MotionValue<number> => {
   const progress = useMotionValue(0);
 
-  useEffect(() => {
+  // Vor dem ersten Bild messen (seit 2026-12-29): Wer mit `/#leistungen` kommt, saehe das Kopffoto sonst kurz in seiner
+  // Ausgangslage, 125 px hoeher. Der Inhalt steht da schon, bevor die App ihn uebernimmt (lib/erstaufbau.ts).
+  useLayoutEffect(() => {
     const el = ref.current;
     if (!el || !enabled) {
       progress.set(0);
@@ -52,7 +54,9 @@ export const useScrollProgress = (
       cancelAnimationFrame(raf);
       raf = requestAnimationFrame(update);
     };
-    update();
+    // Im Anschluss an dieses Zeichnen, nicht sofort: `useTransform` haengt sich erst nach diesem Hook an `progress` und
+    // verpasste den Wert.
+    queueMicrotask(update);
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onScroll);
     return () => {

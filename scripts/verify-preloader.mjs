@@ -89,17 +89,16 @@ for (const t of FRAMES) {
 // Diese Luecke per CPU-Drosselung zu treffen funktioniert NICHT: `goto` kehrt erst bei
 // DOMContentLoaded zurueck, und bis dahin ist das Fenster vorbei (gemessen: bei Rate 20
 // lag die erste moegliche Probe schon bei ~7,9 s). Stattdessen wird hier der Grenzfall
-// erzwungen — das JS-Bundle wird geblockt, React kommt also NIE. Deckt der Boot-Layer
+// erzwungen — das JS-Bundle bleibt unterwegs haengen, React kommt also NIE. Deckt der Boot-Layer
 // dann immer noch den Viewport, ist die Luecke per Konstruktion geschlossen.
+// HAENGEN LASSEN STATT ABBRECHEN (seit 2026-12-29): Meldet der Browser einen Ladefehler, geht der Vorhang auf, damit der
+// Inhalt lesbar ist (scripts/lib/erst-der-inhalt.mjs). Das prueft `npm run startseite`.
 const noJs = await freshPage();
 await noJs.setRequestInterception(true);
 noJs.on('request', (req) => {
   const url = req.url();
   // prod: /assets/index-*.js · dev: /index.tsx + Vite-Client
-  if (/\/assets\/index-.*\.js$/.test(url) || /\/index\.tsx/.test(url) || /@vite\/client/.test(url)) {
-    req.abort().catch(() => {});
-    return;
-  }
+  if (/\/assets\/index-.*\.js$/.test(url) || /\/index\.tsx/.test(url) || /@vite\/client/.test(url)) return;
   req.continue().catch(() => {});
 });
 await noJs.goto(`${BASE}/`, { waitUntil: 'domcontentloaded' });
@@ -131,7 +130,7 @@ await noJs.close();
 const netPage = await freshPage();
 const heroRequests = [];
 netPage.on('request', (r) => {
-  if (/hero-leipzig-carcare-(desktop|mobile)\.webp/.test(r.url())) heroRequests.push(r.url());
+  if (/hero-leipzig-carcare-(desktop|mobile)\.(webp|avif)/.test(r.url())) heroRequests.push(r.url());
 });
 await netPage.goto(`${BASE}/`, { waitUntil: 'networkidle2', timeout: 60000 });
 await new Promise((r) => setTimeout(r, 1200));
