@@ -252,7 +252,8 @@ export const HERAUSLOESEN = (art) => {
     wurzel.querySelectorAll('img').forEach((bild) => { if (bild !== foto) bild.setAttribute('loading', 'lazy'); });
     // Alles neben dem Weg vom Foto nach oben. Im Kopf nur unsichtbar, er gibt dem Foto seine Höhe; der Rest fällt weg.
     for (let e = foto.closest('picture'); e !== wurzel; e = e.parentElement) {
-      for (const n of e.parentElement.children) if (n !== e) n.setAttribute('data-hinter-vorhang', kopf.contains(n) ? 'blind' : 'aus');
+      // Strukturierte Daten bleiben, wie sie sind: Einfache Leser suchen genau `<script type="application/ld+json">`.
+      for (const n of e.parentElement.children) if (n !== e && n.tagName !== 'SCRIPT') n.setAttribute('data-hinter-vorhang', kopf.contains(n) ? 'blind' : 'aus');
     }
     kopf.setAttribute('data-kopf', '');
     foto.closest('picture').parentElement.setAttribute('data-kopf-ebene', '');
