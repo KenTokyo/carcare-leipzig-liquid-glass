@@ -1,25 +1,25 @@
 # Push-Stand
 
-> **Automatisch erzeugt** mit `npm run push-stand` am 01.01.2027, 18:50, vor dem Push — nicht von Hand bearbeiten.
+> **Automatisch erzeugt** mit `npm run push-stand` am 01.01.2027, 18:56, vor dem Push — nicht von Hand bearbeiten.
 > Wird bei jedem Push neu erzeugt und mitcommittet (Regel: `CLAUDE.md`, Abschnitt „Push-Stand").
 > Der oberste Commit eines Pushs ist diese Übersicht selbst („Docs: Push-Stand …"). Frühere Pushes: [verlauf.md](verlauf.md).
 
-Repository `KenTokyo/carcare-leipzig-liquid-glass` · Hauptbranch `main` · Remote-Stand: 01.01.2027, 18:50 (`git fetch`)
+Repository `KenTokyo/carcare-leipzig-liquid-glass` · Hauptbranch `main` · Remote-Stand: 01.01.2027, 18:56 (`git fetch`)
 
 ## 1. Branches: lokal und GitHub
 
 | Branch | Lokal | GitHub | Stand |
 |---|---|---|---|
-| `main` | `913bf42` | `763fa72` | 1 vor GitHub (kommt mit dem Push) |
+| `main` | `36dae96` | `2e722a2` | 1 vor GitHub (kommt mit dem Push) |
 | 17 weitere Branches nur auf GitHub | – | – | alle in `main` enthalten |
 | `2026-12-25-blog-redesign` (nur auf GitHub) | – | `a62976b` | **nicht in `main`** |
-| `test` (nur auf GitHub) | – | `4956ff8` | **nicht in `main`** |
+| `test` (nur auf GitHub) | – | `b46fc4d` | **nicht in `main`** |
 
 ## 2. Commits in diesem Push
 
 | Commit | Datum | Autor | Inhalt | Dateien | Abhängigkeiten | Auf GitHub |
 |---|---|---|---|---|---|---|
-| `913bf42` | 01.01.2027, 18:50 | oalabhypercode | Nachweis für Google Search Console als Datei (6.10), Konto OALAB | 2 (2 neu) | — | **kommt mit diesem Push** |
+| `36dae96` | 01.01.2027, 18:56 | oalabhypercode | Docs: 6.10 erledigt, Website bei Google bestätigt und Seitenliste eingereicht | 2 | — | **kommt mit diesem Push** |
 
 Dazu als oberster Commit: diese Übersicht.
 
@@ -29,7 +29,7 @@ Dazu als oberster Commit: diese Übersicht.
 |---|---|
 | `git fetch --prune`, `git checkout main`, `git pull` | holt den Stand; ohne eigene lokale Änderungen reines Vorspulen |
 | kein `npm install` nötig | Abhängigkeiten und Lockfile ändern sich mit diesem Push nicht |
-| Kontrolle | `git log --oneline -2 main`: oben „Docs: Push-Stand …", darunter `913bf42` |
+| Kontrolle | `git log --oneline -2 main`: oben „Docs: Push-Stand …", darunter `36dae96` |
 
 ## 4. Nur auf dem Rechner, von dem gepusht wurde
 
@@ -44,11 +44,9 @@ Dazu als oberster Commit: diese Übersicht.
 
 ### Folgepunkte aus den Planungen dieses Pushs
 
-| Punkt | Planung |
-|---|---|
-| Phase 2 — Bei Google anmelden | `docs/google-search-console/tasks/2027-01-01-google-search-console-tasks.md` |
+Keine offenen Folgepunkte in den berührten Planungsdateien.
 
-### Backlog gesamt: 18 offene Punkte
+### Backlog gesamt: 17 offene Punkte
 
 Automatisch aus `docs/backlog/` — dort gepflegt, hier nur abgelesen.
 
@@ -100,11 +98,10 @@ Quelle: `docs/backlog/schleife-5.md`
 </details>
 
 <details>
-<summary>Schleife 6: 2 offen</summary>
+<summary>Schleife 6: 1 offen</summary>
 
 | Nr | Aufgabe | Status | Wer |
 |---|---|---|---|
-| 6.10 | Livegang › Google: Indexierung der neuen Unterseiten mit Falk klären. Die vielen neuen Unterseiten müssen bei… | offen | OALAB · KUPPER IT |
 | 6.19 | Livegang › alte Website: Inhalte der alten Website sichern lassen (Backup), bevor umgestellt wird. | ⏸️ zurückgestellt (User, 28.09.) | OALAB · KUPPER IT |
 
 Quelle: `docs/backlog/schleife-6.md`
