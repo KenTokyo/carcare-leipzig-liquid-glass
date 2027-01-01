@@ -1,31 +1,25 @@
 # Push-Stand
 
-> **Automatisch erzeugt** mit `npm run push-stand` am 30.12.2026, 02:32, vor dem Push — nicht von Hand bearbeiten.
+> **Automatisch erzeugt** mit `npm run push-stand` am 01.01.2027, 18:50, vor dem Push — nicht von Hand bearbeiten.
 > Wird bei jedem Push neu erzeugt und mitcommittet (Regel: `CLAUDE.md`, Abschnitt „Push-Stand").
 > Der oberste Commit eines Pushs ist diese Übersicht selbst („Docs: Push-Stand …"). Frühere Pushes: [verlauf.md](verlauf.md).
 
-Repository `KenTokyo/carcare-leipzig-liquid-glass` · Hauptbranch `main` · Remote-Stand: 30.12.2026, 02:32 (`git fetch`)
+Repository `KenTokyo/carcare-leipzig-liquid-glass` · Hauptbranch `main` · Remote-Stand: 01.01.2027, 18:50 (`git fetch`)
 
 ## 1. Branches: lokal und GitHub
 
 | Branch | Lokal | GitHub | Stand |
 |---|---|---|---|
-| `main` | `fe10140` | `739222e` | 1 vor GitHub (kommt mit dem Push) |
-| `2026-12-25-blog-redesign` | `7cc7d91` | `a62976b` | 1 vor GitHub (Branch wird nicht gepusht) |
-| `claude/frosty-chaum-e06c4d` | `318aaee` | — | neu, 1 Commit(s) noch nicht auf GitHub, Branch wird nicht gepusht |
-| `claude/gracious-nightingale-5061fb` | `a04f938` | — | neu, 1 Commit(s) noch nicht auf GitHub, Branch wird nicht gepusht |
-| `hauptseite-ladezeit` | `fe10140` | — | neu, 1 Commit(s) noch nicht auf GitHub, Branch wird nicht gepusht |
-| `leistungsseiten-ladezeit` | `11bc195` | — | neu, 11 Commit(s) noch nicht auf GitHub, Branch wird nicht gepusht |
-| `startseite-ladezeit` | `82923a7` | — | neu, 6 Commit(s) noch nicht auf GitHub, Branch wird nicht gepusht |
-| `test` | `443fb7c` | `8887ed4` | 37 hinter GitHub (erst pullen) |
-| 16 weitere lokale Branches | – | – | gleich mit GitHub |
-| 1 weitere Branches nur auf GitHub | – | – | alle in `main` enthalten |
+| `main` | `913bf42` | `763fa72` | 1 vor GitHub (kommt mit dem Push) |
+| 17 weitere Branches nur auf GitHub | – | – | alle in `main` enthalten |
+| `2026-12-25-blog-redesign` (nur auf GitHub) | – | `a62976b` | **nicht in `main`** |
+| `test` (nur auf GitHub) | – | `4956ff8` | **nicht in `main`** |
 
 ## 2. Commits in diesem Push
 
 | Commit | Datum | Autor | Inhalt | Dateien | Abhängigkeiten | Auf GitHub |
 |---|---|---|---|---|---|---|
-| `fe10140` | 30.12.2026, 02:32 | oalabhypercode | Startseite im HTML wieder am Anfang festhalten, strukturierte Daten ohne Zusatz | 5 | — | **kommt mit diesem Push** |
+| `913bf42` | 01.01.2027, 18:50 | oalabhypercode | Nachweis für Google Search Console als Datei (6.10), Konto OALAB | 2 (2 neu) | — | **kommt mit diesem Push** |
 
 Dazu als oberster Commit: diese Übersicht.
 
@@ -35,7 +29,7 @@ Dazu als oberster Commit: diese Übersicht.
 |---|---|
 | `git fetch --prune`, `git checkout main`, `git pull` | holt den Stand; ohne eigene lokale Änderungen reines Vorspulen |
 | kein `npm install` nötig | Abhängigkeiten und Lockfile ändern sich mit diesem Push nicht |
-| Kontrolle | `git log --oneline -2 main`: oben „Docs: Push-Stand …", darunter `fe10140` |
+| Kontrolle | `git log --oneline -2 main`: oben „Docs: Push-Stand …", darunter `913bf42` |
 
 ## 4. Nur auf dem Rechner, von dem gepusht wurde
 
@@ -43,15 +37,16 @@ Dazu als oberster Commit: diese Übersicht.
 |---|---|
 | Unversioniert | nichts |
 | Uncommittete Änderungen | keine |
-| Lokale Branches ohne GitHub-Gegenstück | 34, alle Commits schon auf GitHub: `2026-09-25-schleife-5-import`, `2026-09-27-schleife-5-paket-1`, `2026-09-28-schleife-6-import`, `2026-09-28-schleife-6-umsetzung`, `2026-10-02-stimmen-zusatzregeln`, `2026-10-04-rechtsseiten-und-texte`, `2026-10-05-karriere-fotos`, `2026-10-05-performance-glas`, `2026-10-06-lektorat`, `2026-10-16-r23-fusszeile-cls`, `2026-10-17-r24-404-seite`, `2026-11-19-design-schrift`, `2026-12-25-bewerbungsformular`, `2026-12-25-gutschein-knopf`, `2026-12-25-gutscheinaktion-entfernen`, `2026-12-25-gutscheinseite`, `2026-12-27-gutschein-gueltigkeit`, `aussparung-beschriftete-aktionen`, `claude/affectionate-shirley-ebfce4`, `claude/hopeful-colden-aa3a3f`, `claude/mystifying-heisenberg-57ec44`, `claude/xenodochial-swartz-56b9db`, `fix/dummy-waechter-anerkennung`, `fix/matomo-aussage`, `fix/prerender-vercel`, `nachtraege/versand-und-waechterdoku`, `optimierung/react-typen`, `paket-d/karriere-navigation`, `paket-e/formularversand`, `paket-e/vorauswahl-und-alle-anfragearten`, `paket-e/zusatzleistungen-zeitstrahl-dialog`, `paket-f/schadenformular`, `rechtsseiten/impressum-datenschutz`, `schleife-1/paket-b` |
-| Weitere Worktrees | 10 |
-| Stash-Einträge | 1 |
+| Weitere Worktrees | 0 |
+| Stash-Einträge | 0 |
 
 ## 5. Inhaltlich offen
 
 ### Folgepunkte aus den Planungen dieses Pushs
 
-Keine offenen Folgepunkte in den berührten Planungsdateien.
+| Punkt | Planung |
+|---|---|
+| Phase 2 — Bei Google anmelden | `docs/google-search-console/tasks/2027-01-01-google-search-console-tasks.md` |
 
 ### Backlog gesamt: 18 offene Punkte
 
